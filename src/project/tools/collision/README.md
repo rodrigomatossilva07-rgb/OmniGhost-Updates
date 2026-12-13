@@ -1,6 +1,6 @@
 ﻿# Pipeline de colisão do OmniGhost
 
-O lançador único [`Atualizar-Colisao.bat`](../../Atualizar-Colisao.bat) atualiza os dados geométricos usados
+O lançador único [`Atualizar-Colisao.bat`](../../../../Atualizar-Colisao.bat) atualiza os dados geométricos usados
 pelos raycasts de visibilidade. Os ficheiros temporários ficam em `.cache/collision-build`; nada é espalhado
 pela raiz do repositório.
 
@@ -10,7 +10,7 @@ pela raiz do repositório.
 - `src/project/tools/collision/extractors/cs2/`: localização portátil reservada ao código-fonte do extrator CS2.
 - `src/project/tools/FiveMCollisionBuilder/`: conversor RageKit/YBN/YMAP/MLO para regiões `.ogcol`.
 - `src/games/Cs2/collision/*.tri`: destino utilizado pelo runtime CS2.
-- `data/fivem/collision/*.ogcol`: pacote regional externo utilizado pelo runtime FiveM.
+- `src/project/data/fivem/collision/*.ogcol`: pacote regional externo utilizado pelo runtime FiveM.
 
 O script também reconhece temporariamente o extrator existente em
 `C:\Users\Rodrigo Silva\Downloads\CS2 EXTRATOR MAPAS`. Para tornar o repositório portátil, copia o projeto
@@ -27,8 +27,11 @@ Abre `Atualizar-Colisao.bat` e escolhe o jogo. Também pode ser automatizado:
 & .\src\project\tools\collision\Update-CollisionData.ps1 -Game All
 ```
 
-O FiveM requer RageKit compilável e as chaves locais em `%USERPROFILE%\.ragekit\keys`. Essas chaves nunca
-devem ser copiadas para o projeto. A construção completa pode demorar e ocupar vários GiB lógicos antes da
+O extrator CS2 requer o SDK .NET 10. O FiveM usa a cópia local do RageKit quando disponível ou obtém a
+versão fixada pelo CMake. Para escolher outra cópia, indica `-RageKitRoot <pasta>`.
+O FiveM também requer as chaves locais em `%USERPROFILE%\.ragekit\keys`. Essas chaves nunca
+devem ser copiadas para o projeto. Se o GTA V Legacy estiver numa pasta que o RageKit não deteta,
+indica `-Gta5Root <pasta>`. A construção completa pode demorar e ocupar vários GiB lógicos antes da
 compressão transparente do Windows.
 
 ## Distribuição

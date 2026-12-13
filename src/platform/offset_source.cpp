@@ -223,6 +223,7 @@ EmbeddedOffsets::Game ToEmbeddedGame(GameId id) noexcept {
     case GameId::Rust: return EmbeddedOffsets::Game::Rust;
     case GameId::FiveM: return EmbeddedOffsets::Game::FiveM;
     case GameId::Apex: return EmbeddedOffsets::Game::Apex;
+    case GameId::RobRun: return EmbeddedOffsets::Game::RobRun;
     default: return EmbeddedOffsets::Game::Fortnite;
     }
 }
@@ -235,6 +236,7 @@ const char* GameSlug(GameId id) noexcept {
     case GameId::Rust: return "rust";
     case GameId::FiveM: return "fivem";
     case GameId::Apex: return "apex";
+    case GameId::RobRun: return "robrun";
     default: return "unknown";
     }
 }
@@ -247,6 +249,7 @@ const char* CanonicalJsonName(GameId id) noexcept {
     case GameId::Rust: return "rust_offsets.json";
     case GameId::FiveM: return "fivem_offsets.json";
     case GameId::Apex: return "apex_offsets.json";
+    case GameId::RobRun: return "robrun_offsets.json";
     default: return "offsets.json";
     }
 }

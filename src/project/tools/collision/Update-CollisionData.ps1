@@ -5,16 +5,17 @@ param(
     [ValidateSet('Official', 'Workshop', 'All')]
     [string]$Cs2Scope = 'Official',
     [string]$Cs2ExtractorRoot = '',
-    [string]$RageKitRoot = 'C:\Users\Rodrigo Silva\Downloads\ragekit',
-    [switch]$SkipStorageCompression
+    [string]$RageKitRoot = '',
+    [switch]$SkipStorageCompression,
+    [string]$Gta5Root = ''
 )
 
 $ErrorActionPreference = 'Stop'
 $scriptRoot = $PSScriptRoot
 # This script lives in src\project\tools\collision; the repository root is
-# three levels above it.  Keeping the work directory at the root also makes it
+# four levels above it.  Keeping the work directory at the root also makes it
 # consistent with CMake and the launcher build cache.
-$repoRoot = [IO.Path]::GetFullPath((Join-Path $scriptRoot '..\..\..'))
+$repoRoot = [IO.Path]::GetFullPath((Join-Path $scriptRoot '..\..\..\..'))
 $workRoot = Join-Path $repoRoot '.cache\collision-build'
 
 function Write-Section([string]$Text) {
@@ -105,13 +106,17 @@ function Update-CS2Collision {
 function Update-FiveMCollision {
     Write-Section 'FiveM — construção, validação e compressão regional'
     $toolRoot = Join-Path $repoRoot 'src\project\tools\FiveMCollisionBuilder'
-    & (Join-Path $toolRoot 'Build.ps1') -RageKitRoot $RageKitRoot -Configuration Release
+    $buildOptions = @{ Configuration = 'Release' }
+    if ($RageKitRoot) { $buildOptions.RageKitRoot = $RageKitRoot }
+    & (Join-Path $toolRoot 'Build.ps1') @buildOptions
     if ($LASTEXITCODE -ne 0) { throw 'A compilação do FiveM Collision Builder falhou.' }
 
     $builder = Join-Path $toolRoot 'build\Release\FiveMCollisionBuilder.exe'
     $destination = Join-Path $repoRoot 'src\project\data\fivem\collision'
     New-Item -ItemType Directory -Force -Path $destination | Out-Null
-    & $builder --output $destination --region-size 512
+    $builderArguments = @('--output', $destination, '--region-size', '512')
+    if ($Gta5Root) { $builderArguments += @('--game', $Gta5Root) }
+    & $builder @builderArguments
     if ($LASTEXITCODE -ne 0) { throw 'A geração do pacote FiveM falhou.' }
 
     $manifest = Join-Path $destination 'manifest.json'

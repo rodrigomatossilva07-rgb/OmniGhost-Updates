@@ -109,11 +109,24 @@ constexpr GameDefinition kGames[] = {
         false,
         { 14, 18, 42 }, { 6, 8, 20 }, { 120, 170, 255 },
         "F", "launcher.game.fortnite.tagline"
+    },
+    {
+        GameId::RobRun,
+        "robrun",
+        "Rob Run",
+        "launcher.game.robrun.description",
+        "resources/games/robrun/logo.png",
+        "resources/games/robrun/banner.png",
+        "0.1.0",
+        false,
+        true,
+        { 50, 30, 20 }, { 20, 10, 8 }, { 200, 150, 60 },
+        "RR", "launcher.game.robrun.tagline"
     }
 };
 
 
-static_assert(std::size(kGames) == static_cast<std::size_t>(GameId::Count) - 2,
+static_assert(std::size(kGames) == static_cast<std::size_t>(GameId::Count) - 1,
               "GameId and launcher catalogue must be updated together");
 
 constexpr std::array<UpdateDefinition, 0> kUpdates{};

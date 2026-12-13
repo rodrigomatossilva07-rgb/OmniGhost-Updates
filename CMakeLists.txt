@@ -340,6 +340,7 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/src/games/Apex
     ${CMAKE_CURRENT_SOURCE_DIR}/src/games/Rust
     ${CMAKE_CURRENT_SOURCE_DIR}/src/games/Fortnite
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/games/RobRun
     ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/ImGui
     ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/DMALibrary
     ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/dma_stack/include
@@ -369,6 +370,7 @@ file(GLOB_RECURSE OMNIGHOST_SOURCES
     "src/games/Apex/**/*.cpp"
     "src/games/Rust/**/*.cpp"
     "src/games/Fortnite/**/*.cpp"
+    "src/games/RobRun/**/*.cpp"
     "src/project/third_party/ImGui/*.cpp"
     "src/project/third_party/DMALibrary/Memory/*.cpp"
     "src/project/third_party/Utils/*.cpp"

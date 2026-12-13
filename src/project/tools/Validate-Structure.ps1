@@ -42,6 +42,7 @@ $REQUIRED_DIRS = @(
     "src/games/Rust",
     "src/games/Warzone",
     "src/games/Apex",
+    "src/games/RobRun",
     "src/kmbox",
     "src/launcher",
     "src/licensing",

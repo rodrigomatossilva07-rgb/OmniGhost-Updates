@@ -17,6 +17,9 @@
 #include "src/games/Rust/rust_game.h"
 #include "src/games/Warzone/warzone_game.h"
 #include "src/games/Apex/apex_game.h"
+#include "src/games/RobRun/rob_run_game.h"
+#include "src/games/RobRun/esp/rob_run_esp.h"
+#include "src/games/RobRun/aimbot/rob_run_aimbot.h"
 #include "imgui.h"
 
 #include <functional>
@@ -373,10 +376,26 @@ bool StartApex() {
     return true;
 }
 
+bool StartRobRun() {
+    ScopedActiveGame gameGuard;
+    g_activeGame = ActiveGame::RobRun;
+    config_manager::ActivateCurrentGameConfig();
+    if (!RobRun::Attach())
+        return false;
+    OmniGhost::GameContext::Instance().SetActiveGame(ActiveGame::RobRun);
+    gameGuard.Commit();
+    return true;
+}
+
 bool ApexIsAlive() { return Apex::IsGameProcessAlive(); }
 bool ApexValidateOffsets() { return Apex::ValidateLiveOffsets(); }
 std::string_view ApexTerminationReason() { return "Processo r5apex.exe terminou"; }
 ActiveGame ApexGameId() { return ActiveGame::Apex; }
+
+bool RobRunIsAlive() { return RobRun::IsGameProcessAlive(); }
+bool RobRunValidateOffsets() { return RobRun::ValidateLiveOffsets(); }
+std::string_view RobRunTerminationReason() { return "Processo RobRun.exe terminou"; }
+ActiveGame RobRunGameId() { return ActiveGame::RobRun; }
 
 
 IGameAdapter* FindGameAdapter(::Launcher::GameId game) noexcept {
@@ -459,6 +478,12 @@ IGameAdapter* FindGameAdapter(::Launcher::GameId game) noexcept {
         [] { return std::string_view(Apex::StatusLine()); },
         [] { Apex::Tick(); },
         ApexIsAlive, ApexValidateOffsets, ApexTerminationReason, ApexGameId);
+    static FunctionGameAdapter robrun({ ::Launcher::GameId::RobRun, "Rob Run", AdapterMaturity::Beta,
+        Capability::Menu | Capability::ReadOnlyMemory | Capability::Overlay },
+        StartRobRun, [] { RobRun::Shutdown(); mem.InvalidateProcess(); },
+        [] { return std::string_view(RobRun::StatusLine()); },
+        [] { RobRun::Tick(); },
+        RobRunIsAlive, RobRunValidateOffsets, RobRunTerminationReason, RobRunGameId);
 
     switch (game) {
     case ::Launcher::GameId::FiveM: return &fivem;
@@ -467,6 +492,7 @@ IGameAdapter* FindGameAdapter(::Launcher::GameId game) noexcept {
     case ::Launcher::GameId::Fortnite: return &fortnite;
     case ::Launcher::GameId::Warzone: return &warzone;
     case ::Launcher::GameId::Apex: return &apex;
+    case ::Launcher::GameId::RobRun: return &robrun;
     default: return nullptr;
     }
 }

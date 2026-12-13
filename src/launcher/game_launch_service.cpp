@@ -80,6 +80,9 @@ ProcessProbeResult ProbeProcess(::Launcher::GameId selected) {
         direct = tryPidNames({"FiveM_GTAProcess.exe", "FiveM_b3258_GTAProcess.exe",
             "FiveM_b3407_GTAProcess.exe", "FiveM_b3570_GTAProcess.exe", "GTAProcess.exe"});
         break;
+    case ::Launcher::GameId::RobRun:
+        direct = tryPidNames({"ROB RUN.exe", "RobRun.exe", "robrun.exe"});
+        break;
     default: break;
     }
     if (direct.state == ProcessProbeState::Found)
@@ -105,6 +108,13 @@ ProcessProbeResult ProbeProcess(::Launcher::GameId selected) {
             std::transform(lower.begin(), lower.end(), lower.begin(),
                 [](unsigned char value) { return static_cast<char>(std::tolower(value)); });
             found = lower.find("gtaprocess") != std::string::npos;
+            break;
+        }
+        case ::Launcher::GameId::RobRun: {
+            std::string lower = processBase;
+            std::transform(lower.begin(), lower.end(), lower.begin(),
+                [](unsigned char value) { return static_cast<char>(std::tolower(value)); });
+            found = lower.find("rob run") != std::string::npos || lower.find("robrun") != std::string::npos;
             break;
         }
         default: break;

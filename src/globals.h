@@ -14,7 +14,8 @@ enum class ActiveGame : int {
     Rust = 2,
     Warzone = 3,
     Fortnite = 5,
-    Apex = 6
+    Apex = 6,
+    RobRun = 7
 };
 
 class GameContext {
@@ -78,6 +79,7 @@ public:
             case ActiveGame::Warzone: return "warzone_";
             case ActiveGame::Fortnite: return "fortnite_";
             case ActiveGame::Apex: return "apex_";
+            case ActiveGame::RobRun: return "robrun_";
             default: return "fivem_";
         }
     }
@@ -89,6 +91,7 @@ public:
             case ActiveGame::Warzone: return "warzone";
             case ActiveGame::Fortnite: return "fortnite";
             case ActiveGame::Apex: return "apex";
+            case ActiveGame::RobRun: return "robrun";
             default: return "fivem";
         }
     }

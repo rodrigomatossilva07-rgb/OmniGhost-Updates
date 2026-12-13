@@ -318,10 +318,13 @@ namespace PhysExtractor.src
                 {
                     package.Read(vpkPath);
 
-                    // Look for nested VPK files (workshop maps)
-                    if (package.Entries.ContainsKey("vpk"))
+                    // Some official maps also contain nested VPKs for secondary levels.
+                    if (ProcessOfficialMapVpk(package, triOutputDir, vphysOutputDir))
+                        return;
+
+                    if (package.Entries?.TryGetValue("vpk", out var nestedEntries) == true)
                     {
-                        var mapVpkFiles = package.Entries["vpk"]
+                        var mapVpkFiles = nestedEntries
                             .Where(f => f.DirectoryName?.Equals("maps", StringComparison.OrdinalIgnoreCase) == true)
                             .ToList();
 
@@ -339,8 +342,7 @@ namespace PhysExtractor.src
                         }
                     }
 
-                    // Process as official map
-                    ProcessOfficialMapVpk(package, triOutputDir, vphysOutputDir);
+                    Console.WriteLine($"  WARNING: No world physics model found in {Path.GetFileName(vpkPath)}");
                 }
             }
             catch (Exception ex)
@@ -359,7 +361,8 @@ namespace PhysExtractor.src
                 {
                     nestedPackage.SetFileName($"{nestedVpkFile.DirectoryName}/{nestedVpkFile.FileName}.vpk");
                     nestedPackage.Read(memoryStream);
-                    ProcessOfficialMapVpk(nestedPackage, triOutputDir, vphysOutputDir);
+                    if (!ProcessOfficialMapVpk(nestedPackage, triOutputDir, vphysOutputDir))
+                        Console.WriteLine($"  WARNING: No world physics model found in {nestedVpkFile.FileName}.vpk");
                 }
             }
             catch (Exception ex)
@@ -368,28 +371,24 @@ namespace PhysExtractor.src
             }
         }
 
-        static void ProcessOfficialMapVpk(Package package, string? triOutputDir, string? vphysOutputDir)
+        static bool ProcessOfficialMapVpk(Package package, string? triOutputDir, string? vphysOutputDir)
         {
-            var vmdlFiles = package.Entries
-                .Where(kvp => kvp.Key.Equals("vmdl_c", StringComparison.OrdinalIgnoreCase))
-                .ToList();
+            if (package.Entries is not { } entries || !entries.TryGetValue("vmdl_c", out var models))
+                return false;
 
-            Console.WriteLine($"  Found {vmdlFiles.Count} vmdl_c entries");
-
-            foreach (var entry in vmdlFiles)
+            bool found = false;
+            foreach (var file in models)
             {
-                foreach (var file in entry.Value)
-                {
-                    if (file.FileName.Contains("world_physics", StringComparison.OrdinalIgnoreCase))
-                    {
-                        string? mapName = ExtractMapNameFromFile(file);
-                        if (string.IsNullOrEmpty(mapName)) continue;
+                if (!file.FileName.Contains("world_physics", StringComparison.OrdinalIgnoreCase))
+                    continue;
+                string? mapName = ExtractMapNameFromFile(file);
+                if (string.IsNullOrEmpty(mapName)) continue;
 
-                        Console.WriteLine($"  Processing collision data for: {mapName}");
-                        ProcessWorldPhysicsFile(package, file, mapName, triOutputDir, vphysOutputDir);
-                    }
-                }
+                found = true;
+                Console.WriteLine($"  Processing collision data for: {mapName}");
+                ProcessWorldPhysicsFile(package, file, mapName, triOutputDir, vphysOutputDir);
             }
+            return found;
         }
 
         static string? ExtractMapNameFromFile(PackageEntry file)
@@ -418,10 +417,9 @@ namespace PhysExtractor.src
                     return;
                 }
 
-                using (var resource = new Resource())
+                using (var resource = new Resource { FileName = $"{file.DirectoryName}/{file.FileName}.vmdl_c" })
                 {
                     resource.Read(new MemoryStream(fileData));
-                    resource.FileName = $"{file.DirectoryName}/{file.FileName}";
 
                     var physBlock = resource.Blocks.FirstOrDefault(b => b.Type == BlockType.PHYS);
                     if (physBlock == null)

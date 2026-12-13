@@ -3,6 +3,7 @@
 #include "src/games/Cs2/cs2_game.h"
 #include "src/games/Fivem/game/offsets.h"
 #include "src/games/Rust/rust_game.h"
+#include "src/games/RobRun/rob_run_game.h"
 
 #include <array>
 #include <mutex>
@@ -32,7 +33,7 @@ StatusProxy& StatusProxy::operator=(std::string_view value) {
 namespace {
 std::mutex g_state_mutex;
 std::mutex g_refresh_mutex;
-constexpr std::size_t kGameCount = static_cast<std::size_t>(ActiveGame::Apex) + 1;
+constexpr std::size_t kGameCount = static_cast<std::size_t>(ActiveGame::RobRun) + 1;
 std::array<CompatibilitySnapshot, kGameCount> g_states{};
 
 size_t Index(ActiveGame game) { return static_cast<size_t>(game); }
@@ -99,14 +100,23 @@ bool HasCriticalOffsets(ActiveGame game) {
 
         return false;
     }
+    if (game == ActiveGame::RobRun) {
+        return RobRun::offsets.loaded
+            && RobRun::offsets.dwEntityList != 0
+            && RobRun::offsets.dwViewMatrix != 0;
+    }
     return false;
 }
-
 bool ValidateLive(ActiveGame game) {
     if (game == ActiveGame::CS2) {
         if (!CS2::ready) return false;
         return CS2::ValidateLiveOffsets();
     }
+    if (game == ActiveGame::RobRun) {
+        if (!RobRun::ready) return false;
+        return RobRun::ValidateLiveOffsets();
+    }
+
     return true;
 }
 
@@ -120,6 +130,8 @@ bool SoftProbeLive(ActiveGame game) {
         return HasCriticalOffsets(game);
     case ActiveGame::Apex:
         return true;
+    case ActiveGame::RobRun:
+        return RobRun::SoftProbeLobbyOffsets();
     default:
         return true;
     }
@@ -135,6 +147,8 @@ const char* SoftProbeFailReason(ActiveGame game) {
         return "Offsets FiveM inválidos (world pointer / build). Verifica a build do servidor.";
     case ActiveGame::Rust:
         return "Offsets Rust inválidos em runtime (entidades/câmara). Atualiza o snapshot da build.";
+    case ActiveGame::RobRun:
+        return "Offsets Rob Run inválidos. Atualiza os offsets.";
     default:
         return "Offsets inválidos — atualiza e tenta de novo.";
     }
@@ -175,7 +189,14 @@ Result EnsureOffsets(ActiveGame game, bool force_refresh) {
         else MarkOutdated(game, g_status);
         return usable ? Result::Current : Result::RefreshFailed;
     }
-
+    if (game == ActiveGame::RobRun) {
+        const bool usable = HasCriticalOffsets(game);
+        g_status = usable ? "Rob Run: offsets manuais carregados"
+                          : "Rob Run: offsets manuais inválidos ou em falta";
+        if (usable) MarkLiveValid(game, g_status);
+        else MarkOutdated(game, g_status);
+        return usable ? Result::Current : Result::RefreshFailed;
+    }
 
 
     g_status = "Atualização automática não suportada com segurança para este jogo";
@@ -189,6 +210,7 @@ int RefreshAllSupported(bool force) {
         ActiveGame::CS2,
         ActiveGame::FiveM,
         ActiveGame::Rust,
+        ActiveGame::RobRun,
     };
     std::string all;
     for (ActiveGame g : games) {

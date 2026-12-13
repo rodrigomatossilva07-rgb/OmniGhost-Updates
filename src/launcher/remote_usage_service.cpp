@@ -44,6 +44,7 @@ const char* GameName(::Launcher::GameId game) noexcept {
     case ::Launcher::GameId::Rust: return OGS_CSTR("rust");
     case ::Launcher::GameId::Warzone: return OGS_CSTR("warzone");
     case ::Launcher::GameId::Apex: return OGS_CSTR("apex");
+    case ::Launcher::GameId::RobRun: return OGS_CSTR("robrun");
     default: return nullptr;
     }
 }
@@ -100,6 +101,7 @@ void RefreshSummary(std::string_view accessToken) {
         else if (gameId == OGS_LIT("rust")) id = ::Launcher::GameId::Rust;
         else if (gameId == OGS_LIT("warzone")) id = ::Launcher::GameId::Warzone;
         else if (gameId == OGS_LIT("apex")) id = ::Launcher::GameId::Apex;
+        else if (gameId == OGS_LIT("robrun")) id = ::Launcher::GameId::RobRun;
         if (id == ::Launcher::GameId::None) continue;
         Summary summary;
         summary.totalActiveSeconds = UnsignedField(*row, OGS_LIT("totalActiveSeconds"));

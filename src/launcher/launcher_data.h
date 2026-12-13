@@ -16,7 +16,8 @@ enum class GameId : int {
     Rust = 5,
     Warzone = 6,
     Apex = 7,
-    Count = 8
+    RobRun = 8,
+    Count = 9
 };
 
 enum class ChangeType : int {

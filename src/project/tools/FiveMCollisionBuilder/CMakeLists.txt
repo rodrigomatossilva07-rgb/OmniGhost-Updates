@@ -28,12 +28,15 @@ target_link_libraries(FiveMCollisionBuilder PRIVATE ragekit::ragekit)
 
 add_executable(FiveMCollisionReaderTest
     reader_test.cpp
-    ../../src/games/Fivem/collision/fivem_collision_world.cpp)
-target_include_directories(FiveMCollisionReaderTest PRIVATE ../../src/games/Fivem/collision)
+    ../../../games/Fivem/collision/fivem_collision_world.cpp
+    ../../../platform/app_paths.cpp)
+target_include_directories(FiveMCollisionReaderTest PRIVATE ../../../games/Fivem/collision)
+target_link_libraries(FiveMCollisionReaderTest PRIVATE shell32 ole32)
 
 if(MSVC)
     target_compile_options(FiveMCollisionBuilder PRIVATE /W4 /WX /permissive- /utf-8)
     target_compile_options(FiveMCollisionReaderTest PRIVATE /W4 /WX /permissive- /utf-8)
+    target_compile_definitions(FiveMCollisionReaderTest PRIVATE _CRT_SECURE_NO_WARNINGS)
 else()
     target_compile_options(FiveMCollisionBuilder PRIVATE -Wall -Wextra -Wpedantic -Werror)
     target_compile_options(FiveMCollisionReaderTest PRIVATE -Wall -Wextra -Wpedantic -Werror)
