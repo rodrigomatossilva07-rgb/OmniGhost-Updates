@@ -11,9 +11,7 @@ namespace fs = std::filesystem;
 namespace RobRun {
 
 static fs::path ConfigPath() {
-    fs::path dir;
-    if (!ResolveDataPath(dir.string())) return {};
-    return dir / "robrun_config.json";
+    return OmniGhost::Paths::Configs() / "robrun_config.json";
 }
 
 bool LoadConfig() {

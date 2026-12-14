@@ -126,7 +126,8 @@ constexpr GameDefinition kGames[] = {
 };
 
 
-static_assert(std::size(kGames) == static_cast<std::size_t>(GameId::Count) - 1,
+// ID 3 is reserved to preserve existing saved game IDs.
+static_assert(std::size(kGames) == static_cast<std::size_t>(GameId::Count) - 2,
               "GameId and launcher catalogue must be updated together");
 
 constexpr std::array<UpdateDefinition, 0> kUpdates{};

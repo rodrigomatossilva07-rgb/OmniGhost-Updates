@@ -1,4 +1,8 @@
 #include "rob_run_game.h"
+#include "config/rob_run_config.h"
+#include "globals.h"
+#include "imgui.h"
+#include "platform/app_paths.h"
 #include "platform/offset_source.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include "src/launcher/game_launch_service.h"
@@ -9,6 +13,7 @@
 #include <array>
 #include <cmath>
 #include <cstring>
+#include <iostream>
 #include <vector>
 #include <string>
 #include <unordered_map>
@@ -21,7 +26,6 @@ Offsets offsets{};
 Runtime runtime{};
 std::atomic_bool ready{false};
 std::string offsets_source{};
-Config config{};
 
 BoneMapping g_boneMapping{};
 
@@ -107,7 +111,7 @@ struct RuntimeOffsets {
 bool LoadRuntimeOffsets() {
     auto result = OmniGhost::OffsetSource::LoadSnapshot(OmniGhost::OffsetSource::GameId::RobRun);
     if (!result.ok) {
-        runtime.status = "Falha ao carregar offsets: " + result.detail;
+        SetStatus("Falha ao carregar offsets: " + result.detail);
         return false;
     }
     g_offset_snapshot = std::move(result.snapshot);
@@ -142,11 +146,11 @@ bool LoadRuntimeOffsets() {
     if (!g_offsets.battle_character_id || !g_offsets.battle_character_transform ||
         !g_offsets.transform_x || !g_offsets.transform_y || !g_offsets.transform_z ||
         !g_offsets.camera_position) {
-        runtime.status = "Offsets cr�ticos IL2CPP ausentes no JSON";
+        SetStatus("Offsets cr�ticos IL2CPP ausentes no JSON");
         return false;
     }
 
-    runtime.status = "Offsets IL2CPP carregados do JSON (" + result.storage + ") build " + g_offset_snapshot.metadata.build;
+    SetStatus("Offsets IL2CPP carregados do JSON (" + result.storage + ") build " + g_offset_snapshot.metadata.build);
     return true;
 }
 
@@ -205,7 +209,6 @@ bool TryPlayer(std::uintptr_t character_ptr, Player& player) {
     if (is_dead) return false;
 
     player = {};
-    player.address = character_ptr;
     player.pos[0] = pos.x;
     player.pos[1] = pos.y;
     player.pos[2] = pos.z;
@@ -268,6 +271,8 @@ bool Setup() {
     return true;
 }
 
+} // namespace
+
 bool Attach() {
     if (ready) return true;
 
@@ -315,8 +320,8 @@ bool Attach() {
         return false;
     }
 
-    runtime.gameassembly_base = mem.GetModuleBase("GameAssembly.dll");
-    runtime.unityplayer_base = mem.GetModuleBase("UnityPlayer.dll");
+    runtime.gameassembly_base = mem.GetBaseDaddy("GameAssembly.dll");
+    runtime.unityplayer_base = mem.GetBaseDaddy("UnityPlayer.dll");
 
     if (!runtime.gameassembly_base) {
         SetStatus("GameAssembly.dll n�o encontrado.");
@@ -330,7 +335,7 @@ bool Attach() {
     }
 
     OmniGhost::GameContext::Instance().SetValidExecutable(executable);
-    OmniGhost::GameContext::Instance().SetActiveGame(OmniGhost::Launcher::ActiveGame::RobRun);
+    OmniGhost::GameContext::Instance().SetActiveGame(OmniGhost::ActiveGame::RobRun);
     ready = true;
     SetStatus("Rob Run (IL2CPP) anexado com sucesso.");
     return true;
@@ -437,7 +442,6 @@ void Tick() {
 }
 
 bool IsGameProcessAlive() {
-    if (!mem.IsProcessValid()) return false;
     return OmniGhost::GameLaunch::IsProcessPresent(::Launcher::GameId::RobRun);
 }
 
@@ -477,7 +481,8 @@ bool WaitForProcess(int timeout_sec) {
 }
 
 bool ResolveDataPath(std::string& out_dir) {
-    return OmniGhost::Paths::ResolveDataDirectory(out_dir);
+    out_dir = OmniGhost::Paths::Configs().string();
+    return !out_dir.empty();
 }
 
 bool LoadOffsetsFromJson(const char* path) {

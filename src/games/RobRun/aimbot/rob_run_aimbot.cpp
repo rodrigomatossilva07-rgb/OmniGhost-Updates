@@ -1,5 +1,7 @@
 #include "rob_run_aimbot.h"
+#include "../config/rob_run_config.h"
 #include "imgui.h"
+#include <Windows.h>
 
 namespace RobRun {
 
@@ -42,10 +44,10 @@ void RunAim(const RuntimeSnapshotLease& snapshot, const Config& cfg) {
 
     if (!aim_key_down) return;
 
-    Player* best_target = nullptr;
+    const Player* best_target = nullptr;
     float best_fov = cfg.aim.fov;
 
-    for (Player& p : rt.players) {
+    for (const Player& p : rt.players) {
         if (!p.alive) continue;
         if (p.team == rt.local_team && rt.local_team != 0) continue;
         if (p.distance > cfg.aim.max_distance) continue;

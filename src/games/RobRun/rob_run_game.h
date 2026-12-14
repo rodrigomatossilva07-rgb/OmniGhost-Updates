@@ -1,6 +1,8 @@
 #pragma once
 
+#include <algorithm>
 #include <array>
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <chrono>
@@ -211,62 +213,8 @@ struct Runtime {
     std::vector<Player> spectators;
 
     Runtime() = default;
-    Runtime(Runtime&& other) noexcept
-        : gameassembly_base(other.gameassembly_base), unityplayer_base(other.unityplayer_base),
-          local_team(other.local_team), local_health(other.local_health),
-          local_pos{other.local_pos[0], other.local_pos[1], other.local_pos[2]},
-          local_vel{other.local_vel[0], other.local_vel[1], other.local_vel[2]},
-          local_angles{other.local_angles[0], other.local_angles[1], other.local_angles[2]},
-          local_view_yaw(other.local_view_yaw),
-          view_matrix{}, map_name{}, in_match(other.in_match),
-          player_count(other.player_count), enemy_count(other.enemy_count),
-          spectator_count(other.spectator_count),
-          frames(other.frames), read_fails(other.read_fails),
-          snapshot_timestamp_ms(other.snapshot_timestamp_ms), session_generation(other.session_generation),
-          world_sample_ms(other.world_sample_ms), snapshot_drops(other.snapshot_drops),
-          acquisition_hz(other.acquisition_hz), acquisition_ms(other.acquisition_ms),
-          processing_ms(other.processing_ms), snapshot_interval_ms(other.snapshot_interval_ms),
-          fps(other.fps), entity_cap_used(other.entity_cap_used),
-          offsets_self_test_ok(other.offsets_self_test_ok),
-          players(std::move(other.players)), spectators(std::move(other.spectators)) {
-        for (int i = 0; i < 16; ++i) view_matrix[i] = other.view_matrix[i];
-        std::copy_n(other.map_name, 64, map_name);
-    }
-
-    Runtime& operator=(Runtime&& other) noexcept {
-        if (this != &other) {
-            gameassembly_base = other.gameassembly_base;
-            unityplayer_base = other.unityplayer_base;
-            local_team = other.local_team;
-            local_health = other.local_health;
-            local_pos[0] = other.local_pos[0]; local_pos[1] = other.local_pos[1]; local_pos[2] = other.local_pos[2];
-            local_vel[0] = other.local_vel[0]; local_vel[1] = other.local_vel[1]; local_vel[2] = other.local_vel[2];
-            local_angles[0] = other.local_angles[0]; local_angles[1] = other.local_angles[1]; local_angles[2] = other.local_angles[2];
-            local_view_yaw = other.local_view_yaw;
-            for (int i = 0; i < 16; ++i) view_matrix[i] = other.view_matrix[i];
-            std::copy_n(other.map_name, 64, map_name);
-            in_match = other.in_match;
-            player_count = other.player_count;
-            enemy_count = other.enemy_count;
-            spectator_count = other.spectator_count;
-            frames = other.frames;
-            read_fails = other.read_fails;
-            snapshot_timestamp_ms = other.snapshot_timestamp_ms;
-            session_generation = other.session_generation;
-            world_sample_ms = other.world_sample_ms;
-            snapshot_drops = other.snapshot_drops;
-            acquisition_hz = other.acquisition_hz;
-            acquisition_ms = other.acquisition_ms;
-            processing_ms = other.processing_ms;
-            snapshot_interval_ms = other.snapshot_interval_ms;
-            fps = other.fps;
-            entity_cap_used = other.entity_cap_used;
-            offsets_self_test_ok = other.offsets_self_test_ok;
-            players = std::move(other.players);
-            spectators = std::move(other.spectators);
-        }
-        return *this;
-    }
+    Runtime(Runtime&&) noexcept = default;
+    Runtime& operator=(Runtime&&) noexcept = default;
 
     void SwapVectorsWith(Runtime& other) noexcept {
         players.swap(other.players);
@@ -274,40 +222,20 @@ struct Runtime {
     }
 
     void CopyScalarsFrom(const Runtime& other) noexcept {
-        client_base = other.client_base;
-        engine_base = other.engine_base;
-        entity_list_addr = other.entity_list_addr;
-        entity_list_entry = other.entity_list_entry;
-        local_pawn = other.local_pawn;
-        local_controller = other.local_controller;
+        gameassembly_base = other.gameassembly_base;
+        unityplayer_base = other.unityplayer_base;
         local_team = other.local_team;
         local_health = other.local_health;
         local_pos[0] = other.local_pos[0]; local_pos[1] = other.local_pos[1]; local_pos[2] = other.local_pos[2];
         local_vel[0] = other.local_vel[0]; local_vel[1] = other.local_vel[1]; local_vel[2] = other.local_vel[2];
         local_angles[0] = other.local_angles[0]; local_angles[1] = other.local_angles[1]; local_angles[2] = other.local_angles[2];
         local_view_yaw = other.local_view_yaw;
-        local_weapon_definition = other.local_weapon_definition;
-        local_scoped = other.local_scoped;
-        local_has_defuser = other.local_has_defuser;
-        local_crosshair_entity = other.local_crosshair_entity;
-        local_shots_fired = other.local_shots_fired;
-        local_aim_punch[0] = other.local_aim_punch[0]; local_aim_punch[1] = other.local_aim_punch[1];
-        local_aim_punch_final = other.local_aim_punch_final;
-        local_aim_sample_ms = other.local_aim_sample_ms;
-        local_last_shot_ms = other.local_last_shot_ms;
         for (int i = 0; i < 16; ++i) view_matrix[i] = other.view_matrix[i];
         std::copy_n(other.map_name, 64, map_name);
         in_match = other.in_match;
-        controller_stride = other.controller_stride;
-        pawn_stride = other.pawn_stride;
         player_count = other.player_count;
         enemy_count = other.enemy_count;
-        controller_count = other.controller_count;
-        pawn_count = other.pawn_count;
         spectator_count = other.spectator_count;
-        spectator_target = other.spectator_target;
-        std::copy_n(other.spectator_target_name, 64, spectator_target_name);
-        build_number = other.build_number;
         frames = other.frames;
         read_fails = other.read_fails;
         snapshot_timestamp_ms = other.snapshot_timestamp_ms;
@@ -337,7 +265,7 @@ extern Offsets offsets;
 struct Config;
 extern Config config;
 extern Runtime runtime;
-extern bool ready;
+extern std::atomic_bool ready;
 
 void SetStatus(std::string_view text);
 [[nodiscard]] std::string GetStatus();
@@ -364,13 +292,14 @@ void SubmitAcquisitionConfig(const Config& next) noexcept;
 [[nodiscard]] float LastAmmoPhaseMs() noexcept;
 [[nodiscard]] float LastFlagsPhaseMs() noexcept;
 void SetPresentationFps(float fps) noexcept;
-void Shutdown();
+void Shutdown() noexcept;
+void Tick();
 const char* StatusLine();
 int PlayerCount();
 bool SoftProbeLobbyOffsets();
 bool SelfTestOffsets();
 bool ValidateLiveOffsets();
-bool ReinitDma();
+void ReinitDma();
 void ReinitDmaAsync();
 bool ReinitDmaPending();
 int PollReinitDma();

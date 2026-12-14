@@ -33,6 +33,7 @@ enum class GameId : std::uint16_t {
     Rust = 4,
     FiveM = 5,
     Apex = 6,
+    RobRun = 7,
 };
 
 struct LoadResult {
