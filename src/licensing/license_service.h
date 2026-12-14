@@ -40,7 +40,10 @@ void StartSessionRevalidation();
 void ShutdownSessionRevalidation() noexcept;
 [[nodiscard]] bool IsRemoteConfigured() noexcept;
 
-[[nodiscard]] OmniGhost::Auth::LicenseGateway& GetRemoteGateway();
+class RemoteGatewayAccessor {
+public:
+    [[nodiscard]] static OmniGhost::Auth::LicenseGateway& Get();
+};
 
 [[nodiscard]] bool SaveRememberedRemoteCredentials(std::string_view username, std::string_view password);
 [[nodiscard]] bool LoadRememberedRemoteCredentials(std::string& username, std::string& password);

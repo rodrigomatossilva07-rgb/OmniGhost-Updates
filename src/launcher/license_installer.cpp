@@ -277,7 +277,7 @@ struct LicenseInstaller::Impl {
     }
 
     LicenseCheckResult CheckLicenseOnline(const std::string& gameId) {
-        auto& licensing = OmniGhost::Licensing::GetRemoteGateway();
+        auto& licensing = OmniGhost::Licensing::RemoteGatewayAccessor::Get();
         if (!licensing.IsConfigured()) {
             return LicenseCheckResult::ServerError;
         }

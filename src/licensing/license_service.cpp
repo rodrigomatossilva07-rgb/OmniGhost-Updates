@@ -1,4 +1,4 @@
-Ôªø#include "license_service.h"
+#include "license_service.h"
 #include "../auth/keyauth_remote_provider.h"
 #include "../auth/launcher_account_service.h"
 #include "../launcher/remote_usage_service.h"
@@ -71,23 +71,23 @@ public:
 
     [[nodiscard]] std::string GetModulePath() const override { return CurrentExecutablePath(); }
     OmniGhost::Auth::LicenseResult Authenticate(std::string_view, std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O servi√ßo de licen√ßas n√£o est√° dispon√≠vel."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÁo de licenÁas n„o est· disponÌvel."), "auth.unavailable", {}};
     }
     OmniGhost::Auth::LicenseResult Login(std::string_view, std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O servi√ßo de autentica√ß√£o n√£o est√° dispon√≠vel."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÁo de autenticaÁ„o n„o est· disponÌvel."), "auth.unavailable", {}};
     }
     OmniGhost::Auth::LicenseResult Register(std::string_view, std::string_view, std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O servi√ßo de autentica√ß√£o n√£o est√° dispon√≠vel."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÁo de autenticaÁ„o n„o est· disponÌvel."), "auth.unavailable", {}};
     }
     OmniGhost::Auth::LicenseResult Activate(std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O servi√ßo de autentica√ß√£o n√£o est√° dispon√≠vel."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÁo de autenticaÁ„o n„o est· disponÌvel."), "auth.unavailable", {}};
     }
     OmniGhost::Auth::LicenseResult Upgrade(std::string_view, std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O servi√ßo de autentica√ß√£o n√£o est√° dispon√≠vel."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÁo de autenticaÁ„o n„o est· disponÌvel."), "auth.unavailable", {}};
     }
     void Logout() noexcept override {}
     OmniGhost::Auth::LicenseResult CheckSession(std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("Revalida√ß√£o indispon√≠vel."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("RevalidaÁ„o indisponÌvel."), "auth.unavailable", {}};
     }
     [[nodiscard]] std::string CurrentUsername() const override { return {}; }
     [[nodiscard]] std::vector<OmniGhost::Auth::RemoteEntitlement> CurrentEntitlements() const override { return {}; }
@@ -101,7 +101,7 @@ OmniGhost::Auth::LauncherAccountService& WebsiteService() {
     return service;
 }
 
-[[nodiscard]] OmniGhost::Auth::LicenseGateway& GetRemoteGateway() {
+OmniGhost::Auth::LicenseGateway& RemoteGatewayAccessor::Get() {
     static std::unique_ptr<OmniGhost::Auth::LicenseGateway> gateway;
     static std::once_flag initFlag;
     std::call_once(initFlag, [] {
@@ -156,7 +156,7 @@ void StopRevalidator() {
 }
 void StartRevalidator() {
 
-    auto& gateway = GetRemoteGateway();
+    auto& gateway = RemoteGatewayAccessor::Get();
     std::scoped_lock lock(RevalidatorMutex());
     auto& worker = RevalidatorThread();
     if (worker.joinable()) return;
@@ -223,11 +223,11 @@ void ApplyRemoteState(Snapshot& snapshot) {
             if (!license.IsUsable()) continue;
             snapshot.remoteEntitlements.push_back({license.product, license.expiresAt,
                 license.plan == OGS_LIT("lifetime") || license.expiresAt.empty()
-                    ? OGS_LIT("Vital√≠cio") : license.expiresAt});
+                    ? OGS_LIT("VitalÌcio") : license.expiresAt});
         }
         return;
     }
-    auto& gateway = GetRemoteGateway();
+    auto& gateway = RemoteGatewayAccessor::Get();
     snapshot.remoteServiceConfigured = true;
     snapshot.remoteAuthenticated = gateway.IsAuthenticated();
     snapshot.remoteUsername = gateway.CurrentUsername();
@@ -258,11 +258,11 @@ bool RemoteEntitlementGrants(std::string_view productId) {
     const std::string dma = product + OGS_LIT("_dma");
     const std::string canonicalDma = canonical + OGS_LIT("_dma");
 
-    // RobRun subscription in KeyAuth can be "RobRun" (‚Üí robrun) or "Rob Run" (‚Üí rob_run)
+    // RobRun subscription in KeyAuth can be "RobRun" (? robrun) or "Rob Run" (? rob_run)
     const std::string robRunEntitlement1 = product == "robrun" ? "robrun" : "";
     const std::string robRunEntitlement2 = product == "robrun" ? "rob_run" : "";
 
-    for (const auto& item : GetRemoteGateway().CurrentEntitlements()) {
+    for (const auto& item : RemoteGatewayAccessor::Get().CurrentEntitlements()) {
         const std::string entitlement = NormalizeEntitlement(item.name);
         if (IsUniversalEntitlement(entitlement) || entitlement == product || entitlement == canonical ||
             entitlement == dma || entitlement == canonicalDma ||
@@ -349,7 +349,7 @@ OmniGhost::Auth::LauncherApiResponse UsageRequest(
     return WebsiteService().BearerRequest(method, path, body, accessToken);
 }
 OmniGhost::Auth::LicenseResult Login(std::string_view username, std::string_view password) {
-    return GetRemoteGateway().Login(username, password);
+    return RemoteGatewayAccessor::Get().Login(username, password);
 }
 OmniGhost::Auth::LicenseResult LoginWebsite(std::string_view email, std::string_view password, bool rememberSession) {
     const auto result = WebsiteService().Login(email, password, rememberSession);
@@ -366,7 +366,7 @@ OmniGhost::Auth::LicenseResult RegisterWebsite(std::string_view email,
 
 
 
-        const auto keyAuthActivation = GetRemoteGateway().Activate(licenseKey);
+        const auto keyAuthActivation = RemoteGatewayAccessor::Get().Activate(licenseKey);
         OmniGhost::SessionLog::Write(
             keyAuthActivation.Ok()
                 ? OmniGhost::SessionLog::Severity::Info
@@ -398,17 +398,17 @@ bool SelectWebsiteLicense(std::string_view licenseId) {
 bool IsWebsiteAuthenticated() noexcept { return WebsiteService().IsAuthenticated(); }
 OmniGhost::Auth::LicenseResult Register(std::string_view username, std::string_view password,
                                         std::string_view licenseKey) {
-    return GetRemoteGateway().Register(username, password, licenseKey);
+    return RemoteGatewayAccessor::Get().Register(username, password, licenseKey);
 }
 OmniGhost::Auth::LicenseResult ActivateKey(std::string_view licenseKey) {
-    const auto result = GetRemoteGateway().Activate(licenseKey);
+    const auto result = RemoteGatewayAccessor::Get().Activate(licenseKey);
     if (result.Ok() && WebsiteService().IsAuthenticated())
         (void)WebsiteService().RefreshLicenses();
     Refresh();
     return result;
 }
 OmniGhost::Auth::LicenseResult Upgrade(std::string_view username, std::string_view licenseKey) {
-    return GetRemoteGateway().Upgrade(username, licenseKey);
+    return RemoteGatewayAccessor::Get().Upgrade(username, licenseKey);
 }
 void LogoutRemote() noexcept {
 
@@ -427,12 +427,12 @@ void LogoutRemote() noexcept {
     OmniGhost::RemoteUsage::Shutdown();
     StopRevalidator();
     WebsiteService().Logout();
-    const bool hadRemoteSession = GetRemoteGateway().IsAuthenticated();
+    const bool hadRemoteSession = RemoteGatewayAccessor::Get().IsAuthenticated();
     if (hadRemoteSession) {
         static std::future<void> pendingRemoteLogout = std::async(std::launch::deferred, [] {});
         try {
             auto next = std::async(std::launch::async, [] {
-                GetRemoteGateway().Logout();
+                RemoteGatewayAccessor::Get().Logout();
             });
 
 
@@ -451,18 +451,18 @@ void StartSessionRevalidation() { StartRevalidator(); }
 void ShutdownSessionRevalidation() noexcept { StopRevalidator(); }
 bool IsRemoteConfigured() noexcept { return true; }
 bool IsRemoteAuthenticated() noexcept {
-    return WebsiteService().IsAuthenticated() || GetRemoteGateway().IsAuthenticated();
+    return WebsiteService().IsAuthenticated() || RemoteGatewayAccessor::Get().IsAuthenticated();
 }
 std::string RemoteUsername() {
     const auto website = WebsiteService().Snapshot();
-    return website.authenticated ? website.email : GetRemoteGateway().CurrentUsername();
+    return website.authenticated ? website.email : RemoteGatewayAccessor::Get().CurrentUsername();
 }
 bool IsAdmin() {
     if (!IsRemoteAuthenticated())
         return false;
     const auto website = WebsiteService().Snapshot();
     if (website.authenticated) return website.isAdmin;
-    const auto entitlements = GetRemoteGateway().CurrentEntitlements();
+    const auto entitlements = RemoteGatewayAccessor::Get().CurrentEntitlements();
     return std::any_of(entitlements.begin(), entitlements.end(), [](const auto& item) {
         return IsAdminEntitlement(NormalizeEntitlement(item.name));
     });
@@ -472,7 +472,7 @@ bool HasGameAccess(std::string_view productId) {
     if (std::find(std::begin(kProducts), std::end(kProducts), productId) == std::end(kProducts))
         return false;
     if (WebsiteService().IsAuthenticated()) return WebsiteService().HasProduct(productId);
-    return GetRemoteGateway().IsAuthenticated() && RemoteEntitlementGrants(productId);
+    return RemoteGatewayAccessor::Get().IsAuthenticated() && RemoteEntitlementGrants(productId);
 }
 std::string GameAccessDuration(std::string_view productId) {
     if (!IsRemoteAuthenticated()) return {};
@@ -483,7 +483,7 @@ std::string GameAccessDuration(std::string_view productId) {
     const std::string canonicalDma = canonical + OGS_LIT("_dma");
     const std::string robRunEntitlement1 = product == "robrun" ? "robrun" : "";
     const std::string robRunEntitlement2 = product == "robrun" ? "rob_run" : "";
-    for (const auto& item : GetRemoteGateway().CurrentEntitlements()) {
+    for (const auto& item : RemoteGatewayAccessor::Get().CurrentEntitlements()) {
         const std::string entitlement = NormalizeEntitlement(item.name);
         if (IsUniversalEntitlement(entitlement) || entitlement == product || entitlement == canonical ||
             entitlement == dma || entitlement == canonicalDma ||
@@ -500,7 +500,7 @@ bool HasAnyGameAccess() {
         return std::any_of(std::begin(kProducts), std::end(kProducts),
             [](std::string_view product) { return WebsiteService().HasProduct(product); });
     }
-    return GetRemoteGateway().IsAuthenticated() &&
+    return RemoteGatewayAccessor::Get().IsAuthenticated() &&
         std::any_of(std::begin(kProducts), std::end(kProducts), RemoteEntitlementGrants);
 }
 namespace {
