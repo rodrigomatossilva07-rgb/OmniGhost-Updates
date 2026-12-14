@@ -924,6 +924,7 @@ while (application.shouldRun && !authenticated) {
         case Launcher::GameId::Rust: pending_game = ActiveGame::Rust; break;
         case Launcher::GameId::Warzone: pending_game = ActiveGame::Warzone; break;
         case Launcher::GameId::Fortnite: pending_game = ActiveGame::Fortnite; break;
+        case Launcher::GameId::RobRun: pending_game = ActiveGame::RobRun; break;
         case Launcher::GameId::FiveM: pending_game = ActiveGame::FiveM; break;
         default: pending_game = ActiveGame::FiveM; break;
     }

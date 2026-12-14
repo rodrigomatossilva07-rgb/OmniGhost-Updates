@@ -9,6 +9,8 @@
     { "name": "GameFivemLogo", "id": 406, "logicalName": "resources/games/fivem/logo.png", "source": "src/project/resources/games/fivem/logo.png", "type": "image", "mandatory": true },
     { "name": "GameFortniteBanner", "id": 407, "logicalName": "resources/games/fortnite/banner.png", "source": "src/project/resources/games/fortnite/banner.png", "type": "image", "mandatory": true },
     { "name": "GameFortniteLogo", "id": 408, "logicalName": "resources/games/fortnite/logo.png", "source": "src/project/resources/games/fortnite/logo.png", "type": "image", "mandatory": true },
+    { "name": "GameRobRunBanner", "id": 425, "logicalName": "resources/games/robrun/banner.png", "source": "src/project/resources/games/robrun/banner.png", "type": "image", "mandatory": true },
+    { "name": "GameRobRunLogo", "id": 426, "logicalName": "resources/games/robrun/logo.png", "source": "src/project/resources/games/robrun/logo.png", "type": "image", "mandatory": true },
     { "name": "GameFivemEspPreview", "id": 417, "logicalName": "resources/games/fivem/esp_preview_operator.png", "source": "src/project/resources/games/fivem/esp_preview_operator.png", "type": "image", "mandatory": true },
     { "name": "GameWarzoneBanner", "id": 414, "logicalName": "resources/games/warzone/banner.png", "source": "src/project/resources/games/warzone/banner.png", "type": "image", "mandatory": true },
     { "name": "GameWarzoneLogo", "id": 415, "logicalName": "resources/games/warzone/logo.png", "source": "src/project/resources/games/warzone/logo.png", "type": "image", "mandatory": true },

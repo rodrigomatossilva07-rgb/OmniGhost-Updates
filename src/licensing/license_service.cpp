@@ -257,10 +257,17 @@ bool RemoteEntitlementGrants(std::string_view productId) {
     const std::string canonical = OGS_LIT("omnighost_") + product;
     const std::string dma = product + OGS_LIT("_dma");
     const std::string canonicalDma = canonical + OGS_LIT("_dma");
+
+    // RobRun subscription in KeyAuth can be "RobRun" (→ robrun) or "Rob Run" (→ rob_run)
+    const std::string robRunEntitlement1 = product == "robrun" ? "robrun" : "";
+    const std::string robRunEntitlement2 = product == "robrun" ? "rob_run" : "";
+
     for (const auto& item : RemoteGateway().CurrentEntitlements()) {
         const std::string entitlement = NormalizeEntitlement(item.name);
         if (IsUniversalEntitlement(entitlement) || entitlement == product || entitlement == canonical ||
-            entitlement == dma || entitlement == canonicalDma)
+            entitlement == dma || entitlement == canonicalDma ||
+            (!robRunEntitlement1.empty() && entitlement == robRunEntitlement1) ||
+            (!robRunEntitlement2.empty() && entitlement == robRunEntitlement2))
             return true;
     }
     return false;
@@ -461,7 +468,7 @@ bool IsAdmin() {
     });
 }
 bool HasGameAccess(std::string_view productId) {
-    constexpr std::string_view kProducts[]{"fivem", "cs2", "rust", "warzone", "apex", "fortnite"};
+    constexpr std::string_view kProducts[]{"fivem", "cs2", "rust", "warzone", "apex", "fortnite", "robrun"};
     if (std::find(std::begin(kProducts), std::end(kProducts), productId) == std::end(kProducts))
         return false;
     if (WebsiteService().IsAuthenticated()) return WebsiteService().HasProduct(productId);
@@ -474,16 +481,20 @@ std::string GameAccessDuration(std::string_view productId) {
     const std::string canonical = OGS_LIT("omnighost_") + product;
     const std::string dma = product + OGS_LIT("_dma");
     const std::string canonicalDma = canonical + OGS_LIT("_dma");
+    const std::string robRunEntitlement1 = product == "robrun" ? "robrun" : "";
+    const std::string robRunEntitlement2 = product == "robrun" ? "rob_run" : "";
     for (const auto& item : RemoteGateway().CurrentEntitlements()) {
         const std::string entitlement = NormalizeEntitlement(item.name);
         if (IsUniversalEntitlement(entitlement) || entitlement == product || entitlement == canonical ||
-            entitlement == dma || entitlement == canonicalDma)
+            entitlement == dma || entitlement == canonicalDma ||
+            (!robRunEntitlement1.empty() && entitlement == robRunEntitlement1) ||
+            (!robRunEntitlement2.empty() && entitlement == robRunEntitlement2))
             return item.remaining.empty() ? OGS_LIT("Ativo") : item.remaining;
     }
     return {};
 }
 bool HasAnyGameAccess() {
-    constexpr std::string_view kProducts[]{"fivem", "cs2", "rust", "warzone", "apex", "fortnite"};
+    constexpr std::string_view kProducts[]{"fivem", "cs2", "rust", "warzone", "apex", "fortnite", "robrun"};
     if (WebsiteService().IsAuthenticated()) {
         if (WebsiteService().Snapshot().isAdmin) return true;
         return std::any_of(std::begin(kProducts), std::end(kProducts),
