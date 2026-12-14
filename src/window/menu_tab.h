@@ -40,7 +40,14 @@ enum class MenuTab : int {
     TAB_FORTNITE_VISUALS = 500,
     TAB_FORTNITE_AIM,
 
+    TAB_ROBRUN_VISUALS = 700,
+    TAB_ROBRUN_AIM,
+    TAB_ROBRUN_STATUS,
 };
+
+void DrawRobRunVisuals();
+void DrawRobRunAim();
+void DrawRobRunStatus();
 
 
 void DrawVisuals();

@@ -28,6 +28,10 @@
 #include "game/esp_manager.h"
 #include "src/games/Cs2/cs2_game.h"
 #include "src/games/Rust/rust_game.h"
+#include "src/games/RobRun/rob_run_game.h"
+#include "src/games/RobRun/esp/rob_run_esp.h"
+#include "src/games/RobRun/aimbot/rob_run_aimbot.h"
+#include "src/games/RobRun/config/rob_run_config.h"
 #include "src/auth/discord_ipc.h"
 #include "src/auth/user_profile.h"
 #include "src/gameplay/triggerbot_integration.h"
@@ -68,7 +72,9 @@ namespace {
         case MenuTab::TAB_CS2_STATUS:       return { Loc::Tr("nav.status"), Loc::Tr("tab.desc.cs2_status") };
         case MenuTab::TAB_FORTNITE_VISUALS: return { "VISUAIS FORTNITE", "ESP e informação" };
         case MenuTab::TAB_FORTNITE_AIM:     return { "MIRA FORTNITE", "Alvo e assistência" };
-        case MenuTab::TAB_PROFILE:          return { "PERFIL", "Conta, Discord, licença e sincronização" };
+        case MenuTab::TAB_ROBRUN_VISUALS:   return { "VISUAIS", "ESP e apresentação" };
+        case MenuTab::TAB_ROBRUN_AIM:       return { "MIRA", "Assistência e disparo" };
+        case MenuTab::TAB_ROBRUN_STATUS:    return { "SISTEMA", "Diagnóstico" };
         default:                            return { "OMNIGHOST", "Centro de controlo" };
         }
     }
@@ -160,6 +166,58 @@ namespace {
         CyberWidgets::EndCard();
     }
 
+    void DrawRobRunVisuals()
+    {
+        if (!RobRun::ready) {
+            CyberWidgets::InlineMessage("A aguardar anexar ao RobRun...", CyberWidgets::TextTone::Info);
+            return;
+        }
+        RobRun::RuntimeSnapshotLease lease = RobRun::AcquireRuntimeSnapshot();
+        if (lease) {
+            RobRun::DrawESP(lease, RobRun::config);
+        }
+    }
+
+    void DrawRobRunAim()
+    {
+        if (!RobRun::ready) {
+            CyberWidgets::InlineMessage("A aguardar anexar ao RobRun...", CyberWidgets::TextTone::Info);
+            return;
+        }
+        RobRun::RuntimeSnapshotLease lease = RobRun::AcquireRuntimeSnapshot();
+        if (lease) {
+            RobRun::RunAim(lease, RobRun::config);
+        }
+        ImGui::Spacing();
+        CyberWidgets::BeginCard("CONFIGURAÇÃO DE MIRA");
+        ImGui::TextDisabled("Configurações de aimbot do RobRun");
+        CyberWidgets::EndCard();
+    }
+
+    void DrawRobRunStatus()
+    {
+        if (!RobRun::ready) {
+            CyberWidgets::InlineMessage("RobRun não anexado", CyberWidgets::TextTone::Warning);
+            return;
+        }
+
+        CyberWidgets::BeginCard("SISTEMA ROBRUN");
+        CyberWidgets::HealthRow("Processo", RobRun::IsGameProcessAlive() ? "ROB RUN.exe ligado" : "A aguardar ROB RUN.exe",
+            RobRun::IsGameProcessAlive() ? CyberWidgets::HealthStatus::Ok : CyberWidgets::HealthStatus::Warning);
+        CyberWidgets::HealthRow("GameAssembly", RobRun::runtime.gameassembly_base ? "Módulo localizado" : "Módulo indisponível",
+            RobRun::runtime.gameassembly_base ? CyberWidgets::HealthStatus::Ok : CyberWidgets::HealthStatus::Error);
+        CyberWidgets::HealthRow("UnityPlayer", RobRun::runtime.unityplayer_base ? "Módulo localizado" : "Módulo indisponível",
+            RobRun::runtime.unityplayer_base ? CyberWidgets::HealthStatus::Ok : CyberWidgets::HealthStatus::Warning);
+        CyberWidgets::HealthRow("Offsets", RobRun::offsets.loaded ? "Carregados" : "Em falta",
+            RobRun::offsets.loaded ? CyberWidgets::HealthStatus::Ok : CyberWidgets::HealthStatus::Error);
+        CyberWidgets::KeyValueRow("Jogadores", std::to_string(RobRun::runtime.player_count).c_str());
+        CyberWidgets::KeyValueRow("Inimigos", std::to_string(RobRun::runtime.enemy_count).c_str());
+        CyberWidgets::KeyValueRow("Frames", std::to_string(RobRun::runtime.frames).c_str());
+        CyberWidgets::KeyValueRow("Falhas leitura", std::to_string(RobRun::runtime.read_fails).c_str());
+        CyberWidgets::KeyValueRow("Estado", RobRun::StatusLine());
+        CyberWidgets::EndCard();
+    }
+
     void DrawCurrentTab(MenuTab tab, Overlay* overlay)
     {
 
@@ -191,6 +249,9 @@ namespace {
             break;
         case MenuTab::TAB_FORTNITE_VISUALS:  DrawFortniteVisuals(); break;
         case MenuTab::TAB_FORTNITE_AIM:      DrawFortniteAim(); break;
+        case MenuTab::TAB_ROBRUN_VISUALS:    DrawRobRunVisuals(); break;
+        case MenuTab::TAB_ROBRUN_AIM:        DrawRobRunAim(); break;
+        case MenuTab::TAB_ROBRUN_STATUS:     DrawRobRunStatus(); break;
         case MenuTab::TAB_PROFILE:           DrawProfile(); break;
 
 
@@ -239,6 +300,10 @@ namespace {
         } else if (game == OmniGhost::ActiveGame::Fortnite) {
             add("Visuais Fortnite", MenuTab::TAB_FORTNITE_VISUALS, "ESP e apresentação");
             add("Mira Fortnite", MenuTab::TAB_FORTNITE_AIM, "Assistência");
+        } else if (game == OmniGhost::ActiveGame::RobRun) {
+            add("Visuais", MenuTab::TAB_ROBRUN_VISUALS, "ESP e apresentação");
+            add("Mira", MenuTab::TAB_ROBRUN_AIM, "Assistência e disparo");
+            add("Sistema", MenuTab::TAB_ROBRUN_STATUS, "Diagnóstico");
         } else {
             add("Visuais FiveM", MenuTab::TAB_VISUALS, "ESP e apresentação");
             add("Mira FiveM", MenuTab::TAB_AIM, "Assistência");
