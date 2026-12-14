@@ -90,14 +90,24 @@ foreach ($game in @('Warzone')) {
     }
 }
 
-$ownSourceRoots = @('src', 'src\project\third_party\DMALibrary')
-foreach ($rootName in $ownSourceRoots) {
-    $root = Join-Path $ProjectDir $rootName
-    if (-not (Test-Path -LiteralPath $root -PathType Container)) { continue }
-    foreach ($source in Get-ChildItem -LiteralPath $root -Recurse -File -Include '*.cpp', '*.h', '*.hpp') {
-        $text = Get-Content -LiteralPath $source.FullName -Raw
-        if ($text -match 'catch\s*\(\s*\.\.\.\s*\)\s*\{\s*\}') {
-            throw "catch (...) vazio encontrado em código próprio: $($source.FullName)"
+$sourceRoot = Join-Path $ProjectDir 'src'
+$collisionBuildRoot = Join-Path $sourceRoot 'project\tools\FiveMCollisionBuilder\build'
+$pending = [System.Collections.Generic.Stack[string]]::new()
+$pending.Push($sourceRoot)
+while ($pending.Count -gt 0) {
+    $directory = $pending.Pop()
+    foreach ($entry in Get-ChildItem -LiteralPath $directory) {
+        if ($entry.PSIsContainer) {
+            # The standalone builder downloads RageKit into its generated build tree.
+            if ($entry.FullName -ne $collisionBuildRoot -and
+                -not ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                $pending.Push($entry.FullName)
+            }
+        } elseif ($entry.Extension -in @('.cpp', '.h', '.hpp')) {
+            $text = [IO.File]::ReadAllText($entry.FullName)
+            if ($text -match 'catch\s*\(\s*\.\.\.\s*\)\s*\{\s*\}') {
+                throw "catch (...) vazio encontrado em código próprio: $($entry.FullName)"
+            }
         }
     }
 }
