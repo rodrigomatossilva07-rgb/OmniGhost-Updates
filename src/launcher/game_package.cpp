@@ -60,6 +60,7 @@ struct PackageManager::Impl {
                     manifests_[MakeManifestKey(manifest.gameId, manifest.packageName)] = std::move(manifest);
                 }
             } catch (...) {
+                // Ignore malformed manifest files
             }
         }
         return true;
@@ -364,6 +365,7 @@ PackageInstaller::Result PackageInstaller::UpdatePackage(const PackageManifest& 
             fs::rename(targetDir, backupDir);
         }
     } catch (...) {
+        // Ignore backup preparation failure
     }
 
     Result result = InstallPackage(newManifest, sourceDir, targetDir, encryptionKey, progressCallback);
@@ -373,9 +375,12 @@ PackageInstaller::Result PackageInstaller::UpdatePackage(const PackageManifest& 
             if (fs::exists(targetDir)) fs::remove_all(targetDir);
             fs::rename(backupDir, targetDir);
         } catch (...) {
+            // Ignore rollback failure
         }
     } else if (fs::exists(backupDir)) {
-        try { fs::remove_all(backupDir); } catch (...) {}
+        try { fs::remove_all(backupDir); } catch (...) {
+            // Ignore backup cleanup failure
+        }
     }
 
     return result;
