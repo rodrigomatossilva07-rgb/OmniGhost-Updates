@@ -101,7 +101,7 @@ OmniGhost::Auth::LauncherAccountService& WebsiteService() {
     return service;
 }
 
-OmniGhost::Auth::LicenseGateway& GetRemoteGateway() {
+[[nodiscard]] OmniGhost::Auth::LicenseGateway& GetRemoteGateway() {
     static std::unique_ptr<OmniGhost::Auth::LicenseGateway> gateway;
     static std::once_flag initFlag;
     std::call_once(initFlag, [] {
@@ -156,7 +156,7 @@ void StopRevalidator() {
 }
 void StartRevalidator() {
 
-    auto& gateway = RemoteGateway();
+    auto& gateway = GetRemoteGateway();
     std::scoped_lock lock(RevalidatorMutex());
     auto& worker = RevalidatorThread();
     if (worker.joinable()) return;
@@ -227,7 +227,7 @@ void ApplyRemoteState(Snapshot& snapshot) {
         }
         return;
     }
-    auto& gateway = RemoteGateway();
+    auto& gateway = GetRemoteGateway();
     snapshot.remoteServiceConfigured = true;
     snapshot.remoteAuthenticated = gateway.IsAuthenticated();
     snapshot.remoteUsername = gateway.CurrentUsername();
@@ -262,7 +262,7 @@ bool RemoteEntitlementGrants(std::string_view productId) {
     const std::string robRunEntitlement1 = product == "robrun" ? "robrun" : "";
     const std::string robRunEntitlement2 = product == "robrun" ? "rob_run" : "";
 
-    for (const auto& item : RemoteGateway().CurrentEntitlements()) {
+    for (const auto& item : GetRemoteGateway().CurrentEntitlements()) {
         const std::string entitlement = NormalizeEntitlement(item.name);
         if (IsUniversalEntitlement(entitlement) || entitlement == product || entitlement == canonical ||
             entitlement == dma || entitlement == canonicalDma ||
@@ -500,7 +500,7 @@ bool HasAnyGameAccess() {
         return std::any_of(std::begin(kProducts), std::end(kProducts),
             [](std::string_view product) { return WebsiteService().HasProduct(product); });
     }
-    return RemoteGateway().IsAuthenticated() &&
+    return GetRemoteGateway().IsAuthenticated() &&
         std::any_of(std::begin(kProducts), std::end(kProducts), RemoteEntitlementGrants);
 }
 namespace {
