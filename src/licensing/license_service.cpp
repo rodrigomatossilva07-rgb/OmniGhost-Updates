@@ -101,6 +101,8 @@ OmniGhost::Auth::LauncherAccountService& WebsiteService() {
     return service;
 }
 
+} // anonymous namespace
+
 OmniGhost::Auth::LicenseGateway& RemoteGatewayAccessor::Get() {
     static std::unique_ptr<OmniGhost::Auth::LicenseGateway> gateway;
     static std::once_flag initFlag;
