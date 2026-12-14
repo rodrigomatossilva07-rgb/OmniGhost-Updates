@@ -101,7 +101,7 @@ OmniGhost::Auth::LauncherAccountService& WebsiteService() {
     return service;
 }
 
-[[nodiscard]] OmniGhost::Auth::LicenseGateway& RemoteGateway() {
+OmniGhost::Auth::LicenseGateway& RemoteGateway() {
     static std::unique_ptr<OmniGhost::Auth::LicenseGateway> gateway;
     static std::once_flag initFlag;
     std::call_once(initFlag, [] {
