@@ -27,6 +27,7 @@ bool Draw();
 GameId Selected();
 void SetSelected(GameId id);
 const char* SelectedName();
+GameId ParseGameId(const std::string& id);
 enum class EntryReason { Normal, Authenticated, SessionEnded };
 void Reset(EntryReason reason = EntryReason::Normal);
 

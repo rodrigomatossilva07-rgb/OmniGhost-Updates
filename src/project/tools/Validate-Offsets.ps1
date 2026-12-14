@@ -63,7 +63,7 @@ $REQUIRED_TOP_LEVEL = @(
     'source', 'generated_at', 'namespaces', 'decryptions'
 )
 
-$VALID_GAMES = @('rust', 'cs2', 'fivem', 'fortnite', 'warzone', 'apex', 'rob_run', 'unknown')
+$VALID_GAMES = @('rust', 'cs2', 'fivem', 'fortnite', 'warzone', 'apex', 'robrun', 'unknown')
 
 $CRITICAL_OFFSETS = @{
     'rust' = @('_root.basenetworkable_pointer', '_root.camera_pointer', 'BaseNetworkable.client_entities', 'BasePlayer.playerModel', 'PlayerModel.position', 'BaseCamera.matrix')

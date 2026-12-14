@@ -9,4 +9,5 @@
 #define IDR_OFFSETS_CS2      203
 #define IDR_OFFSETS_RUST     204
 #define IDR_OFFSETS_FIVEM    205
+#define IDR_OFFSETS_ROBRUN   207
 

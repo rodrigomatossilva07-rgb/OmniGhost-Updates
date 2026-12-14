@@ -149,12 +149,6 @@ const char* GameIdString(GameId id) {
     return "";
 }
 
-GameId ParseGameId(const std::string& id) {
-    if (const GameDefinition* game = FindGame(id.c_str()))
-        return game->launch_id;
-    return GameId::None;
-}
-
 std::string SanitizeStateText(std::string value) {
     std::replace(value.begin(), value.end(), '\n', ' ');
     std::replace(value.begin(), value.end(), '\r', ' ');
@@ -237,6 +231,12 @@ std::uint64_t UnixNow() {
 
 }
 
+GameId ParseGameId(const std::string& id) {
+    if (const GameDefinition* game = FindGame(id.c_str()))
+        return game->launch_id;
+    return GameId::None;
+}
+
 const GameDefinition* Games(std::size_t& count) {
     count = std::size(kGames);
     return kGames;
@@ -315,11 +315,11 @@ void LoadLauncherState() {
             continue;
         }
         if (line.rfind("last_game=", 0) == 0) {
-            g_last_played = ParseGameId(line.substr(10));
+            g_last_played = Launcher::ParseGameId(line.substr(10));
             continue;
         }
         if (line.rfind("favorite=", 0) == 0) {
-            const GameId id = ParseGameId(line.substr(9));
+            const GameId id = Launcher::ParseGameId(line.substr(9));
             if (id != GameId::None)
                 g_game_history[static_cast<int>(id)].favorite = true;
             continue;
@@ -336,7 +336,7 @@ void LoadLauncherState() {
                 !std::getline(stream, result, '|'))
                 continue;
             std::getline(stream, detail);
-            const GameId id = ParseGameId(gameId);
+            const GameId id = Launcher::ParseGameId(gameId);
             if (id == GameId::None)
                 continue;
             GameHistory& history = g_game_history[static_cast<int>(id)];
@@ -366,7 +366,7 @@ void LoadLauncherState() {
                 !std::getline(stream, first, '|') ||
                 !std::getline(stream, second, '|') ||
                 !std::getline(stream, third)) continue;
-            const GameId id = ParseGameId(gameId);
+            const GameId id = Launcher::ParseGameId(gameId);
             if (id == GameId::None) continue;
             try {
                 const auto a = std::stoull(first);

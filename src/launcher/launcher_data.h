@@ -110,6 +110,8 @@ const UpdateDefinition* Updates(std::size_t& count);
 const GameDefinition* FindGame(const char* id);
 const GameDefinition* FindGame(GameId id);
 
+GameId ParseGameId(const std::string& id);
+
 const char* ChangeTypeLabel(ChangeType type);
 const char* SessionResultLabel(SessionResult result);
 

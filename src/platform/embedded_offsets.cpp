@@ -160,6 +160,7 @@ bool ParsePayload(ByteView payload, Game expectedGame, Snapshot& snapshot) {
     case Game::Rust: expectedSlug = "rust"; break;
     case Game::FiveM: expectedSlug = "fivem"; break;
     case Game::Apex: expectedSlug = "apex"; break;
+    case Game::RobRun: expectedSlug = "robrun"; break;
     default: return false;
     }
     if (snapshot.metadata.game != expectedSlug)
@@ -218,6 +219,7 @@ int ResourceIdForGame(Game game) noexcept {
     case Game::CS2: return IDR_OFFSETS_CS2;
     case Game::Rust: return IDR_OFFSETS_RUST;
     case Game::FiveM: return IDR_OFFSETS_FIVEM;
+    case Game::RobRun: return IDR_OFFSETS_ROBRUN;
 
     case Game::Apex: return 0;
     default: return 0;
