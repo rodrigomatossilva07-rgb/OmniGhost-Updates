@@ -157,7 +157,7 @@ bool LoadRuntimeOffsets() {
 bool TryReadTransform(std::uintptr_t transform_ptr, Vec3& pos, float& yaw) {
     if (!IsPointer(transform_ptr)) return false;
 
-    float x = 0, y = 0, z = 0, pitch = 0, yaw_val = 0, roll = 0;
+    float x = 0, y = 0, z = 0, yaw_val = 0;
     if (!ReadValue(transform_ptr + g_offsets.transform_x, x) ||
         !ReadValue(transform_ptr + g_offsets.transform_y, y) ||
         !ReadValue(transform_ptr + g_offsets.transform_z, z) ||
