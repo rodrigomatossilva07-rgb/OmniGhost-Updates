@@ -1,12 +1,26 @@
 {
   "schema_version": 7,
   "game": "robrun",
-  "build": "20261214",
-  "build_id": "il2cpp-dump-20261214_0101",
+  "build": "20261217",
+  "build_id": "steam-27322087",
   "module": "GameAssembly.dll",
-  "source": "il2cpp dump.cs (rob_run)",
-  "generated_at": "2026-12-14T01:01:00Z",
-  "note": "Offsets from IL2CPP dump 2026-12-14. Includes BattleCharacterModel, CharacterTransformModel, BattleCameraModel, BattleModel, WorldEntitiesModel, PlayerEntityModel.",
+  "source": "IL2CPP dump + manual offsets (Rob Run)",
+  "generated_at": "2026-12-17T21:32:00Z",
+  "note": "Offsets from IL2CPP dump 2026-12-14 + manual offsets 2026-12-17. Includes BattleCharacterModel, CharacterTransformModel, BattleCameraModel, BattleModel, WorldEntitiesModel, PlayerEntityModel, VehicleModel, CarModel, HelicopterModel, ContainerModel, MoneyWorkbenchModel, and more.",
+  "typeinfos": {
+    "Game.Battle.Inventory.ItemMoveModel_TypeInfo": "0x81837f0",
+    "Game.Battle.Inventory.ItemUseAction_TypeInfo": "0x8184180",
+    "Game.Battle.Entities.Player.Models.PlayerCameraModel_TypeInfo": "0x81846d8",
+    "Game.Battle.EntityModel.Player.PlayerClientModel_TypeInfo": "0x8185398",
+    "Game.Battle.EntityModel.Player.PlayerEntityModel_TypeInfo": "0x8187048",
+    "Game.Battle.Entities.Player.Spread.PlayerFakeSpreadModel_TypeInfo": "0x8187510",
+    "Game.Battle.PlayerHitClusterModel_TypeInfo": "0x8188b60",
+    "Game.Battle.EntityModel.Player.PlayerInVehicleModel_TypeInfo": "0x8189358",
+    "Game.Battle.EntityModel.Player.PlayerMovementInputModel_TypeInfo": "0x818acd8",
+    "Game.Battle.EntityModel.Player.PlayerRotationInputModel_TypeInfo": "0x818db10",
+    "UnityEngine.Camera_TypeInfo": "0x818e7c8",
+    "Game.Battle.EntityModel.Player.PlayerShotsModel_TypeInfo": "0x818ec98"
+  },
   "namespaces": {
     "globals": {
       "fields": {
@@ -77,7 +91,7 @@
         "Transform": {
           "offset": "0x58",
           "resolved": true,
-          "comment": "ITransformModel* (CharacterTransformModel*) - Position at +0x10/0x14/0x18, Yaw at +0x20"
+          "comment": "CharacterTransformModel* - Position at +0x10/0x14/0x18, Yaw at +0x20"
         },
         "ReplicatedTransform": {
           "offset": "0x60",
@@ -442,7 +456,7 @@
         "KnockoutModel": {
           "offset": "0x2A0",
           "resolved": true,
-          "comment": "KnockoutModel*"
+          "comment": "KnockoutModel* - Phase at +0x18, IsSurrendered at +0x70, IsHandcuffed at +0x72"
         },
         "RevivalModel": {
           "offset": "0x2A8",
@@ -518,6 +532,21 @@
           "offset": "0x318",
           "resolved": true,
           "comment": "SurrenderStateModel*"
+        },
+        "ProlongedInteraction": {
+          "offset": "0x348",
+          "resolved": true,
+          "comment": "ProlongedInteractionModel*"
+        },
+        "TimeFalling": {
+          "offset": "0x350",
+          "resolved": true,
+          "comment": "TimeFallingModel*"
+        },
+        "CapsuleColliderParams": {
+          "offset": "0x320",
+          "resolved": true,
+          "comment": "CapsuleColliderParamsModel*"
         }
       }
     },
@@ -679,7 +708,7 @@
         "BattleEntitiesModel": {
           "offset": "0x90",
           "resolved": true,
-          "comment": "IBattleEntitiesModel* (WorldEntitiesModel*) - _battleCharacters at +0x18"
+          "comment": "IBattleEntitiesModel* (WorldEntitiesModel*) - BattleCharacters at +0x488"
         },
         "BattleSettings": {
           "offset": "0x98",
@@ -1095,48 +1124,93 @@
           "offset": "0x358",
           "resolved": true,
           "comment": "BattleCameraModel* - Position at +0x10, Forward at +0x3C, Up at +0x54"
+        },
+        "WorldEntitiesModel": {
+          "offset": "0x518",
+          "resolved": true,
+          "comment": "WorldEntitiesModel* - BattleCharacters at +0x488"
+        },
+        "CharacterSlotsModel": {
+          "offset": "0x248",
+          "resolved": true,
+          "comment": "CharacterSlotsModel*"
+        },
+        "ClanBattleTeamsCacheModel": {
+          "offset": "0x400",
+          "resolved": true,
+          "comment": "ClanBattleTeamsCacheModel*"
+        },
+        "PartyMemberAccessModel": {
+          "offset": "0x448",
+          "resolved": true,
+          "comment": "PartyMemberAccessModel*"
+        },
+        "CoinsModel": {
+          "offset": "0x4A8",
+          "resolved": true,
+          "comment": "CoinsModel*"
+        },
+        "CryptoCoinsModel": {
+          "offset": "0x4B0",
+          "resolved": true,
+          "comment": "CryptoCoinsModel*"
+        },
+        "DelayedUseAction": {
+          "offset": "0x610",
+          "resolved": true,
+          "comment": "DelayedUseActionModel*"
+        },
+        "SoundMarkersModel": {
+          "offset": "0x5D0",
+          "resolved": true,
+          "comment": "SoundMarkersModel*"
+        },
+        "ContentCache": {
+          "offset": "0x5D8",
+          "resolved": true,
+          "comment": "ContentCache*"
         }
       }
     },
     "WorldEntitiesModel": {
       "fields": {
         "NotSpawnedBattleCharacters": {
-          "offset": "0x10",
+          "offset": "0x480",
           "resolved": true,
           "comment": "Dictionary<int, BattleCharacterModel>*"
         },
         "BattleCharacters": {
-          "offset": "0x18",
+          "offset": "0x488",
           "resolved": true,
           "comment": "Dictionary<int, BattleCharacterModel>* - main entity list"
         },
         "Containers": {
-          "offset": "0x20",
+          "offset": "0x490",
           "resolved": true,
           "comment": "Dictionary<int, ContainerModel>*"
         },
         "AccessEntities": {
-          "offset": "0x28",
+          "offset": "0x498",
           "resolved": true,
           "comment": "Dictionary<int, AccessEntityModel>*"
         },
         "SecurityAlarms": {
-          "offset": "0x30",
+          "offset": "0x5E0",
           "resolved": true,
           "comment": "Dictionary<int, SecurityAlarmModel>*"
         },
         "Loots": {
-          "offset": "0x38",
+          "offset": "0x4A0",
           "resolved": true,
           "comment": "Dictionary<int, ILootModel>*"
         },
         "VehicleLoots": {
-          "offset": "0x40",
+          "offset": "0x4A8",
           "resolved": true,
           "comment": "Dictionary<int, IVehicleLootModel>*"
         },
         "Doors": {
-          "offset": "0x48",
+          "offset": "0x4B0",
           "resolved": true,
           "comment": "Dictionary<int, DoorModel>*"
         },
@@ -1146,17 +1220,17 @@
           "comment": "Dictionary<int, KinematicObjectsControllerModel>*"
         },
         "Vehicles": {
-          "offset": "0x58",
+          "offset": "0x4C0",
           "resolved": true,
           "comment": "Dictionary<int, VehicleModel>*"
         },
         "Cars": {
-          "offset": "0x60",
+          "offset": "0x4C8",
           "resolved": true,
           "comment": "Dictionary<int, CarModel>*"
         },
         "Helicopters": {
-          "offset": "0x68",
+          "offset": "0x4D0",
           "resolved": true,
           "comment": "Dictionary<int, HelicopterModel>*"
         },
@@ -1171,214 +1245,229 @@
           "comment": "Dictionary<int, OpenCloseRequestModel>*"
         },
         "UnlockEntities": {
-          "offset": "0x80",
+          "offset": "0x5A0",
           "resolved": true,
           "comment": "Dictionary<int, UnlockEntityModel>*"
         },
         "BreachEntities": {
-          "offset": "0x88",
+          "offset": "0x5A8",
           "resolved": true,
           "comment": "Dictionary<int, BreachEntityModel>*"
         },
         "MetalDetectors": {
-          "offset": "0x90",
+          "offset": "0x4E8",
           "resolved": true,
           "comment": "Dictionary<int, MetalDetectorModel>*"
         },
         "StaticLootObjects": {
-          "offset": "0x98",
+          "offset": "0x4F0",
           "resolved": true,
           "comment": "Dictionary<int, StaticLootObjectModel>*"
         },
         "RandomLootObjects": {
-          "offset": "0xA0",
+          "offset": "0x4F8",
           "resolved": true,
           "comment": "Dictionary<int, RandomLootObjectModel>*"
         },
-        "InteractEntities": {
-          "offset": "0xA8",
-          "resolved": true,
-          "comment": "Dictionary<int, IInteractEntityModel>*"
-        },
         "LootNodes": {
-          "offset": "0xB0",
+          "offset": "0x500",
           "resolved": true,
           "comment": "Dictionary<int, LootNodeModel>*"
         },
-        "SecurityPanels": {
-          "offset": "0xB8",
-          "resolved": true,
-          "comment": "Dictionary<int, SecurityPanelModel>*"
-        },
         "VehicleTrunks": {
-          "offset": "0xC0",
+          "offset": "0x510",
           "resolved": true,
           "comment": "Dictionary<int, VehicleTrunkModel>*"
         },
         "Cargos": {
-          "offset": "0xC8",
+          "offset": "0x518",
           "resolved": true,
           "comment": "Dictionary<int, CargoModel>*"
         },
-        "CollectionCargos": {
-          "offset": "0xD0",
-          "resolved": true,
-          "comment": "Dictionary<int, CollectionTableRewardModel>*"
-        },
-        "Collections": {
-          "offset": "0xD8",
-          "resolved": true,
-          "comment": "Dictionary<int, ICollectionTableModel>*"
-        },
-        "CargoOpenWorkbenches": {
-          "offset": "0xE0",
-          "resolved": true,
-          "comment": "Dictionary<int, CargoOpenWorkbenchModel>*"
-        },
-        "CargoOpenWorkbenchSlots": {
-          "offset": "0xE8",
-          "resolved": true,
-          "comment": "Dictionary<int, CargoOpenWorkbenchSlotModel>*"
-        },
-        "CargoExchangeWorkbenches": {
-          "offset": "0xF0",
-          "resolved": true,
-          "comment": "Dictionary<int, CargoExchangeWorkbenchModel>*"
-        },
-        "CargoExchangeWorkbenchSlots": {
-          "offset": "0xF8",
-          "resolved": true,
-          "comment": "Dictionary<int, CargoExchangeWorkbenchSlotModel>*"
-        },
         "BuildingCargos": {
-          "offset": "0x100",
+          "offset": "0x558",
           "resolved": true,
           "comment": "Dictionary<int, IBuildingCargoModel>*"
         },
-        "SubscribeEntities": {
-          "offset": "0x108",
+        "Collections": {
+          "offset": "0x528",
           "resolved": true,
-          "comment": "Dictionary<int, SubscribeEntityModel>*"
+          "comment": "Dictionary<int, ICollectionTableModel>*"
         },
         "SafeDoors": {
-          "offset": "0x110",
+          "offset": "0x5C8",
           "resolved": true,
           "comment": "Dictionary<int, SafeDoorModel>*"
         },
-        "SafeClosePanels": {
-          "offset": "0x118",
-          "resolved": true,
-          "comment": "Dictionary<int, SafeClosePanelModel>*"
-        },
-        "VigilantNpc": {
-          "offset": "0x120",
-          "resolved": true,
-          "comment": "Dictionary<int, VigilantNpcModel>*"
-        },
         "Storages": {
-          "offset": "0x128",
+          "offset": "0x560",
           "resolved": true,
           "comment": "Dictionary<int, StorageBoxModel>*"
         },
-        "StorageInventories": {
-          "offset": "0x130",
-          "resolved": true,
-          "comment": "Dictionary<int, StorageBoxInventoryModel>*"
-        },
-        "PlotContainerInventories": {
-          "offset": "0x138",
-          "resolved": true,
-          "comment": "Dictionary<int, PlotContainerInventoryModel>*"
-        },
         "PlotContainers": {
-          "offset": "0x140",
+          "offset": "0x578",
           "resolved": true,
           "comment": "Dictionary<int, PlotContainerModel>*"
         },
         "Shelvings": {
-          "offset": "0x148",
+          "offset": "0x580",
           "resolved": true,
           "comment": "Dictionary<int, ShelvingModel>*"
         },
-        "Plots": {
-          "offset": "0x150",
-          "resolved": true,
-          "comment": "Dictionary<int, PlotModel>*"
-        },
         "MoneyWorkbenches": {
-          "offset": "0x158",
+          "offset": "0x530",
           "resolved": true,
           "comment": "Dictionary<int, IMoneyWorkbenchModel>*"
         },
-        "LootInventories": {
-          "offset": "0x160",
-          "resolved": true,
-          "comment": "Dictionary<int, LootEntityInventoryModel>*"
-        },
-        "ContainerInventories": {
-          "offset": "0x168",
-          "resolved": true,
-          "comment": "Dictionary<int, ContainerEntityInventoryModel>*"
-        },
-        "VehicleLootInventories": {
-          "offset": "0x170",
-          "resolved": true,
-          "comment": "Dictionary<int, VehicleLootEntityInventoryModel>*"
-        },
-        "CargoOpenWorkbenchSlotInventories": {
-          "offset": "0x178",
-          "resolved": true,
-          "comment": "Dictionary<int, CargoOpenWorkbenchSlotEntityInventoryModel>*"
-        },
-        "Bollards": {
-          "offset": "0x180",
-          "resolved": true,
-          "comment": "Dictionary<int, BollardModel>*"
-        },
-        "VehicleSpawnerModel": {
-          "offset": "0x188",
-          "resolved": true,
-          "comment": "Dictionary<int, VehicleSpawnerModel>*"
-        },
-        "Buildings": {
-          "offset": "0x190",
-          "resolved": true,
-          "comment": "Dictionary<int, IBuildingModel>*"
-        },
-        "EnterLeaveVehicleRequests": {
-          "offset": "0x198",
-          "resolved": true,
-          "comment": "Dictionary<int, EnterLeaveVehicleRequestModel>*"
-        },
         "Grenades": {
-          "offset": "0x1A0",
+          "offset": "0x620",
           "resolved": true,
           "comment": "Dictionary<int, GrenadeModel>*"
         },
-        "CargoInventorySlots": {
-          "offset": "0x1A8",
-          "resolved": true,
-          "comment": "Dictionary<int, CargoInventorySlotModel>*"
-        },
-        "HideObjects": {
-          "offset": "0x1B0",
-          "resolved": true,
-          "comment": "Dictionary<int, HideObjectModel>*"
-        },
-        "CargoExchangers": {
-          "offset": "0x1B8",
-          "resolved": true,
-          "comment": "Dictionary<int, CargoExchangerModel>*"
-        },
-        "PlayerObservers": {
-          "offset": "0x1C0",
-          "resolved": true,
-          "comment": "Dictionary<int, PlayerObserverModel>*"
-        },
-        "SettlementCashModels": {
-          "offset": "0x1C8",
+        "SettlementCash": {
+          "offset": "0x650",
           "resolved": true,
           "comment": "Dictionary<int, SettlementCashModel>*"
+        },
+        "FurnitureLoots": {
+          "offset": "0x6A0",
+          "resolved": true,
+          "comment": "Dictionary<int, FurnitureLootModel>*"
+        },
+        "BuildingLoots": {
+          "offset": "0x6B8",
+          "resolved": true,
+          "comment": "Dictionary<int, BuildingLootModel>*"
+        },
+        "CashLootNodes": {
+          "offset": "0x6E8",
+          "resolved": true,
+          "comment": "Dictionary<int, CashLootNodeModel>*"
+        },
+        "CargoSellers": {
+          "offset": "0x858",
+          "resolved": true,
+          "comment": "Dictionary<int, CargoSellerModel>*"
+        },
+        "BarterTraders": {
+          "offset": "0x8A8",
+          "resolved": true,
+          "comment": "Dictionary<int, BarterTraderModel>*"
+        },
+        "FirstAidCabinetModels": {
+          "offset": "0x710",
+          "resolved": true,
+          "comment": "Dictionary<int, FirstAidCabinetModel>*"
+        },
+        "CryptoWorkbenchesPublic": {
+          "offset": "0x758",
+          "resolved": true,
+          "comment": "Dictionary<int, CryptoWorkbenchPublicModel>*"
+        },
+        "PlotLoots": {
+          "offset": "0x770",
+          "resolved": true,
+          "comment": "Dictionary<int, PlotLootModel>*"
+        },
+        "LocationSecurityAlarms": {
+          "offset": "0x7B0",
+          "resolved": true,
+          "comment": "Dictionary<int, LocationSecurityAlarmModel>*"
+        },
+        "SecurityPanels": {
+          "offset": "0x508",
+          "resolved": true,
+          "comment": "Dictionary<int, SecurityPanelModel>*"
+        },
+        "CargoOpenWorkbenches": {
+          "offset": "0x538",
+          "resolved": true,
+          "comment": "Dictionary<int, CargoOpenWorkbenchModel>*"
+        },
+        "CargoExchangeWorkbenches": {
+          "offset": "0x548",
+          "resolved": true,
+          "comment": "Dictionary<int, CargoExchangeWorkbenchModel>*"
+        },
+        "CargoProductionWorkbenches": {
+          "offset": "0x740",
+          "resolved": true,
+          "comment": "Dictionary<int, CargoProductionWorkbenchModel>*"
+        },
+        "CargoChargeWorkbenches": {
+          "offset": "0x750",
+          "resolved": true,
+          "comment": "Dictionary<int, CargoChargeWorkbenchModel>*"
+        },
+        "ArchitectTables": {
+          "offset": "0x768",
+          "resolved": true,
+          "comment": "Dictionary<int, ArchitectTableModel>*"
+        },
+        "Buyers": {
+          "offset": "0x720",
+          "resolved": true,
+          "comment": "Dictionary<int, BuyerModel>*"
+        },
+        "CharacterLaunderers": {
+          "offset": "0x8B0",
+          "resolved": true,
+          "comment": "Dictionary<int, CharacterLaundererModel>*"
+        },
+        "CashWithdrawal": {
+          "offset": "0x8B8",
+          "resolved": true,
+          "comment": "Dictionary<int, CashWithdrawalModel>*"
+        },
+        "BankManagers": {
+          "offset": "0x8C0",
+          "resolved": true,
+          "comment": "Dictionary<int, BankManagerModel>*"
+        },
+        "InteractEntities": {
+          "offset": "0x5B8",
+          "resolved": true,
+          "comment": "Dictionary<int, IInteractEntityModel>*"
+        },
+        "LocationDoors": {
+          "offset": "0x690",
+          "resolved": true,
+          "comment": "Dictionary<int, LocationDoorModel>*"
+        },
+        "DefenseBlockPublicModels": {
+          "offset": "0x6F8",
+          "resolved": true,
+          "comment": "Dictionary<int, DefenseBlockPublicModel>*"
+        },
+        "DoorsDirect": {
+          "offset": "0x48",
+          "resolved": true,
+          "comment": "DoorModel*"
+        },
+        "KinematicControllersDirect": {
+          "offset": "0x50",
+          "resolved": true,
+          "comment": "KinematicObjectsControllerModel*"
+        },
+        "BuilderDoorsDirect": {
+          "offset": "0x218",
+          "resolved": true,
+          "comment": "BuilderDoorModel*"
+        },
+        "LootsInstance": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": "ILootModel*"
+        },
+        "VehicleLootsInstance": {
+          "offset": "0x40",
+          "resolved": true,
+          "comment": "IVehicleLootModel*"
+        },
+        "CargosInstance": {
+          "offset": "0xC8",
+          "resolved": true,
+          "comment": "CargoModel*"
         },
         "PlotVehicles": {
           "offset": "0x1D0",
@@ -1420,20 +1509,10 @@
           "resolved": true,
           "comment": "Dictionary<int, PlotHelicopterGarageModel>*"
         },
-        "LocationDoors": {
-          "offset": "0x210",
-          "resolved": true,
-          "comment": "Dictionary<int, LocationDoorModel>*"
-        },
         "BuilderDoors": {
           "offset": "0x218",
           "resolved": true,
           "comment": "Dictionary<int, BuilderDoorModel>*"
-        },
-        "FurnitureLoots": {
-          "offset": "0x220",
-          "resolved": true,
-          "comment": "Dictionary<int, FurnitureLootModel>*"
         },
         "FurnitureLootEntityInventories": {
           "offset": "0x228",
@@ -1444,11 +1523,6 @@
           "offset": "0x230",
           "resolved": true,
           "comment": "Dictionary<int, IInventoryModel>*"
-        },
-        "BuildingLoots": {
-          "offset": "0x238",
-          "resolved": true,
-          "comment": "Dictionary<int, BuildingLootModel>*"
         },
         "BuilderLootEntityInventories": {
           "offset": "0x240",
@@ -1475,20 +1549,10 @@
           "resolved": true,
           "comment": "Dictionary<int, LocationEventCargoSpawnPointModel>*"
         },
-        "CashLootNodes": {
-          "offset": "0x268",
-          "resolved": true,
-          "comment": "Dictionary<int, CashLootNodeModel>*"
-        },
         "PointsOfInterest": {
           "offset": "0x270",
           "resolved": true,
           "comment": "Dictionary<int, PointOfInterestModel>*"
-        },
-        "DefenseBlockPublicModels": {
-          "offset": "0x278",
-          "resolved": true,
-          "comment": "Dictionary<int, DefenseBlockPublicModel>*"
         },
         "DefenseBlockPrivateModels": {
           "offset": "0x280",
@@ -1500,20 +1564,10 @@
           "resolved": true,
           "comment": "Dictionary<int, WaterZoneModel>*"
         },
-        "FirstAidCabinetModels": {
-          "offset": "0x290",
-          "resolved": true,
-          "comment": "Dictionary<int, FirstAidCabinetModel>*"
-        },
         "HoldingCells": {
           "offset": "0x298",
           "resolved": true,
           "comment": "Dictionary<int, HoldingCellModel>*"
-        },
-        "Buyers": {
-          "offset": "0x2A0",
-          "resolved": true,
-          "comment": "Dictionary<int, BuyerModel>*"
         },
         "BuyerInventories": {
           "offset": "0x2A8",
@@ -1530,40 +1584,15 @@
           "resolved": true,
           "comment": "Dictionary<int, CopRewardBoxModel>*"
         },
-        "CargoProductionWorkbenches": {
-          "offset": "0x2C0",
-          "resolved": true,
-          "comment": "Dictionary<int, CargoProductionWorkbenchModel>*"
-        },
         "CargoProductionWorkbenchResultCargoSlots": {
           "offset": "0x2C8",
           "resolved": true,
           "comment": "Dictionary<int, CargoProductionWorkbenchResultCargoSlotModel>*"
         },
-        "CargoChargeWorkbenches": {
-          "offset": "0x2D0",
-          "resolved": true,
-          "comment": "Dictionary<int, CargoChargeWorkbenchModel>*"
-        },
-        "CryptoWorkbenchPublicModels": {
-          "offset": "0x2D8",
-          "resolved": true,
-          "comment": "Dictionary<int, CryptoWorkbenchPublicModel>*"
-        },
         "CryptoWorkbenchPrivateModels": {
           "offset": "0x2E0",
           "resolved": true,
           "comment": "Dictionary<int, CryptoWorkbenchPrivateModel>*"
-        },
-        "ArchitectTables": {
-          "offset": "0x2E8",
-          "resolved": true,
-          "comment": "Dictionary<int, ArchitectTableModel>*"
-        },
-        "PlotLoots": {
-          "offset": "0x2F0",
-          "resolved": true,
-          "comment": "Dictionary<int, PlotLootModel>*"
         },
         "PlotLaunderingCables": {
           "offset": "0x2F8",
@@ -1603,6 +1632,514 @@
           "offset": "0x28",
           "resolved": true,
           "comment": "long public ID"
+        },
+        "EntityId": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "int entity ID"
+        }
+      }
+    },
+    "BattleCharacterEntityModel": {
+      "fields": {
+        "ServerModel": {
+          "offset": "0x28",
+          "resolved": true,
+          "comment": "BattleCharacterModel*"
+        },
+        "Slots": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "BattleCharacterSlotModel*"
+        },
+        "ClientModel": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "BattleCharacterModel*"
+        },
+        "SimulatedModel": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "BattleCharacterModel*"
+        }
+      }
+    },
+    "BattleCharacterPrivateModel": {
+      "fields": {
+        "HealthModelAlt": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": "HealthModel* (alt)"
+        },
+        "Inventory": {
+          "offset": "0x150",
+          "resolved": true,
+          "comment": "InventoryModel*"
+        },
+        "HealthModel": {
+          "offset": "0x1B0",
+          "resolved": true,
+          "comment": "HealthModel* - CurrentHealth/MaxHealth"
+        },
+        "Aiming": {
+          "offset": "0x1F0",
+          "resolved": true,
+          "comment": "AimingModel*"
+        },
+        "EquipSlots": {
+          "offset": "0x158",
+          "resolved": true,
+          "comment": "EquipSlotsModel*"
+        },
+        "InitArmorModel": {
+          "offset": "0x168",
+          "resolved": true,
+          "comment": "InitArmorModel*"
+        },
+        "Pockets": {
+          "offset": "0x170",
+          "resolved": true,
+          "comment": "PocketsModel*"
+        },
+        "SprintModel": {
+          "offset": "0x1D8",
+          "resolved": true,
+          "comment": "SprintModel*"
+        },
+        "CheatSprintEnabled": {
+          "offset": "0x238",
+          "resolved": true,
+          "comment": "bool cheat sprint"
+        },
+        "CheatReduceIncomeDamage": {
+          "offset": "0x240",
+          "resolved": true,
+          "comment": "bool cheat reduce damage"
+        },
+        "CheatReduceIncomeDetention": {
+          "offset": "0x250",
+          "resolved": true,
+          "comment": "bool cheat reduce detention"
+        },
+        "InventoryUseItem": {
+          "offset": "0x260",
+          "resolved": true,
+          "comment": "InventoryUseItemModel*"
+        },
+        "InteractModel": {
+          "offset": "0x288",
+          "resolved": true,
+          "comment": "InteractModel*"
+        },
+        "MoveSpeedModel": {
+          "offset": "0x2C8",
+          "resolved": true,
+          "comment": "MoveSpeedModel*"
+        },
+        "Stamina": {
+          "offset": "0x2E8",
+          "resolved": true,
+          "comment": "StaminaModel*"
+        }
+      }
+    },
+    "KnockoutModel": {
+      "fields": {
+        "Phase": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "int knockout phase"
+        },
+        "DescriptionId": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "string description ID"
+        },
+        "EndTs": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "long end timestamp"
+        },
+        "IsSurrendered": {
+          "offset": "0x70",
+          "resolved": true,
+          "comment": "bool surrendered"
+        },
+        "IsHandcuffing": {
+          "offset": "0x71",
+          "resolved": true,
+          "comment": "bool handcuffing"
+        },
+        "IsHandcuffed": {
+          "offset": "0x72",
+          "resolved": true,
+          "comment": "bool handcuffed"
+        }
+      }
+    },
+    "VehicleModel": {
+      "fields": {
+        "Transform": {
+          "offset": "0x28",
+          "resolved": true,
+          "comment": "Transform* position/rotation"
+        },
+        "CharacterOwner": {
+          "offset": "0x40",
+          "resolved": true,
+          "comment": "BattleCharacterModel* owner"
+        },
+        "OwnerRole": {
+          "offset": "0x50",
+          "resolved": true,
+          "comment": "int owner role"
+        },
+        "Description": {
+          "offset": "0x118",
+          "resolved": true,
+          "comment": "VehicleDescription*"
+        }
+      }
+    },
+    "CarModel": {
+      "fields": {
+        "CharacterOwner": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "BattleCharacterModel* owner"
+        },
+        "OwnerRole": {
+          "offset": "0x48",
+          "resolved": true,
+          "comment": "int owner role"
+        },
+        "ControlOwner": {
+          "offset": "0x50",
+          "resolved": true,
+          "comment": "BattleCharacterModel* control owner"
+        },
+        "Transform": {
+          "offset": "0xC0",
+          "resolved": true,
+          "comment": "Transform* position/rotation"
+        },
+        "Description": {
+          "offset": "0x78",
+          "resolved": true,
+          "comment": "CarDescription*"
+        }
+      }
+    },
+    "HelicopterModel": {
+      "fields": {
+        "Transform": {
+          "offset": "0x70",
+          "resolved": true,
+          "comment": "Transform* position/rotation"
+        },
+        "Description": {
+          "offset": "0x48",
+          "resolved": true,
+          "comment": "HelicopterDescription*"
+        }
+      }
+    },
+    "ContainerModel": {
+      "fields": {
+        "Id": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "int container ID"
+        },
+        "Description": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "ContainerDescription*"
+        },
+        "Position": {
+          "offset": "0x28",
+          "resolved": true,
+          "comment": "Vector3 position"
+        },
+        "IsEmpty": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": "bool empty"
+        }
+      }
+    },
+    "MoneyWorkbenchModel": {
+      "fields": {
+        "Data": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "MoneyWorkbenchData*"
+        },
+        "DescriptionModel": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "MoneyWorkbenchDescription*"
+        },
+        "DescValue": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "Description value"
+        },
+        "Position": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Vector3 position"
+        },
+        "Orientation": {
+          "offset": "0x2C",
+          "resolved": true,
+          "comment": "Quaternion orientation"
+        },
+        "DescriptionPosition": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Vector3 description position"
+        }
+      }
+    },
+    "PlayerClient": {
+      "fields": {
+        "InventoryProgressItem": {
+          "offset": "0x1A8",
+          "resolved": true,
+          "comment": "InventoryProgressItemModel*"
+        },
+        "InventoryIntention": {
+          "offset": "0x1B0",
+          "resolved": true,
+          "comment": "InventoryIntentionModel*"
+        },
+        "CameraModel": {
+          "offset": "0x218",
+          "resolved": true,
+          "comment": "PlayerCameraModel*"
+        },
+        "AccelerationWeightSpeed": {
+          "offset": "0x258",
+          "resolved": true,
+          "comment": "AccelerationWeightSpeedModel*"
+        },
+        "AutoLootAfterBreak": {
+          "offset": "0x2A0",
+          "resolved": true,
+          "comment": "bool auto loot"
+        },
+        "Recoil": {
+          "offset": "0x2A8",
+          "resolved": true,
+          "comment": "RecoilModel*"
+        },
+        "FakeSpread": {
+          "offset": "0x2B0",
+          "resolved": true,
+          "comment": "PlayerFakeSpreadModel*"
+        }
+      }
+    },
+    "GameModel": {
+      "fields": {
+        "BattleModel": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "BattleModel*"
+        },
+        "GlobalModel": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "GlobalModel*"
+        }
+      }
+    },
+    "Game": {
+      "fields": {
+        "GameModel": {
+          "offset": "0xD8",
+          "resolved": true,
+          "comment": "GameModel*"
+        },
+        "StartGameProcessor": {
+          "offset": "0x98",
+          "resolved": true,
+          "comment": "StartGameProcessor*"
+        },
+        "ActiveUpdaters": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "ActiveUpdaters*"
+        },
+        "BuiltInModel": {
+          "offset": "0xD0",
+          "resolved": true,
+          "comment": "BuiltInModel*"
+        },
+        "PaymentsProcessor": {
+          "offset": "0xE0",
+          "resolved": true,
+          "comment": "PaymentsProcessor*"
+        }
+      }
+    },
+    "StartGameProcessor": {
+      "fields": {
+        "ScreenManager": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "ScreenManager*"
+        }
+      }
+    },
+    "ScreenManager": {
+      "fields": {
+        "CurrentUpdater": {
+          "offset": "0x50",
+          "resolved": true,
+          "comment": "StartGameScreenUpdater*"
+        }
+      }
+    },
+    "StartGameScreenUpdater": {
+      "fields": {
+        "BattleUpdaters": {
+          "offset": "0xB8",
+          "resolved": true,
+          "comment": "BattleUpdater[]"
+        }
+      }
+    },
+    "BattleScreenUpdater": {
+      "fields": {
+        "Updater": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "BattleUpdater*"
+        }
+      }
+    },
+    "BattleUpdater": {
+      "fields": {
+        "View": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "BattleScreenView*"
+        }
+      }
+    },
+    "BattleScreenView": {
+      "fields": {
+        "Camera": {
+          "offset": "0x98",
+          "resolved": true,
+          "comment": "UnityEngine.Camera*"
+        }
+      }
+    },
+    "UnityObject": {
+      "fields": {
+        "CachedPtr": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "IntPtr m_CachedPtr"
+        }
+      }
+    },
+    "References": {
+      "fields": {
+        "InventoryItemDescriptions": {
+          "offset": "0x660",
+          "resolved": true,
+          "comment": "InventoryItemDescriptions*"
+        }
+      }
+    },
+    "BattleEntitiesUpdater": {
+      "fields": {
+        "BattleScreenContent": {
+          "offset": "0x68",
+          "resolved": true,
+          "comment": "BattleScreenContent*"
+        },
+        "BattleModel": {
+          "offset": "0x70",
+          "resolved": true,
+          "comment": "BattleModel*"
+        },
+        "GlobalModel": {
+          "offset": "0x78",
+          "resolved": true,
+          "comment": "GlobalModel*"
+        },
+        "EntitiesModelsUpdaters": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "EntitiesModelsUpdaters*"
+        },
+        "EntitiesViewsUpdaters": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": "EntitiesViewsUpdaters*"
+        },
+        "MixingCameraBlendUpdater": {
+          "offset": "0x100",
+          "resolved": true,
+          "comment": "MixingCameraBlendUpdater*"
+        },
+        "CharacterEntityViews": {
+          "offset": "0x110",
+          "resolved": true,
+          "comment": "CharacterEntityViews*"
+        }
+      }
+    },
+    "BattleCharacterSlotModel": {
+      "fields": {
+        "Data": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "BattleCharacterSlotData*"
+        },
+        "Description": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "BattleCharacterSlotDescription*"
+        },
+        "Nickname": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "string nickname"
+        }
+      }
+    },
+    "BattleCharacterSlotData": {
+      "fields": {
+        "EntityId": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "int entity ID"
+        },
+        "PublicId": {
+          "offset": "0x28",
+          "resolved": true,
+          "comment": "long public ID"
+        },
+        "ClanTag": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "string clan tag"
+        },
+        "EOSProductUserId": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": "string EOS product user ID"
+        },
+        "WrapperValue": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "wrapper value"
         }
       }
     },
@@ -1721,6 +2258,35 @@
           "offset": "0x0",
           "resolved": false,
           "comment": "string bone name"
+        }
+      }
+    },
+    "Dict": {
+      "fields": {
+        "entries": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "entries pointer"
+        },
+        "count": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "count"
+        },
+        "first": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "first entry"
+        },
+        "stride": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "stride"
+        },
+        "value": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "value offset in entry"
         }
       }
     }

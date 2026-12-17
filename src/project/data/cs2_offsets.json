@@ -1,329 +1,1910 @@
 {
   "schema_version": 7,
   "game": "cs2",
-  "build": "14196",
-  "build_id": "cs2-dumper-14196",
+  "build": "27215354",
+  "build_id": "cs2-27215354",
   "module": "client.dll",
-  "source": "a2x/cs2-dumper",
-  "generated_at": "2026-11-07T22:05:22.9942835Z",
-  "cl": "14196",
-  "note": "Source of truth for CS2 offsets. Update this file after game patches.",
-  "verified_utc": "2026-11-07T22:05:22.9942835Z",
+  "source": "cs2-dumper + PasteHub dump",
+  "generated_at": "2026-12-17T21:43:00Z",
+  "note": "Offsets from CS2 build 27215354 (Dec 7, 2026). Updated from PasteHub dump Dec 9, 2026.",
   "namespaces": {
     "_root": {
       "fields": {
+        "dwCSGOInput": {
+          "offset": "0x2574560",
+          "resolved": true,
+          "comment": "CSGOInput pointer"
+        },
         "dwEntityList": {
-          "offset": "0x271FBB8",
+          "offset": "0x27145b0",
           "resolved": true,
           "comment": "Entity list pointer"
         },
+        "dwGameEntitySystem": {
+          "offset": "0x27145b0",
+          "resolved": true,
+          "comment": "Game entity system pointer"
+        },
+        "dwGameEntitySystem_highestEntityIndex": {
+          "offset": "0x2120",
+          "resolved": true,
+          "comment": "Highest entity index"
+        },
+        "dwGameRules": {
+          "offset": "0x255e3f8",
+          "resolved": true,
+          "comment": "Game rules pointer"
+        },
+        "dwGlobalVars": {
+          "offset": "0x222aad0",
+          "resolved": true,
+          "comment": "Global vars pointer"
+        },
+        "dwGlowManager": {
+          "offset": "0x255b110",
+          "resolved": true,
+          "comment": "Glow manager pointer"
+        },
         "dwLocalPlayerController": {
-          "offset": "0x2542548",
+          "offset": "0x2536300",
           "resolved": true,
           "comment": "Local player controller pointer"
         },
         "dwLocalPlayerPawn": {
-          "offset": "0x256A948",
+          "offset": "0x255eab8",
           "resolved": true,
           "comment": "Local player pawn pointer"
         },
-        "dwViewMatrix": {
-          "offset": "0x2570250",
-          "resolved": true,
-          "comment": "View matrix (4x4 float)"
-        },
-        "dwViewAngles": {
-          "offset": "0x2581098",
-          "resolved": true,
-          "comment": "View angles (vec3)"
-        },
-        "dwGlobalVars": {
-          "offset": "0x2235108",
-          "resolved": true,
-          "comment": "Global vars pointer"
-        },
-        "dwPlantedC4": {
-          "offset": "0x24D0B70",
-          "resolved": true,
-          "comment": "Planted C4 entity"
-        },
-        "dwGameRules": {
-          "offset": "0x256A3F8",
-          "resolved": true,
-          "comment": "Game rules pointer"
-        },
-        "dwSensitivity": {
-          "offset": "0x2567C40",
-          "resolved": true,
-          "comment": "Sensitivity pointer"
-        },
-        "dwCSGOInput": {
-          "offset": "0x2580A10",
-          "resolved": true,
-          "comment": "CSGO Input pointer"
-        },
-        "dwGlowManager": {
-          "offset": "0x2567120",
-          "resolved": true,
-          "comment": "Glow manager pointer"
-        },
         "dwPrediction": {
-          "offset": "0x256A850",
+          "offset": "0x255e9c0",
           "resolved": true,
           "comment": "Prediction pointer"
         },
-        "entity_identity_stride": {
-          "offset": "0x70",
+        "dwViewAngles": {
+          "offset": "0x2574be8",
           "resolved": true,
-          "comment": "Entity identity stride"
+          "comment": "View angles (vec3)"
         },
-        "entity_identity_pointer": {
-          "offset": "0x10",
+        "dwViewMatrix": {
+          "offset": "0x25643d0",
           "resolved": true,
-          "comment": "Entity identity pointer offset"
+          "comment": "View matrix (4x4 float)"
         },
-        "entity_identity_name": {
-          "offset": "0x20",
+        "dwViewRender": {
+          "offset": "0x2564d98",
           "resolved": true,
-          "comment": "Entity identity name offset"
+          "comment": "View render pointer"
         },
-        "entity_page_size": {
-          "offset": "0x200",
+        "dwWeaponC4": {
+          "offset": "0x24c2c00",
           "resolved": true,
-          "comment": "Entity page size"
-        },
-        "entity_page_table_offset": {
-          "offset": "0x10",
-          "resolved": true,
-          "comment": "Entity page table offset"
-        },
-        "global_vars_current_time": {
-          "offset": "0x30",
-          "resolved": true,
-          "comment": "GlobalVars current_time"
-        },
-        "global_vars_current_map": {
-          "offset": "0x180",
-          "resolved": true,
-          "comment": "GlobalVars current_map"
+          "comment": "Weapon C4 pointer"
         }
       }
     },
-    "C_BaseEntity": {
+    "CBaseEntity": {
       "fields": {
-        "m_iHealth": {
-          "offset": "0x34C",
+        "m_CBodyComponent": {
+          "offset": "0x30",
           "resolved": true,
-          "comment": "Current health"
+          "comment": "CBodyComponent pointer"
+        },
+        "m_DataChangeEventRef": {
+          "offset": "0x5b4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_EntClientFlags": {
+          "offset": "0x3e4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_ListEntry": {
+          "offset": "0x3c8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_MoveCollide": {
+          "offset": "0x524",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_MoveType": {
+          "offset": "0x525",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_NetworkTransmitComponent": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_Particles": {
+          "offset": "0x578",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_aThinkFunctions": {
+          "offset": "0x398",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bAnimTimeChanged": {
+          "offset": "0x5e1",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bAnimatedEveryTick": {
+          "offset": "0x548",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bApplyLayerMatchIDToModel": {
+          "offset": "0x37b",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bClientSideRagdoll": {
+          "offset": "0x3e6",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bDisabledContextThinks": {
+          "offset": "0x3b0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bGravityActuallyDisabled": {
+          "offset": "0x568",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bGravityDisabled": {
+          "offset": "0x549",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasAddedVarsToInterpolation": {
+          "offset": "0x3be",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasSuccessfullyInterpolated": {
+          "offset": "0x3bd",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bInterpolateEvenWithNoModel": {
+          "offset": "0x379",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bPredictable": {
+          "offset": "0x569",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bPredictionEligible": {
+          "offset": "0x37a",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bRenderEvenWhenNotSuccessfullyInterpolated": {
+          "offset": "0x3bf",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bRenderWithViewModels": {
+          "offset": "0x56a",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bSimulationTimeChanged": {
+          "offset": "0x5e2",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bTakesDamage": {
+          "offset": "0x355",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_dependencies": {
+          "offset": "0x5b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_fBBoxVisFlags": {
+          "offset": "0x560",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_fEffects": {
+          "offset": "0x52c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_fFlags": {
+          "offset": "0x3f4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flActualGravityScale": {
+          "offset": "0x564",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flAnimTime": {
+          "offset": "0x3b4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flCreateTime": {
+          "offset": "0x3e0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flDamageAccumulator": {
+          "offset": "0x350",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flElasticity": {
+          "offset": "0x53c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flFriction": {
+          "offset": "0x538",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flGravityScale": {
+          "offset": "0x540",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flNavIgnoreUntilTime": {
+          "offset": "0x54c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flProxyRandomValue": {
+          "offset": "0x370",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flSimulationTime": {
+          "offset": "0x3b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flTimeScale": {
+          "offset": "0x544",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flWaterLevel": {
+          "offset": "0x528",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hEffectEntity": {
+          "offset": "0x51c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hGroundEntity": {
+          "offset": "0x530",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hOldMoveParent": {
+          "offset": "0x574",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hOwnerEntity": {
+          "offset": "0x520",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hSceneObjectController": {
+          "offset": "0x364",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hThink": {
+          "offset": "0x550",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iCurrentThinkContext": {
+          "offset": "0x394",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iEFlags": {
+          "offset": "0x414",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iHealth": {
+          "offset": "0x34c",
+          "resolved": true,
+          "comment": ""
         },
         "m_iMaxHealth": {
           "offset": "0x348",
           "resolved": true,
-          "comment": "Max health"
+          "comment": ""
+        },
+        "m_iTeamNum": {
+          "offset": "0x3e7",
+          "resolved": true,
+          "comment": ""
         },
         "m_lifeState": {
           "offset": "0x354",
           "resolved": true,
-          "comment": "Life state (alive/dead)"
+          "comment": ""
         },
-        "m_iTeamNum": {
-          "offset": "0x3E7",
+        "m_nActualMoveType": {
+          "offset": "0x526",
           "resolved": true,
-          "comment": "Team number"
+          "comment": ""
         },
-        "m_fFlags": {
-          "offset": "0x3F4",
+        "m_nBloodType": {
+          "offset": "0x5f8",
           "resolved": true,
-          "comment": "Entity flags"
+          "comment": ""
         },
-        "m_vecVelocity": {
-          "offset": "0x430",
+        "m_nCreationTick": {
+          "offset": "0x5d0",
           "resolved": true,
-          "comment": "Velocity vector"
+          "comment": ""
+        },
+        "m_nFirstPredictableCommand": {
+          "offset": "0x56c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nGroundBodyIndex": {
+          "offset": "0x534",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nInterpolationLatchDirtyFlags": {
+          "offset": "0x3c0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nLastPredictableCommand": {
+          "offset": "0x570",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nLastThinkTick": {
+          "offset": "0x328",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nNextThinkTick": {
+          "offset": "0x3ec",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nNoInterpolationTick": {
+          "offset": "0x368",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nPlatformType": {
+          "offset": "0x360",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nSceneObjectOverrideFlags": {
+          "offset": "0x3bc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nSimulationTick": {
+          "offset": "0x390",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nSubclassID": {
+          "offset": "0x380",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nTakeDamageFlags": {
+          "offset": "0x358",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nVisibilityNoInterpolationTick": {
+          "offset": "0x36c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nWaterType": {
+          "offset": "0x378",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pCollision": {
+          "offset": "0x340",
+          "resolved": true,
+          "comment": ""
         },
         "m_pGameSceneNode": {
           "offset": "0x330",
           "resolved": true,
-          "comment": "Game scene node pointer"
+          "comment": ""
+        },
+        "m_pRenderComponent": {
+          "offset": "0x338",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_sUniqueHammerID": {
+          "offset": "0x5f0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_spawnflags": {
+          "offset": "0x3e8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_tokLayerMatchID": {
+          "offset": "0x37c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_ubInterpolationFrame": {
+          "offset": "0x361",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecAbsVelocity": {
+          "offset": "0x3f8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecAngVelocity": {
+          "offset": "0x5a8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecBaseVelocity": {
+          "offset": "0x510",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecServerVelocity": {
+          "offset": "0x404",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecVelocity": {
+          "offset": "0x430",
+          "resolved": true,
+          "comment": ""
         }
       }
     },
-    "CGameSceneNode": {
+    "CBasePlayerPawn": {
       "fields": {
-        "m_vecAbsOrigin": {
-          "offset": "0xC8",
+        "m_ServerViewAngleChanges": {
+          "offset": "0x1340",
           "resolved": true,
-          "comment": "Absolute origin position"
+          "comment": ""
         },
-        "m_bDormant": {
-          "offset": "0x103",
+        "m_bIsSwappingToPredictableController": {
+          "offset": "0x14c4",
           "resolved": true,
-          "comment": "Dormant flag"
+          "comment": ""
         },
-        "m_nodeToWorld": {
-          "offset": "0x10",
+        "m_flDeathTime": {
+          "offset": "0x1458",
           "resolved": true,
-          "comment": "Node to world matrix"
-        }
-      }
-    },
-    "CSkeletonInstance": {
-      "fields": {
-        "m_modelState": {
-          "offset": "0x140",
-          "resolved": true,
-          "comment": "Model state pointer"
-        }
-      }
-    },
-    "CModelState": {
-      "fields": {
-        "m_hModel": {
-          "offset": "0xA0",
-          "resolved": true,
-          "comment": "Model handle"
+          "comment": ""
         },
-        "m_boneArray": {
-          "offset": "0x80",
+        "m_flFOVSensitivityAdjust": {
+          "offset": "0x149c",
           "resolved": true,
-          "comment": "Bone array pointer"
-        }
-      }
-    },
-    "C_BasePlayerPawn": {
-      "fields": {
-        "m_vOldOrigin": {
-          "offset": "0x14A4",
-          "resolved": true,
-          "comment": "Previous origin position"
+          "comment": ""
         },
-        "m_pWeaponServices": {
-          "offset": "0x12F0",
+        "m_flLastCameraSetupTime": {
+          "offset": "0x1498",
           "resolved": true,
-          "comment": "Weapon services pointer"
+          "comment": ""
+        },
+        "m_flMouseSensitivity": {
+          "offset": "0x14a0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flOldSimulationTime": {
+          "offset": "0x14b0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flPredictionErrorTime": {
+          "offset": "0x146c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hController": {
+          "offset": "0x14bc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hDefaultController": {
+          "offset": "0x14c0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iHideHUD": {
+          "offset": "0x13c0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nLastExecutedCommandNumber": {
+          "offset": "0x14b4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nLastExecutedCommandTick": {
+          "offset": "0x14b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pAutoaimServices": {
+          "offset": "0x1300",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pCameraServices": {
+          "offset": "0x1328",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pFlashlightServices": {
+          "offset": "0x1320",
+          "resolved": true,
+          "comment": ""
         },
         "m_pItemServices": {
-          "offset": "0x12F8",
+          "offset": "0x12f8",
           "resolved": true,
-          "comment": "Item services pointer"
+          "comment": ""
         },
-        "m_ArmorValue": {
-          "offset": "0x1ED0",
+        "m_pMovementServices": {
+          "offset": "0x1330",
           "resolved": true,
-          "comment": "Armor value"
-        },
-        "m_angEyeAngles": {
-          "offset": "0x3600",
-          "resolved": true,
-          "comment": "Eye angles"
-        },
-        "m_iIDEntIndex": {
-          "offset": "0x36DC",
-          "resolved": true,
-          "comment": "Crosshair entity index"
-        },
-        "m_iShotsFired": {
-          "offset": "0x1EB8",
-          "resolved": true,
-          "comment": "Shots fired counter"
-        },
-        "m_pAimPunchServices": {
-          "offset": "0x1598",
-          "resolved": true,
-          "comment": "Aim punch services"
-        },
-        "m_bIsDefusing": {
-          "offset": "0x1EA2",
-          "resolved": true,
-          "comment": "Is defusing flag"
-        },
-        "m_bIsScoped": {
-          "offset": "0x1EA0",
-          "resolved": true,
-          "comment": "Is scoped flag"
-        },
-        "m_flFlashDuration": {
-          "offset": "0x1510",
-          "resolved": true,
-          "comment": "Flash duration"
-        },
-        "m_aimPunchAngle": {
-          "offset": "0x13C8",
-          "resolved": true,
-          "comment": "Aim punch angle"
+          "comment": ""
         },
         "m_pObserverServices": {
           "offset": "0x1308",
           "resolved": true,
-          "comment": "Observer services"
+          "comment": ""
+        },
+        "m_pUseServices": {
+          "offset": "0x1318",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pWaterServices": {
+          "offset": "0x1310",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pWeaponServices": {
+          "offset": "0x12f0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_skybox3d": {
+          "offset": "0x13c8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vOldOrigin": {
+          "offset": "0x14a4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecLastCameraSetupLocalOrigin": {
+          "offset": "0x148c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecPredictionError": {
+          "offset": "0x1460",
+          "resolved": true,
+          "comment": ""
+        },
+        "v_angle": {
+          "offset": "0x13a8",
+          "resolved": true,
+          "comment": ""
+        },
+        "v_anglePrevious": {
+          "offset": "0x13b4",
+          "resolved": true,
+          "comment": ""
+        }
+      }
+    },
+    "CBasePlayerController": {
+      "fields": {
+        "m_CommandContext": {
+          "offset": "0x608",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsHLTV": {
+          "offset": "0x6f0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsLocalPlayerController": {
+          "offset": "0x790",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bKnownTeamMismatch": {
+          "offset": "0x6c0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bNoClipEnabled": {
+          "offset": "0x791",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hPawn": {
+          "offset": "0x6bc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hPredictedPawn": {
+          "offset": "0x6c4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hSplitOwner": {
+          "offset": "0x6d0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hSplitScreenPlayers": {
+          "offset": "0x6d8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iConnected": {
+          "offset": "0x6f4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iDesiredFOV": {
+          "offset": "0x794",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iMostConnected": {
+          "offset": "0x6f8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iszPlayerName": {
+          "offset": "0x6fc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nInButtonsWhichAreToggles": {
+          "offset": "0x6b0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nSplitScreenSlot": {
+          "offset": "0x6cc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nTickBase": {
+          "offset": "0x6b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_steamID": {
+          "offset": "0x788",
+          "resolved": true,
+          "comment": ""
+        }
+      }
+    },
+    "CCSPlayerPawn": {
+      "fields": {
+        "m_ArmorValue": {
+          "offset": "0x1f00",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_EconGloves": {
+          "offset": "0x17a0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_GunGameImmunityColor": {
+          "offset": "0x1e48",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_RetakesMVPBoostExtraUtility": {
+          "offset": "0x1798",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_angEyeAngles": {
+          "offset": "0x3630",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_angEyeAnglesVelocity": {
+          "offset": "0x3700",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_angStashedShootAngles": {
+          "offset": "0x1f58",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_arrOldEyeAngles": {
+          "offset": "0x36d0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_arrOldEyeAnglesTimes": {
+          "offset": "0x36c0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bGrenadeParametersStashed": {
+          "offset": "0x1f54",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bGunGameImmunity": {
+          "offset": "0x3538",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasDeathInfo": {
+          "offset": "0x1f11",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasFemaleVoice": {
+          "offset": "0x15b0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bInBombZone": {
+          "offset": "0x15e9",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bInBuyZone": {
+          "offset": "0x15e0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bInHostageRescueZone": {
+          "offset": "0x15e8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bInLanding": {
+          "offset": "0x15e2",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bInNoDefuseArea": {
+          "offset": "0x1ee0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsBuyMenuOpen": {
+          "offset": "0x15ea",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsDefusing": {
+          "offset": "0x1ed2",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsGrabbingHostage": {
+          "offset": "0x1ed3",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsScoped": {
+          "offset": "0x1ed0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsWalking": {
+          "offset": "0x1eb0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bKilledByHeadshot": {
+          "offset": "0x1efd",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bLeftHanded": {
+          "offset": "0x1de8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bMustSyncRagdollState": {
+          "offset": "0x1d51",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bNeedToReApplyGloves": {
+          "offset": "0x179d",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bOldIsScoped": {
+          "offset": "0x1f10",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bOnGroundLastTick": {
+          "offset": "0x1db8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bPrevDefuser": {
+          "offset": "0x15ce",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bPrevHelmet": {
+          "offset": "0x15cf",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bPreviouslyInBuyZone": {
+          "offset": "0x15e1",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bRagdollDamageHeadshot": {
+          "offset": "0x1da4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bResumeZoom": {
+          "offset": "0x1ed1",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bRetakesHasDefuseKit": {
+          "offset": "0x1790",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bRetakesMVPLastRound": {
+          "offset": "0x1791",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bShouldAutobuyDMWeapons": {
+          "offset": "0x3530",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bWaitForNoAttack": {
+          "offset": "0x1ef4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_delayTargetIDTimer": {
+          "offset": "0x3710",
+          "resolved": true,
+          "comment": ""
         },
         "m_entitySpottedState": {
-          "offset": "0x1E88",
+          "offset": "0x1eb8",
           "resolved": true,
-          "comment": "Entity spotted state"
+          "comment": ""
         },
-        "m_bSpotted": {
-          "offset": "0x13E4",
+        "m_fImmuneToGunGameDamageTime": {
+          "offset": "0x3534",
           "resolved": true,
-          "comment": "Spotted flag"
+          "comment": ""
+        },
+        "m_fImmuneToGunGameDamageTimeLast": {
+          "offset": "0x353c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_fMolotovDamageTime": {
+          "offset": "0x3544",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_fSwitchedHandednessTime": {
+          "offset": "0x1dec",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flBigHeadScale": {
+          "offset": "0x3540",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flDeathInfoTime": {
+          "offset": "0x1f14",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flEmitSoundTime": {
+          "offset": "0x1ed8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flEmitSoundTime_Client": {
+          "offset": "0x1edc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flFlinchStack": {
+          "offset": "0x1eec",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flHealthShotBoostExpirationTime": {
+          "offset": "0x15a8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flInterpolatedInaccuracy": {
+          "offset": "0x1f88",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flLandingStartTime": {
+          "offset": "0x15e4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flLandingTimeSeconds": {
+          "offset": "0x15b4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flLastFiredWeaponTime": {
+          "offset": "0x15ac",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flNextSprayDecalTime": {
+          "offset": "0x15f0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flOldFallVelocity": {
+          "offset": "0x15b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flTimeOfLastInjury": {
+          "offset": "0x15ec",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flVelocityModifier": {
+          "offset": "0x1ef0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flViewmodelFOV": {
+          "offset": "0x1dfc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flViewmodelOffsetX": {
+          "offset": "0x1df0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flViewmodelOffsetY": {
+          "offset": "0x1df4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flViewmodelOffsetZ": {
+          "offset": "0x1df8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_grenadeParameterStashTime": {
+          "offset": "0x1f50",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hHudModelArms": {
+          "offset": "0x1dd8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_holdTargetIDTimer": {
+          "offset": "0x3730",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iBlockingUseActionInProgress": {
+          "offset": "0x1ed4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iIDEntIndex": {
+          "offset": "0x370c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iOldIDEntIndex": {
+          "offset": "0x372c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRetakesMVPBoostItem": {
+          "offset": "0x1794",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRetakesOffering": {
+          "offset": "0x1788",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRetakesOfferingCard": {
+          "offset": "0x178c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iShotsFired": {
+          "offset": "0x1ee8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iTargetItemEntIdx": {
+          "offset": "0x3728",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_ignoreLadderJumpTime": {
+          "offset": "0x1ef8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_lastLandTime": {
+          "offset": "0x1db4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nEconGlovesChanged": {
+          "offset": "0x1d50",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nLastKillerIndex": {
+          "offset": "0x1f0c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nPlayerInfernoBodyFx": {
+          "offset": "0x35b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nPrevArmorVal": {
+          "offset": "0x15d0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nPrevGrenadeAmmoCount": {
+          "offset": "0x15d4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nRagdollDamageBone": {
+          "offset": "0x1d54",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nWhichBombZone": {
+          "offset": "0x1ee4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pActionTrackingServices": {
+          "offset": "0x1590",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pAimPunchServices": {
+          "offset": "0x1598",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pBulletServices": {
+          "offset": "0x1570",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pBuyServices": {
+          "offset": "0x1580",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pDamageReactServices": {
+          "offset": "0x15a0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pGlowServices": {
+          "offset": "0x1588",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pHostageServices": {
+          "offset": "0x1578",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_qDeathEyeAngles": {
+          "offset": "0x1ddc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_szLastPlaceName": {
+          "offset": "0x15bc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_szRagdollDamageWeaponName": {
+          "offset": "0x1d64",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_unCurrentEquipmentValue": {
+          "offset": "0x1f04",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_unFreezetimeEndEquipmentValue": {
+          "offset": "0x1f08",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_unPreviousWeaponHash": {
+          "offset": "0x15d8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_unRoundStartEquipmentValue": {
+          "offset": "0x1f06",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_unWeaponHash": {
+          "offset": "0x15dc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vRagdollDamageForce": {
+          "offset": "0x1d58",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vRagdollServerOrigin": {
+          "offset": "0x1da8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecBulletHitModels": {
+          "offset": "0x1e98",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecDeathInfoOrigin": {
+          "offset": "0x1f18",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecPlayerPatchEconIndices": {
+          "offset": "0x1e00",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecStashedGrenadeThrowPawnCenter": {
+          "offset": "0x1f70",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecStashedGrenadeThrowPosition": {
+          "offset": "0x1f64",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecStashedVelocity": {
+          "offset": "0x1f7c",
+          "resolved": true,
+          "comment": ""
         }
       }
     },
     "CCSPlayerController": {
       "fields": {
-        "m_hPlayerPawn": {
-          "offset": "0x92C",
+        "m_bAbandonAllowsSurrender": {
+          "offset": "0x90a",
           "resolved": true,
-          "comment": "Player pawn handle"
+          "comment": ""
         },
-        "m_hObserverPawn": {
-          "offset": "0x930",
+        "m_bAbandonOffersInstantSurrender": {
+          "offset": "0x90b",
           "resolved": true,
-          "comment": "Observer pawn handle"
+          "comment": ""
         },
-        "m_iPawnHealth": {
-          "offset": "0x938",
+        "m_bCanControlObservedBot": {
+          "offset": "0x928",
           "resolved": true,
-          "comment": "Pawn health"
+          "comment": ""
         },
-        "m_iPawnArmor": {
-          "offset": "0x93C",
+        "m_bCannotBeKicked": {
+          "offset": "0x908",
           "resolved": true,
-          "comment": "Pawn armor"
+          "comment": ""
         },
-        "m_iszPlayerName": {
-          "offset": "0x6FC",
+        "m_bControllingBot": {
+          "offset": "0x920",
           "resolved": true,
-          "comment": "Player name (string)"
+          "comment": ""
         },
-        "m_sSanitizedPlayerName": {
-          "offset": "0x878",
+        "m_bDisconnection1MinWarningPrinted": {
+          "offset": "0x90c",
           "resolved": true,
-          "comment": "Sanitized player name"
+          "comment": ""
         },
-        "m_steamID": {
-          "offset": "0x788",
+        "m_bEverFullyConnected": {
+          "offset": "0x909",
           "resolved": true,
-          "comment": "Steam ID"
+          "comment": ""
+        },
+        "m_bEverPlayedOnTeam": {
+          "offset": "0x85c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bFireBulletsSeedSynchronized": {
+          "offset": "0x97c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasBeenControlledByPlayerThisRound": {
+          "offset": "0x922",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasCommunicationAbuseMute": {
+          "offset": "0x83c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasControlledBotThisRound": {
+          "offset": "0x921",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsPlayerNameDirty": {
+          "offset": "0x974",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bMvpNoMusic": {
+          "offset": "0x962",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bPawnHasDefuser": {
+          "offset": "0x940",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bPawnHasHelmet": {
+          "offset": "0x941",
+          "resolved": true,
+          "comment": ""
         },
         "m_bPawnIsAlive": {
           "offset": "0x934",
           "resolved": true,
-          "comment": "Pawn alive flag"
+          "comment": ""
+        },
+        "m_bScoreReported": {
+          "offset": "0x90d",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_eMvpReason": {
+          "offset": "0x964",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_eNetworkDisconnectionReason": {
+          "offset": "0x904",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flForceTeamTime": {
+          "offset": "0x854",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flPreviousForceJoinTeamTime": {
+          "offset": "0x860",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hObserverPawn": {
+          "offset": "0x930",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hOriginalControllerOfCurrentPawn": {
+          "offset": "0x950",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hPlayerPawn": {
+          "offset": "0x92c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iCoachingTeam": {
+          "offset": "0x888",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iCompTeammateColor": {
+          "offset": "0x858",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iCompetitiveRankType": {
+          "offset": "0x8a8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iCompetitiveRanking": {
+          "offset": "0x8a0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iCompetitiveRankingPredicted_Loss": {
+          "offset": "0x8b0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iCompetitiveRankingPredicted_Tie": {
+          "offset": "0x8b4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iCompetitiveRankingPredicted_Win": {
+          "offset": "0x8ac",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iCompetitiveWins": {
+          "offset": "0x8a4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iDraftIndex": {
+          "offset": "0x8f8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iMVPs": {
+          "offset": "0x970",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iMusicKitID": {
+          "offset": "0x968",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iMusicKitMVPs": {
+          "offset": "0x96c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iPawnArmor": {
+          "offset": "0x93c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iPawnBotDifficulty": {
+          "offset": "0x94c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iPawnHealth": {
+          "offset": "0x938",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iPawnLifetimeEnd": {
+          "offset": "0x948",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iPawnLifetimeStart": {
+          "offset": "0x944",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iPendingTeamNum": {
+          "offset": "0x850",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iPing": {
+          "offset": "0x838",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iScore": {
+          "offset": "0x954",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_msQueuedModeDisconnectionTimestamp": {
+          "offset": "0x8fc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nBotsControlledThisRound": {
+          "offset": "0x924",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nDisconnectionTick": {
+          "offset": "0x910",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nEndMatchNextMapVote": {
+          "offset": "0x8b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nFirstKill": {
+          "offset": "0x960",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nKillCount": {
+          "offset": "0x961",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nPawnCharacterDefIndex": {
+          "offset": "0x942",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nPlayerDominated": {
+          "offset": "0x890",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nPlayerDominatingMe": {
+          "offset": "0x898",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nQuestProgressReason": {
+          "offset": "0x8c4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pActionTrackingServices": {
+          "offset": "0x828",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pDamageServices": {
+          "offset": "0x830",
+          "resolved": true,
+          "comment": ""
         },
         "m_pInGameMoneyServices": {
           "offset": "0x818",
           "resolved": true,
-          "comment": "In-game money services"
+          "comment": ""
+        },
+        "m_pInventoryServices": {
+          "offset": "0x820",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_recentKillQueue": {
+          "offset": "0x958",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_rtActiveMissionPeriod": {
+          "offset": "0x8c0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_sSanitizedClanTag": {
+          "offset": "0x880",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_sSanitizedPlayerName": {
+          "offset": "0x878",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_szClan": {
+          "offset": "0x868",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_szCrosshairCodes": {
+          "offset": "0x848",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_uiAbandonRecordedReason": {
+          "offset": "0x900",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_uiCommunicationMuteFlags": {
+          "offset": "0x840",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_unActiveQuestId": {
+          "offset": "0x8bc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_unClanId32bit": {
+          "offset": "0x870",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_unPlayerTvControlFlags": {
+          "offset": "0x8c8",
+          "resolved": true,
+          "comment": ""
         }
       }
     },
-    "CCSPlayerController_InGameMoneyServices": {
+    "CCSPlayer_WeaponServices": {
       "fields": {
-        "m_iAccount": {
-          "offset": "0x40",
+        "m_bBlockInspectUntilNextGraphUpdate": {
+          "offset": "0x15d8",
           "resolved": true,
-          "comment": "Account balance"
+          "comment": ""
+        },
+        "m_flNextAttack": {
+          "offset": "0xd0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nOldTotalInputHistoryCount": {
+          "offset": "0x370",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nOldTotalShootPositionHistoryCount": {
+          "offset": "0xd4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_networkAnimTiming": {
+          "offset": "0x15c0",
+          "resolved": true,
+          "comment": ""
+        }
+      }
+    },
+    "CCSPlayer_ItemServices": {
+      "fields": {
+        "m_bHasDefuser": {
+          "offset": "0x48",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasHelmet": {
+          "offset": "0x49",
+          "resolved": true,
+          "comment": ""
+        }
+      }
+    },
+    "CCSPlayer_MovementServices": {
+      "fields": {
+        "m_AnimationState": {
+          "offset": "0x310",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_LegacyJump": {
+          "offset": "0x6b0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_ModernJump": {
+          "offset": "0x6c8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_StuckLast": {
+          "offset": "0x64c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bDesiresDuck": {
+          "offset": "0x415",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bDuckOverride": {
+          "offset": "0x414",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bDucked": {
+          "offset": "0x408",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bDucking": {
+          "offset": "0x416",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasEverProcessedCommand": {
+          "offset": "0xfd0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasWalkMovedSinceLastJump": {
+          "offset": "0x439",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bInStuckTest": {
+          "offset": "0x43a",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bJumpApexPending": {
+          "offset": "0x70c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bSpeedCropped": {
+          "offset": "0x650",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bUseFrictionStashedSpeed": {
+          "offset": "0x688",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bUsingGroundTopologyOffset": {
+          "offset": "0x3f0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bWasSurfing": {
+          "offset": "0x714",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_duckUntilOnGround": {
+          "offset": "0x438",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_fStashGrenadeParameterWhen": {
+          "offset": "0x684",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flAccumulatedJumpError": {
+          "offset": "0x6ac",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flBombPlantViewOffset": {
+          "offset": "0x424",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flDuckAmount": {
+          "offset": "0x40c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flDuckRootOffset": {
+          "offset": "0x418",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flDuckSpeed": {
+          "offset": "0x410",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flDuckViewOffset": {
+          "offset": "0x41c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flFrictionStashedSpeed": {
+          "offset": "0x690",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flHeightAtJumpStart": {
+          "offset": "0x698",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flLastDuckTime": {
+          "offset": "0x420",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flLastJumpFrac": {
+          "offset": "0x704",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flLastJumpVelocityZ": {
+          "offset": "0x708",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flMaxJumpHeightLastJump": {
+          "offset": "0x6a0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flMaxJumpHeightThisJump": {
+          "offset": "0x69c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flStamina": {
+          "offset": "0x694",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flStaminaAtJumpStart": {
+          "offset": "0x6a4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flTicksSinceLastSurfingDetected": {
+          "offset": "0x710",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flUseFrictionStashedSpeedUntilFrac": {
+          "offset": "0x68c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flVelMulAtJumpStart": {
+          "offset": "0x6a8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flWaterEntryTime": {
+          "offset": "0x658",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nGameCodeHasMovedPlayerAfterCommand": {
+          "offset": "0x680",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nLadderSurfacePropIndex": {
+          "offset": "0x404",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nLastJumpTick": {
+          "offset": "0x700",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nOldWaterLevel": {
+          "offset": "0x654",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nTraceCount": {
+          "offset": "0x648",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecForward": {
+          "offset": "0x65c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecLadderNormal": {
+          "offset": "0x3f8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecLastPositionAtFullCrouchSpeed": {
+          "offset": "0x430",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecLeft": {
+          "offset": "0x668",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecUp": {
+          "offset": "0x674",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecWalkWishVel": {
+          "offset": "0x7a4",
+          "resolved": true,
+          "comment": ""
+        }
+      }
+    },
+    "CCSPlayer_BulletServices": {
+      "fields": {
+        "m_totalHitsOnServer": {
+          "offset": "0x48",
+          "resolved": true,
+          "comment": ""
         }
       }
     },
@@ -332,326 +1913,2012 @@
         "m_predictableBaseAngle": {
           "offset": "0x50",
           "resolved": true,
-          "comment": "Predictable base angle"
-        }
-      }
-    },
-    "C_CSPlayerPawn": {
-      "fields": {
-        "m_AttributeManager": {
-          "offset": "0x1290",
+          "comment": ""
+        },
+        "m_predictableBaseAngleVel": {
+          "offset": "0x5c",
           "resolved": true,
-          "comment": "Attribute manager"
-        }
-      }
-    },
-    "C_EconEntity": {
-      "fields": {
-        "m_AttributeManager": {
-          "offset": "0x1290",
+          "comment": ""
+        },
+        "m_predictableBaseTick": {
+          "offset": "0x48",
           "resolved": true,
-          "comment": "Attribute manager"
-        }
-      }
-    },
-    "C_AttributeContainer": {
-      "fields": {
-        "m_Item": {
-          "offset": "0x50",
+          "comment": ""
+        },
+        "m_predictableBaseTickInterpAmount": {
+          "offset": "0x4c",
           "resolved": true,
-          "comment": "Item pointer"
-        }
-      }
-    },
-    "C_EconItemView": {
-      "fields": {
-        "m_iItemDefinitionIndex": {
-          "offset": "0x1BA",
+          "comment": ""
+        },
+        "m_unpredictableBaseAngle": {
+          "offset": "0xa4",
           "resolved": true,
-          "comment": "Item definition index"
-        }
-      }
-    },
-    "C_BasePlayerController": {
-      "fields": {
-        "m_iszPlayerName": {
-          "offset": "0x6FC",
+          "comment": ""
+        },
+        "m_unpredictableBaseTick": {
+          "offset": "0xa0",
           "resolved": true,
-          "comment": "Player name"
+          "comment": ""
         }
       }
     },
-    "CPlayer_ObserverServices": {
+    "CGameSceneNode": {
       "fields": {
-        "m_hObserverTarget": {
-          "offset": "0x4C",
+        "m_angAbsRotation": {
+          "offset": "0xd4",
           "resolved": true,
-          "comment": "Observer target handle"
+          "comment": ""
+        },
+        "m_angRotation": {
+          "offset": "0xb8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bBoneMergeFlex": {
+          "offset": "0x0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bDebugAbsOriginChanges": {
+          "offset": "0x102",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bDirtyBoneMergeBoneToRoot": {
+          "offset": "0x0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bDirtyBoneMergeInfo": {
+          "offset": "0x0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bDirtyHierarchy": {
+          "offset": "0x0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bDormant": {
+          "offset": "0x103",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bForceParentToBeNetworked": {
+          "offset": "0x104",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bNetworkedAnglesChanged": {
+          "offset": "0x0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bNetworkedPositionChanged": {
+          "offset": "0x0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bNetworkedScaleChanged": {
+          "offset": "0x0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bWillBeCallingPostDataUpdate": {
+          "offset": "0x0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flAbsScale": {
+          "offset": "0xe0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flClientLocalScale": {
+          "offset": "0x124",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flScale": {
+          "offset": "0xc4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flWrappedScale": {
+          "offset": "0xfc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hParent": {
+          "offset": "0x70",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hierarchyAttachName": {
+          "offset": "0x120",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nDoNotSetAnimTimeInInvalidatePhysicsCount": {
+          "offset": "0x109",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nHierarchicalDepth": {
+          "offset": "0x107",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nHierarchyType": {
+          "offset": "0x108",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nLatchAbsOrigin": {
+          "offset": "0x0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nParentAttachmentOrBone": {
+          "offset": "0x100",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_name": {
+          "offset": "0x10c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nodeToWorld": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pChild": {
+          "offset": "0x40",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pNextSibling": {
+          "offset": "0x48",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pOwner": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pParent": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecAbsOrigin": {
+          "offset": "0xc8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecOrigin": {
+          "offset": "0x80",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecWrappedLocalOrigin": {
+          "offset": "0xe4",
+          "resolved": true,
+          "comment": ""
         }
       }
     },
-    "CPlayer_WeaponServices": {
+    "CCSWeaponBaseVData": {
       "fields": {
-        "m_hActiveWeapon": {
+        "m_DefaultLoadoutSlot": {
+          "offset": "0x708",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_GearSlot": {
+          "offset": "0x700",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_GearSlotPosition": {
+          "offset": "0x704",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_WeaponCategory": {
+          "offset": "0x524",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_WeaponType": {
+          "offset": "0x520",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bAllowBurstHolster": {
+          "offset": "0x7d0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bCannotShootUnderwater": {
+          "offset": "0x71f",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasBurstMode": {
+          "offset": "0x71d",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHideViewModelWhenZoomed": {
+          "offset": "0x7f1",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsFullAuto": {
+          "offset": "0x72d",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsRevolver": {
+          "offset": "0x71e",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bMeleeWeapon": {
+          "offset": "0x71c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bReloadsSingleShells": {
+          "offset": "0x734",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bShowCrosshair": {
+          "offset": "0x72c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bUnzoomsAfterShot": {
+          "offset": "0x7f0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_eSilencerType": {
+          "offset": "0x728",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flArmorRatio": {
+          "offset": "0x828",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flAttackMovespeedFactor": {
+          "offset": "0x7dc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flCycleTime": {
+          "offset": "0x738",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flCycleTimeWhenInBurstMode": {
+          "offset": "0x740",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flDeployDuration": {
+          "offset": "0x7c4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flDisallowAttackAfterReloadStartDuration": {
+          "offset": "0x7c8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flFlinchVelocityModifierLarge": {
+          "offset": "0x838",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flFlinchVelocityModifierSmall": {
+          "offset": "0x83c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flHeadshotMultiplier": {
+          "offset": "0x824",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flInaccuracyAltSoundThreshold": {
+          "offset": "0x7e4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flInaccuracyCrouch": {
+          "offset": "0x758",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flInaccuracyFire": {
+          "offset": "0x780",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flInaccuracyJump": {
+          "offset": "0x768",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flInaccuracyJumpApex": {
+          "offset": "0x7bc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flInaccuracyJumpInitial": {
+          "offset": "0x7b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flInaccuracyLadder": {
+          "offset": "0x778",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flInaccuracyLand": {
+          "offset": "0x770",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flInaccuracyMove": {
+          "offset": "0x788",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flInaccuracyPitchShift": {
+          "offset": "0x7e0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flInaccuracyReload": {
+          "offset": "0x7c0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flInaccuracyStand": {
+          "offset": "0x760",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flIronSightFOV": {
+          "offset": "0x814",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flIronSightLooseness": {
+          "offset": "0x81c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flIronSightPivotForward": {
+          "offset": "0x818",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flIronSightPullUpSpeed": {
+          "offset": "0x80c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flIronSightPutDownSpeed": {
+          "offset": "0x810",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flMaxSpeed": {
+          "offset": "0x748",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flPenetration": {
+          "offset": "0x82c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flRange": {
+          "offset": "0x830",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flRangeModifier": {
+          "offset": "0x834",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flRecoilAngle": {
+          "offset": "0x790",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flRecoilAngleVariance": {
+          "offset": "0x798",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flRecoilMagnitude": {
+          "offset": "0x7a0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flRecoilMagnitudeVariance": {
+          "offset": "0x7a8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flRecoveryTimeCrouch": {
+          "offset": "0x840",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flRecoveryTimeCrouchFinal": {
+          "offset": "0x848",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flRecoveryTimeStand": {
+          "offset": "0x844",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flRecoveryTimeStandFinal": {
+          "offset": "0x84c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flSpread": {
+          "offset": "0x750",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flThrowVelocity": {
+          "offset": "0x858",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flTimeBetweenBurstShots": {
+          "offset": "0x744",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flZoomTime0": {
+          "offset": "0x800",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flZoomTime1": {
+          "offset": "0x804",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flZoomTime2": {
+          "offset": "0x808",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nBurstShotCount": {
+          "offset": "0x7cc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nDamage": {
+          "offset": "0x820",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nKillAward": {
+          "offset": "0x710",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nNumBullets": {
+          "offset": "0x730",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nPrice": {
+          "offset": "0x70c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nPrimaryReserveAmmoMax": {
+          "offset": "0x714",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nRecoilSeed": {
+          "offset": "0x7d4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nRecoveryTransitionEndBullet": {
+          "offset": "0x854",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nRecoveryTransitionStartBullet": {
+          "offset": "0x850",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nSecondaryReserveAmmoMax": {
+          "offset": "0x718",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nSpreadSeed": {
+          "offset": "0x7d8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nTracerFrequency": {
+          "offset": "0x7b0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nZoomFOV1": {
+          "offset": "0x7f8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nZoomFOV2": {
+          "offset": "0x7fc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nZoomLevels": {
+          "offset": "0x7f4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_szAnimClass": {
+          "offset": "0x868",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_szAnimSkeleton": {
+          "offset": "0x528",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_szName": {
+          "offset": "0x720",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_szTracerParticle": {
+          "offset": "0x620",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_szUseRadioSubtitle": {
+          "offset": "0x7e8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vSmokeColor": {
+          "offset": "0x85c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecMuzzlePos0": {
+          "offset": "0x608",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecMuzzlePos1": {
+          "offset": "0x614",
+          "resolved": true,
+          "comment": ""
+        }
+      }
+    },
+    "CBasePlayerWeapon": {
+      "fields": {
+        "m_flNextPrimaryAttackTickRatio": {
+          "offset": "0x191c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flNextSecondaryAttackTickRatio": {
+          "offset": "0x1924",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iClip1": {
+          "offset": "0x1928",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iClip2": {
+          "offset": "0x192c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nNextPrimaryAttackTick": {
+          "offset": "0x1918",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nNextSecondaryAttackTick": {
+          "offset": "0x1920",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pReserveAmmo": {
+          "offset": "0x1930",
+          "resolved": true,
+          "comment": ""
+        }
+      }
+    },
+    "CCSPlayerResource": {
+      "fields": {
+        "m_bEndMatchNextMapAllVoted": {
+          "offset": "0x690",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHostageAlive": {
+          "offset": "0x600",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bombsiteCenterA": {
+          "offset": "0x648",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bombsiteCenterB": {
+          "offset": "0x654",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_foundGoalPositions": {
+          "offset": "0x691",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hostageRescueX": {
+          "offset": "0x660",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hostageRescueY": {
+          "offset": "0x670",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hostageRescueZ": {
+          "offset": "0x680",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iHostageEntityIDs": {
+          "offset": "0x618",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_isHostageFollowingSomeone": {
+          "offset": "0x60c",
+          "resolved": true,
+          "comment": ""
+        }
+      }
+    },
+    "CCSGameRules": {
+      "fields": {
+        "m_MatchDevice": {
+          "offset": "0xac",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_MinimapVerticalSectionHeights": {
+          "offset": "0xc3c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_RetakeRules": {
+          "offset": "0xda8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_TeamRespawnWaveTimes": {
+          "offset": "0xb20",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_arrProhibitedItemIndices": {
+          "offset": "0x8c8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_arrTournamentActiveCasterAccounts": {
+          "offset": "0x990",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bAnyHostageReached": {
+          "offset": "0x98",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bBombDropped": {
+          "offset": "0x9a8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bBombPlanted": {
+          "offset": "0x8c7",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bCTCantBuy": {
+          "offset": "0x9b5",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bCTTimeOutActive": {
+          "offset": "0x4d",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bFreezePeriod": {
+          "offset": "0x40",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bGameRestart": {
+          "offset": "0x78",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasMatchStarted": {
+          "offset": "0xb0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasTriggeredRoundStartMusic": {
+          "offset": "0xd84",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsDroppingItems": {
+          "offset": "0x8c4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsHltvActive": {
+          "offset": "0x8c6",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsQuestEligible": {
+          "offset": "0x8c5",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsQueuedMatchmaking": {
+          "offset": "0x9c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsValveDS": {
+          "offset": "0xa4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bLogoMap": {
+          "offset": "0xa5",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bMapHasBombTarget": {
+          "offset": "0x99",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bMapHasBuyZone": {
+          "offset": "0x9b",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bMapHasRescueZone": {
+          "offset": "0x9a",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bMatchWaitingForResume": {
+          "offset": "0x61",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bPlayAllStepSoundsOnServer": {
+          "offset": "0xa6",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bRoundEndNoMusic": {
+          "offset": "0xf44",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bRoundEndShowTimerDefend": {
+          "offset": "0xf18",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bSwitchingTeamsAtRoundReset": {
+          "offset": "0xd85",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bTCantBuy": {
+          "offset": "0x9b4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bTeamIntroPeriod": {
+          "offset": "0xf0c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bTechnicalTimeOut": {
           "offset": "0x60",
           "resolved": true,
-          "comment": "Active weapon handle"
+          "comment": ""
+        },
+        "m_bTerroristTimeOutActive": {
+          "offset": "0x4c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bWarmupPeriod": {
+          "offset": "0x41",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_eRoundEndReason": {
+          "offset": "0xf14",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_eRoundWinReason": {
+          "offset": "0x9b0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_fMatchStartTime": {
+          "offset": "0x6c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_fRoundStartTime": {
+          "offset": "0x70",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_fWarmupPeriodEnd": {
+          "offset": "0x44",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_fWarmupPeriodStart": {
+          "offset": "0x48",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flCMMItemDropRevealEndTime": {
+          "offset": "0x8c0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flCMMItemDropRevealStartTime": {
+          "offset": "0x8bc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flCTTimeOutRemaining": {
+          "offset": "0x54",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flGameStartTime": {
+          "offset": "0x7c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flLastPerfSampleTime": {
+          "offset": "0x4f60",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flNextRespawnWave": {
+          "offset": "0xba4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flRestartRoundTime": {
+          "offset": "0x74",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flTerroristTimeOutRemaining": {
+          "offset": "0x50",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_gamePhase": {
+          "offset": "0x84",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iFreezeTime": {
+          "offset": "0x64",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iHostagesRemaining": {
+          "offset": "0x94",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iMatchStats_PlayersAlive_CT": {
+          "offset": "0xa30",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iMatchStats_PlayersAlive_T": {
+          "offset": "0xaa8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iMatchStats_RoundResults": {
+          "offset": "0x9b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iNumConsecutiveCTLoses": {
+          "offset": "0xcbc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iNumConsecutiveTerroristLoses": {
+          "offset": "0xcc0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRoundEndFunFactData1": {
+          "offset": "0xf2c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRoundEndFunFactData2": {
+          "offset": "0xf30",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRoundEndFunFactData3": {
+          "offset": "0xf34",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRoundEndFunFactPlayerSlot": {
+          "offset": "0xf28",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRoundEndLegacy": {
+          "offset": "0xf48",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRoundEndPlayerCount": {
+          "offset": "0xf40",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRoundEndTimerTime": {
+          "offset": "0xf1c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRoundEndWinnerTeam": {
+          "offset": "0xf10",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRoundStartRoundNumber": {
+          "offset": "0xf50",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRoundTime": {
+          "offset": "0x68",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iRoundWinStatus": {
+          "offset": "0x9ac",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_iSpectatorSlotCount": {
+          "offset": "0xa8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nActiveMutators": {
+          "offset": "0xba0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nCTTeamIntroVariant": {
+          "offset": "0xf08",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nCTTimeOuts": {
+          "offset": "0x5c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nEndMatchMapGroupVoteOptions": {
+          "offset": "0xc90",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nEndMatchMapGroupVoteTypes": {
+          "offset": "0xc68",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nEndMatchMapVoteWinner": {
+          "offset": "0xcb8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nHalloweenMaskListSeed": {
+          "offset": "0x9a4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nMatchAbortedEarlyReason": {
+          "offset": "0xd80",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nMatchEndCount": {
+          "offset": "0xf00",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nNextMapInMapgroup": {
+          "offset": "0xb4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nOvertimePlaying": {
+          "offset": "0x90",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nQueuedMatchmakingMode": {
+          "offset": "0xa0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nRoundEndCount": {
+          "offset": "0xf4c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nRoundStartCount": {
+          "offset": "0xf54",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nRoundsPlayedThisPhase": {
+          "offset": "0x8c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nTTeamIntroVariant": {
+          "offset": "0xf04",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nTerroristTimeOuts": {
+          "offset": "0x58",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nTournamentPredictionsPct": {
+          "offset": "0x8b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_numBestOfMaps": {
+          "offset": "0x9a0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pGameModeRules": {
+          "offset": "0xda0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_sRoundEndFunFactToken": {
+          "offset": "0xf20",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_sRoundEndMessage": {
+          "offset": "0xf38",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_szMatchStatTxt": {
+          "offset": "0x4b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_szTournamentEventName": {
+          "offset": "0xb8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_szTournamentEventStage": {
+          "offset": "0x2b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_szTournamentPredictionsTxt": {
+          "offset": "0x6b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_timeUntilNextPhaseStarts": {
+          "offset": "0x80",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_totalRoundsPlayed": {
+          "offset": "0x88",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_ullLocalMatchID": {
+          "offset": "0xc60",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vMinimapMaxs": {
+          "offset": "0xc30",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vMinimapMins": {
+          "offset": "0xc24",
+          "resolved": true,
+          "comment": ""
         }
       }
     },
-    "C_PlantedC4": {
+    "CPlantedC4": {
       "fields": {
+        "m_AttributeManager": {
+          "offset": "0x12e8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bBeingDefused": {
+          "offset": "0x12c4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bBombDefused": {
+          "offset": "0x12dc",
+          "resolved": true,
+          "comment": ""
+        },
         "m_bBombTicking": {
           "offset": "0x1288",
           "resolved": true,
-          "comment": "Bomb ticking flag"
+          "comment": ""
+        },
+        "m_bC4Activated": {
+          "offset": "0x12d0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bCannotBeDefused": {
+          "offset": "0x12bc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bExplodeWarning": {
+          "offset": "0x12cc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasExploded": {
+          "offset": "0x12bd",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bRadarFlash": {
+          "offset": "0x1900",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bTenSecWarning": {
+          "offset": "0x12d1",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bTriggerWarning": {
+          "offset": "0x12c8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_entitySpottedState": {
+          "offset": "0x1298",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_fLastDefuseTime": {
+          "offset": "0x1908",
+          "resolved": true,
+          "comment": ""
         },
         "m_flC4Blow": {
-          "offset": "0x12B8",
+          "offset": "0x12b8",
           "resolved": true,
-          "comment": "C4 blow time"
+          "comment": ""
         },
-        "m_flTimerLength": {
-          "offset": "0x12C0",
+        "m_flC4ExplodeSpectateDuration": {
+          "offset": "0x1930",
           "resolved": true,
-          "comment": "Timer length"
-        },
-        "m_bBombDefused": {
-          "offset": "0x12DC",
-          "resolved": true,
-          "comment": "Bomb defused flag"
-        },
-        "m_bBeingDefused": {
-          "offset": "0x12C4",
-          "resolved": true,
-          "comment": "Being defused flag"
+          "comment": ""
         },
         "m_flDefuseCountDown": {
-          "offset": "0x12D8",
+          "offset": "0x12d8",
           "resolved": true,
-          "comment": "Defuse countdown"
+          "comment": ""
+        },
+        "m_flDefuseLength": {
+          "offset": "0x12d4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flNextBeep": {
+          "offset": "0x12b4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flNextGlow": {
+          "offset": "0x12b0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flNextRadarFlashTime": {
+          "offset": "0x18fc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flTimerLength": {
+          "offset": "0x12c0",
+          "resolved": true,
+          "comment": ""
         },
         "m_hBombDefuser": {
-          "offset": "0x12E0",
+          "offset": "0x12e0",
           "resolved": true,
-          "comment": "Bomb defuser handle"
+          "comment": ""
+        },
+        "m_hDefuserMultimeter": {
+          "offset": "0x18f8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nBombSite": {
+          "offset": "0x128c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nSourceSoundscapeHash": {
+          "offset": "0x1290",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pBombDefuser": {
+          "offset": "0x1904",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pPredictionOwner": {
+          "offset": "0x1910",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecC4ExplodeSpectateAng": {
+          "offset": "0x1924",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecC4ExplodeSpectatePos": {
+          "offset": "0x1918",
+          "resolved": true,
+          "comment": ""
         }
       }
     },
-    "engine2.dll": {
+    "C_BaseCSGrenadeProjectile": {
       "fields": {
-        "dwBuildNumber": {
-          "offset": "0x6BA028",
+        "flNextTrailLineTime": {
+          "offset": "0x12f8",
           "resolved": true,
-          "comment": "Build number"
+          "comment": ""
         },
-        "dwNetworkGameClient": {
-          "offset": "0x9B88C0",
+        "m_arrTrajectoryTrailPointCreationTimes": {
+          "offset": "0x1328",
           "resolved": true,
-          "comment": "Network game client"
+          "comment": ""
         },
-        "dwNetworkGameClient_clientTickCount": {
+        "m_arrTrajectoryTrailPoints": {
+          "offset": "0x1310",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bCanCreateGrenadeTrail": {
+          "offset": "0x12fd",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bExplodeEffectBegan": {
+          "offset": "0x12fc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flSpawnTime": {
+          "offset": "0x12e8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flTrajectoryTrailEffectCreationTime": {
+          "offset": "0x1340",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hSnapshotTrajectoryParticleSnapshot": {
+          "offset": "0x1308",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nBounces": {
+          "offset": "0x12c8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nExplodeEffectIndex": {
+          "offset": "0x12d0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nExplodeEffectTickBegin": {
+          "offset": "0x12d8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nSnapshotTrajectoryEffectIndex": {
+          "offset": "0x1300",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vInitialPosition": {
+          "offset": "0x12b0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vInitialVelocity": {
+          "offset": "0x12bc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecExplodeEffectOrigin": {
+          "offset": "0x12dc",
+          "resolved": true,
+          "comment": ""
+        },
+        "vecLastTrailLinePos": {
+          "offset": "0x12ec",
+          "resolved": true,
+          "comment": ""
+        }
+      }
+    },
+    "CSmokeGrenadeProjectile": {
+      "fields": {
+        "m_VoxelFrameData": {
+          "offset": "0x1388",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bDidSmokeEffect": {
+          "offset": "0x1364",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bSmokeEffectSpawned": {
+          "offset": "0x13aa",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bSmokeVolumeDataReceived": {
+          "offset": "0x13a9",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nRandomSeed": {
+          "offset": "0x1368",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nSmokeEffectTickBegin": {
+          "offset": "0x1360",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nSmokeLightProbeRegen": {
+          "offset": "0x13a8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nVoxelFrameDataSize": {
+          "offset": "0x13a0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nVoxelUpdate": {
+          "offset": "0x13a4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vSmokeColor": {
+          "offset": "0x136c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vSmokeDetonationPos": {
+          "offset": "0x1378",
+          "resolved": true,
+          "comment": ""
+        }
+      }
+    },
+    "CBaseAnimGraph": {
+      "fields": {
+        "m_OnExternalChoreoGraphChanged": {
+          "offset": "0x1160",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_OnLayerCycleUpdated": {
+          "offset": "0x1140",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_RagdollPose": {
+          "offset": "0x11b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bAnimGraphUpdateEnabled": {
+          "offset": "0x1180",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bAnimationUpdateScheduled": {
+          "offset": "0x1181",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bBuiltRagdoll": {
+          "offset": "0x11a0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bHasAnimatedMaterialAttributes": {
+          "offset": "0x1210",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bInitiallyPopulateInterpHistory": {
+          "offset": "0x1138",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bRagdollClientSide": {
+          "offset": "0x1201",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bRagdollEnabled": {
+          "offset": "0x1200",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bShouldUpdateTransformations": {
+          "offset": "0x1202",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bSuppressAnimEventSounds": {
+          "offset": "0x113a",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_graphControllerManager": {
+          "offset": "0x1098",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nForceBone": {
+          "offset": "0x1190",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pClientsideRagdoll": {
+          "offset": "0x1198",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pMainGraphController": {
+          "offset": "0x1130",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pRagdollControl": {
+          "offset": "0x11b0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecForce": {
+          "offset": "0x1184",
+          "resolved": true,
+          "comment": ""
+        }
+      }
+    },
+    "CBaseAnimGraphController": {
+      "fields": {
+        "m_SerializePoseRecipeAG2Dynamic": {
+          "offset": "0x3e0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_SerializePoseRecipeAG2Slots": {
+          "offset": "0x378",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bLastUpdateSkipped": {
+          "offset": "0xcf",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bNetworkedAnimationInputsChanged": {
+          "offset": "0xcd",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bNetworkedSequenceChanged": {
+          "offset": "0xce",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bSequenceFinished": {
+          "offset": "0xd0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flPlaybackRate": {
+          "offset": "0xc0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flSeqFixedCycle": {
+          "offset": "0xb8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flSeqStartTime": {
+          "offset": "0xb4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flSoundSyncTime": {
+          "offset": "0x58",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hGraphDefinitionAG2": {
+          "offset": "0x370",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_hSequence": {
+          "offset": "0xb0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nActiveIKChainMask": {
+          "offset": "0x5c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nAnimLoopMode": {
+          "offset": "0xbc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nAnimationAlgorithm": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nNextExternalGraphHandle": {
+          "offset": "0x1c",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nNotifyState": {
+          "offset": "0xcc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nPrevAnimUpdateTick": {
+          "offset": "0xd4",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nPrevAnimationAlgorithm": {
+          "offset": "0x699",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nSecondarySkeletonMasterCount": {
+          "offset": "0x50",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nSerializePoseRecipeAG2ActiveSlot": {
+          "offset": "0x3f8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nSerializePoseRecipeVersionAG2": {
+          "offset": "0x3fc",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nServerGraphInstanceIteration": {
+          "offset": "0x400",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_nServerSerializationContextIteration": {
+          "offset": "0x404",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_pGraphInstanceAG2": {
+          "offset": "0x448",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_primaryGraphId": {
+          "offset": "0x408",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_sAnimGraph2Identifier": {
+          "offset": "0x440",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecExternalClipIds": {
+          "offset": "0x428",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecExternalGraphIds": {
+          "offset": "0x410",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecExternalGraphs": {
+          "offset": "0x668",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecSecondarySkeletonSlotIDs": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_vecSecondarySkeletons": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": ""
+        }
+      }
+    },
+    "CCS2PawnGraphController": {
+      "fields": {
+        "m_airAction": {
+          "offset": "0x458",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsDefusing": {
+          "offset": "0x2d8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsWalking": {
           "offset": "0x398",
           "resolved": true,
-          "comment": "Client tick count"
+          "comment": ""
         },
-        "dwNetworkGameClient_deltaTick": {
-          "offset": "0x24C",
+        "m_flAimPitchAngle": {
+          "offset": "0x4d0",
           "resolved": true,
-          "comment": "Delta tick"
+          "comment": ""
         },
-        "dwNetworkGameClient_isBackgroundMap": {
-          "offset": "0x2C143F",
+        "m_flAimYawAngle": {
+          "offset": "0x4e8",
           "resolved": true,
-          "comment": "Background map flag"
+          "comment": ""
         },
-        "dwNetworkGameClient_localPlayer": {
-          "offset": "0xF8",
+        "m_flAirHeightAboveGround": {
+          "offset": "0x470",
           "resolved": true,
-          "comment": "Local player"
+          "comment": ""
         },
-        "dwNetworkGameClient_maxClients": {
+        "m_flCrouchAmount": {
+          "offset": "0x380",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flFlashedAmount": {
+          "offset": "0x4b8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flGroundTurnAngleOrVelocity": {
+          "offset": "0x3f8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flLadderCycle": {
+          "offset": "0x410",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flLadderYaw": {
+          "offset": "0x428",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flLadderYawBackwards": {
+          "offset": "0x440",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flMoveSpeedHorizontal": {
+          "offset": "0x350",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flMoveSpeedX": {
+          "offset": "0x320",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flMoveSpeedY": {
+          "offset": "0x338",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flPreviousMoveSpeedHorizontal": {
+          "offset": "0x368",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flWeaponDropAmount": {
+          "offset": "0x3b0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flinchBody": {
+          "offset": "0x530",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flinchBodyRestart": {
+          "offset": "0x548",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flinchHead": {
+          "offset": "0x500",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flinchHeadRestart": {
+          "offset": "0x518",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flinchIsOnFire": {
+          "offset": "0x560",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_groundAction": {
+          "offset": "0x3c8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_groundActionDirectionID": {
+          "offset": "0x3e0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_leftFootTarget": {
+          "offset": "0x488",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_moveDirectionID": {
+          "offset": "0x308",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_moveType": {
+          "offset": "0x2f0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_rightFootTarget": {
+          "offset": "0x4a0",
+          "resolved": true,
+          "comment": ""
+        }
+      }
+    },
+    "CCS2WeaponGraphController": {
+      "fields": {
+        "m_action": {
+          "offset": "0xc0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_attackThrowStrength": {
+          "offset": "0x228",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_attackType": {
+          "offset": "0x210",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bActionReset": {
+          "offset": "0xd8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bIsUsingLegacyModel": {
+          "offset": "0x1c8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_bWeaponIsSilenced": {
+          "offset": "0x198",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_deployVariation": {
+          "offset": "0x1f8",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_flAttackVariation": {
           "offset": "0x240",
           "resolved": true,
-          "comment": "Max clients"
+          "comment": ""
         },
-        "dwNetworkGameClient_serverTickCount": {
-          "offset": "0x24C",
+        "m_flWeaponActionSpeedScale": {
+          "offset": "0xf0",
           "resolved": true,
-          "comment": "Server tick count"
+          "comment": ""
         },
-        "dwNetworkGameClient_signOnState": {
-          "offset": "0x230",
+        "m_flWeaponAmmo": {
+          "offset": "0x150",
           "resolved": true,
-          "comment": "Sign on state"
+          "comment": ""
         },
-        "dwWindowHeight": {
-          "offset": "0x9BCFEC",
+        "m_flWeaponAmmoMax": {
+          "offset": "0x168",
           "resolved": true,
-          "comment": "Window height"
+          "comment": ""
         },
-        "dwWindowWidth": {
-          "offset": "0x9BCFE8",
+        "m_flWeaponAmmoReserve": {
+          "offset": "0x180",
           "resolved": true,
-          "comment": "Window width"
+          "comment": ""
+        },
+        "m_flWeaponIronsightAmount": {
+          "offset": "0x1b0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_idleVariation": {
+          "offset": "0x1e0",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_inspectExtraInfo": {
+          "offset": "0x270",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_inspectVariation": {
+          "offset": "0x258",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_reloadStage": {
+          "offset": "0x288",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_weaponCategory": {
+          "offset": "0x108",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_weaponExtraInfo": {
+          "offset": "0x138",
+          "resolved": true,
+          "comment": ""
+        },
+        "m_weaponType": {
+          "offset": "0x120",
+          "resolved": true,
+          "comment": ""
         }
       }
-    },
-    "inputsystem.dll": {
-      "fields": {
-        "dwInputSystem": {
-          "offset": "0x46BC0",
-          "resolved": true,
-          "comment": "Input system pointer"
-        }
-      }
-    },
-    "matchmaking.dll": {
-      "fields": {
-        "dwGameTypes": {
-          "offset": "0x1B0FD0",
-          "resolved": true,
-          "comment": "Game types pointer"
-        }
-      }
-    },
-    "soundsystem.dll": {
-      "fields": {
-        "dwSoundSystem": {
-          "offset": "0x532420",
-          "resolved": true,
-          "comment": "Sound system pointer"
-        }
-      }
-    },
-    "schemas": {
-      "fields": {
-        "C_BaseEntity": {
-          "offset": "0x0",
-          "resolved": true,
-          "comment": "Schema entry point"
-        }
-      }
-    },
-    "bone_mapping": {
-      "fields": {
-        "Head": {
-          "offset": "0x7",
-          "resolved": true,
-          "comment": "Head bone index"
-        },
-        "Neck": {
-          "offset": "0x6",
-          "resolved": true,
-          "comment": "Neck bone index"
-        },
-        "SpineUpper": {
-          "offset": "0x17",
-          "resolved": true,
-          "comment": "Upper spine bone index"
-        },
-        "SpineMiddle": {
-          "offset": "0x4",
-          "resolved": true,
-          "comment": "Middle spine bone index"
-        },
-        "SpineLower": {
-          "offset": "0x3",
-          "resolved": true,
-          "comment": "Lower spine bone index"
-        },
-        "Pelvis": {
-          "offset": "0x1",
-          "resolved": true,
-          "comment": "Pelvis bone index"
-        },
-        "ClavicleLeft": {
-          "offset": "0x8",
-          "resolved": true,
-          "comment": "Left clavicle bone index"
-        },
-        "ShoulderLeft": {
-          "offset": "0x9",
-          "resolved": true,
-          "comment": "Left shoulder bone index"
-        },
-        "ElbowLeft": {
-          "offset": "0xA",
-          "resolved": true,
-          "comment": "Left elbow bone index"
-        },
-        "HandLeft": {
-          "offset": "0xB",
-          "resolved": true,
-          "comment": "Left hand bone index"
-        },
-        "ClavicleRight": {
-          "offset": "0xC",
-          "resolved": true,
-          "comment": "Right clavicle bone index"
-        },
-        "ShoulderRight": {
-          "offset": "0xD",
-          "resolved": true,
-          "comment": "Right shoulder bone index"
-        },
-        "ElbowRight": {
-          "offset": "0xE",
-          "resolved": true,
-          "comment": "Right elbow bone index"
-        },
-        "HandRight": {
-          "offset": "0xF",
-          "resolved": true,
-          "comment": "Right hand bone index"
-        },
-        "HipLeft": {
-          "offset": "0x11",
-          "resolved": true,
-          "comment": "Left hip bone index"
-        },
-        "KneeLeft": {
-          "offset": "0x12",
-          "resolved": true,
-          "comment": "Left knee bone index"
-        },
-        "AnkleLeft": {
-          "offset": "0x13",
-          "resolved": true,
-          "comment": "Left ankle bone index"
-        },
-        "HipRight": {
-          "offset": "0x14",
-          "resolved": true,
-          "comment": "Right hip bone index"
-        },
-        "KneeRight": {
-          "offset": "0x15",
-          "resolved": true,
-          "comment": "Right knee bone index"
-        },
-        "AnkleRight": {
-          "offset": "0x16",
-          "resolved": true,
-          "comment": "Right ankle bone index"
-        }
-      }
-    }
-  },
-  "decryptions": {
-    "namespace": "decryption",
-    "functions": [
-      "client_entities",
-      "entity_list",
-      "clActiveItem",
-      "PlayerInventory",
-      "PlayerEyes",
-      "decrypt_fov",
-      "encrypt_fov"
-    ],
-    "rva_fingerprints": {
-      "client_entities_decrypt": "0x256A013",
-      "entity_list_decrypt": "0x259050D"
     }
   }
 }

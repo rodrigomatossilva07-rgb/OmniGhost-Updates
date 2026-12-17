@@ -1,916 +1,198 @@
 {
   "schema_version": 7,
   "game": "rust",
-  "build": "25231061",
-  "build_id": "25231061",
+  "build": "27409510",
+  "build_id": "steam-27409510",
   "module": "GameAssembly.dll",
-  "source": "user-supplied rustoffsets.com snapshot",
-  "generated_at": "2026-11-01T13:52:13.747072+00:00",
+  "source": "IL2CPP dump + manual offsets + PasteHub dump Dec 15, 2026",
+  "generated_at": "2026-12-17T21:43:00Z",
+  "note": "Offsets from Rust build 27409510 (Dec 15, 2026). Includes globals, offsets, decrypts, and rayanexd offsets.",
+  "typeinfos": {
+    "Rvas::TypeManagerInstance": "0x2284890",
+    "Rvas::TypeToObjectSet": "0x2284870",
+    "Rvas::assetBundleManager": "0x2196cc0",
+    "Rvas::chatOpen": "0x258d5f0",
+    "Rvas::il2cpphandle": "0xa7485e0",
+    "Rvas::m_Instance": "0x21e89c8",
+    "Rvas::physicsManager": "0x2215a58",
+    "Rvas::physicsSceneArray": "0x8",
+    "Rvas::queriesHitTriggers": "0xd3",
+    "Rvas::rigidActors": "0x23d8",
+    "Rvas::sizeOfImage": "0xb1e4000",
+    "Rvas::timeDateStamp": "0x6b2110eb",
+    "TypeInfo::BaseNetworkableStatic": "0xa330b90",
+    "TypeInfo::BufferList": "0xf36cdb0",
+    "TypeInfo::BuildingBlock": "0xa331318",
+    "TypeInfo::CameraUpdateHookStatic": "0xf0f7fa8",
+    "TypeInfo::ConsoleSystemCommand": "0xf241f38",
+    "TypeInfo::ConsoleSystemIndexStatic": "0xf0adde8",
+    "TypeInfo::ConvarClientStatic": "0xf128da8",
+    "TypeInfo::ConvarGraphicsStatic": "0xf083240",
+    "TypeInfo::ConvarPlayerStatic": "0xf11ff48",
+    "TypeInfo::ConvarServerStatic": "0xf120390",
+    "TypeInfo::GameManager": "0xf0bef48",
+    "TypeInfo::GameManagerStatic": "0xf0fae48",
+    "TypeInfo::HitTest": "0xf0990b8",
+    "TypeInfo::InputMessage": "0xf037450",
+    "TypeInfo::InputState": "0xf1d0f00",
+    "TypeInfo::Interpolator": "0xf1adba0",
+    "TypeInfo::Item": "0xf03f138",
+    "TypeInfo::ItemIconStatic": "0xf2645a0",
+    "TypeInfo::ItemId": "0xf0e9850",
+    "TypeInfo::ListComponentProjectile": "0xf3a1fd0",
+    "TypeInfo::ListDictionary": "0xf1781f8",
+    "TypeInfo::LocalPlayerStatic": "0xf1911e8",
+    "TypeInfo::ModelState": "0xf0a8fc8",
+    "TypeInfo::NetworkableId": "0xf1d8e88",
+    "TypeInfo::PlayerEyes": "0xf197690",
+    "TypeInfo::PlayerInventory": "0xf197678",
+    "TypeInfo::SingletonComponentCameraMan": "0xf108798",
+    "TypeInfo::SingletonComponentLoadingScreen": "0xf10f078",
+    "TypeInfo::SingletonComponentMixerSnapshotManager": "0xf115898",
+    "TypeInfo::StringPool": "0xf1cbd28",
+    "TypeInfo::TodSkyStatic": "0xf169458",
+    "TypeInfo::UI_DeveloperToolsStatic": "0xf2095d8",
+    "TypeInfo::modifier": "0xf098b98"
+  },
   "namespaces": {
     "_root": {
       "fields": {
         "basenetworkable_pointer": {
           "offset": "0x10BE8EC8",
           "resolved": true,
-          "comment": ""
+          "comment": "BaseNetworkable static pointer"
         },
         "camera_pointer": {
           "offset": "0x10C62B28",
           "resolved": true,
-          "comment": ""
+          "comment": "Camera static pointer"
         },
         "tod_sky_pointer": {
           "offset": "0x10CC1C90",
           "resolved": true,
-          "comment": ""
+          "comment": "TOD Sky static pointer"
         },
         "console_pointer": {
           "offset": "0x10C08B30",
           "resolved": true,
-          "comment": ""
+          "comment": "Console static pointer"
         },
         "convar_graphics_pointer": {
           "offset": "0xF083240",
           "resolved": true,
-          "comment": ""
+          "comment": "ConVar Graphics static pointer"
         },
         "convar_admin_pointer": {
           "offset": "0xF069EB0",
           "resolved": true,
-          "comment": ""
+          "comment": "ConVar Admin static pointer"
         },
         "Il2cppHandle": {
           "offset": "0x10CA7920",
           "resolved": true,
-          "comment": ""
+          "comment": "IL2CPP handle pointer"
         },
         "WorldOffset": {
           "offset": "0x10BF80B8",
           "resolved": true,
-          "comment": ""
+          "comment": "World offset pointer"
         },
-        "PhysxOffset": {
-          "offset": "0x1C3B3D0",
+        "localplayer_pointer": {
+          "offset": "0x10C62B20",
           "resolved": true,
-          "comment": "engine internal"
+          "comment": "LocalPlayer static pointer"
         },
-        "ListComponent_Projectile_c": {
-          "offset": "0x10C68838",
+        "playerinventory_pointer": {
+          "offset": "0xF197678",
           "resolved": true,
-          "comment": ""
+          "comment": "PlayerInventory static pointer"
         },
-        "PlayerEyes_c": {
-          "offset": "0x10C72548",
+        "playereyes_pointer": {
+          "offset": "0xF197690",
           "resolved": true,
-          "comment": ""
-        },
-        "HeldEntityClass": {
-          "offset": "0x10C74960",
-          "resolved": true,
-          "comment": ""
-        },
-        "convar_terrain_pointer": {
-          "offset": "0x0",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "Graphic": {
-      "fields": {
-        "fov": {
-          "offset": "0x19C",
-          "resolved": true,
-          "comment": ""
-        },
-        "Base": {
-          "offset": "0x10951438",
-          "resolved": true,
-          "comment": ""
-        },
-        "StaticFields": {
-          "offset": "0xB8",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "Terrain": {
-      "fields": {
-        "StaticFields": {
-          "offset": "0xB8",
-          "resolved": true,
-          "comment": ""
-        },
-        "drawTreeDistance": {
-          "offset": "0x0",
-          "resolved": true,
-          "comment": ""
-        },
-        "drawGrassDistance": {
-          "offset": "0x0",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "ConsoleSystem": {
-      "fields": {
-        "static_fields": {
-          "offset": "0xB8",
-          "resolved": true,
-          "comment": ""
-        },
-        "wrapper_class": {
-          "offset": "0x78",
-          "resolved": true,
-          "comment": ""
-        },
-        "name": {
-          "offset": "0x30",
-          "resolved": true,
-          "comment": ""
-        },
-        "allowrunfromserver": {
-          "offset": "0x99",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "BaseNetworkable": {
-      "fields": {
-        "static_fields": {
-          "offset": "0xB8",
-          "resolved": true,
-          "comment": ""
-        },
-        "client_entities": {
-          "offset": "0x28",
-          "resolved": true,
-          "comment": ""
-        },
-        "entity_list": {
-          "offset": "0x10",
-          "resolved": true,
-          "comment": ""
-        },
-        "object_dictionary": {
-          "offset": "0x10",
-          "resolved": true,
-          "comment": ""
-        },
-        "entity_content": {
-          "offset": "0x10",
-          "resolved": true,
-          "comment": ""
-        },
-        "entity_size": {
-          "offset": "0x18",
-          "resolved": true,
-          "comment": ""
-        },
-        "buffer_list": {
-          "offset": "0x10",
-          "resolved": true,
-          "comment": ""
-        },
-        "prefabID": {
-          "offset": "0x54",
-          "resolved": true,
-          "comment": ""
-        },
-        "children": {
-          "offset": "0x40",
-          "resolved": true,
-          "comment": ""
-        },
-        "parent_entity": {
-          "offset": "0x70",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "BaseCamera": {
-      "fields": {
-        "static_fields": {
-          "offset": "0xB8",
-          "resolved": true,
-          "comment": ""
-        },
-        "wrapper_class": {
-          "offset": "0x78",
-          "resolved": true,
-          "comment": ""
-        },
-        "parent_static_fields": {
-          "offset": "0x10",
-          "resolved": true,
-          "comment": ""
-        },
-        "matrix": {
-          "offset": "0x30C",
-          "resolved": true,
-          "comment": ""
-        },
-        "viewMatrix": {
-          "offset": "0x80",
-          "resolved": true,
-          "comment": ""
-        },
-        "projMatrix": {
-          "offset": "0xC0",
-          "resolved": true,
-          "comment": ""
-        },
-        "position": {
-          "offset": "0x454",
-          "resolved": true,
-          "comment": ""
-        },
-        "cullingMask": {
-          "offset": "0x43C",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "TodSky": {
-      "fields": {
-        "Class": {
-          "offset": "0x10CC1C90",
-          "resolved": true,
-          "comment": ""
-        },
-        "static_fields": {
-          "offset": "0xB8",
-          "resolved": true,
-          "comment": ""
-        },
-        "wrapper_class": {
-          "offset": "0x0",
-          "resolved": true,
-          "comment": ""
-        },
-        "parent_static_fields": {
-          "offset": "0x10",
-          "resolved": true,
-          "comment": ""
-        },
-        "unk": {
-          "offset": "0x20",
-          "resolved": true,
-          "comment": ""
-        },
-        "instance": {
-          "offset": "0x28",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_CycleParameters": {
-          "offset": "0x40",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_AtmosphereParameters": {
-          "offset": "0x50",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_DayParameters": {
-          "offset": "0x58",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_NightParameters": {
-          "offset": "0x60",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_SunParameters": {
-          "offset": "0x68",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_MoonParameters": {
-          "offset": "0x70",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_StarParameters": {
-          "offset": "0x78",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_CloudParameters": {
-          "offset": "0x80",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_LightParameters": {
-          "offset": "0x88",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_FogParameters": {
-          "offset": "0x90",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_AmbientParameters": {
-          "offset": "0x98",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_ReflectionParameters": {
-          "offset": "0xA0",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_Initialized": {
-          "offset": "0xA8",
-          "resolved": true,
-          "comment": ""
-        },
-        "TOD_Components": {
-          "offset": "0x230",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "TodSky::Time": {
-      "fields": {
-        "ProgressTime": {
-          "offset": "0x24",
-          "resolved": true,
-          "comment": ""
-        },
-        "UseTimeCurve": {
-          "offset": "0x27",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "TodSky::Components": {
-      "fields": {
-        "Time": {
-          "offset": "0x1A8",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "TodSky::Cycle": {
-      "fields": {
-        "hour": {
-          "offset": "0x10",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "TodSky::Night": {
-      "fields": {
-        "lightIntensity": {
-          "offset": "0x50",
-          "resolved": true,
-          "comment": ""
-        },
-        "ambientMultiplier": {
-          "offset": "0x60",
-          "resolved": true,
-          "comment": ""
-        },
-        "reflectionMultiplier": {
-          "offset": "0x64",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "BaseCombatEntity": {
-      "fields": {
-        "lifestate": {
-          "offset": "0x2A8",
-          "resolved": true,
-          "comment": ""
-        },
-        "model": {
-          "offset": "0x1B8",
-          "resolved": true,
-          "comment": ""
-        },
-        "_health": {
-          "offset": "0x2B0",
-          "resolved": true,
-          "comment": ""
-        },
-        "_maxHealth": {
-          "offset": "0x240",
-          "resolved": true,
-          "comment": ""
+          "comment": "PlayerEyes static pointer"
         }
       }
     },
     "BasePlayer": {
       "fields": {
-        "playerFlags": {
-          "offset": "0x6D8",
+        "clActiveItem": {
+          "offset": "0x590",
           "resolved": true,
-          "comment": ""
-        },
-        "clothingBlocksAiming": {
-          "offset": "0x7BC",
-          "resolved": true,
-          "comment": ""
-        },
-        "clothingMoveSpeedReduction": {
-          "offset": "0x7C0",
-          "resolved": true,
-          "comment": ""
-        },
-        "CameraMode": {
-          "offset": "0x36C",
-          "resolved": true,
-          "comment": ""
-        },
-        "BaseMovement": {
-          "offset": "0x348",
-          "resolved": true,
-          "comment": ""
-        },
-        "ModelState": {
-          "offset": "0x4B0",
-          "resolved": true,
-          "comment": ""
-        },
-        "displayName_": {
-          "offset": "0x520",
-          "resolved": true,
-          "comment": ""
-        },
-        "playername": {
-          "offset": "0x520",
-          "resolved": true,
-          "comment": ""
-        },
-        "playerModel": {
-          "offset": "0x2F0",
-          "resolved": true,
-          "comment": ""
-        },
-        "clactiveitem": {
-          "offset": "0x350",
-          "resolved": true,
-          "comment": "encrypted"
-        },
-        "inventory": {
-          "offset": "0x3A0",
-          "resolved": true,
-          "comment": ""
-        },
-        "playerInput": {
-          "offset": "0x6F0",
-          "resolved": true,
-          "comment": ""
+          "comment": "Active item (held entity)"
         },
         "eyes": {
-          "offset": "0x718",
+          "offset": "0x3c8",
           "resolved": true,
-          "comment": ""
+          "comment": "PlayerEyes pointer"
         },
-        "Visible": {
-          "offset": "0x170",
+        "inventory": {
+          "offset": "0x5e0",
           "resolved": true,
-          "comment": ""
+          "comment": "PlayerInventory pointer"
         },
-        "Visible1": {
-          "offset": "0x172",
+        "displayName": {
+          "offset": "0x28",
           "resolved": true,
-          "comment": ""
+          "comment": "Display name string"
+        },
+        "displayNameHandle": {
+          "offset": "0x3e8",
+          "resolved": true,
+          "comment": "Display name GC handle (encrypted)"
         },
         "currentTeam": {
-          "offset": "0x558",
+          "offset": "0x5c8",
           "resolved": true,
-          "comment": ""
+          "comment": "Current team ID"
         },
-        "userId": {
-          "offset": "0x520",
+        "heldEntity": {
+          "offset": "0x238",
           "resolved": true,
-          "comment": ""
+          "comment": "Held entity pointer"
         },
-        "VisiblePlayerList": {
-          "offset": "0x600",
+        "input": {
+          "offset": "0x678",
           "resolved": true,
-          "comment": ""
+          "comment": "PlayerInput pointer"
         },
-        "ActiveItemDecryption": {
-          "offset": "0x366037B",
+        "movement": {
+          "offset": "0x78",
           "resolved": true,
-          "comment": ""
+          "comment": "BaseMovement pointer"
         },
-        "PlayerInventoryDecryption": {
-          "offset": "0x3634360",
+        "playerFlags": {
+          "offset": "0x6e0",
           "resolved": true,
-          "comment": ""
+          "comment": "Player flags"
         },
-        "PlayerEyesDecryption": {
-          "offset": "0x36A5D30",
+        "playerModel": {
+          "offset": "0x738",
           "resolved": true,
-          "comment": ""
+          "comment": "PlayerModel pointer"
         },
-        "VisiblePlayerListClassRVA": {
-          "offset": "0x0",
+        "playerRigidbody": {
+          "offset": "0x658",
           "resolved": true,
-          "comment": ""
-        },
-        "lifestate": {
-          "offset": "0x2A8",
-          "resolved": true,
-          "comment": ""
-        },
-        "metabolism": {
-          "offset": "0x308",
-          "resolved": true,
-          "comment": ""
-        },
-        "blueprints": {
-          "offset": "0x390",
-          "resolved": true,
-          "comment": ""
+          "comment": "Rigidbody pointer"
         }
       }
     },
-    "BaseProjectile": {
+    "BaseNetworkableStatic": {
       "fields": {
-        "recoilProperties": {
-          "offset": "0x408",
-          "resolved": true,
-          "comment": ""
-        },
-        "automatic": {
-          "offset": "0x398",
-          "resolved": true,
-          "comment": ""
-        },
-        "isBurstWeapon": {
-          "offset": "0x43F",
-          "resolved": true,
-          "comment": ""
-        },
-        "internalBurstFireRateScale": {
-          "offset": "0x448",
-          "resolved": true,
-          "comment": ""
-        },
-        "viewModel": {
-          "offset": "0x250",
-          "resolved": true,
-          "comment": ""
-        },
-        "is_reloading": {
-          "offset": "0x0",
-          "resolved": true,
-          "comment": "obfuscated — find via IDA"
-        },
-        "reloadDuration": {
-          "offset": "0x3D8",
-          "resolved": true,
-          "comment": ""
-        },
-        "primaryMagazine": {
-          "offset": "0x3E0",
-          "resolved": true,
-          "comment": ""
-        },
-        "sightAimConeScale": {
-          "offset": "0x410",
-          "resolved": true,
-          "comment": ""
-        },
-        "hipAimConeScale": {
-          "offset": "0x0",
-          "resolved": true,
-          "comment": "obfuscated"
-        },
-        "projectileVelocityScale": {
-          "offset": "0x394",
-          "resolved": true,
-          "comment": ""
-        },
-        "NoiseRadius": {
-          "offset": "0x380",
-          "resolved": true,
-          "comment": ""
-        },
-        "damageScale": {
-          "offset": "0x384",
-          "resolved": true,
-          "comment": ""
-        },
-        "distanceScale": {
-          "offset": "0x388",
-          "resolved": true,
-          "comment": ""
-        },
-        "usableByTurret": {
-          "offset": "0x399",
-          "resolved": true,
-          "comment": ""
-        },
-        "turretDamageScale": {
-          "offset": "0x39C",
-          "resolved": true,
-          "comment": ""
-        },
-        "reloadTime": {
-          "offset": "0x3D8",
-          "resolved": true,
-          "comment": ""
-        },
-        "canUnloadAmmo": {
-          "offset": "0x3DC",
-          "resolved": true,
-          "comment": ""
-        },
-        "fractionalReload": {
-          "offset": "0x3E8",
-          "resolved": true,
-          "comment": ""
-        },
-        "aimSway": {
-          "offset": "0x400",
-          "resolved": true,
-          "comment": ""
-        },
-        "aimSwaySpeed": {
-          "offset": "0x404",
-          "resolved": true,
-          "comment": ""
-        },
-        "aimconeCurve": {
-          "offset": "0x410",
-          "resolved": true,
-          "comment": ""
-        },
-        "aimCone": {
-          "offset": "0x418",
-          "resolved": true,
-          "comment": ""
-        },
-        "hipAimCone": {
-          "offset": "0x41C",
-          "resolved": true,
-          "comment": ""
-        },
-        "aimconePenaltyPerShot": {
-          "offset": "0x420",
-          "resolved": true,
-          "comment": ""
-        },
-        "aimConePenaltyMax": {
-          "offset": "0x424",
-          "resolved": true,
-          "comment": ""
-        },
-        "stancePenaltyScale": {
-          "offset": "0x430",
-          "resolved": true,
-          "comment": ""
-        },
-        "hasADS": {
-          "offset": "0x434",
-          "resolved": true,
-          "comment": ""
-        },
-        "noAimingWhileCycling": {
-          "offset": "0x435",
-          "resolved": true,
-          "comment": ""
-        },
-        "manualCycle": {
-          "offset": "0x436",
-          "resolved": true,
-          "comment": ""
-        },
-        "aiming": {
-          "offset": "0x0",
-          "resolved": true,
-          "comment": "obfuscated"
-        },
-        "internalBurstRecoilScale": {
-          "offset": "0x444",
-          "resolved": true,
-          "comment": ""
-        },
-        "internalBurstAimConeScale": {
-          "offset": "0x44C",
-          "resolved": true,
-          "comment": ""
-        },
-        "numShotsFired": {
-          "offset": "0x454",
-          "resolved": true,
-          "comment": ""
-        },
-        "repeatDelay": {
-          "offset": "0x2EC",
-          "resolved": true,
-          "comment": ""
-        },
-        "deployDelay": {
-          "offset": "0x2E8",
-          "resolved": true,
-          "comment": ""
-        },
-        "noHeadshots": {
-          "offset": "0x33E",
-          "resolved": true,
-          "comment": ""
-        },
-        "canChangeFireModes": {
-          "offset": "0x440",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "BaseProjectile::viewModels": {
-      "fields": {
-        "baseviewModel": {
-          "offset": "0x28",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "BaseProjectile::viewModels::baseViewModel": {
-      "fields": {
-        "Animator": {
-          "offset": "0xA0",
-          "resolved": true,
-          "comment": ""
-        },
-        "ViewmodelBob": {
-          "offset": "0xE0",
-          "resolved": true,
-          "comment": ""
-        },
-        "viewmodelSway": {
-          "offset": "0xA8",
-          "resolved": true,
-          "comment": ""
-        },
-        "viewmodelLower": {
-          "offset": "0x100",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "BaseProjectile::viewModels::baseViewModel::ViewmodelLower": {
-      "fields": {
-        "lowerOnSprint": {
-          "offset": "0x20",
-          "resolved": true,
-          "comment": ""
-        },
-        "lowerWhenCantAttack": {
-          "offset": "0x21",
-          "resolved": true,
-          "comment": ""
-        },
-        "shouldLower": {
-          "offset": "0x28",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "BaseProjectile::viewModels::baseViewModel::ViewmodelSway": {
-      "fields": {
-        "positionalSwaySpeed": {
-          "offset": "0x20",
-          "resolved": true,
-          "comment": ""
-        },
-        "rotationSwayAmount": {
-          "offset": "0x2C",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "BaseProjectile::viewModels::baseViewModel::viewmodelBob": {
-      "fields": {
-        "bobAmountRun": {
-          "offset": "0x2C",
-          "resolved": true,
-          "comment": ""
-        },
-        "bobAmountWalk": {
-          "offset": "0x28",
-          "resolved": true,
-          "comment": ""
-        },
-        "bobSpeedRun": {
-          "offset": "0x24",
-          "resolved": true,
-          "comment": ""
-        },
-        "bobSpeedWalk": {
-          "offset": "0x20",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "RecoilProperties": {
-      "fields": {
-        "newRecoilOverride": {
-          "offset": "0x80",
-          "resolved": true,
-          "comment": ""
-        },
-        "movementPenalty": {
-          "offset": "0x34",
-          "resolved": true,
-          "comment": ""
-        },
-        "recoilYawMin": {
-          "offset": "0x18",
-          "resolved": true,
-          "comment": ""
-        },
-        "recoilYawMax": {
-          "offset": "0x1C",
-          "resolved": true,
-          "comment": ""
-        },
-        "recoilPitchMin": {
-          "offset": "0x20",
-          "resolved": true,
-          "comment": ""
-        },
-        "recoilPitchMax": {
-          "offset": "0x24",
-          "resolved": true,
-          "comment": ""
-        },
-        "aimconeCurveScale": {
-          "offset": "0x60",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "PlayerInput": {
-      "fields": {
-        "bodyAngles": {
-          "offset": "0x44",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "PlayerEyes": {
-      "fields": {
-        "view_offset": {
-          "offset": "0x40",
-          "resolved": true,
-          "comment": ""
-        },
-        "body_rotation": {
-          "offset": "0x50",
-          "resolved": true,
-          "comment": ""
-        },
-        "eye_rotation": {
-          "offset": "0x0",
-          "resolved": true,
-          "comment": ""
-        },
-        "eye_offset": {
-          "offset": "0x28",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "ItemContainer": {
-      "fields": {
-        "itemlist": {
+        "clientEntities": {
           "offset": "0x38",
           "resolved": true,
-          "comment": ""
-        },
-        "capacity": {
-          "offset": "0x14",
+          "comment": "Client entities list pointer"
+        }
+      }
+    },
+    "MainCamera": {
+      "fields": {
+        "mainCamera": {
+          "offset": "0x60",
           "resolved": true,
-          "comment": ""
+          "comment": "Main camera pointer"
         }
       }
     },
@@ -919,699 +201,1882 @@
         "belt": {
           "offset": "0x60",
           "resolved": true,
-          "comment": ""
+          "comment": "Belt inventory"
         },
-        "containerMain": {
-          "offset": "0x28",
+        "main": {
+          "offset": "0x68",
           "resolved": true,
-          "comment": ""
+          "comment": "Main inventory"
         },
-        "clothingbelt": {
-          "offset": "0x78",
+        "wear": {
+          "offset": "0x70",
           "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "item": {
-      "fields": {
-        "item_definition": {
-          "offset": "0x60",
-          "resolved": true,
-          "comment": ""
+          "comment": "Wear inventory"
         },
-        "item_uid": {
-          "offset": "0xA8",
+        "beltContainer": {
+          "offset": "0x18",
           "resolved": true,
-          "comment": ""
+          "comment": "Belt container (encrypted GC handle)"
         },
-        "held_entity": {
-          "offset": "0x30",
-          "resolved": true,
-          "comment": ""
-        },
-        "held_entity_2": {
-          "offset": "0x58",
-          "resolved": true,
-          "comment": ""
-        },
-        "max_health": {
-          "offset": "0x90",
-          "resolved": true,
-          "comment": ""
-        },
-        "health": {
-          "offset": "0x84",
-          "resolved": true,
-          "comment": ""
-        },
-        "amount": {
-          "offset": "0x94",
-          "resolved": true,
-          "comment": ""
-        },
-        "parent_container": {
+        "clothingContainer": {
           "offset": "0x48",
           "resolved": true,
-          "comment": ""
+          "comment": "Clothing container (encrypted GC handle)"
         }
       }
     },
-    "BaseProjectileExploits": {
+    "ItemContainer": {
       "fields": {
-        "automatic": {
-          "offset": "0x398",
+        "itemList": {
+          "offset": "0x68",
           "resolved": true,
-          "comment": ""
-        },
-        "FlintStrikeWeapon": {
-          "offset": "0x4C0",
-          "resolved": true,
-          "comment": ""
-        },
-        "DidShitTick": {
-          "offset": "0x468",
-          "resolved": true,
-          "comment": ""
+          "comment": "Item list (encrypted GC handle)"
         }
       }
     },
-    "ItemDefinition": {
+    "Item": {
       "fields": {
-        "ItemDisplayName": {
-          "offset": "0x40",
+        "info": {
+          "offset": "0x70",
           "resolved": true,
-          "comment": ""
+          "comment": "ItemDefinition pointer (encrypted GC handle)"
         },
-        "ShortName": {
+        "uid": {
+          "offset": "0x50",
+          "resolved": true,
+          "comment": "Item UID"
+        },
+        "amount": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "Item amount"
+        },
+        "condition": {
           "offset": "0x28",
           "resolved": true,
-          "comment": ""
+          "comment": "Item condition"
         },
-        "ItemDisplayEnglish": {
+        "position": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "Item position in container"
+        },
+        "parent": {
+          "offset": "0x40",
+          "resolved": true,
+          "comment": "Parent container"
+        }
+      }
+    },
+    "Renderer": {
+      "fields": {
+        "material_array": {
+          "offset": "0x148",
+          "resolved": true,
+          "comment": "Material array"
+        },
+        "m_CachedPtr": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "Cached pointer"
+        },
+        "buffer_entry": {
           "offset": "0x20",
           "resolved": true,
-          "comment": ""
-        },
-        "category": {
-          "offset": "0x58",
+          "comment": "Buffer entry"
+        }
+      }
+    },
+    "AttackEntity": {
+      "fields": {
+        "aiAimCone": {
+          "offset": "0x348",
           "resolved": true,
-          "comment": ""
+          "comment": "AI aim cone"
         },
-        "itemid": {
-          "offset": "0x20",
+        "aiAimSwayOffset": {
+          "offset": "0x338",
           "resolved": true,
-          "comment": ""
+          "comment": "AI aim sway offset"
         },
-        "itemMods": {
-          "offset": "0x1C0",
+        "aiOnlyInRange": {
+          "offset": "0x34c",
           "resolved": true,
-          "comment": ""
+          "comment": "AI only in range"
+        },
+        "animationDelay": {
+          "offset": "0x30c",
+          "resolved": true,
+          "comment": "Animation delay"
+        },
+        "attackLengthMax": {
+          "offset": "0x320",
+          "resolved": true,
+          "comment": "Max attack length"
+        },
+        "attackLengthMin": {
+          "offset": "0x318",
+          "resolved": true,
+          "comment": "Min attack length"
+        },
+        "attackSpacing": {
+          "offset": "0x334",
+          "resolved": true,
+          "comment": "Attack spacing"
+        },
+        "deployDelay": {
+          "offset": "0x300",
+          "resolved": true,
+          "comment": "Deploy delay"
+        },
+        "effectiveRange": {
+          "offset": "0x310",
+          "resolved": true,
+          "comment": "Effective range"
+        },
+        "noHeadshots": {
+          "offset": "0x346",
+          "resolved": true,
+          "comment": "No headshots flag"
+        },
+        "npcDamageScale": {
+          "offset": "0x314",
+          "resolved": true,
+          "comment": "NPC damage scale"
+        },
+        "repeatDelay": {
+          "offset": "0x308",
+          "resolved": true,
+          "comment": "Repeat delay"
+        }
+      }
+    },
+    "BaseCombatEntity": {
+      "fields": {
+        "_maxHealth": {
+          "offset": "0x2c0",
+          "resolved": true,
+          "comment": "Max health"
+        },
+        "markAttackerHostile": {
+          "offset": "0x2e0",
+          "resolved": true,
+          "comment": "Mark attacker hostile"
+        },
+        "model": {
+          "offset": "0x198",
+          "resolved": true,
+          "comment": "Model pointer"
+        },
+        "skeletonProperties": {
+          "offset": "0x230",
+          "resolved": true,
+          "comment": "Skeleton properties"
+        }
+      }
+    },
+    "BaseEntity": {
+      "fields": {
+        "bounds": {
+          "offset": "0xb8",
+          "resolved": true,
+          "comment": "Bounds"
+        },
+        "flags": {
+          "offset": "0x1b8",
+          "resolved": true,
+          "comment": "Entity flags"
+        },
+        "model": {
+          "offset": "0x198",
+          "resolved": true,
+          "comment": "Model pointer"
+        }
+      }
+    },
+    "BaseProjectile": {
+      "fields": {
+        "aimCone": {
+          "offset": "0x460",
+          "resolved": true,
+          "comment": "Aim cone"
+        },
+        "aimSway": {
+          "offset": "0x438",
+          "resolved": true,
+          "comment": "Aim sway"
+        },
+        "aimSwaySpeed": {
+          "offset": "0x43c",
+          "resolved": true,
+          "comment": "Aim sway speed"
+        },
+        "aimconePenaltyMax": {
+          "offset": "0x470",
+          "resolved": true,
+          "comment": "Aim cone penalty max"
+        },
+        "aimconePenaltyPerShot": {
+          "offset": "0x468",
+          "resolved": true,
+          "comment": "Aim cone penalty per shot"
+        },
+        "automatic": {
+          "offset": "0x3ac",
+          "resolved": true,
+          "comment": "Automatic flag"
+        },
+        "canUnloadAmmo": {
+          "offset": "0x408",
+          "resolved": true,
+          "comment": "Can unload ammo"
+        },
+        "fractionalReload": {
+          "offset": "0x418",
+          "resolved": true,
+          "comment": "Fractional reload"
+        },
+        "hasADS": {
+          "offset": "0x484",
+          "resolved": true,
+          "comment": "Has ADS"
+        },
+        "hipAimCone": {
+          "offset": "0x464",
+          "resolved": true,
+          "comment": "Hip aim cone"
+        },
+        "internalBurstAimConeScale": {
+          "offset": "0x4b8",
+          "resolved": true,
+          "comment": "Internal burst aim cone scale"
+        },
+        "internalBurstFireRateScale": {
+          "offset": "0x4b0",
+          "resolved": true,
+          "comment": "Internal burst fire rate scale"
+        },
+        "isBurstWeapon": {
+          "offset": "0x48c",
+          "resolved": true,
+          "comment": "Is burst weapon"
+        },
+        "primaryMagazine": {
+          "offset": "0x410",
+          "resolved": true,
+          "comment": "Primary magazine"
+        },
+        "projectileVelocityScale": {
+          "offset": "0x3a4",
+          "resolved": true,
+          "comment": "Projectile velocity scale"
+        },
+        "recoil": {
+          "offset": "0x440",
+          "resolved": true,
+          "comment": "Recoil properties"
+        },
+        "reloadTime": {
+          "offset": "0x404",
+          "resolved": true,
+          "comment": "Reload time"
+        },
+        "stancePenaltyScale": {
+          "offset": "0x480",
+          "resolved": true,
+          "comment": "Stance penalty scale"
+        }
+      }
+    },
+    "BaseNetworkable": {
+      "fields": {
+        "children": {
+          "offset": "0x70",
+          "resolved": true,
+          "comment": "Children list"
+        },
+        "parentEntity": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": "Parent entity"
+        },
+        "prefabID": {
+          "offset": "0x54",
+          "resolved": true,
+          "comment": "Prefab ID (encrypted)"
+        }
+      }
+    },
+    "BaseMelee": {
+      "fields": {
+        "attackRadius": {
+          "offset": "0x3ac",
+          "resolved": true,
+          "comment": "Attack radius"
+        },
+        "canThrowAsEntity": {
+          "offset": "0x388",
+          "resolved": true,
+          "comment": "Can throw as entity"
+        },
+        "canThrowAsProjectile": {
+          "offset": "0x388",
+          "resolved": true,
+          "comment": "Can throw as projectile"
+        },
+        "damageProperties": {
+          "offset": "0x390",
+          "resolved": true,
+          "comment": "Damage properties"
+        },
+        "damageTypes": {
+          "offset": "0x398",
+          "resolved": true,
+          "comment": "Damage types"
+        },
+        "gathering": {
+          "offset": "0x3f0",
+          "resolved": true,
+          "comment": "Gathering properties"
+        },
+        "isAutomatic": {
+          "offset": "0x3b0",
+          "resolved": true,
+          "comment": "Is automatic"
+        },
+        "maxDistance": {
+          "offset": "0x3a8",
+          "resolved": true,
+          "comment": "Max distance"
+        }
+      }
+    },
+    "BaseMovement": {
+      "fields": {
+        "Owner": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "Owner player"
+        },
+        "TargetMovement": {
+          "offset": "0x44",
+          "resolved": true,
+          "comment": "Target movement"
+        }
+      }
+    },
+    "Camera": {
+      "fields": {
+        "cullingMask": {
+          "offset": "0x42c",
+          "resolved": true,
+          "comment": "Culling mask"
+        }
+      }
+    },
+    "ConvarGraphicsStatic": {
+      "fields": {
+        "_fov": {
+          "offset": "0x318",
+          "resolved": true,
+          "comment": "FOV value (encrypted)"
+        },
+        "static_fields": {
+          "offset": "0xb8",
+          "resolved": true,
+          "comment": "Static fields pointer"
+        }
+      }
+    },
+    "LocalPlayerStatic": {
+      "fields": {
+        "static_fields": {
+          "offset": "0xb8",
+          "resolved": true,
+          "comment": "Static fields pointer"
+        },
+        "entity": {
+          "offset": "0x0",
+          "resolved": false,
+          "comment": "Local player entity"
+        }
+      }
+    },
+    "PlayerEyes": {
+      "fields": {
+        "viewOffset": {
+          "offset": "0x34",
+          "resolved": true,
+          "comment": "View offset"
+        }
+      }
+    },
+    "PlayerInput": {
+      "fields": {
+        "bodyAngles": {
+          "offset": "0x44",
+          "resolved": true,
+          "comment": "Body angles"
+        },
+        "rotation": {
+          "offset": "0x44",
+          "resolved": true,
+          "comment": "Rotation"
+        },
+        "state": {
+          "offset": "0x28",
+          "resolved": true,
+          "comment": "Input state"
         }
       }
     },
     "PlayerModel": {
       "fields": {
-        "HeadBone": {
-          "offset": "0xF8",
+        "headBone": {
+          "offset": "0x290",
           "resolved": true,
-          "comment": ""
+          "comment": "Head bone"
         },
-        "BoneTransforms": {
-          "offset": "0x120",
+        "heldEntity": {
+          "offset": "0x238",
           "resolved": true,
-          "comment": ""
+          "comment": "Held entity"
+        },
+        "isNpc": {
+          "offset": "0x320",
+          "resolved": true,
+          "comment": "Is NPC flag"
+        },
+        "jawBone": {
+          "offset": "0x280",
+          "resolved": true,
+          "comment": "Jaw bone"
+        },
+        "neckBone": {
+          "offset": "0x288",
+          "resolved": true,
+          "comment": "Neck bone"
         },
         "position": {
-          "offset": "0x1F8",
+          "offset": "0x218",
           "resolved": true,
-          "comment": ""
+          "comment": "Position"
         },
-        "SkinnedMultiMesh": {
-          "offset": "0x488",
+        "skinnedMultiMesh": {
+          "offset": "0xb8",
           "resolved": true,
-          "comment": ""
-        },
-        "SkinnedRenderersList": {
-          "offset": "0x4B8",
-          "resolved": true,
-          "comment": ""
-        },
-        "new_velocity": {
-          "offset": "0x0",
-          "resolved": true,
-          "comment": ""
+          "comment": "Skinned multi mesh"
         },
         "velocity": {
-          "offset": "0x21C",
-          "resolved": true,
-          "comment": ""
-        },
-        "rotation": {
           "offset": "0x228",
           "resolved": true,
-          "comment": ""
-        },
-        "isVisible": {
-          "offset": "0x160",
-          "resolved": true,
-          "comment": ""
-        },
-        "InGesture": {
-          "offset": "0x1E8",
-          "resolved": true,
-          "comment": ""
-        },
-        "CurrentGestureConfig": {
-          "offset": "0x3D0",
-          "resolved": true,
-          "comment": ""
-        },
-        "IsNpc": {
-          "offset": "0x3DD",
-          "resolved": true,
-          "comment": ""
+          "comment": "Velocity"
         }
       }
     },
-    "GestureConfig": {
+    "PlayerWalkMovement": {
       "fields": {
-        "PlayerModelLayer": {
-          "offset": "0x68",
+        "TargetMovement": {
+          "offset": "0x44",
           "resolved": true,
-          "comment": ""
+          "comment": "Target movement"
+        },
+        "flying": {
+          "offset": "0x58",
+          "resolved": true,
+          "comment": "Flying flag"
+        },
+        "grounded": {
+          "offset": "0x5c",
+          "resolved": true,
+          "comment": "Grounded flag"
+        },
+        "owner": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "Owner"
+        },
+        "velocity": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": "Velocity"
         }
       }
     },
     "Projectile": {
       "fields": {
         "drag": {
-          "offset": "0x34",
+          "offset": "0x3c",
           "resolved": true,
-          "comment": ""
+          "comment": "Drag"
         },
         "gravityModifier": {
-          "offset": "0x38",
+          "offset": "0x40",
           "resolved": true,
-          "comment": ""
+          "comment": "Gravity modifier"
         },
-        "mod": {
-          "offset": "0x1D0",
+        "initialDistance": {
+          "offset": "0x5c",
           "resolved": true,
-          "comment": ""
+          "comment": "Initial distance"
+        },
+        "initialVelocity": {
+          "offset": "0x24",
+          "resolved": true,
+          "comment": "Initial velocity"
+        },
+        "remainInWorld": {
+          "offset": "0xc0",
+          "resolved": true,
+          "comment": "Remain in world"
+        },
+        "stickProbability": {
+          "offset": "0xc8",
+          "resolved": true,
+          "comment": "Stick probability"
         },
         "thickness": {
-          "offset": "0x3C",
-          "resolved": true,
-          "comment": ""
-        },
-        "currentVelocity": {
-          "offset": "0x28",
-          "resolved": true,
-          "comment": ""
-        },
-        "currentPosition": {
           "offset": "0x48",
           "resolved": true,
-          "comment": ""
-        },
-        "sentPosition": {
-          "offset": "0x178",
+          "comment": "Thickness"
+        }
+      }
+    },
+    "RecoilProperties": {
+      "fields": {
+        "ADSScale": {
+          "offset": "0x30",
           "resolved": true,
-          "comment": ""
+          "comment": "ADS scale"
         },
-        "owner": {
-          "offset": "0x110",
+        "clampPitch": {
+          "offset": "0x38",
           "resolved": true,
-          "comment": ""
+          "comment": "Clamp pitch"
         },
-        "itemModProjectile": {
-          "offset": "0x110",
+        "maxRecoilRadius": {
+          "offset": "0x58",
           "resolved": true,
-          "comment": ""
+          "comment": "Max recoil radius"
+        },
+        "movementPenalty": {
+          "offset": "0x34",
+          "resolved": true,
+          "comment": "Movement penalty"
+        },
+        "recoilPitchMax": {
+          "offset": "0x24",
+          "resolved": true,
+          "comment": "Recoil pitch max"
+        },
+        "recoilPitchMin": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Recoil pitch min"
+        },
+        "recoilYawMax": {
+          "offset": "0x1c",
+          "resolved": true,
+          "comment": "Recoil yaw max"
+        },
+        "recoilYawMin": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "Recoil yaw min"
+        },
+        "timeToTakeMax": {
+          "offset": "0x2c",
+          "resolved": true,
+          "comment": "Time to take max"
+        },
+        "timeToTakeMin": {
+          "offset": "0x28",
+          "resolved": true,
+          "comment": "Time to take min"
+        }
+      }
+    },
+    "ResourceEntity": {
+      "fields": {
+        "baseProtection": {
+          "offset": "0x210",
+          "resolved": true,
+          "comment": "Base protection"
+        },
+        "skipDecorComponents": {
+          "offset": "0x218",
+          "resolved": true,
+          "comment": "Skip decor components"
+        },
+        "startHealth": {
+          "offset": "0x20c",
+          "resolved": true,
+          "comment": "Start health"
+        }
+      }
+    },
+    "SkinnedMultiMesh": {
+      "fields": {
+        "model": {
+          "offset": "0x60",
+          "resolved": true,
+          "comment": "Model"
+        },
+        "renderers": {
+          "offset": "0x58",
+          "resolved": true,
+          "comment": "Renderers"
+        },
+        "skeleton": {
+          "offset": "0x58",
+          "resolved": true,
+          "comment": "Skeleton"
+        }
+      }
+    },
+    "StorageContainer": {
+      "fields": {
+        "dropsLoot": {
+          "offset": "0x32c",
+          "resolved": true,
+          "comment": "Drops loot"
+        },
+        "inventorySlots": {
+          "offset": "0x328",
+          "resolved": true,
+          "comment": "Inventory slots"
+        },
+        "isLootable": {
+          "offset": "0x335",
+          "resolved": true,
+          "comment": "Is lootable"
+        },
+        "maxStackSize": {
+          "offset": "0x398",
+          "resolved": true,
+          "comment": "Max stack size"
+        },
+        "onlyOneUser": {
+          "offset": "0x3cc",
+          "resolved": true,
+          "comment": "Only one user"
+        },
+        "panelName": {
+          "offset": "0x350",
+          "resolved": true,
+          "comment": "Panel name"
+        }
+      }
+    },
+    "WorldItem": {
+      "fields": {
+        "allowPickup": {
+          "offset": "0x20c",
+          "resolved": true,
+          "comment": "Allow pickup"
+        },
+        "item": {
+          "offset": "0x220",
+          "resolved": true,
+          "comment": "Item pointer"
+        }
+      }
+    },
+    "ItemDefinition": {
+      "fields": {
+        "category": {
+          "offset": "0x70",
+          "resolved": true,
+          "comment": "Category"
+        },
+        "condition": {
+          "offset": "0xf8",
+          "resolved": true,
+          "comment": "Condition"
+        },
+        "displayName": {
+          "offset": "0x50",
+          "resolved": true,
+          "comment": "Display name"
+        },
+        "iconSprite": {
+          "offset": "0x68",
+          "resolved": true,
+          "comment": "Icon sprite"
+        },
+        "itemid": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Item ID"
+        },
+        "rarity": {
+          "offset": "0xc8",
+          "resolved": true,
+          "comment": "Rarity"
+        },
+        "shortname": {
+          "offset": "0x28",
+          "resolved": true,
+          "comment": "Short name"
+        },
+        "stackable": {
+          "offset": "0xa0",
+          "resolved": true,
+          "comment": "Stackable"
+        }
+      }
+    },
+    "ItemModContainer": {
+      "fields": {
+        "canLootInWorld": {
+          "offset": "0x3c",
+          "resolved": true,
+          "comment": "Can loot in world"
+        },
+        "capacity": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "Capacity"
+        },
+        "containerVolume": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": "Container volume"
+        },
+        "maxStackSize": {
+          "offset": "0x34",
+          "resolved": true,
+          "comment": "Max stack size"
         }
       }
     },
     "ItemModProjectile": {
       "fields": {
+        "ammoSubType": {
+          "offset": "0x34",
+          "resolved": true,
+          "comment": "Ammo sub type"
+        },
+        "ammoType": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "Ammo type"
+        },
+        "numProjectiles": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": "Number of projectiles"
+        },
+        "projectileObject": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Projectile object"
+        },
+        "projectileSpread": {
+          "offset": "0x3c",
+          "resolved": true,
+          "comment": "Projectile spread"
+        },
         "projectileVelocity": {
           "offset": "0x40",
           "resolved": true,
-          "comment": ""
-        },
-        "projectileSpread": {
-          "offset": "0x3C",
+          "comment": "Projectile velocity"
+        }
+      }
+    },
+    "LootContainer": {
+      "fields": {
+        "destroyOnEmpty": {
+          "offset": "0x3d0",
           "resolved": true,
-          "comment": ""
+          "comment": "Destroy on empty"
+        },
+        "lootDefinition": {
+          "offset": "0x3d8",
+          "resolved": true,
+          "comment": "Loot definition"
+        },
+        "maxDefinitionsToSpawn": {
+          "offset": "0x3e0",
+          "resolved": true,
+          "comment": "Max definitions to spawn"
+        },
+        "scrapAmount": {
+          "offset": "0x3fc",
+          "resolved": true,
+          "comment": "Scrap amount"
+        }
+      }
+    },
+    "LootableCorpse": {
+      "fields": {
+        "playerName": {
+          "offset": "0x328",
+          "resolved": true,
+          "comment": "Player name"
+        },
+        "playerSteamID": {
+          "offset": "0x330",
+          "resolved": true,
+          "comment": "Player Steam ID"
         }
       }
     },
     "Magazine": {
       "fields": {
-        "definition": {
-          "offset": "0x10",
+        "ammoType": {
+          "offset": "0x20",
           "resolved": true,
-          "comment": ""
+          "comment": "Ammo type"
         },
         "capacity": {
           "offset": "0x18",
           "resolved": true,
-          "comment": ""
+          "comment": "Capacity"
         },
         "contents": {
-          "offset": "0x1C",
+          "offset": "0x1c",
           "resolved": true,
-          "comment": ""
+          "comment": "Contents"
         },
-        "ammoType": {
-          "offset": "0x20",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "CompoundBowWeapon": {
-      "fields": {
-        "stringHoldDurationMax": {
-          "offset": "0x4E8",
-          "resolved": true,
-          "comment": ""
-        },
-        "stringBonusVelocity": {
-          "offset": "0x4F4",
-          "resolved": true,
-          "comment": ""
-        },
-        "currentHoldProgress": {
-          "offset": "0x4EC",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "ModelState": {
-      "fields": {
-        "flags": {
-          "offset": "0x1C",
-          "resolved": true,
-          "comment": ""
-        },
-        "Ducked": {
-          "offset": "0x1",
-          "resolved": true,
-          "comment": ""
-        },
-        "Jumped": {
-          "offset": "0x2",
-          "resolved": true,
-          "comment": ""
-        },
-        "OnGround": {
-          "offset": "0x4",
-          "resolved": true,
-          "comment": ""
-        },
-        "Sleeping": {
-          "offset": "0x8",
-          "resolved": true,
-          "comment": ""
-        },
-        "Sprinting": {
+        "definition": {
           "offset": "0x10",
           "resolved": true,
-          "comment": ""
-        },
-        "OnLadder": {
-          "offset": "0x20",
-          "resolved": true,
-          "comment": ""
-        },
-        "Flying": {
-          "offset": "0x40",
-          "resolved": true,
-          "comment": ""
-        },
-        "Aiming": {
-          "offset": "0x80",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "PlayerLoot": {
-      "fields": {
-        "loot": {
-          "offset": "0x48",
-          "resolved": true,
-          "comment": ""
-        },
-        "entitySource": {
-          "offset": "0x28",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "PlayerFlags": {
-      "fields": {
-        "IsAdmin": {
-          "offset": "0x4",
-          "resolved": true,
-          "comment": ""
-        },
-        "Sleeping": {
-          "offset": "0x10",
-          "resolved": true,
-          "comment": ""
-        },
-        "Wounded": {
-          "offset": "0x40",
-          "resolved": true,
-          "comment": ""
-        },
-        "NoSprint": {
-          "offset": "0x2000",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "PlayerWalkMovement": {
-      "fields": {
-        "spiderman": {
-          "offset": "0x214",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "BaseMelee": {
-      "fields": {
-        "maxDistance": {
-          "offset": "0x3A0",
-          "resolved": true,
-          "comment": ""
-        },
-        "attackRadius": {
-          "offset": "0x3A4",
-          "resolved": true,
-          "comment": ""
-        },
-        "blockSprintOnAttack": {
-          "offset": "0x3A9",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "HeldEntity": {
-      "fields": {
-        "ownerItemUID": {
-          "offset": "0x224",
-          "resolved": true,
-          "comment": ""
-        },
-        "viewModel": {
-          "offset": "0x250",
-          "resolved": true,
-          "comment": ""
-        },
-        "list": {
-          "offset": "0x218",
-          "resolved": true,
-          "comment": ""
-        },
-        "items": {
-          "offset": "0x90",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "ViewModel": {
-      "fields": {
-        "instance": {
-          "offset": "0x28",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "BaseViewModel": {
-      "fields": {
-        "useViewModelCamera": {
-          "offset": "0x40",
-          "resolved": true,
-          "comment": ""
-        },
-        "model": {
-          "offset": "0x98",
-          "resolved": true,
-          "comment": ""
-        },
-        "ironSights": {
-          "offset": "0xC8",
-          "resolved": true,
-          "comment": ""
-        },
-        "lower": {
-          "offset": "0x100",
-          "resolved": true,
-          "comment": ""
-        },
-        "viewmodelBob": {
-          "offset": "0xE0",
-          "resolved": true,
-          "comment": ""
-        },
-        "viewmodelSway": {
-          "offset": "0xA8",
-          "resolved": true,
-          "comment": ""
-        },
-        "animationEvents": {
-          "offset": "0xB8",
-          "resolved": true,
-          "comment": ""
-        },
-        "ViewmodelPunch": {
-          "offset": "0x108",
-          "resolved": true,
-          "comment": ""
-        },
-        "Class": {
-          "offset": "0x10C027E8",
-          "resolved": true,
-          "comment": ""
-        },
-        "instanse": {
-          "offset": "0x98",
-          "resolved": true,
-          "comment": ""
-        },
-        "targetEntity": {
-          "offset": "0x28",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "HackableLockedCrate": {
-      "fields": {
-        "timerText": {
-          "offset": "0x400",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "Text": {
-      "fields": {
-        "m_Text": {
-          "offset": "0xD8",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "Renderer": {
-      "fields": {
-        "materialList": {
-          "offset": "0x148",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "BuildingBlock": {
-      "fields": {
-        "grade": {
-          "offset": "0x350",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "BaseEntity": {
-      "fields": {
-        "baseModel": {
-          "offset": "0x1B8",
-          "resolved": true,
-          "comment": ""
-        },
-        "SkinnedMultiMesh": {
-          "offset": "0x3E0",
-          "resolved": true,
-          "comment": ""
-        },
-        "position": {
-          "offset": "0x1F8",
-          "resolved": true,
-          "comment": ""
-        },
-        "Visible": {
-          "offset": "0x191",
-          "resolved": true,
-          "comment": ""
-        }
-      }
-    },
-    "Entity": {
-      "fields": {
-        "baseObject": {
-          "offset": "0x10",
-          "resolved": true,
-          "comment": ""
-        },
-        "entityObject": {
-          "offset": "0x30",
-          "resolved": true,
-          "comment": ""
-        },
-        "transform": {
-          "offset": "0x8",
-          "resolved": true,
-          "comment": ""
-        },
-        "visualState": {
-          "offset": "0x38",
-          "resolved": true,
-          "comment": ""
-        },
-        "position": {
-          "offset": "0x1F8",
-          "resolved": true,
-          "comment": ""
-        },
-        "rotation": {
-          "offset": "0xA0",
-          "resolved": true,
-          "comment": ""
-        },
-        "prefabId": {
-          "offset": "0x30",
-          "resolved": true,
-          "comment": ""
+          "comment": "Definition"
         }
       }
     },
     "Model": {
       "fields": {
-        "boneTransforms": {
+        "animator": {
           "offset": "0x50",
           "resolved": true,
-          "comment": ""
+          "comment": "Animator"
         },
-        "rootBone": {
-          "offset": "0x28",
+        "boneNames": {
+          "offset": "0x70",
           "resolved": true,
-          "comment": ""
+          "comment": "Bone names"
         },
-        "headBone": {
-          "offset": "0x30",
+        "boneTransforms": {
+          "offset": "0x68",
           "resolved": true,
-          "comment": ""
+          "comment": "Bone transforms"
+        },
+        "collision": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Collision"
         },
         "eyeBone": {
+          "offset": "0x48",
+          "resolved": true,
+          "comment": "Eye bone"
+        },
+        "headBone": {
           "offset": "0x38",
           "resolved": true,
-          "comment": ""
+          "comment": "Head bone"
+        },
+        "rootBone": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "Root bone"
         },
         "skeleton": {
-          "offset": "0x48",
+          "offset": "0x58",
           "resolved": true,
-          "comment": ""
-        },
-        "bonePosition": {
-          "offset": "0x90",
-          "resolved": true,
-          "comment": ""
+          "comment": "Skeleton"
         }
       }
     },
-    "TranslatePhrase": {
+    "OreResourceEntity": {
       "fields": {
-        "legacyEnglish": {
-          "offset": "0x20",
+        "bonusFailEffect": {
+          "offset": "0x260",
           "resolved": true,
-          "comment": ""
+          "comment": "Bonus fail effect"
         },
-        "english": {
-          "offset": "0x20",
+        "bonusPrefab": {
+          "offset": "0x250",
           "resolved": true,
-          "comment": ""
+          "comment": "Bonus prefab"
         },
-        "legacyEnglish2": {
-          "offset": "0x18",
+        "finishEffect": {
+          "offset": "0x258",
           "resolved": true,
-          "comment": ""
+          "comment": "Finish effect"
+        },
+        "heightOffset": {
+          "offset": "0x278",
+          "resolved": true,
+          "comment": "Height offset"
         }
       }
     },
-    "FlintStrikeWeapon": {
+    "PatrolHelicopter": {
       "fields": {
-        "successFraction": {
-          "offset": "0x4C0",
+        "mainRotor": {
+          "offset": "0x2f8",
           "resolved": true,
-          "comment": ""
+          "comment": "Main rotor"
         },
-        "didSparkThisFrame": {
-          "offset": "0x468",
+        "myAI": {
+          "offset": "0x408",
           "resolved": true,
-          "comment": ""
+          "comment": "AI"
+        },
+        "rocket_tube_left": {
+          "offset": "0x330",
+          "resolved": true,
+          "comment": "Rocket tube left"
+        },
+        "rocket_tube_right": {
+          "offset": "0x338",
+          "resolved": true,
+          "comment": "Rocket tube right"
+        },
+        "rotorPivot": {
+          "offset": "0x2f0",
+          "resolved": true,
+          "comment": "Rotor pivot"
+        },
+        "tailRotor": {
+          "offset": "0x310",
+          "resolved": true,
+          "comment": "Tail rotor"
+        },
+        "weakspots": {
+          "offset": "0x2e8",
+          "resolved": true,
+          "comment": "Weak spots"
         }
       }
     },
-    "World": {
+    "PlayerCorpse": {
       "fields": {
-        "seed": {
-          "offset": "0x48",
+        "containers": {
+          "offset": "0x338",
           "resolved": true,
-          "comment": ""
+          "comment": "Containers"
         },
-        "size": {
-          "offset": "0x350",
+        "playerName": {
+          "offset": "0x328",
           "resolved": true,
-          "comment": ""
+          "comment": "Player name"
+        },
+        "playerSteamID": {
+          "offset": "0x330",
+          "resolved": true,
+          "comment": "Player Steam ID"
         }
       }
     },
-    "GameManager": {
+    "SleepingBag": {
       "fields": {
-        "Class": {
-          "offset": "0xF0CE228",
+        "deployerUserID": {
+          "offset": "0x398",
           "resolved": true,
-          "comment": ""
+          "comment": "Deployer user ID"
         },
-        "instance": {
-          "offset": "0x38",
+        "niceName": {
+          "offset": "0x360",
           "resolved": true,
-          "comment": ""
+          "comment": "Nice name"
         },
-        "prefab_pool_collection": {
+        "renameDialog": {
+          "offset": "0x348",
+          "resolved": true,
+          "comment": "Rename dialog"
+        },
+        "secondsBetweenReuses": {
+          "offset": "0x358",
+          "resolved": true,
+          "comment": "Seconds between reuses"
+        },
+        "spawnOffset": {
+          "offset": "0x37c",
+          "resolved": true,
+          "comment": "Spawn offset"
+        }
+      }
+    },
+    "StabilityEntity": {
+      "fields": {
+        "cachedStability": {
+          "offset": "0x328",
+          "resolved": true,
+          "comment": "Cached stability"
+        },
+        "grounded": {
+          "offset": "0x328",
+          "resolved": true,
+          "comment": "Grounded"
+        }
+      }
+    },
+    "TimedExplosive": {
+      "fields": {
+        "canStick": {
+          "offset": "0x219",
+          "resolved": true,
+          "comment": "Can stick"
+        },
+        "damageTypes": {
+          "offset": "0x298",
+          "resolved": true,
+          "comment": "Damage types"
+        },
+        "explodeOnContact": {
+          "offset": "0x218",
+          "resolved": true,
+          "comment": "Explode on contact"
+        },
+        "explosionRadius": {
+          "offset": "0x214",
+          "resolved": true,
+          "comment": "Explosion radius"
+        },
+        "timerAmountMax": {
+          "offset": "0x20c",
+          "resolved": true,
+          "comment": "Timer amount max"
+        },
+        "timerAmountMin": {
+          "offset": "0x208",
+          "resolved": true,
+          "comment": "Timer amount min"
+        }
+      }
+    },
+    "rayanexd::base_networkable": {
+      "fields": {
+        "base_networkable": {
+          "offset": "0xa330b68",
+          "resolved": true,
+          "comment": "BaseNetworkable pointer"
+        },
+        "static_fields": {
+          "offset": "0xb8",
+          "resolved": true,
+          "comment": "Static fields"
+        },
+        "wrapper_class_ptr": {
+          "offset": "0x8",
+          "resolved": true,
+          "comment": "Wrapper class ptr"
+        },
+        "parent_static_fields": {
           "offset": "0x10",
           "resolved": true,
-          "comment": ""
+          "comment": "Parent static fields"
+        },
+        "entities": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "Entities list"
+        },
+        "entity_list_size": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "Entity list size"
+        },
+        "entity_list_base": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "Entity list base"
+        },
+        "prefab_id": {
+          "offset": "0x6c",
+          "resolved": true,
+          "comment": "Prefab ID"
+        },
+        "net": {
+          "offset": "0x78",
+          "resolved": true,
+          "comment": "Network"
+        }
+      }
+    },
+    "rayanexd::camera": {
+      "fields": {
+        "main_camera_c": {
+          "offset": "0xa3302e0",
+          "resolved": true,
+          "comment": "Main camera"
+        },
+        "camera_static": {
+          "offset": "0xb8",
+          "resolved": true,
+          "comment": "Camera static"
+        },
+        "camera_object": {
+          "offset": "0x28",
+          "resolved": true,
+          "comment": "Camera object"
+        },
+        "entity": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "Entity"
+        },
+        "matrix": {
+          "offset": "0x2fc",
+          "resolved": true,
+          "comment": "View matrix"
+        },
+        "position": {
+          "offset": "0x444",
+          "resolved": true,
+          "comment": "Camera position"
+        }
+      }
+    },
+    "rayanexd::base_player": {
+      "fields": {
+        "cl_active_item": {
+          "offset": "0x844",
+          "resolved": true,
+          "comment": "Active item"
+        },
+        "player_eyes": {
+          "offset": "0x6c8",
+          "resolved": true,
+          "comment": "Player eyes"
+        },
+        "player_inventory": {
+          "offset": "0x3a8",
+          "resolved": true,
+          "comment": "Player inventory"
+        },
+        "current_team": {
+          "offset": "0x3e0",
+          "resolved": true,
+          "comment": "Current team"
+        },
+        "base_movement": {
+          "offset": "0x500",
+          "resolved": true,
+          "comment": "Base movement"
+        },
+        "player_model": {
+          "offset": "0x760",
+          "resolved": true,
+          "comment": "Player model"
+        },
+        "player_flags": {
+          "offset": "0x71c",
+          "resolved": true,
+          "comment": "Player flags"
+        },
+        "display_name": {
+          "offset": "0x3c8",
+          "resolved": true,
+          "comment": "Display name"
+        },
+        "model_state": {
+          "offset": "0x880",
+          "resolved": true,
+          "comment": "Model state"
+        },
+        "user_id": {
+          "offset": "0x300",
+          "resolved": true,
+          "comment": "User ID"
+        }
+      }
+    },
+    "rayanexd::base_combat_entity": {
+      "fields": {
+        "lifestate": {
+          "offset": "0x248",
+          "resolved": true,
+          "comment": "Life state"
+        },
+        "model": {
+          "offset": "0x198",
+          "resolved": true,
+          "comment": "Model"
+        },
+        "_health": {
+          "offset": "0x1fc",
+          "resolved": true,
+          "comment": "Health"
+        },
+        "_maxHealth": {
+          "offset": "0x200",
+          "resolved": true,
+          "comment": "Max health"
+        }
+      }
+    },
+    "rayanexd::base_entity": {
+      "fields": {
+        "flags": {
+          "offset": "0x1b8",
+          "resolved": true,
+          "comment": "Flags"
+        }
+      }
+    },
+    "rayanexd::item_container": {
+      "fields": {
+        "item_list": {
+          "offset": "0x68",
+          "resolved": true,
+          "comment": "Item list"
+        }
+      }
+    },
+    "rayanexd::player_inventory": {
+      "fields": {
+        "main": {
+          "offset": "0x60",
+          "resolved": true,
+          "comment": "Main inventory"
+        },
+        "belt": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "Belt"
+        },
+        "wear": {
+          "offset": "0x48",
+          "resolved": true,
+          "comment": "Wear"
+        }
+      }
+    },
+    "rayanexd::item": {
+      "fields": {
+        "item_definition": {
+          "offset": "0x70",
+          "resolved": true,
+          "comment": "Item definition"
+        },
+        "held_entity": {
+          "offset": "0x88",
+          "resolved": true,
+          "comment": "Held entity"
+        },
+        "uid": {
+          "offset": "0x50",
+          "resolved": true,
+          "comment": "UID"
+        },
+        "amount": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "Amount"
+        },
+        "condition": {
+          "offset": "0x28",
+          "resolved": true,
+          "comment": "Condition"
+        },
+        "position": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "Position"
+        }
+      }
+    },
+    "rayanexd::item_definition": {
+      "fields": {
+        "shortname": {
+          "offset": "0x28",
+          "resolved": true,
+          "comment": "Short name"
+        },
+        "itemid": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Item ID"
+        },
+        "category": {
+          "offset": "0x70",
+          "resolved": true,
+          "comment": "Category"
+        },
+        "display_name": {
+          "offset": "0x50",
+          "resolved": true,
+          "comment": "Display name"
+        }
+      }
+    },
+    "rayanexd::terrain_meta": {
+      "fields": {
+        "terrain_meta_c": {
+          "offset": "0xa32fd30",
+          "resolved": true,
+          "comment": "Terrain meta"
+        },
+        "static_fields": {
+          "offset": "0xb8",
+          "resolved": true,
+          "comment": "Static fields"
+        }
+      }
+    },
+    "rayanexd::player_model": {
+      "fields": {
+        "head_bone": {
+          "offset": "0x290",
+          "resolved": true,
+          "comment": "Head bone"
+        },
+        "multi_mesh": {
+          "offset": "0x610",
+          "resolved": true,
+          "comment": "Multi mesh"
+        }
+      }
+    },
+    "rayanexd::world_item": {
+      "fields": {
+        "item": {
+          "offset": "0x210",
+          "resolved": true,
+          "comment": "Item"
+        }
+      }
+    },
+    "rayanexd::model": {
+      "fields": {
+        "collision": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Collision"
+        },
+        "root_bone": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "Root bone"
+        },
+        "head_bone": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": "Head bone"
+        },
+        "eye_bone": {
+          "offset": "0x48",
+          "resolved": true,
+          "comment": "Eye bone"
+        },
+        "animator": {
+          "offset": "0x50",
+          "resolved": true,
+          "comment": "Animator"
+        },
+        "skeleton": {
+          "offset": "0x58",
+          "resolved": true,
+          "comment": "Skeleton"
+        },
+        "bone_transforms": {
+          "offset": "0x68",
+          "resolved": true,
+          "comment": "Bone transforms"
+        },
+        "bone_names": {
+          "offset": "0x70",
+          "resolved": true,
+          "comment": "Bone names"
+        }
+      }
+    },
+    "rayanexd::skeleton": {
+      "fields": {
+        "source": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Source"
+        },
+        "bones": {
+          "offset": "0x28",
+          "resolved": true,
+          "comment": "Bones"
+        }
+      }
+    },
+    "rayanexd::player_eyes": {
+      "fields": {
+        "body_rotation": {
+          "offset": "0x34",
+          "resolved": true,
+          "comment": "Body rotation"
+        }
+      }
+    },
+    "rayanexd::tod_sky": {
+      "fields": {
+        "tod_sky_c": {
+          "offset": "0xa3ecc88",
+          "resolved": true,
+          "comment": "TOD sky"
+        },
+        "static_fields": {
+          "offset": "0xb8",
+          "resolved": true,
+          "comment": "Static fields"
+        },
+        "cycle": {
+          "offset": "0xe0",
+          "resolved": true,
+          "comment": "Cycle"
+        },
+        "day": {
+          "offset": "0x178",
+          "resolved": true,
+          "comment": "Day"
+        },
+        "night": {
+          "offset": "0x190",
+          "resolved": true,
+          "comment": "Night"
+        },
+        "ambient": {
+          "offset": "0x288",
+          "resolved": true,
+          "comment": "Ambient"
+        },
+        "atmosphere": {
+          "offset": "0x130",
+          "resolved": true,
+          "comment": "Atmosphere"
+        },
+        "clouds": {
+          "offset": "0x250",
+          "resolved": true,
+          "comment": "Clouds"
+        }
+      }
+    },
+    "rayanexd::base_projectile": {
+      "fields": {
+        "recoil": {
+          "offset": "0x440",
+          "resolved": true,
+          "comment": "Recoil"
+        },
+        "primary_magazine": {
+          "offset": "0x410",
+          "resolved": true,
+          "comment": "Primary magazine"
+        },
+        "aim_sway": {
+          "offset": "0x438",
+          "resolved": true,
+          "comment": "Aim sway"
+        },
+        "aim_sway_speed": {
+          "offset": "0x43c",
+          "resolved": true,
+          "comment": "Aim sway speed"
+        },
+        "aim_cone": {
+          "offset": "0x460",
+          "resolved": true,
+          "comment": "Aim cone"
+        },
+        "hip_aim_cone": {
+          "offset": "0x464",
+          "resolved": true,
+          "comment": "Hip aim cone"
+        },
+        "aim_cone_penalty_max": {
+          "offset": "0x470",
+          "resolved": true,
+          "comment": "Aim cone penalty max"
+        },
+        "automatic": {
+          "offset": "0x3ac",
+          "resolved": true,
+          "comment": "Automatic"
+        },
+        "projectile_velocity_scale": {
+          "offset": "0x3a4",
+          "resolved": true,
+          "comment": "Projectile velocity scale"
+        },
+        "reload_time": {
+          "offset": "0x404",
+          "resolved": true,
+          "comment": "Reload time"
+        }
+      }
+    },
+    "rayanexd::recoil_properties": {
+      "fields": {
+        "recoil_yaw_min": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "Recoil yaw min"
+        },
+        "recoil_yaw_max": {
+          "offset": "0x1c",
+          "resolved": true,
+          "comment": "Recoil yaw max"
+        },
+        "recoil_pitch_min": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Recoil pitch min"
+        },
+        "recoil_pitch_max": {
+          "offset": "0x24",
+          "resolved": true,
+          "comment": "Recoil pitch max"
+        },
+        "new_recoil_override": {
+          "offset": "0x80",
+          "resolved": true,
+          "comment": "New recoil override"
+        }
+      }
+    },
+    "rayanexd::convar_graphics": {
+      "fields": {
+        "convar_graphics_c": {
+          "offset": "0xa313318",
+          "resolved": true,
+          "comment": "ConVar graphics"
+        },
+        "static_fields": {
+          "offset": "0xb8",
+          "resolved": true,
+          "comment": "Static fields"
+        },
+        "fov": {
+          "offset": "0x50",
+          "resolved": true,
+          "comment": "FOV"
+        }
+      }
+    },
+    "rayanexd::transform": {
+      "fields": {
+        "data": {
+          "offset": "0x28",
+          "resolved": true,
+          "comment": "Transform data"
+        },
+        "index": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "Index"
+        }
+      }
+    },
+    "rayanexd::transform_data": {
+      "fields": {
+        "matrix_base": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "Matrix base"
+        },
+        "indices_base": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Indices base"
+        }
+      }
+    },
+    "rayanexd::component": {
+      "fields": {
+        "game_object": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Game object"
+        }
+      }
+    },
+    "rayanexd::game_object": {
+      "fields": {
+        "components": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Components"
+        }
+      }
+    },
+    "rayanexd::model_state": {
+      "fields": {
+        "flags": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": "Flags"
+        }
+      }
+    },
+    "rayanexd::magazine": {
+      "fields": {
+        "definition": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "Definition"
+        },
+        "capacity": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "Capacity"
+        },
+        "contents": {
+          "offset": "0x1c",
+          "resolved": true,
+          "comment": "Contents"
+        },
+        "ammo_type": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Ammo type"
+        }
+      }
+    },
+    "rayanexd::item_mod_projectile": {
+      "fields": {
+        "projectile_object": {
+          "offset": "0x20",
+          "resolved": true,
+          "comment": "Projectile object"
+        },
+        "ammo_type": {
+          "offset": "0x30",
+          "resolved": true,
+          "comment": "Ammo type"
+        },
+        "num_projectiles": {
+          "offset": "0x38",
+          "resolved": true,
+          "comment": "Number of projectiles"
+        },
+        "projectile_spread": {
+          "offset": "0x3c",
+          "resolved": true,
+          "comment": "Projectile spread"
+        },
+        "projectile_velocity": {
+          "offset": "0x40",
+          "resolved": true,
+          "comment": "Projectile velocity"
+        },
+        "projectile_velocity_spread": {
+          "offset": "0x44",
+          "resolved": true,
+          "comment": "Projectile velocity spread"
+        }
+      }
+    },
+    "rayanexd::projectile": {
+      "fields": {
+        "initial_velocity": {
+          "offset": "0x24",
+          "resolved": true,
+          "comment": "Initial velocity"
+        },
+        "drag": {
+          "offset": "0x3c",
+          "resolved": true,
+          "comment": "Drag"
+        },
+        "gravity_modifier": {
+          "offset": "0x40",
+          "resolved": true,
+          "comment": "Gravity modifier"
+        },
+        "thickness": {
+          "offset": "0x48",
+          "resolved": true,
+          "comment": "Thickness"
+        },
+        "initial_distance": {
+          "offset": "0x5c",
+          "resolved": true,
+          "comment": "Initial distance"
+        },
+        "ricochet_chance": {
+          "offset": "0x100",
+          "resolved": true,
+          "comment": "Ricochet chance"
+        },
+        "penetration_power": {
+          "offset": "0x104",
+          "resolved": true,
+          "comment": "Penetration power"
+        }
+      }
+    },
+    "rayanexd::attack_entity": {
+      "fields": {
+        "deploy_delay": {
+          "offset": "0x300",
+          "resolved": true,
+          "comment": "Deploy delay"
+        },
+        "repeat_delay": {
+          "offset": "0x308",
+          "resolved": true,
+          "comment": "Repeat delay"
+        },
+        "animation_delay": {
+          "offset": "0x30c",
+          "resolved": true,
+          "comment": "Animation delay"
+        }
+      }
+    },
+    "rayanexd::base_melee": {
+      "fields": {
+        "max_distance": {
+          "offset": "0x3a8",
+          "resolved": true,
+          "comment": "Max distance"
+        },
+        "attack_radius": {
+          "offset": "0x3ac",
+          "resolved": true,
+          "comment": "Attack radius"
+        },
+        "block_sprint_on_attack": {
+          "offset": "0x3b1",
+          "resolved": true,
+          "comment": "Block sprint on attack"
+        },
+        "damage_properties": {
+          "offset": "0x390",
+          "resolved": true,
+          "comment": "Damage properties"
+        }
+      }
+    },
+    "rayanexd::flint_strike_weapon": {
+      "fields": {
+        "success_fraction": {
+          "offset": "0x4cc",
+          "resolved": true,
+          "comment": "Success fraction"
+        }
+      }
+    },
+    "rayanexd::compound_bow_weapon": {
+      "fields": {
+        "string_hold_duration_max": {
+          "offset": "0x4ec",
+          "resolved": true,
+          "comment": "String hold duration max"
+        },
+        "string_bonus_damage": {
+          "offset": "0x4f0",
+          "resolved": true,
+          "comment": "String bonus damage"
+        },
+        "string_bonus_velocity": {
+          "offset": "0x518",
+          "resolved": true,
+          "comment": "String bonus velocity"
+        },
+        "movement_penalty_ramp_up_time": {
+          "offset": "0x51c",
+          "resolved": true,
+          "comment": "Movement penalty ramp up time"
+        }
+      }
+    },
+    "rayanexd::skinned_multi_mesh": {
+      "fields": {
+        "renderers": {
+          "offset": "0x50",
+          "resolved": true,
+          "comment": "Renderers"
+        }
+      }
+    },
+    "rayanexd::translate_phrase": {
+      "fields": {
+        "token": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "Token"
+        },
+        "english": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "English translation"
+        }
+      }
+    },
+    "rayanexd::lootable_corpse": {
+      "fields": {
+        "player_name": {
+          "offset": "0x338",
+          "resolved": true,
+          "comment": "Player name"
+        }
+      }
+    },
+    "rayanexd::dropped_item_container": {
+      "fields": {
+        "player_name": {
+          "offset": "0x2f0",
+          "resolved": true,
+          "comment": "Player name"
+        }
+      }
+    },
+    "rayanexd::hackable_locked_crate": {
+      "fields": {
+        "timer_text": {
+          "offset": "0x420",
+          "resolved": true,
+          "comment": "Timer text"
+        }
+      }
+    },
+    "rayanexd::collectible_entity": {
+      "fields": {
+        "item_name": {
+          "offset": "0x208",
+          "resolved": true,
+          "comment": "Item name"
+        },
+        "item_list": {
+          "offset": "0x210",
+          "resolved": true,
+          "comment": "Item list"
+        }
+      }
+    },
+    "rayanexd::item_amount": {
+      "fields": {
+        "item_def": {
+          "offset": "0x10",
+          "resolved": true,
+          "comment": "Item definition"
+        },
+        "amount": {
+          "offset": "0x18",
+          "resolved": true,
+          "comment": "Amount"
+        }
+      }
+    },
+    "rayanexd::local_player_static": {
+      "fields": {
+        "klass": {
+          "offset": "0xa3311e0",
+          "resolved": true,
+          "comment": "Class"
+        },
+        "static_fields": {
+          "offset": "0xb8",
+          "resolved": true,
+          "comment": "Static fields"
+        },
+        "entity": {
+          "offset": "0xd0",
+          "resolved": true,
+          "comment": "Entity"
         }
       }
     }
@@ -1619,26 +2084,154 @@
   "decryptions": {
     "namespace": "decryption",
     "functions": [
-      "client_entities",
-      "entity_list",
-      "clActiveItem",
-      "PlayerInventory",
-      "PlayerEyes",
-      "decrypt_fov",
-      "encrypt_fov"
+      "player_name_gc",
+      "player_belt_gc",
+      "player_clothing_gc",
+      "container_items_gc",
+      "item_definition_gc",
+      "encrypt_fov",
+      "base_networkable_0",
+      "base_networkable_1",
+      "player_inventory",
+      "item_container_item_list",
+      "item_definition",
+      "player_eyes",
+      "local_player",
+      "user_id",
+      "prefab_id"
     ],
     "rva_fingerprints": {
-      "PlayerEyesDecryption": "0x36A5D30",
-      "PlayerInventoryDecryption": "0x3634360",
-      "ActiveItemDecryption": "0x366037B",
-      "client_entities_decrypt": "0x256A013",
-      "entity_list_decrypt": "0x259050D"
+      "player_name_gc": "0x0",
+      "player_belt_gc": "0x0",
+      "player_clothing_gc": "0x0",
+      "container_items_gc": "0x0",
+      "item_definition_gc": "0x0",
+      "encrypt_fov": "0x4B0FD90",
+      "base_networkable_0": "0x0",
+      "base_networkable_1": "0x0",
+      "player_inventory": "0x0",
+      "item_container_item_list": "0x0",
+      "item_definition": "0x0",
+      "player_eyes": "0x0",
+      "local_player": "0x0",
+      "user_id": "0x0",
+      "prefab_id": "0x0"
+    },
+    "details": {
+      "player_name_gc": {
+        "offset": "BasePlayer + 0x3E8 (displayName String handle)",
+        "rotl64_1": 54,
+        "xor_1": "0x56164cf346644836",
+        "rotl64_2": 5,
+        "add_1": "0x652641a70a99e9bd",
+        "xor_2": "0xfba0c2effe85eaf9",
+        "comment": "Supplied for build 27409510 (PE 6B2110EB); not tested in-game"
+      },
+      "player_belt_gc": {
+        "offset": "PlayerInventory + 0x18 (belt container)",
+        "rotl64_1": 3,
+        "xor_1": "0x171306a3b45853d7",
+        "add_1": "0x7b535cf596c13868",
+        "rotl64_2": 14,
+        "xor_2": "0xdf462d89f6057cc3",
+        "comment": "Supplied for build 27409510 (PE 6B2110EB); not tested in-game"
+      },
+      "player_clothing_gc": {
+        "offset": "PlayerInventory + 0x48 (clothing container)",
+        "xor_1": "0xccd02fd3f5d978f6",
+        "rotl64_1": 15,
+        "add_1": "0xbe460936e22fc053",
+        "xor_2": "0xdeba836910e84b8",
+        "comment": "Supplied for build 27409510 (PE 6B2110EB); not tested in-game"
+      },
+      "container_items_gc": {
+        "offset": "ItemContainer + 0x68 (List<Item>)",
+        "add_1": "0x2510a8d6e86e3c8b",
+        "rotl64_1": 16,
+        "add_2": "0x74df550429aa8cbf",
+        "rotl64_2": 6,
+        "add_3": "0xb23114757c5ba070",
+        "comment": "Supplied for build 27409510 (PE 6B2110EB); not tested in-game"
+      },
+      "item_definition_gc": {
+        "offset": "Item + 0x70 (ItemDefinition)",
+        "rotl64_1": 31,
+        "xor_1": "0xfe4886d366fb668d",
+        "rotl64_2": 53,
+        "comment": "Supplied for build 27409510 (PE 6B2110EB); not tested in-game"
+      },
+      "encrypt_fov": {
+        "rva": "0x4B0FD90",
+        "rotl32_1": 4,
+        "add_1": "0x4E30062E",
+        "rotl32_2": 29,
+        "xor_1": "0x74A660FA",
+        "comment": "Supplied for build 27409510 (PE 6B2110EB), RVA 0x4B0FD90. Marked unvalidated in the dump."
+      },
+      "base_networkable_0": {
+        "xor_1": "0xBFE07CC1F38F9997",
+        "rotl64_1": 51,
+        "xor_2": "0x5E3332F6CA5FD3A6",
+        "rotl64_2": 32,
+        "xor_3": "0xD339325570E900CB",
+        "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
+      },
+      "base_networkable_1": {
+        "sub_1": "0x2E11DD0B68D1092D",
+        "xor_1": "0x842A55E576CB9C48",
+        "rotl64_1": 36,
+        "sub_2": "0x6CE5ED81BC4D46EE",
+        "xor_2": "0xDAB8772123AC2642",
+        "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
+      },
+      "player_inventory": {
+        "xor_1": "0x1CF057C26B21DA4D",
+        "add_1": "0x209BDD3344731F40",
+        "rotl64_1": 7,
+        "sub_1": "0x5B3B0A3925BD7AB6",
+        "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
+      },
+      "item_container_item_list": {
+        "add_1": "0x2510A8D6E86E3C8B",
+        "rotl64_1": 16,
+        "add_2": "0x74DF550429AA8CBF",
+        "rotl64_2": 6,
+        "sub_1": "0x4DCEEB8A83A45F90",
+        "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
+      },
+      "item_definition": {
+        "rotl64_1": 31,
+        "xor_1": "0xFE4886D366FB668D",
+        "rotl64_2": 53,
+        "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
+      },
+      "player_eyes": {
+        "xor_1": "0x0991B33949043FAB",
+        "rotl64_1": 59,
+        "add_1": "0x1EC74FB7A1F4F11F",
+        "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
+      },
+      "local_player": {
+        "xor_1": "0xAFB6BD657AAC11D5",
+        "rotl64_1": 3,
+        "add_1": "0x766E0B5BF178EFEB",
+        "rotl64_2": 27,
+        "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
+      },
+      "user_id": {
+        "xor_1": "0x8F8933E144E59892",
+        "add_1": "0x0698AF06831E86D6",
+        "rotl64_1": 1,
+        "xor_2": "0x2B2B912846411D83",
+        "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
+      },
+      "prefab_id": {
+        "rotl32_1": 31,
+        "sub_1": "0x763A6152",
+        "xor_1": "0x0643C5D5",
+        "sub_2": "0x3C17E62A",
+        "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
+      }
     }
   }
 }
-
-
-
-
-
-
