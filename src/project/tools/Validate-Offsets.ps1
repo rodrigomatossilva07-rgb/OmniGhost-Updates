@@ -285,30 +285,40 @@ foreach ($file in $jsonFiles) {
 
     if ($json.PSObject.Properties.Match('decryptions')) {
         $dec = $json.decryptions
-        $requiredDec = @('namespace', 'functions', 'rva_fingerprints')
-        foreach ($req in $requiredDec) {
-            if (-not $dec.PSObject.Properties.Match($req)) {
-                $fileResult.errors += "decryptions missing required field: ${req}"
-                $fileErrors++
-            }
-        }
-
-        if ($dec.PSObject.Properties.Match('functions')) {
-            $funcs = $dec.functions
-            if ($funcs.Count -eq 0) {
-                $fileResult.warnings += "decryptions.functions array is empty"
-                $fileWarnings++
-            }
-        }
-
-        if ($dec.PSObject.Properties.Match('rva_fingerprints')) {
-            $fps = $dec.rva_fingerprints
-            foreach ($prop in $fps.PSObject.Properties) {
-                $fname = $prop.Name
-                $fpr = $prop.Value
-                if (-not (Validate-HexOffset -Offset $fpr)) {
-                    $fileResult.errors += "decryptions.rva_fingerprints['${fname}'] not valid hex: ${fpr}"
+        if ($null -eq $dec) {
+            $fileResult.warnings += "decryptions is null"
+            $fileWarnings++
+        } else {
+            $requiredDec = @('namespace', 'functions', 'rva_fingerprints')
+            foreach ($req in $requiredDec) {
+                if (-not $dec.PSObject.Properties.Match($req)) {
+                    $fileResult.errors += "decryptions missing required field: ${req}"
                     $fileErrors++
+                }
+            }
+
+            if ($dec.PSObject.Properties.Match('functions')) {
+                $funcs = $dec.functions
+                if ($null -eq $funcs) {
+                    $fileResult.warnings += "decryptions.functions is null"
+                    $fileWarnings++
+                } elseif ($funcs.Count -eq 0) {
+                    $fileResult.warnings += "decryptions.functions array is empty"
+                    $fileWarnings++
+                }
+            }
+
+            if ($dec.PSObject.Properties.Match('rva_fingerprints')) {
+                $fps = $dec.rva_fingerprints
+                if ($null -ne $fps) {
+                    foreach ($prop in $fps.PSObject.Properties) {
+                        $fname = $prop.Name
+                        $fpr = $prop.Value
+                        if (-not (Validate-HexOffset -Offset $fpr)) {
+                            $fileResult.errors += "decryptions.rva_fingerprints['${fname}'] not valid hex: ${fpr}"
+                            $fileErrors++
+                        }
+                    }
                 }
             }
         }
