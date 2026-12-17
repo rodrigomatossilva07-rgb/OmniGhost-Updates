@@ -2120,26 +2120,26 @@
     "details": {
       "player_name_gc": {
         "offset": "BasePlayer + 0x3E8 (displayName String handle)",
-        "rotl64_1": 54,
+        "rotl64_1": "0x36",
         "xor_1": "0x56164cf346644836",
-        "rotl64_2": 5,
+        "rotl64_2": "0x5",
         "add_1": "0x652641a70a99e9bd",
         "xor_2": "0xfba0c2effe85eaf9",
         "comment": "Supplied for build 27409510 (PE 6B2110EB); not tested in-game"
       },
       "player_belt_gc": {
         "offset": "PlayerInventory + 0x18 (belt container)",
-        "rotl64_1": 3,
+        "rotl64_1": "0x3",
         "xor_1": "0x171306a3b45853d7",
         "add_1": "0x7b535cf596c13868",
-        "rotl64_2": 14,
+        "rotl64_2": "0xe",
         "xor_2": "0xdf462d89f6057cc3",
         "comment": "Supplied for build 27409510 (PE 6B2110EB); not tested in-game"
       },
       "player_clothing_gc": {
         "offset": "PlayerInventory + 0x48 (clothing container)",
         "xor_1": "0xccd02fd3f5d978f6",
-        "rotl64_1": 15,
+        "rotl64_1": "0xf",
         "add_1": "0xbe460936e22fc053",
         "xor_2": "0xdeba836910e84b8",
         "comment": "Supplied for build 27409510 (PE 6B2110EB); not tested in-game"
@@ -2147,39 +2147,39 @@
       "container_items_gc": {
         "offset": "ItemContainer + 0x68 (List<Item>)",
         "add_1": "0x2510a8d6e86e3c8b",
-        "rotl64_1": 16,
+        "rotl64_1": "0x10",
         "add_2": "0x74df550429aa8cbf",
-        "rotl64_2": 6,
+        "rotl64_2": "0x6",
         "add_3": "0xb23114757c5ba070",
         "comment": "Supplied for build 27409510 (PE 6B2110EB); not tested in-game"
       },
       "item_definition_gc": {
         "offset": "Item + 0x70 (ItemDefinition)",
-        "rotl64_1": 31,
+        "rotl64_1": "0x1f",
         "xor_1": "0xfe4886d366fb668d",
-        "rotl64_2": 53,
+        "rotl64_2": "0x35",
         "comment": "Supplied for build 27409510 (PE 6B2110EB); not tested in-game"
       },
       "encrypt_fov": {
         "rva": "0x4B0FD90",
-        "rotl32_1": 4,
+        "rotl32_1": "0x4",
         "add_1": "0x4E30062E",
-        "rotl32_2": 29,
+        "rotl32_2": "0x1d",
         "xor_1": "0x74A660FA",
         "comment": "Supplied for build 27409510 (PE 6B2110EB), RVA 0x4B0FD90. Marked unvalidated in the dump."
       },
       "base_networkable_0": {
         "xor_1": "0xBFE07CC1F38F9997",
-        "rotl64_1": 51,
+        "rotl64_1": "0x33",
         "xor_2": "0x5E3332F6CA5FD3A6",
-        "rotl64_2": 32,
+        "rotl64_2": "0x20",
         "xor_3": "0xD339325570E900CB",
         "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
       },
       "base_networkable_1": {
         "sub_1": "0x2E11DD0B68D1092D",
         "xor_1": "0x842A55E576CB9C48",
-        "rotl64_1": 36,
+        "rotl64_1": "0x24",
         "sub_2": "0x6CE5ED81BC4D46EE",
         "xor_2": "0xDAB8772123AC2642",
         "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
@@ -2187,46 +2187,46 @@
       "player_inventory": {
         "xor_1": "0x1CF057C26B21DA4D",
         "add_1": "0x209BDD3344731F40",
-        "rotl64_1": 7,
+        "rotl64_1": "0x7",
         "sub_1": "0x5B3B0A3925BD7AB6",
         "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
       },
       "item_container_item_list": {
         "add_1": "0x2510A8D6E86E3C8B",
-        "rotl64_1": 16,
+        "rotl64_1": "0x10",
         "add_2": "0x74DF550429AA8CBF",
-        "rotl64_2": 6,
+        "rotl64_2": "0x6",
         "sub_1": "0x4DCEEB8A83A45F90",
         "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
       },
       "item_definition": {
-        "rotl64_1": 31,
+        "rotl64_1": "0x1f",
         "xor_1": "0xFE4886D366FB668D",
-        "rotl64_2": 53,
+        "rotl64_2": "0x35",
         "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
       },
       "player_eyes": {
         "xor_1": "0x0991B33949043FAB",
-        "rotl64_1": 59,
+        "rotl64_1": "0x3b",
         "add_1": "0x1EC74FB7A1F4F11F",
         "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
       },
       "local_player": {
         "xor_1": "0xAFB6BD657AAC11D5",
-        "rotl64_1": 3,
+        "rotl64_1": "0x3",
         "add_1": "0x766E0B5BF178EFEB",
-        "rotl64_2": 27,
+        "rotl64_2": "0x1b",
         "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
       },
       "user_id": {
         "xor_1": "0x8F8933E144E59892",
         "add_1": "0x0698AF06831E86D6",
-        "rotl64_1": 1,
+        "rotl64_1": "0x1",
         "xor_2": "0x2B2B912846411D83",
         "comment": "User supplied for Rust PE 6B2110EB, changeset 131710-dcf5d2"
       },
       "prefab_id": {
-        "rotl32_1": 31,
+        "rotl32_1": "0x1f",
         "sub_1": "0x763A6152",
         "xor_1": "0x0643C5D5",
         "sub_2": "0x3C17E62A",
