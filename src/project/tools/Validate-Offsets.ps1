@@ -303,8 +303,9 @@ foreach ($file in $jsonFiles) {
 
         if ($dec.PSObject.Properties.Match('rva_fingerprints')) {
             $fps = $dec.rva_fingerprints
-            foreach ($fname in $fps.PSObject.Properties.Name) {
-                $fpr = $fps.$fname
+            foreach ($prop in $fps.PSObject.Properties) {
+                $fname = $prop.Name
+                $fpr = $prop.Value
                 if (-not (Validate-HexOffset -Offset $fpr)) {
                     $fileResult.errors += "decryptions.rva_fingerprints['${fname}'] not valid hex: ${fpr}"
                     $fileErrors++
