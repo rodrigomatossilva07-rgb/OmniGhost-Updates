@@ -63,6 +63,7 @@
 #include "src/project/third_party/ImGui/imgui.h"
 #include "makcu/makcu_wrapper.h"
 #include "gameplay/process_monitor.h"
+#include "launcher/memory_map_launcher_integration.h"
 
 #include <algorithm>
 #include <atomic>
@@ -796,6 +797,8 @@ while (application.shouldRun && !authenticated) {
         });
     WritePostAuthStage("launcher-ready");
 
+    OmniGhost::Launcher::MemoryMap::MemoryMapLauncherIntegration::Instance().Initialize();
+
 
 
 
@@ -803,7 +806,6 @@ while (application.shouldRun && !authenticated) {
         OmniGhost::SessionLog::Severity::Info,
         OmniGhost::SessionLog::Subsystem::Core,
         "startup complete");
-
 
 
 
@@ -933,6 +935,23 @@ while (application.shouldRun && !authenticated) {
 
 
     Launcher::DrainBackgroundWorkBeforeLaunch();
+
+    auto mmap_result = OmniGhost::Launcher::MemoryMap::MemoryMapLauncherIntegration::Instance()
+        .InitializeForGame(selected);
+    if (mmap_result) {
+        const auto& mmap_res = mmap_result.value();
+        if (!mmap_res.succeeded) {
+            OGS_LOG_WARN("[MMAP] Game {} memory map initialization failed: {}",
+                static_cast<int>(selected), mmap_res.error_message);
+        } else {
+            OGS_LOG_INFO("[MMAP] Game {} memory map ready: {} regions, {} bytes",
+                static_cast<int>(selected), mmap_res.region_count,
+                mmap_res.total_mapped_bytes);
+        }
+    } else {
+        OGS_LOG_ERROR("[MMAP] Game {} memory map initialization error: {}",
+            static_cast<int>(selected), mmap_result.error().message);
+    }
 
     if (!startupState.Transition(OmniGhost::Startup::State::Ready,
                                  OmniGhost::Startup::State::StartingGame)) {

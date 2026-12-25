@@ -27,7 +27,12 @@ function Stop-ProjectBuildProcesses {
     # Only terminate build tools that were started for this exact repository.
     # This deliberately does not touch Visual Studio, Explorer or builds from
     # other projects.
-    $all = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue)
+    try {
+        $all = @(Get-CimInstance Win32_Process -ErrorAction Stop)
+    }
+    catch {
+        $all = @()
+    }
     $buildNames = @('cmake.exe', 'msbuild.exe', 'cl.exe', 'link.exe', 'rc.exe')
     $childNames = $buildNames + @('git.exe', 'git-remote-http.exe', 'git-remote-https.exe')
     $ids = [Collections.Generic.HashSet[int]]::new()

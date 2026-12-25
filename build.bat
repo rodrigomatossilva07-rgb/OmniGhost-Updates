@@ -1,24 +1,16 @@
 @echo off
-setlocal EnableExtensions
+setlocal EnableExtensions EnableDelayedExpansion
 
 rem OmniGhost - CMake launcher build
-rem Usage: build.bat [Debug^|Release^|Development^|Publish]
+rem Usage: build.bat [Debug^|Release^|Development^|Publish] [compile-only]
 
 set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
+set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 
-rem Cada execucao remove a cache CMake e os artifacts anteriores para evitar
-rem artefactos ou locks antigos. Isto torna as builds mais lentas, mas garante
-rem uma base limpa.
+set "PS_EXE=powershell"
 
-call :clear_cache
-if errorlevel 1 (
-    echo.
-    echo [ERRO] Nao foi possivel limpar a cache antes da compilacao.
-    pause
-    exit /b 1
-)
-
+if /I "%~1"=="clean" goto :clean
 if not "%~1"=="" goto :arguments
 
 :menu
@@ -34,10 +26,26 @@ echo   [5] Sair
 echo.
 choice /C 12345 /N /M "Escolhe a configuracao:"
 if errorlevel 5 exit /b 0
-if errorlevel 4 set "CONFIG=Publish" & set "ACTION=" & goto :build
-if errorlevel 3 set "CONFIG=Development" & set "ACTION=" & goto :build
-if errorlevel 2 set "CONFIG=Debug" & set "ACTION=" & goto :build
-if errorlevel 1 set "CONFIG=Release" & set "ACTION=" & goto :build
+if errorlevel 4 (
+    set "CONFIG=Publish"
+    set "ACTION="
+    goto :build
+)
+if errorlevel 3 (
+    set "CONFIG=Development"
+    set "ACTION="
+    goto :build
+)
+if errorlevel 2 (
+    set "CONFIG=Debug"
+    set "ACTION="
+    goto :build
+)
+if errorlevel 1 (
+    set "CONFIG=Release"
+    set "ACTION="
+    goto :build
+)
 
 :arguments
 set "CONFIG=%~1"
@@ -55,6 +63,7 @@ if not defined VALID_CONFIG (
 )
 
 set "CMAKE_EXE="
+if exist "!VSWHERE!" for /f "usebackq delims=" %%P in (`"!VSWHERE!" -latest -products * -property installationPath`) do if exist "%%P\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" set "CMAKE_EXE=%%P\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
 for %%P in (
     "%ProgramFiles%\CMake\bin\cmake.exe"
     "%ProgramFiles%\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
@@ -62,19 +71,31 @@ for %%P in (
     "%ProgramFiles%\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
     "%ProgramFiles%\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
 ) do if not defined CMAKE_EXE if exist "%%~P" set "CMAKE_EXE=%%~P"
-if not defined CMAKE_EXE for /f "delims=" %%P in ('where cmake 2^>nul') do if not defined CMAKE_EXE set "CMAKE_EXE=%%P"
 if not defined CMAKE_EXE (
-    echo [ERRO] CMake nao foi encontrado.
-    echo Instala CMake ou o componente CMake tools do Visual Studio Build Tools.
-    echo https://cmake.org/download/
-    pause
-    exit /b 3
+    echo [OmniGhost] CMake nao encontrado. Tentando instalacao automatica...
+    rem Tenta instalar via winget
+    where winget >nul 2>&1
+    if not errorlevel 1 (
+        echo [OmniGhost] Instalando CMake via winget...
+        winget install Kitware.CMake --accept-package-agreements --accept-source-agreements >nul 2>&1
+        for %%P in (
+            "%ProgramFiles%\CMake\bin\cmake.exe"
+            "%LOCALAPPDATA%\Programs\CMake\bin\cmake.exe"
+        ) do if not defined CMAKE_EXE if exist "%%~P" set "CMAKE_EXE=%%~P"
+    )
+    if not defined CMAKE_EXE (
+        echo [ERRO] CMake nao foi encontrado e nao foi possivel instalar automaticamente.
+        echo Instale manualmente o CMake ou o componente CMake tools do Visual Studio Build Tools.
+        echo https://cmake.org/download/
+        pause
+        exit /b 3
+    )
+    echo [OmniGhost] CMake localizado em: !CMAKE_EXE!
 )
 
 set "VCVARS="
-for %%P in (
-    "%ProgramFiles%\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvarsall.bat"
-    "%ProgramFiles%\Microsoft Visual Studio\18\BuildTools\VC\Auxiliary\Build\vcvarsall.bat"
+if exist "!VSWHERE!" for /f "usebackq delims=" %%P in (`"!VSWHERE!" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do if exist "%%P\VC\Auxiliary\Build\vcvarsall.bat" set "VCVARS=%%P\VC\Auxiliary\Build\vcvarsall.bat"
+if not defined VCVARS for %%P in (
     "%ProgramFiles%\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat"
     "%ProgramFiles%\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat"
 ) do if not defined VCVARS if exist "%%~P" set "VCVARS=%%~P"
@@ -100,39 +121,42 @@ if /I "%CONFIG%"=="Publish" set "OUTPUT_CONFIG=publish"
 if /I "%CONFIG%"=="Release" set "OUTPUT_CONFIG=release"
 if /I "%CONFIG%"=="Debug" set "OUTPUT_CONFIG=debug"
 if /I "%CONFIG%"=="Development" set "OUTPUT_CONFIG=development"
-set "LOCK_ROOT=%ROOT%\.cache\locks"
-set "LOCK_DIR=%LOCK_ROOT%\build-%CONFIG%.lock"
-if not exist "%LOCK_ROOT%" mkdir "%LOCK_ROOT%" >nul 2>&1
+set "VS_MAJOR=17"
+if defined VSWHERE for /f "usebackq delims=" %%V in (`"!VSWHERE!" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationVersion`) do for /f "tokens=1 delims=." %%M in ("%%V") do set "VS_MAJOR=%%M"
+if "%VS_MAJOR%"=="18" (set "VS_GENERATOR=Visual Studio 18 2026") else (set "VS_GENERATOR=Visual Studio 17 2022")
+set "LOCK_DIR=%ROOT%\.omnighost-build.lock"
 
-rem A Visual Studio build writes shared .tlog files.  A second build of the
-rem same configuration corrupts or locks them, so acquire an atomic directory
-rem lock before configuring or compiling.
+rem Every build clears the shared cache, so serialize all configurations.
 mkdir "%LOCK_DIR%" >nul 2>&1
 if errorlevel 1 (
-    echo [ERRO] Ja existe uma compilacao %CONFIG% em execucao.
-    echo Aguarda que termine antes de abrir outro build.bat para esta configuracao.
+    echo [ERRO] Ja existe uma compilacao OmniGhost em execucao.
+    echo Aguarda que termine antes de iniciar outra compilacao.
     pause
     exit /b 6
 )
 set "LOCK_HELD=1"
 
-if /I "%ACTION%"=="clean" (
+call :clear_cache
+if errorlevel 1 (
+    echo.
+    echo [ERRO] Nao foi possivel limpar a cache antes da compilacao.
     rmdir "%LOCK_DIR%" >nul 2>&1
-    echo [OK] A cache total ja foi limpa no inicio desta execucao.
-    exit /b 0
+    exit /b 1
 )
 
 if not exist "%LOG_DIR%" mkdir "%LOG_DIR%" >nul 2>&1
 if /I "%CONFIG%"=="Publish" (
-    echo [OmniGhost] A preparar a release...
-    set "BUILD_PHASE=prepare-commit"
-    powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Prepare-PublishCommit.ps1" -ProjectDir "%ROOT%" > "%LOG_DIR%\prepare-publish-commit.log" 2>&1
-    if errorlevel 1 goto :failure
-    echo [OK] Fonte da release preparada.
+    if /I not "%ACTION%"=="compile-only" (
+        echo [OmniGhost] A preparar a release...
+        set "BUILD_PHASE=prepare-commit"
+        "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Prepare-PublishCommit.ps1" -ProjectDir "%ROOT%" > "%LOG_DIR%\prepare-publish-commit.log" 2>&1
+        if errorlevel 1 goto :failure
+        echo [OK] Fonte da release preparada.
+    )
 )
 echo [OmniGhost] A configurar CMake (%CONFIG%)...
 set "BUILD_PHASE=configure"
-"%CMAKE_EXE%" -S "%ROOT%" -B "%BUILD_DIR%" -G "Visual Studio 18 2026" -A x64 -DCMAKE_BUILD_TYPE=%CONFIG% > "%LOG_FILE%" 2>&1
+"%CMAKE_EXE%" -S "%ROOT%" -B "%BUILD_DIR%" -G "%VS_GENERATOR%" -A x64 -DCMAKE_BUILD_TYPE=%CONFIG% > "%LOG_FILE%" 2>&1
 if errorlevel 1 goto :failure
 
 echo [OmniGhost] A compilar (%CONFIG%)...
@@ -143,10 +167,10 @@ if errorlevel 1 goto :failure
 
 echo [OK] Compilacao concluida.
 echo Executavel: build\%OUTPUT_CONFIG%\OmniGhost.exe
-if /I "%CONFIG%"=="Publish" (
+if /I "%CONFIG%"=="Publish" if /I not "%ACTION%"=="compile-only" (
     echo [OmniGhost] A validar e publicar a release stable...
     set "BUILD_PHASE=publish"
-    powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Publish-Build.ps1" -ProjectDir "%ROOT%" -BuildDir "%ROOT%\build\publish" -ExplicitConfirmed > "%LOG_DIR%\publish.log" 2>&1
+    "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Publish-Build.ps1" -ProjectDir "%ROOT%" -BuildDir "%ROOT%\build\publish" -ExplicitConfirmed > "%LOG_DIR%\publish.log" 2>&1
     if errorlevel 1 goto :failure
     echo [OK] Release stable publicada no GitHub.
     echo Log: .cache\logs\publish.log
@@ -157,10 +181,10 @@ if /I "%CONFIG%"=="Publish" (
     echo ============================================================
     pause >nul
 )
-if /I "%CONFIG%"=="Development" (
+if /I "%CONFIG%"=="Development" if /I not "%ACTION%"=="compile-only" (
     echo [OmniGhost] A preparar a release privada Development...
     set "BUILD_PHASE=development-publish"
-    powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Publish-Development.ps1" -ProjectDir "%ROOT%" -BuildDir "%ROOT%\build\development"
+    "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Publish-Development.ps1" -ProjectDir "%ROOT%" -BuildDir "%ROOT%\build\development"
     if errorlevel 1 goto :failure
     echo [OK] Release Development publicada no canal privado.
     echo.
@@ -202,9 +226,30 @@ if defined LOCK_HELD rmdir "%LOCK_DIR%" >nul 2>&1
 pause
 exit /b 1
 
-:clear_cache
+:clean
 echo [OmniGhost] A limpar cache e artifacts do projeto...
-powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Clear-BuildCache.ps1" -ProjectDir "%ROOT%" -Scope All -RemoveArtifacts -Force
-if errorlevel 1 exit /b 1
+set "LOCK_DIR=%ROOT%\.omnighost-build.lock"
+mkdir "%LOCK_DIR%" >nul 2>&1
+if errorlevel 1 (
+    echo [ERRO] Ja existe uma compilacao OmniGhost em execucao.
+    echo Aguarda que termine antes de limpar a cache.
+    pause
+    exit /b 6
+)
+if /I "%~2"=="force" (
+    "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Clear-BuildCache.ps1" -ProjectDir "%ROOT%" -Scope All -RemoveArtifacts -Force
+) else (
+    "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Clear-BuildCache.ps1" -ProjectDir "%ROOT%" -Scope All -RemoveArtifacts -Force
+)
+if errorlevel 1 (
+    rmdir "%LOCK_DIR%" >nul 2>&1
+    exit /b 1
+)
+rmdir "%LOCK_DIR%" >nul 2>&1
 echo [OK] Cache e artifacts limpos.
 exit /b 0
+
+:clear_cache
+echo [OmniGhost] A limpar cache e artifacts do projeto...
+"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Clear-BuildCache.ps1" -ProjectDir "%ROOT%" -Scope All -RemoveArtifacts -Force
+exit /b %errorlevel%

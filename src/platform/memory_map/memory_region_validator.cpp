@@ -1,0 +1,193 @@
+#include "memory_region_validator.h"
+#include <algorithm>
+#include <limits>
+
+namespace OmniGhost::MemoryMap {
+
+bool MemoryRegionValidator::CheckUint64AddOverflow(uint64_t a, uint64_t b) noexcept {
+    return b > 0 && a > std::numeric_limits<uint64_t>::max() - b;
+}
+
+ValidationResult MemoryRegionValidator::ValidateRegion(const MemoryRegion& region) noexcept {
+    ValidationResult result;
+    result.valid = true;
+
+    if (region.size == 0) {
+        result.valid = false;
+        result.error_code = MapErrorCode::InvalidRegion;
+        result.error_message = "Region size is zero";
+        result.offending_address = region.base_address;
+        result.offending_size = region.size;
+        return result;
+    }
+
+    if (region.base_address == 0) {
+        result.valid = false;
+        result.error_code = MapErrorCode::InvalidRegion;
+        result.error_message = "Region base address is zero";
+        result.offending_address = region.base_address;
+        result.offending_size = region.size;
+        return result;
+    }
+
+    if (CheckUint64AddOverflow(region.base_address, region.size)) {
+        result.valid = false;
+        result.error_code = MapErrorCode::RegionOverflow;
+        result.error_message = "Region address range overflows uint64_t";
+        result.offending_address = region.base_address;
+        result.offending_size = region.size;
+        return result;
+    }
+
+    if (region.size < min_region_size_) {
+        result.valid = false;
+        result.error_code = MapErrorCode::InvalidRegion;
+        result.error_message = "Region size below minimum";
+        result.offending_address = region.base_address;
+        result.offending_size = region.size;
+        return result;
+    }
+
+    if (region.size > max_region_size_) {
+        result.valid = false;
+        result.error_code = MapErrorCode::InvalidRegion;
+        result.error_message = "Region size exceeds maximum";
+        result.offending_address = region.base_address;
+        result.offending_size = region.size;
+        return result;
+    }
+
+    return result;
+}
+
+ValidationResult MemoryRegionValidator::ValidateAddressRange(uint64_t address,
+                                                              uint64_t size) noexcept {
+    ValidationResult result;
+    result.valid = true;
+
+    if (size == 0) {
+        result.valid = false;
+        result.error_code = MapErrorCode::InvalidRegion;
+        result.error_message = "Requested range size is zero";
+        result.offending_address = address;
+        result.offending_size = size;
+        return result;
+    }
+
+    if (CheckUint64AddOverflow(address, size)) {
+        result.valid = false;
+        result.error_code = MapErrorCode::RegionOverflow;
+        result.error_message = "Requested range overflows uint64_t";
+        result.offending_address = address;
+        result.offending_size = size;
+        return result;
+    }
+
+    return result;
+}
+
+ValidationResult MemoryRegionValidator::CheckRangeAgainstMap(uint64_t address,
+                                                              uint64_t size,
+                                                              const MemoryMap& map) noexcept {
+    ValidationResult result;
+    result.valid = true;
+
+    auto range_result = ValidateAddressRange(address, size);
+    if (!range_result.valid) {
+        return range_result;
+    }
+
+    uint64_t end = address + size;
+    uint64_t covered = 0;
+
+    for (const auto& region : map.regions) {
+        if (region.contains(address)) {
+            uint64_t region_end = region.end_address();
+            if (end <= region_end + 1) {
+                covered = size;
+                break;
+            } else {
+                covered = region_end - address + 1;
+                break;
+            }
+        }
+    }
+
+    if (covered < size) {
+        result.valid = false;
+        result.error_code = MapErrorCode::InvalidRegion;
+        result.error_message = "Range not fully covered by mapped regions";
+        result.offending_address = address + covered;
+        result.offending_size = size - covered;
+        return result;
+    }
+
+    return result;
+}
+
+ValidationSummary MemoryRegionValidator::ValidateMap(const MemoryMap& map) noexcept {
+    ValidationSummary summary;
+    summary.total_regions = static_cast<uint32_t>(map.regions.size());
+
+    for (const auto& region : map.regions) {
+        auto result = ValidateRegion(region);
+        if (result.valid) {
+            summary.valid_regions++;
+            summary.total_bytes += region.size;
+        } else {
+            summary.invalid_regions++;
+            summary.errors.push_back(result);
+        }
+    }
+
+    for (size_t i = 0; i < map.regions.size(); ++i) {
+        for (size_t j = i + 1; j < map.regions.size(); ++j) {
+            if (map.regions[i].overlaps(map.regions[j])) {
+                summary.has_overlaps = true;
+                ValidationResult overlap_err;
+                overlap_err.valid = false;
+                overlap_err.error_code = MapErrorCode::RegionOverlap;
+                overlap_err.error_message = "Regions overlap";
+                overlap_err.offending_address = map.regions[i].base_address;
+                overlap_err.offending_size = map.regions[i].size;
+                summary.errors.push_back(overlap_err);
+                break;
+            }
+        }
+        if (summary.has_overlaps) break;
+    }
+
+    for (const auto& region : map.regions) {
+        if (CheckUint64AddOverflow(region.base_address, region.size)) {
+            summary.has_overflow = true;
+            break;
+        }
+    }
+
+    return summary;
+}
+
+bool MemoryRegionValidator::IsAddressMapped(uint64_t address,
+                                             const MemoryMap& map) const noexcept {
+    for (const auto& region : map.regions) {
+        if (region.contains(address)) return true;
+    }
+    return false;
+}
+
+bool MemoryRegionValidator::IsRangeMapped(uint64_t address, uint64_t size,
+                                           const MemoryMap& map) const noexcept {
+    if (size == 0) return false;
+    auto result = CheckRangeAgainstMap(address, size, map);
+    return result.valid;
+}
+
+const MemoryRegion* MemoryRegionValidator::FindContainingRegion(uint64_t address,
+                                                                 const MemoryMap& map) const noexcept {
+    for (const auto& region : map.regions) {
+        if (region.contains(address)) return &region;
+    }
+    return nullptr;
+}
+
+} // namespace OmniGhost::MemoryMap

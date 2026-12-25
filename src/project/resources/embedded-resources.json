@@ -22,7 +22,8 @@
     { "name": "FivemWebRadarManifest", "id": 422, "logicalName": "fivem/webradar/manifest.json", "source": "src/games/Fivem/data/webradar/manifest.json", "type": "json", "mandatory": true },
     { "name": "FivemWebRadarServiceWorker", "id": 423, "logicalName": "fivem/webradar/sw.js", "source": "src/games/Fivem/data/webradar/sw.js", "type": "text", "mandatory": true },
     { "name": "FivemWebRadarLogo", "id": 424, "logicalName": "fivem/webradar/omnighost.png", "source": "src/project/resources/OmniGhost.png", "type": "image", "mandatory": true },
-    { "name": "OffsetsRobRun", "id": 427, "logicalName": "offsets/robrun_offsets.bin", "source": "src/project/data/rob_run_offsets.json", "type": "binary", "mandatory": true }
+    { "name": "OffsetsRobRun", "id": 427, "logicalName": "offsets/robrun_offsets.bin", "source": "src/project/data/rob_run_offsets.json", "type": "binary", "mandatory": true },
+    { "name": "OffsetsFiveM", "id": 428, "logicalName": "offsets/fivem_offsets.bin", "source": "src/project/data/fivem_offsets.json", "type": "binary", "mandatory": true }
   ],
   "trees": [
     { "namePrefix": "Cs2Weapon", "idStart": 10000, "logicalPrefix": "cs2/weapons", "source": "src/games/Cs2/data/weapons", "mandatory": true },

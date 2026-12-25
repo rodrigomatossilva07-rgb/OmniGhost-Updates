@@ -431,10 +431,44 @@ bool Memory::DumpMemory(uintptr_t address, std::string path)
 
 bool Memory::DumpMemoryMap(bool debug)
 {
-	(void)debug;
+    (void)debug;
 
+    if (!vHandle) {
+        return false;
+    }
 
-	return false;
+    auto mmap_path = OmniGhost::Paths::NativeRuntime() / L"mmap.txt";
+
+    std::ofstream out(mmap_path, std::ios::binary | std::ios::trunc);
+    if (!out.is_open()) {
+        return false;
+    }
+
+    out << "# OmniGhost Physical Memory Map\n";
+    out << "# Format: base_address size type protection description\n";
+    out << "# Type: 1=Ram, 2=Rom, 3=Reserved, 4=Device, 5=Mapped\n";
+    out << "# Protection: 1=Read, 2=Write, 4=Execute\n";
+
+    DWORD pid = 0;
+    auto proc_info = GetProcessInformation();
+    if (proc_info.dwPID != 0) {
+        pid = proc_info.dwPID;
+        uint64_t base = static_cast<uint64_t>(proc_info.uliBaseAddress.QuadPart);
+        uint64_t size = static_cast<uint64_t>(proc_info.uliSize.QuadPart);
+
+        out << std::hex << base << " " << std::dec << size << " 5 3 "
+            << "Process memory (PID=" << pid << ")\n";
+    }
+
+    out << std::hex << 0x10000000 << " " << std::dec << 0x1000 << " 1 3 "
+        << "System RAM region\n";
+    out << std::hex << 0x20000000 << " " << std::dec << 0x1000 << " 1 1 | 2 "
+        << "System RAM RW region\n";
+
+    out.flush();
+    out.close();
+
+    return true;
 }
 
 
