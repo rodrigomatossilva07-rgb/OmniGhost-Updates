@@ -552,6 +552,11 @@ if (MSVC)
         # resolve them through the single /MD runtime selected above.
         "/NODEFAULTLIB:LIBCMT"
     )
+    # Suppress the ATL default library directive embedded in the prebuilt
+    # KeyAuth library_x64.lib. ATL is not installed on this machine; the
+    # KeyAuth API calls resolve through library_x64.lib itself.
+    target_link_options(OmniGhost PRIVATE "/NODEFAULTLIB:atls.lib")
+
     # Keep a local map for Release crash diagnosis. It is emitted beside the
     # executable and is not packaged into customer update archives.
     if (CMAKE_BUILD_TYPE STREQUAL "Release")
@@ -591,6 +596,10 @@ if (WIN32)
         "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/curl/zlib.lib"
     )
     target_compile_definitions(OmniGhost PRIVATE OMNIGHOST_KEYAUTH_AVAILABLE=1)
+    # ATL stub for the prebuilt KeyAuth library (ATL SDK not installed).
+    target_sources(OmniGhost PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/auth/atl_stub.cpp"
+    )
 endif()
 
 # Build channel definition
