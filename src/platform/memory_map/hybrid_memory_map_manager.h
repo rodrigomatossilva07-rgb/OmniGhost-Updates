@@ -126,22 +126,22 @@ private:
         std::string_view backend_name,
         std::stop_token stop_token) noexcept;
 
-    Expected<InitResult> PhaseA_DetectBackend(
+    Expected<IMemoryMapBackend*> PhaseA_DetectBackend(
         std::string_view game_id,
         std::string_view backend_name,
         std::stop_token stop_token) noexcept;
 
-    Expected<InitResult> PhaseB_AcquireAutomatic(
+    Expected<MemoryMap> PhaseB_AcquireAutomatic(
         std::string_view game_id,
         IMemoryMapBackend* backend,
         std::stop_token stop_token) noexcept;
 
-    Expected<InitResult> PhaseC_FallbackCache(
+    Expected<MemoryMap> PhaseC_FallbackCache(
         std::string_view game_id,
         IMemoryMapBackend* backend,
         std::stop_token stop_token) noexcept;
 
-    Expected<InitResult> PhaseD_Finalize(
+    Expected<bool> PhaseD_Finalize(
         std::string_view game_id,
         IMemoryMapBackend* backend,
         const MemoryMap& map,

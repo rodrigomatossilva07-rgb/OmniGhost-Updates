@@ -79,13 +79,13 @@ Expected<void> RobRunGameModule::AttachToGame() {
     }
 
     if (!mem.Init("RobRun.exe", true, false)) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "Failed to initialize DMA for RobRun", "DMA_INIT_FAILED");
     }
 
     auto pid = mem.GetPidFromName("RobRun.exe");
     if (pid == 0) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "RobRun process not found", "DMA_PROCESS_NOT_FOUND");
     }
 

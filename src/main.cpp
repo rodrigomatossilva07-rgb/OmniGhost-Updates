@@ -656,7 +656,7 @@ while (application.shouldRun && !authenticated) {
 
     WritePostAuthStage("authenticated");
 
-    OmniGhost::Site::SiteIntegration::Instance().Initialize("https://omnighost.store");
+    (void)OmniGhost::Site::SiteIntegration::Instance().Initialize("https://omnighost.store");
 
     // Self-integrity check: verify executable CRC
     auto exe_crc = OmniGhost::Security::SelfCRC::ComputeExecutableCRC();
@@ -852,7 +852,7 @@ while (application.shouldRun && !authenticated) {
         });
     WritePostAuthStage("launcher-ready");
 
-    OmniGhost::Launcher::MemoryMap::MemoryMapLauncherIntegration::Instance().Initialize();
+    (void)OmniGhost::Launcher::MemoryMap::MemoryMapLauncherIntegration::Instance().Initialize();
 
 
 
@@ -1277,9 +1277,9 @@ while (application.shouldRun && !authenticated) {
         Launcher::MarkGameUsed(selected);
         Launcher::RecordGameSession(selected, Launcher::SessionResult::None, {});
 
-        OmniGhost::Discord::DiscordWebhook::Instance().Initialize(
+        (void)OmniGhost::Discord::DiscordWebhook::Instance().Initialize(
             "https://discord.com/api/webhooks/omnighost/launcher");
-        OmniGhost::Discord::DiscordWebhook::Instance().SendGameLaunch(
+        (void)OmniGhost::Discord::DiscordWebhook::Instance().SendGameLaunch(
             OmniGhost::Licensing::RemoteUsername(),
             selectedDefinition ? selectedDefinition->id : "unknown",
             hwid,

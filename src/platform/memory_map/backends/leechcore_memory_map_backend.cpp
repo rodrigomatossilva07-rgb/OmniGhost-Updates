@@ -31,17 +31,17 @@ Expected<BackendCapabilities> LeechCoreMemoryMapBackend::DetectCapabilities() {
 Expected<MemoryMap> LeechCoreMemoryMapBackend::AcquireMemoryMap() {
     auto connected = IsConnected();
     if (!connected || !*connected) {
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "LeechCore backend not connected", "DMA_DEVICE_NOT_FOUND");
     }
 
     return ParseLeechCorePhysicalMap();
 }
 
-Expected<bool> LeechCoreMemoryMapBackend::LoadMemoryMap(const std::filesystem::path& path) {
+Expected<MemoryMap> LeechCoreMemoryMapBackend::LoadMemoryMap(const std::filesystem::path& path) {
     std::ifstream in(path, std::ios::binary);
     if (!in.is_open()) {
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "Cannot open memory map file: " + path.string(), "IO_ERROR");
     }
 
@@ -80,7 +80,7 @@ Expected<bool> LeechCoreMemoryMapBackend::LoadMemoryMap(const std::filesystem::p
     }
 
     if (map.regions.empty()) {
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "Memory map file contains no regions", "INVALID_MAP_FORMAT");
     }
 
@@ -90,7 +90,7 @@ Expected<bool> LeechCoreMemoryMapBackend::LoadMemoryMap(const std::filesystem::p
 Expected<bool> LeechCoreMemoryMapBackend::InitializeBackend() {
     if (!mem.IsDeviceOpen()) {
         if (!mem.Reconnect(true, false)) {
-            return Failure<MapErrorCode>(
+            return Failure<bool>(
                 "Failed to open LeechCore device", "DMA_DEVICE_NOT_FOUND");
         }
     }
@@ -122,16 +122,12 @@ Expected<MemoryMap> LeechCoreMemoryMapBackend::ParseLeechCorePhysicalMap() noexc
 
     try {
         if (!mem.vHandle) {
-            return Failure<MapErrorCode>(
+            return Failure<MemoryMap>(
                 "LeechCore handle not available", "DMA_DEVICE_NOT_FOUND");
         }
 
-        // Read-only scan — no memory is ever written.
-        // Read each 4 KB page individually with a separate DMA Read call so
-        // that readability is known per page. An unreadable page simply ends
-        // the current region without corrupting the map.
         constexpr uint64_t kPageSize = 4096;
-        constexpr uint64_t kMaxScan = 0x100000000ull; // 4 GiB scan limit
+        constexpr uint64_t kMaxScan = 0x100000000ull;
 
         std::vector<uint8_t> page(kPageSize);
         uint64_t cursor = 0;
@@ -147,7 +143,7 @@ Expected<MemoryMap> LeechCoreMemoryMapBackend::ParseLeechCorePhysicalMap() noexc
                 region.size = region_size;
                 region.address_space = AddressSpace::Physical;
                 region.type = RegionType::Ram;
-                region.protection = 1; // Read only — never test write
+                region.protection = 1;
                 region.description = "LeechCore physical memory";
                 map.regions.push_back(std::move(region));
                 map.total_mapped_bytes += region_size;
@@ -171,13 +167,13 @@ Expected<MemoryMap> LeechCoreMemoryMapBackend::ParseLeechCorePhysicalMap() noexc
         flush_region(kMaxScan);
 
         if (map.regions.empty()) {
-            return Failure<MapErrorCode>(
+            return Failure<MemoryMap>(
                 "LeechCore physical memory map is empty", "INVALID_MAP_FORMAT");
         }
 
         return map;
     } catch (...) {
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "LeechCore physical memory map acquisition failed with unknown exception",
             "UNEXPECTED_EXCEPTION");
     }

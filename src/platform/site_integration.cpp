@@ -91,10 +91,10 @@ Expected<std::string> SiteIntegration::HTTPGet(
 
     URL_COMPONENTS url_components = {};
     url_components.dwStructSize = sizeof(url_components);
-    url_components.dwSchemeLength = -1;
-    url_components.dwHostNameLength = -1;
-    url_components.dwUrlPathLength = -1;
-    url_components.dwExtraInfoLength = -1;
+    url_components.dwSchemeLength = (DWORD)-1;
+    url_components.dwHostNameLength = (DWORD)-1;
+    url_components.dwUrlPathLength = (DWORD)-1;
+    url_components.dwExtraInfoLength = (DWORD)-1;
 
     std::wstring wide_url = ToWide(full_url);
     if (!WinHttpCrackUrl(wide_url.c_str(), static_cast<DWORD>(wide_url.size()), 0, &url_components)) {
@@ -180,7 +180,7 @@ Expected<std::string> SiteIntegration::HTTPGet(
 
     if (status_code != 200) {
         return Failure<std::string>(
-            "HTTP error: " + std::to_string(status_code),
+            std::string("HTTP error: ") + std::to_string(status_code),
             "HTTP_" + std::to_string(status_code));
     }
 
@@ -202,10 +202,10 @@ Expected<std::string> SiteIntegration::HTTPPost(
 
     URL_COMPONENTS url_components = {};
     url_components.dwStructSize = sizeof(url_components);
-    url_components.dwSchemeLength = -1;
-    url_components.dwHostNameLength = -1;
-    url_components.dwUrlPathLength = -1;
-    url_components.dwExtraInfoLength = -1;
+    url_components.dwSchemeLength = (DWORD)-1;
+    url_components.dwHostNameLength = (DWORD)-1;
+    url_components.dwUrlPathLength = (DWORD)-1;
+    url_components.dwExtraInfoLength = (DWORD)-1;
 
     std::wstring wide_url = ToWide(full_url);
     if (!WinHttpCrackUrl(wide_url.c_str(), static_cast<DWORD>(wide_url.size()), 0, &url_components)) {
@@ -254,7 +254,9 @@ Expected<std::string> SiteIntegration::HTTPPost(
         static_cast<DWORD>(timeout.count()),
         static_cast<DWORD>(timeout.count()));
 
-    std::string headers = std::string("Content-Type: ") + content_type + "\r\n";
+    std::string headers = std::string("Content-Type: ");
+    headers += content_type;
+    headers += "\r\n";
     std::wstring wide_headers = ToWide(headers);
     std::wstring wide_body = ToWide(std::string(body));
 
@@ -297,7 +299,7 @@ Expected<std::string> SiteIntegration::HTTPPost(
 
     if (status_code != 200 && status_code != 201) {
         return Failure<std::string>(
-            "HTTP error: " + std::to_string(status_code),
+            std::string("HTTP error: ") + std::to_string(status_code),
             "HTTP_" + std::to_string(status_code));
     }
 
@@ -413,10 +415,10 @@ Expected<bool> SiteIntegration::DownloadUpdate(
     std::string url = update.download_url;
     URL_COMPONENTS url_components = {};
     url_components.dwStructSize = sizeof(url_components);
-    url_components.dwSchemeLength = -1;
-    url_components.dwHostNameLength = -1;
-    url_components.dwUrlPathLength = -1;
-    url_components.dwExtraInfoLength = -1;
+    url_components.dwSchemeLength = (DWORD)-1;
+    url_components.dwHostNameLength = (DWORD)-1;
+    url_components.dwUrlPathLength = (DWORD)-1;
+    url_components.dwExtraInfoLength = (DWORD)-1;
 
     std::wstring wide_url = ToWide(url);
     if (!WinHttpCrackUrl(wide_url.c_str(), static_cast<DWORD>(wide_url.size()), 0, &url_components)) {
@@ -486,8 +488,8 @@ Expected<bool> SiteIntegration::DownloadUpdate(
         WinHttpCloseHandle(hConnect);
         WinHttpCloseHandle(hSession);
         return Failure<bool>(
-            "Download HTTP error: " + std::to_string(status_code),
-            "HTTP_" + std::to_string(status_code));
+            std::string("Download HTTP error: ") + std::to_string(status_code),
+            std::string("HTTP_") + std::to_string(status_code));
     }
 
     std::error_code ec;

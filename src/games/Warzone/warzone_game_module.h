@@ -15,14 +15,14 @@ namespace OmniGhost::Games {
 class WarzoneGameModule : public MemoryMapGameModuleBase {
 public:
     static constexpr std::string_view StaticGameId() noexcept { return "warzone"; }
-    static constexpr Launcher::GameId StaticLauncherGameId() noexcept { return Launcher::GameId::Warzone; }
+    static constexpr ::Launcher::GameId StaticLauncherGameId() noexcept { return ::Launcher::GameId::Warzone; }
 
     explicit WarzoneGameModule(OmniGhost::Platform::ServiceContainer& container);
     ~WarzoneGameModule() override = default;
 
     [[nodiscard]] std::string_view GetGameId() const noexcept override { return StaticGameId(); }
     [[nodiscard]] std::string_view GetGameName() const noexcept override { return "Warzone"; }
-    [[nodiscard]] Launcher::GameId GetLauncherGameId() const noexcept override { return StaticLauncherGameId(); }
+    [[nodiscard]] ::Launcher::GameId GetLauncherGameId() const noexcept override { return StaticLauncherGameId(); }
 
     Expected<void> Initialize(OmniGhost::Platform::ServiceContainer& container) override;
     Expected<void> Shutdown() override;

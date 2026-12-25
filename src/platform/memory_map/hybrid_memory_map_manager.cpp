@@ -11,6 +11,8 @@
 #include <sstream>
 #include <numeric>
 
+extern Memory mem;
+
 namespace OmniGhost::MemoryMap {
 
 std::string HybridMemoryMapManager::ErrorCodeToString(MapErrorCode code) noexcept {
@@ -64,7 +66,7 @@ void HybridMemoryMapManager::Shutdown() noexcept {
         // Flush logs to disk before clearing
         try {
             auto log_path = OmniGhost::Paths::Logs() / "memory_map.log";
-            MemoryMapLogger::Instance().FlushToDisk(log_path.string());
+            (void)MemoryMapLogger::Instance().FlushToDisk(log_path.string());
         } catch (...) {}
 
         std::unique_lock<std::shared_mutex> lock(mutex_);
@@ -86,7 +88,7 @@ Expected<InitResult> HybridMemoryMapManager::InitializeForGame(
     std::string_view game_id,
     std::string_view backend_name) noexcept {
     if (!initialized_) {
-        return Failure<MapErrorCode>(
+        return Failure<InitResult>(
             "MemoryMapManager not initialized", "INTERNAL_ERROR");
     }
 
@@ -126,7 +128,7 @@ std::future<Expected<InitResult>> HybridMemoryMapManager::InitializeForGameAsync
     std::string_view backend_name) noexcept {
     if (!initialized_) {
         auto p = std::make_shared<std::promise<Expected<InitResult>>>();
-        p->set_value(Failure<MapErrorCode>(
+        p->set_value(Failure<InitResult>(
             "MemoryMapManager not initialized", "INTERNAL_ERROR"));
         return p->get_future();
     }
@@ -157,7 +159,7 @@ std::future<Expected<InitResult>> HybridMemoryMapManager::InitializeForGameAsync
 
             p->set_value(std::move(result));
         } catch (...) {
-            p->set_value(Failure<MapErrorCode>(
+            p->set_value(Failure<InitResult>(
                 "Unexpected exception in async initialization", "UNEXPECTED_EXCEPTION"));
         }
     }).detach();
@@ -211,8 +213,8 @@ std::future<Expected<InitResult>> HybridMemoryMapManager::InitializeForGameAsync
             }
         }
 
-        if (!result && attempt > max_retries) {
-            result = Failure<MapErrorCode>(
+        if (!result.has_value() && attempt > max_retries) {
+            result = Failure<InitResult>(
                 "Initialization timed out after " + std::to_string(max_retries + 1) + " attempts",
                 "INITIALIZATION_TIMEOUT");
         }
@@ -276,13 +278,13 @@ Expected<bool> HybridMemoryMapManager::ValidateAddress(std::string_view game_id,
                                                         uint64_t size) noexcept {
     auto map = GetMemoryMap(game_id);
     if (!map) {
-        return Failure<MapErrorCode>(
+        return Failure<bool>(
             "No memory map for game", "NO_COMPATIBLE_MAP");
     }
 
     auto result = validator_.CheckRangeAgainstMap(address, size, *map);
     if (!result.valid) {
-        return Failure<MapErrorCode>(
+        return Failure<bool>(
             result.error_message, ErrorCodeToString(result.error_code));
     }
 
@@ -297,7 +299,8 @@ Expected<bool> HybridMemoryMapManager::RefreshMap(std::string_view game_id) noex
         states_[gid] = InitState::Uninitialized;
     } catch (...) {}
 
-    return InitializeForGame(gid);
+    auto result = InitializeForGame(gid);
+    return Expected<bool>(result.has_value());
 }
 
 Expected<bool> HybridMemoryMapManager::ReconnectBackend(std::string_view backend_name) noexcept {
@@ -309,14 +312,14 @@ Expected<bool> HybridMemoryMapManager::ReconnectBackend(std::string_view backend
     } catch (...) {}
 
     if (!backend) {
-        return Failure<MapErrorCode>(
+        return Failure<bool>(
             "Backend not found: " + std::string(backend_name), "BACKEND_NOT_FOUND");
     }
 
     try {
         return backend->Reconnect();
     } catch (...) {
-        return Failure<MapErrorCode>(
+        return Failure<bool>(
             "Backend reconnect threw exception", "UNEXPECTED_EXCEPTION");
     }
 }
@@ -408,7 +411,7 @@ Expected<InitResult> HybridMemoryMapManager::RunInitializationPipeline(
         // Phase A: Backend detection
         auto phase_a = PhaseA_DetectBackend(gid, bname, stop_token);
         if (stop_token.stop_requested()) {
-            return Failure<MapErrorCode>("Cancelled", "CANCELLATION_REQUESTED");
+            return Failure<InitResult>("Cancelled", "CANCELLATION_REQUESTED");
         }
         if (!phase_a) {
             InitResult result;
@@ -463,7 +466,7 @@ Expected<InitResult> HybridMemoryMapManager::RunInitializationPipeline(
         if (config_.enable_multi_backend) {
             auto all_result = AcquireFromAllBackends(gid, stop_token);
             if (stop_token.stop_requested()) {
-                return Failure<MapErrorCode>("Cancelled", "CANCELLATION_REQUESTED");
+                return Failure<InitResult>("Cancelled", "CANCELLATION_REQUESTED");
             }
             if (all_result) {
                 map = std::move(*all_result);
@@ -479,7 +482,7 @@ Expected<InitResult> HybridMemoryMapManager::RunInitializationPipeline(
         } else {
             auto phase_b = PhaseB_AcquireAutomatic(gid, backend, stop_token);
             if (stop_token.stop_requested()) {
-                return Failure<MapErrorCode>("Cancelled", "CANCELLATION_REQUESTED");
+                return Failure<InitResult>("Cancelled", "CANCELLATION_REQUESTED");
             }
 
             if (phase_b) {
@@ -508,7 +511,7 @@ Expected<InitResult> HybridMemoryMapManager::RunInitializationPipeline(
 
                 auto phase_c = PhaseC_FallbackCache(gid, backend, stop_token);
                 if (stop_token.stop_requested()) {
-                    return Failure<MapErrorCode>("Cancelled", "CANCELLATION_REQUESTED");
+                    return Failure<InitResult>("Cancelled", "CANCELLATION_REQUESTED");
                 }
 
                 if (phase_c) {
@@ -563,7 +566,7 @@ Expected<InitResult> HybridMemoryMapManager::RunInitializationPipeline(
 
             if (method == InitMethod::CachedMapFallback && backend) {
                 auto hw = backend->GetHardwareFingerprint();
-                cache_->Invalidate(gid, hw);
+                (void)cache_->Invalidate(gid, hw);
             }
 
             InitResult result;
@@ -601,12 +604,12 @@ Expected<InitResult> HybridMemoryMapManager::RunInitializationPipeline(
         if (backend) {
             auto phase_d = PhaseD_Finalize(gid, backend, map, method, stop_token);
             if (stop_token.stop_requested()) {
-                return Failure<MapErrorCode>("Cancelled", "CANCELLATION_REQUESTED");
+                return Failure<InitResult>("Cancelled", "CANCELLATION_REQUESTED");
             }
-            if (!phase_d) {
+            if (!phase_d.has_value()) {
                 InitResult result;
                 result.state = InitState::Failed;
-                result.error_code = phase_d.error().code.empty() ? MapErrorCode::InitializationFailed :
+                result.error_code = phase_d.error().code.empty() ? MapErrorCode::UnexpectedException :
                     MapErrorCode::BackendNotConnected;
                 result.error_message = phase_d.error().message;
                 result.backend_name = backend->GetBackendName();
@@ -671,13 +674,13 @@ Expected<InitResult> HybridMemoryMapManager::RunInitializationPipeline(
     }
 }
 
-Expected<InitResult> HybridMemoryMapManager::PhaseA_DetectBackend(
+Expected<IMemoryMapBackend*> HybridMemoryMapManager::PhaseA_DetectBackend(
     std::string_view game_id,
     std::string_view backend_name,
     std::stop_token stop_token) noexcept {
     try {
         if (stop_token.stop_requested()) {
-            return Failure<MapErrorCode>("Cancelled", "CANCELLATION_REQUESTED");
+            return Failure<IMemoryMapBackend*>("Cancelled", "CANCELLATION_REQUESTED");
         }
 
         LogOperation(std::string(game_id), std::string(backend_name), "backend_detection",
@@ -695,7 +698,7 @@ Expected<InitResult> HybridMemoryMapManager::PhaseA_DetectBackend(
                     return Success(backend);
                 }
             }
-            return Failure<MapErrorCode>(
+            return Failure<IMemoryMapBackend*>(
                 "Specified backend not available: " + std::string(backend_name),
                 "BACKEND_NOT_FOUND");
         }
@@ -703,7 +706,7 @@ Expected<InitResult> HybridMemoryMapManager::PhaseA_DetectBackend(
         // Auto-select: try all available backends
         for (auto& [name, backend] : backends_) {
             if (stop_token.stop_requested()) {
-                return Failure<MapErrorCode>("Cancelled", "CANCELLATION_REQUESTED");
+                return Failure<IMemoryMapBackend*>("Cancelled", "CANCELLATION_REQUESTED");
             }
             if (backend->InitializeBackend()) {
                 auto connected = backend->IsConnected();
@@ -716,29 +719,29 @@ Expected<InitResult> HybridMemoryMapManager::PhaseA_DetectBackend(
             }
         }
 
-        return Failure<MapErrorCode>(
+        return Failure<IMemoryMapBackend*>(
             "No DMA backend available", "BACKEND_NOT_FOUND");
     } catch (...) {
-        return Failure<MapErrorCode>(
+        return Failure<IMemoryMapBackend*>(
             "Unexpected exception in backend detection", "UNEXPECTED_EXCEPTION");
     }
 }
 
-Expected<InitResult> HybridMemoryMapManager::PhaseB_AcquireAutomatic(
+Expected<MemoryMap> HybridMemoryMapManager::PhaseB_AcquireAutomatic(
     std::string_view game_id,
     IMemoryMapBackend* backend,
     std::stop_token stop_token) noexcept {
     try {
         auto caps = backend->DetectCapabilities();
         if (!caps) {
-            return Failure<MapErrorCode>(
+            return Failure<MemoryMap>(
                 "Cannot detect backend capabilities", "BACKEND_NOT_FOUND");
         }
 
         if (caps.value().supports_auto_acquisition) {
             auto map = backend->AcquireMemoryMap();
             if (!map) {
-                return Failure<MapErrorCode>(
+                return Failure<MemoryMap>(
                     map.error().message,
                     map.error().code.empty() ? "AUTO_ACQUISITION_FAILED" :
                     std::string(map.error().code));
@@ -746,7 +749,7 @@ Expected<InitResult> HybridMemoryMapManager::PhaseB_AcquireAutomatic(
 
             auto validation = validator_.ValidateMap(map.value());
             if (!validation.errors.empty() || validation.has_overlaps || validation.has_overflow) {
-                return Failure<MapErrorCode>(
+                return Failure<MemoryMap>(
                     "Acquired map failed validation", "INVALID_MAP_FORMAT");
             }
 
@@ -756,14 +759,14 @@ Expected<InitResult> HybridMemoryMapManager::PhaseB_AcquireAutomatic(
         // Backend does not support automatic acquisition.
         // Fall back to Memory::DumpMemoryMap() and load via backend.
         if (!mem.DumpMemoryMap(true)) {
-            return Failure<MapErrorCode>(
+            return Failure<MemoryMap>(
                 "Memory::DumpMemoryMap() failed", "AUTO_ACQUISITION_FAILED");
         }
 
         auto mmap_path = OmniGhost::Paths::NativeRuntime() / L"mmap.txt";
         auto load_result = backend->LoadMemoryMap(mmap_path);
         if (!load_result) {
-            return Failure<MapErrorCode>(
+            return Failure<MemoryMap>(
                 load_result.error().message.empty() ? "Failed to load DumpMemoryMap output" : load_result.error().message,
                 load_result.error().code.empty() ? "INVALID_MAP_FORMAT" : std::string(load_result.error().code));
         }
@@ -772,18 +775,18 @@ Expected<InitResult> HybridMemoryMapManager::PhaseB_AcquireAutomatic(
 
         auto validation = validator_.ValidateMap(map);
         if (!validation.errors.empty() || validation.has_overlaps || validation.has_overflow) {
-            return Failure<MapErrorCode>(
+            return Failure<MemoryMap>(
                 "DumpMemoryMap map failed validation", "INVALID_MAP_FORMAT");
         }
 
         return map;
     } catch (...) {
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "Unexpected exception in automatic acquisition", "UNEXPECTED_EXCEPTION");
     }
 }
 
-Expected<InitResult> HybridMemoryMapManager::PhaseC_FallbackCache(
+Expected<MemoryMap> HybridMemoryMapManager::PhaseC_FallbackCache(
     std::string_view game_id,
     IMemoryMapBackend* backend,
     std::stop_token stop_token) noexcept {
@@ -793,24 +796,24 @@ Expected<InitResult> HybridMemoryMapManager::PhaseC_FallbackCache(
 
         auto cached = cache_->Lookup(gid, hw);
         if (!cached) {
-            return Failure<MapErrorCode>(
+            return Failure<MemoryMap>(
                 "No cached memory map found", "CACHE_NOT_FOUND");
         }
 
         if (!cache_->IsCompatible(gid, hw, cached->map)) {
-            return Failure<MapErrorCode>(
+            return Failure<MemoryMap>(
                 "Cached map incompatible with current configuration",
                 "CACHE_INCOMPATIBLE");
         }
 
         return cached->map;
     } catch (...) {
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "Unexpected exception in cache fallback", "UNEXPECTED_EXCEPTION");
     }
 }
 
-Expected<InitResult> HybridMemoryMapManager::PhaseD_Finalize(
+Expected<bool> HybridMemoryMapManager::PhaseD_Finalize(
     std::string_view game_id,
     IMemoryMapBackend* backend,
     const MemoryMap& map,
@@ -818,28 +821,27 @@ Expected<InitResult> HybridMemoryMapManager::PhaseD_Finalize(
     std::stop_token stop_token) noexcept {
     try {
         if (stop_token.stop_requested()) {
-            return Failure<MapErrorCode>("Cancelled", "CANCELLATION_REQUESTED");
+            return Failure<bool>("Cancelled", "CANCELLATION_REQUESTED");
         }
 
         auto init_result = backend->InitializeBackend();
         if (!init_result || !*init_result) {
-            return Failure<MapErrorCode>(
-                "Backend initialization failed", "BACKEND_INIT_FAILED");
+            return Failure<bool>("Backend initialization failed", "BACKEND_INIT_FAILED");
         }
 
         auto connected = backend->IsConnected();
         if (!connected || !*connected) {
-            return Failure<MapErrorCode>(
+            return Failure<bool>(
                 "Backend not connected after initialization",
                 "BACKEND_NOT_CONNECTED");
         }
 
         auto hw = backend->GetHardwareFingerprint();
-        cache_->Store(std::string(game_id), map, hw);
+        (void)cache_->Store(std::string(game_id), map, hw);
 
         return true;
     } catch (...) {
-        return Failure<MapErrorCode>(
+        return Failure<bool>(
             "Unexpected exception in backend finalize", "UNEXPECTED_EXCEPTION");
     }
 }
@@ -852,7 +854,7 @@ Expected<MemoryMap> HybridMemoryMapManager::AcquireFromAllBackends(
         auto all_backends = GetAllBackends();
 
         if (all_backends.empty()) {
-            return Failure<MapErrorCode>(
+            return Failure<MemoryMap>(
                 "No backends available for multi-backend acquisition",
                 "BACKEND_NOT_FOUND");
         }
@@ -862,7 +864,7 @@ Expected<MemoryMap> HybridMemoryMapManager::AcquireFromAllBackends(
         for (auto* backend : all_backends) {
             futures.push_back(std::async(std::launch::async, [backend, &stop_token]() {
                 if (stop_token.stop_requested()) {
-                    return Failure<MapErrorCode>("Cancelled", "CANCELLATION_REQUESTED");
+                    return Failure<MemoryMap>("Cancelled", "CANCELLATION_REQUESTED");
                 }
                 return backend->AcquireMemoryMap();
             }));
@@ -871,7 +873,7 @@ Expected<MemoryMap> HybridMemoryMapManager::AcquireFromAllBackends(
         // Wait for any future to complete successfully
         while (!futures.empty()) {
             if (stop_token.stop_requested()) {
-                return Failure<MapErrorCode>("Cancelled", "CANCELLATION_REQUESTED");
+                return Failure<MemoryMap>("Cancelled", "CANCELLATION_REQUESTED");
             }
 
             size_t ready_index = futures.size();
@@ -892,11 +894,11 @@ Expected<MemoryMap> HybridMemoryMapManager::AcquireFromAllBackends(
             }
         }
 
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "All backends failed automatic acquisition",
             "AUTO_ACQUISITION_FAILED");
     } catch (...) {
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "Unexpected exception in multi-backend acquisition", "UNEXPECTED_EXCEPTION");
     }
 }

@@ -44,10 +44,10 @@ bool DiscordWebhook::SendJSON(std::string_view json_payload) noexcept {
 
     URL_COMPONENTS url_components = {};
     url_components.dwStructSize = sizeof(url_components);
-    url_components.dwSchemeLength = -1;
-    url_components.dwHostNameLength = -1;
-    url_components.dwUrlPathLength = -1;
-    url_components.dwExtraInfoLength = -1;
+    url_components.dwSchemeLength = (DWORD)-1;
+    url_components.dwHostNameLength = (DWORD)-1;
+    url_components.dwUrlPathLength = (DWORD)-1;
+    url_components.dwExtraInfoLength = (DWORD)-1;
 
     std::wstring wide_url = ToWide(std::string(webhook_url_));
     if (!WinHttpCrackUrl(wide_url.c_str(), static_cast<DWORD>(wide_url.size()), 0, &url_components)) {
@@ -250,7 +250,7 @@ bool DiscordWebhook::UploadLogs(
         payload["embeds"] = json::array({embed});
         payload["username"] = "OmniGhost";
 
-        SendJSON(payload.dump());
+        (void)SendJSON(payload.dump());
     }
 
     return true;

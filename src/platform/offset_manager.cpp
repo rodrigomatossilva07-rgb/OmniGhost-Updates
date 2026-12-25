@@ -68,7 +68,7 @@ public:
     }
 
     Expected<std::string> SoftProbeFailReason(ActiveGame game) const override {
-        return Success(OffsetAuto::SoftProbeFailReason(game));
+        return Success(std::string(OffsetAuto::SoftProbeFailReason(game)));
     }
 
     Expected<bool> SupportsAutomaticRefresh(ActiveGame game) const override {
@@ -121,7 +121,8 @@ public:
 
 
 Expected<std::unique_ptr<IOffsetManager>> OffsetManagerFactory::Create() {
-    return Success(std::make_unique<OffsetManager>());
+    auto mgr = std::make_unique<OffsetManager>();
+    return Expected<std::unique_ptr<IOffsetManager>>(std::move(mgr));
 }
 
 

@@ -79,13 +79,13 @@ Expected<void> WarzoneGameModule::AttachToGame() {
     }
 
     if (!mem.Init("cod.exe", true, false)) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "Failed to initialize DMA for Warzone", "DMA_INIT_FAILED");
     }
 
     auto pid = mem.GetPidFromName("cod.exe");
     if (pid == 0) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "Warzone process not found", "DMA_PROCESS_NOT_FOUND");
     }
 

@@ -81,13 +81,13 @@ Expected<void> FiveMGameModule::AttachToGame() {
 
     // Initialize DMA for FiveM process
     if (!mem.Init("GTAProcess.exe", true, false)) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "Failed to initialize DMA for FiveM", "DMA_INIT_FAILED");
     }
 
     auto pid = mem.GetPidFromName("GTAProcess.exe");
     if (pid == 0) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "FiveM process not found", "DMA_PROCESS_NOT_FOUND");
     }
 

@@ -8,6 +8,7 @@
 #include <string_view>
 #include <functional>
 #include <future>
+#include "src/project/third_party/ImGui/imgui.h"
 
 namespace OmniGhost::Launcher::MemoryMap {
 
@@ -51,6 +52,9 @@ public:
         ::Launcher::GameId game_id) noexcept;
 
     [[nodiscard]] std::future<Expected<OmniGhost::MemoryMap::InitResult>> InitializeForGameAsync(
+        ::Launcher::GameId game_id) noexcept;
+
+    [[nodiscard]] std::future<Expected<OmniGhost::MemoryMap::InitResult>> InitializeForGameAsyncFuture(
         ::Launcher::GameId game_id) noexcept;
 
     [[nodiscard]] UiStatusInfo GetUiStatus(::Launcher::GameId game_id) const noexcept;

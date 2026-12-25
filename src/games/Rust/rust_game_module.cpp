@@ -79,13 +79,13 @@ Expected<void> RustGameModule::AttachToGame() {
     }
 
     if (!mem.Init("RustClient.exe", true, false)) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "Failed to initialize DMA for Rust", "DMA_INIT_FAILED");
     }
 
     auto pid = mem.GetPidFromName("RustClient.exe");
     if (pid == 0) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "Rust process not found", "DMA_PROCESS_NOT_FOUND");
     }
 

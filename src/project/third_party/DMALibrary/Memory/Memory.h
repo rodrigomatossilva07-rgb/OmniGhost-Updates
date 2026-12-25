@@ -264,6 +264,8 @@ private:
 
 
 
+	public:
+
 	bool DumpMemoryMap(bool debug = false);
 
 

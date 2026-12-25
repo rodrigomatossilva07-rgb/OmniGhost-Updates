@@ -271,7 +271,7 @@ std::optional<CacheEntry> MemoryMapCache::Lookup(const std::string& game_id,
                 auto now_sec = std::chrono::duration_cast<std::chrono::seconds>(
                     now.time_since_epoch()).count();
                 if (it->second.created_timestamp > 0 &&
-                    now_sec - it->second.created_timestamp > config_.expiration_seconds.count()) {
+                    static_cast<int64_t>(now_sec) - static_cast<int64_t>(it->second.created_timestamp) > static_cast<int64_t>(config_.expiration_seconds.count())) {
                     return std::nullopt; // expired
                 }
 
@@ -299,7 +299,7 @@ std::optional<CacheEntry> MemoryMapCache::Lookup(const std::string& game_id,
             auto now_sec = std::chrono::duration_cast<std::chrono::seconds>(
                 now.time_since_epoch()).count();
             if (entry->created_timestamp > 0 &&
-                now_sec - entry->created_timestamp > config_.expiration_seconds.count()) {
+                static_cast<int64_t>(now_sec) - static_cast<int64_t>(entry->created_timestamp) > static_cast<int64_t>(config_.expiration_seconds.count())) {
                 return std::nullopt; // expired
             }
 
@@ -455,7 +455,7 @@ void MemoryMapCache::CleanExpired() noexcept {
         std::vector<std::string> to_remove;
         for (const auto& [key, entry] : index_) {
             if (entry.created_timestamp > 0 &&
-                now_sec - entry.created_timestamp > config_.expiration_seconds.count()) {
+                static_cast<int64_t>(now_sec) - static_cast<int64_t>(entry.created_timestamp) > static_cast<int64_t>(config_.expiration_seconds.count())) {
                 to_remove.push_back(key);
             }
         }

@@ -79,13 +79,13 @@ Expected<void> ApexGameModule::AttachToGame() {
     }
 
     if (!mem.Init("r5apex.exe", true, false)) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "Failed to initialize DMA for Apex", "DMA_INIT_FAILED");
     }
 
     auto pid = mem.GetPidFromName("r5apex.exe");
     if (pid == 0) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "Apex process not found", "DMA_PROCESS_NOT_FOUND");
     }
 

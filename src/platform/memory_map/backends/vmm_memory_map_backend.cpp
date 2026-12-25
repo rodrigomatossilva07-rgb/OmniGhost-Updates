@@ -15,8 +15,6 @@ Expected<BackendCapabilities> VmmMemoryMapBackend::DetectCapabilities() {
     caps.backend_name = "VMM";
     caps.supports_auto_acquisition = true;
     caps.supports_map_load = true;
-    // NOTE: Interface has no save operation; save capability advertised
-    // for future extension when IMemoryMapBackend gains a Save method.
     caps.supports_map_save = false;
     caps.supports_reconnect = true;
     caps.max_regions = 4096;
@@ -33,7 +31,7 @@ Expected<BackendCapabilities> VmmMemoryMapBackend::DetectCapabilities() {
 Expected<MemoryMap> VmmMemoryMapBackend::AcquireMemoryMap() {
     auto connected = IsConnected();
     if (!connected || !*connected) {
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "VMM backend not connected", "DMA_DEVICE_NOT_FOUND");
     }
 
@@ -43,7 +41,7 @@ Expected<MemoryMap> VmmMemoryMapBackend::AcquireMemoryMap() {
 Expected<MemoryMap> VmmMemoryMapBackend::LoadMemoryMap(const std::filesystem::path& path) {
     std::ifstream in(path, std::ios::binary);
     if (!in.is_open()) {
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "Cannot open memory map file: " + path.string(), "IO_ERROR");
     }
 
@@ -82,7 +80,7 @@ Expected<MemoryMap> VmmMemoryMapBackend::LoadMemoryMap(const std::filesystem::pa
     }
 
     if (map.regions.empty()) {
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "Memory map file contains no regions", "INVALID_MAP_FORMAT");
     }
 
@@ -92,7 +90,7 @@ Expected<MemoryMap> VmmMemoryMapBackend::LoadMemoryMap(const std::filesystem::pa
 Expected<bool> VmmMemoryMapBackend::InitializeBackend() {
     if (!mem.IsDeviceOpen()) {
         if (!mem.Reconnect(true, false)) {
-            return Failure<MapErrorCode>(
+            return Failure<bool>(
                 "Failed to open VMM device", "DMA_DEVICE_NOT_FOUND");
         }
     }
@@ -124,18 +122,16 @@ Expected<MemoryMap> VmmMemoryMapBackend::ParseVmmPhysicalMap() noexcept {
 
     try {
         if (!mem.vHandle) {
-            return Failure<MapErrorCode>(
+            return Failure<MemoryMap>(
                 "VMM handle not available", "DMA_DEVICE_NOT_FOUND");
         }
 
-        // Use VMMDLL_Map_GetPhysMem to get the real physical memory map
         PVMMDLL_MAP_PHYSMEM pPhysMemMap = nullptr;
         if (!VMMDLL_Map_GetPhysMem(mem.vHandle, &pPhysMemMap)) {
-            return Failure<MapErrorCode>(
+            return Failure<MemoryMap>(
                 "VMMDLL_Map_GetPhysMem failed", "DMA_ERROR");
         }
 
-        // RAII: ensure the map is freed even on exception
         bool freed = false;
         struct MapReleaser {
             PVMMDLL_MAP_PHYSMEM* ptr;
@@ -144,16 +140,16 @@ Expected<MemoryMap> VmmMemoryMapBackend::ParseVmmPhysicalMap() noexcept {
         } releaser{&pPhysMemMap, freed};
 
         if (!pPhysMemMap) {
-            return Failure<MapErrorCode>(
+            return Failure<MemoryMap>(
                 "VMM returned null physical memory map", "INVALID_MAP_FORMAT");
         }
 
-        DWORD cEntries = pPhysMemMap->cEntries;
-        auto pEntries = pPhysMemMap->pEntries;
+        DWORD cMap = pPhysMemMap->cMap;
+        auto pMap = pPhysMemMap->pMap;
 
-        for (DWORD i = 0; i < cEntries; ++i) {
-            uint64_t base = static_cast<uint64_t>(pEntries[i].pAddr);
-            uint64_t size = static_cast<uint64_t>(pEntries[i].cbSize);
+        for (DWORD i = 0; i < cMap; ++i) {
+            uint64_t base = static_cast<uint64_t>(pMap[i].pa);
+            uint64_t size = static_cast<uint64_t>(pMap[i].cb);
 
             if (base == 0 || size == 0) continue;
 
@@ -161,9 +157,8 @@ Expected<MemoryMap> VmmMemoryMapBackend::ParseVmmPhysicalMap() noexcept {
             region.base_address = base;
             region.size = size;
             region.address_space = AddressSpace::Physical;
-            // Physical memory map — mark as physical domain
             region.type = RegionType::Ram;
-            region.protection = 1 | 2; // Read | Write
+            region.protection = 1 | 2;
             region.description = "VMM physical memory";
             map.regions.push_back(std::move(region));
             map.total_mapped_bytes += size;
@@ -174,13 +169,13 @@ Expected<MemoryMap> VmmMemoryMapBackend::ParseVmmPhysicalMap() noexcept {
         pPhysMemMap = nullptr;
 
         if (map.regions.empty()) {
-            return Failure<MapErrorCode>(
+            return Failure<MemoryMap>(
                 "VMM physical memory map is empty", "INVALID_MAP_FORMAT");
         }
 
         return map;
     } catch (...) {
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "VMM physical memory map acquisition failed with unknown exception",
             "UNEXPECTED_EXCEPTION");
     }

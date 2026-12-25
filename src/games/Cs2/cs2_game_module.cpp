@@ -81,13 +81,13 @@ Expected<void> CS2GameModule::AttachToGame() {
 
     // Initialize DMA for CS2 process
     if (!mem.Init("cs2.exe", true, false)) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "Failed to initialize DMA for CS2", "DMA_INIT_FAILED");
     }
 
     auto pid = mem.GetPidFromName("cs2.exe");
     if (pid == 0) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "CS2 process not found", "DMA_PROCESS_NOT_FOUND");
     }
 

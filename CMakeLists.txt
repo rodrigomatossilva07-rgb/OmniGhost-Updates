@@ -354,6 +354,7 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/src/project/libs
     ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/Utils
     ${CMAKE_CURRENT_SOURCE_DIR}/src/project/resources
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/memory_map
 )
 
 include_directories(
@@ -416,6 +417,15 @@ list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/security/(anti_debug|anti_ta
 # tree must not also be globbed into OmniGhost.exe: that duplicates SDK static
 # initialisers and can crash before wWinMain on a clean machine.
 list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/project/third_party/keyauth/.*\\.cpp$")
+
+# qrcodegen (vendored with KeyAuth SDK) is excluded by the glob filter above;
+# add it explicitly so QrCode symbols resolve at link time.
+set(OMNIGHOST_QRCODE_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/QRCode/qrcode.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/QRCode/qr.png.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/QRCode/pingout.cpp"
+)
+list(APPEND OMNIGHOST_SOURCES ${OMNIGHOST_QRCODE_SOURCES})
 
 # These restored widget-split files are a preserved compatibility layer. The
 # active UI is implemented by window/widgets.cpp, so compile this layer into

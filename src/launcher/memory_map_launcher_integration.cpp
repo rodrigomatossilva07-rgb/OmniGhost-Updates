@@ -1,4 +1,6 @@
 #include "memory_map_launcher_integration.h"
+#include "../platform/memory_map/backends/vmm_memory_map_backend.h"
+#include "../platform/memory_map/backends/leechcore_memory_map_backend.h"
 #include "../window/widgets.h"
 #include "../platform/logging.h"
 #include "../platform/discord_integration.h"
@@ -51,7 +53,7 @@ bool MemoryMapLauncherIntegration::Initialize() noexcept {
     auto leechcore_backend = std::make_unique<OmniGhost::MemoryMap::LeechCoreMemoryMapBackend>();
     mgr.RegisterBackend(std::move(leechcore_backend));
 
-    OmniGhost::Discord::DiscordWebhook::Instance().Initialize(
+    (void)OmniGhost::Discord::DiscordWebhook::Instance().Initialize(
         "https://discord.com/api/webhooks/omnighost/launcher");
 
     mgr.StartBackgroundMonitoring();
@@ -71,7 +73,7 @@ void MemoryMapLauncherIntegration::Shutdown() noexcept {
 Expected<OmniGhost::MemoryMap::InitResult>
 MemoryMapLauncherIntegration::InitializeForGame(::Launcher::GameId game_id) noexcept {
     if (!initialized_) {
-        return OmniGhost::MemoryMap::Failure<OmniGhost::MemoryMap::InitResult>(
+        return Failure<OmniGhost::MemoryMap::InitResult>(
             "Launcher integration not initialized", "INTERNAL_ERROR");
     }
 
@@ -84,15 +86,18 @@ MemoryMapLauncherIntegration::InitializeForGame(::Launcher::GameId game_id) noex
 std::future<Expected<OmniGhost::MemoryMap::InitResult>>
 MemoryMapLauncherIntegration::InitializeForGameAsync(::Launcher::GameId game_id) noexcept {
     if (!initialized_) {
-        auto p = std::make_shared<std::promise<OmniGhost::MemoryMap::InitResult>>();
-        p->set_value(OmniGhost::MemoryMap::Failure<OmniGhost::MemoryMap::InitResult>(
-            "Launcher integration not initialized", "INTERNAL_ERROR"));
+        auto p = std::make_shared<std::promise<Expected<OmniGhost::MemoryMap::InitResult>>>();
+        auto err = Failure<OmniGhost::MemoryMap::InitResult>(
+            "Launcher integration not initialized", "INTERNAL_ERROR");
+        p->set_value(std::move(err));
         return p->get_future();
     }
 
-    auto& mgr = OmniGhost::MemoryMap::HybridMemoryMapManager::Instance();
     std::string gid = GameIdToString(game_id);
-    return mgr.InitializeForGameAsync(gid);
+    return std::async(std::launch::async, [gid]() -> Expected<OmniGhost::MemoryMap::InitResult> {
+        auto& mgr = OmniGhost::MemoryMap::HybridMemoryMapManager::Instance();
+        return mgr.InitializeForGame(gid);
+    });
 }
 
 std::future<Expected<OmniGhost::MemoryMap::InitResult>>
@@ -163,7 +168,7 @@ OmniGhost::MemoryMap::Expected<bool> MemoryMapLauncherIntegration::ValidateAddre
 const OmniGhost::MemoryMap::MemoryMap* MemoryMapLauncherIntegration::GetMemoryMap(
     ::Launcher::GameId game_id) const noexcept {
     auto& mgr = OmniGhost::MemoryMap::HybridMemoryMapManager::Instance();
-    return mgr.GetMemoryMap(GameIdToString(game_id));
+    return mgr.GetMemoryMap(GameIdToString(game_id)).get();
 }
 
 void MemoryMapLauncherIntegration::StartBackgroundMonitoring() noexcept {
@@ -266,13 +271,13 @@ void MemoryMapLauncherIntegration::DrawLogPanel(
     ::Launcher::GameId game_id, float x, float y, float width, float height) noexcept {
     if (!initialized_) return;
 
-    auto& mgr = OmniGhost::MemoryMap::HybridMemoryMapManager::Instance();
     auto& logger = OmniGhost::MemoryMap::MemoryMapLogger::Instance();
+    (void)OmniGhost::MemoryMap::HybridMemoryMapManager::Instance();
 
     ImGui::SetCursorPos(ImVec2(x, y));
     ImGui::BeginChild("mmap_log_panel", ImVec2(width, height), true);
 
-    auto& logs = logger.GetRecentLogs();
+    auto logs = logger.GetRecentLogs();
     for (const auto& entry : logs) {
         if (entry.game_id != GameIdToString(game_id) &&
             entry.game_id != "all") continue;
@@ -288,7 +293,8 @@ void MemoryMapLauncherIntegration::DrawLogPanel(
         char time_buf[32];
         std::strftime(time_buf, sizeof(time_buf), "%H:%M:%S", &tm);
 
-        ImGui::TextColored(color, "[%s] [%s] %s: %s %s",
+        ImVec4 color_vec = ImGui::ColorConvertU32ToFloat4(color);
+        ImGui::TextColored(color_vec, "[%s] [%s] %s: %s %s",
             time_buf, entry.severity.c_str(), entry.operation.c_str(),
             entry.result.c_str(),
             entry.error_code.empty() ? "" : fmt::format("({})", entry.error_code).c_str());

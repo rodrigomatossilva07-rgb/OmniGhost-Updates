@@ -61,7 +61,7 @@ ValidationResult MemoryRegionValidator::ValidateRegion(const MemoryRegion& regio
 }
 
 ValidationResult MemoryRegionValidator::ValidateAddressRange(uint64_t address,
-                                                              uint64_t size) noexcept {
+                                                               uint64_t size) const noexcept {
     ValidationResult result;
     result.valid = true;
 
@@ -88,7 +88,7 @@ ValidationResult MemoryRegionValidator::ValidateAddressRange(uint64_t address,
 
 ValidationResult MemoryRegionValidator::CheckRangeAgainstMap(uint64_t address,
                                                                uint64_t size,
-                                                               const MemoryMap& map) noexcept {
+                                                               const MemoryMap& map) const noexcept {
     ValidationResult result;
     result.valid = true;
 

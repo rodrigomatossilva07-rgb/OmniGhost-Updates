@@ -43,14 +43,14 @@ protected:
             if (result.value().succeeded) {
                 return Success();
             }
-            return Failure<OmniGhost::MemoryMap::MapErrorCode>(
+            return Failure<void>(
                 result.value().error_message,
-                std::string(result.value().error_code));
+                std::string(result.value().error_message));
         }
-        return Failure(result.error());
+        return Expected<void>(result.error());
     }
 
-private:
+protected:
     std::atomic<bool> memory_map_ready_{false};
 };
 

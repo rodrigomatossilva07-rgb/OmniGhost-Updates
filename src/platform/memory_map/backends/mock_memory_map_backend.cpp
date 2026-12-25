@@ -21,12 +21,11 @@ Expected<MemoryMap> MockMemoryMapBackend::AcquireMemoryMap() {
     acquire_calls_.fetch_add(1, std::memory_order_relaxed);
 
     if (auto_acq_should_fail_.load()) {
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "Mock automatic acquisition failed", "AUTO_ACQUISITION_FAILED");
     }
 
     if (memory_map_.regions.empty()) {
-        // Generate a default synthetic map
         MemoryMap map;
         map.backend_name = "Mock";
         map.acquisition_timestamp = std::chrono::duration_cast<std::chrono::seconds>(
@@ -49,7 +48,7 @@ Expected<MemoryMap> MockMemoryMapBackend::AcquireMemoryMap() {
 
 Expected<MemoryMap> MockMemoryMapBackend::LoadMemoryMap(const std::filesystem::path& path) {
     if (memory_map_.regions.empty()) {
-        return Failure<MapErrorCode>(
+        return Failure<MemoryMap>(
             "Mock map empty", "INVALID_MAP_FORMAT");
     }
     return memory_map_;
@@ -57,17 +56,17 @@ Expected<MemoryMap> MockMemoryMapBackend::LoadMemoryMap(const std::filesystem::p
 
 Expected<bool> MockMemoryMapBackend::InitializeBackend() {
     init_calls_.fetch_add(1, std::memory_order_relaxed);
-    return init_result_.load();
+    return Success(init_result_.load());
 }
 
 Expected<bool> MockMemoryMapBackend::IsConnected() {
     connect_calls_.fetch_add(1, std::memory_order_relaxed);
-    return connect_result_.load();
+    return Success(connect_result_.load());
 }
 
 Expected<bool> MockMemoryMapBackend::Reconnect() {
     reconnect_calls_.fetch_add(1, std::memory_order_relaxed);
-    return reconnect_result_.load();
+    return Success(reconnect_result_.load());
 }
 
 } // namespace OmniGhost::MemoryMap

@@ -79,13 +79,13 @@ Expected<void> FortniteGameModule::AttachToGame() {
     }
 
     if (!mem.Init("FortniteClient-Win64-Shipping.exe", true, false)) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "Failed to initialize DMA for Fortnite", "DMA_INIT_FAILED");
     }
 
     auto pid = mem.GetPidFromName("FortniteClient-Win64-Shipping.exe");
     if (pid == 0) {
-        return Failure<MapErrorCode>(
+        return Failure<void>(
             "Fortnite process not found", "DMA_PROCESS_NOT_FOUND");
     }
 

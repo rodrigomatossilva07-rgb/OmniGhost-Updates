@@ -13,6 +13,8 @@
 
 namespace OmniGhost::Platform {
 
+using VoidExpected = Expected<void>;
+
 
 
 

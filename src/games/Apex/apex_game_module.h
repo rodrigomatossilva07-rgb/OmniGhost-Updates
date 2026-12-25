@@ -15,14 +15,14 @@ namespace OmniGhost::Games {
 class ApexGameModule : public MemoryMapGameModuleBase {
 public:
     static constexpr std::string_view StaticGameId() noexcept { return "apex"; }
-    static constexpr Launcher::GameId StaticLauncherGameId() noexcept { return Launcher::GameId::Apex; }
+    static constexpr ::Launcher::GameId StaticLauncherGameId() noexcept { return ::Launcher::GameId::Apex; }
 
     explicit ApexGameModule(OmniGhost::Platform::ServiceContainer& container);
     ~ApexGameModule() override = default;
 
     [[nodiscard]] std::string_view GetGameId() const noexcept override { return StaticGameId(); }
     [[nodiscard]] std::string_view GetGameName() const noexcept override { return "Apex Legends"; }
-    [[nodiscard]] Launcher::GameId GetLauncherGameId() const noexcept override { return StaticLauncherGameId(); }
+    [[nodiscard]] ::Launcher::GameId GetLauncherGameId() const noexcept override { return StaticLauncherGameId(); }
 
     Expected<void> Initialize(OmniGhost::Platform::ServiceContainer& container) override;
     Expected<void> Shutdown() override;

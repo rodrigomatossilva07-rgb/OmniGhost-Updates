@@ -6,6 +6,7 @@
 #include <exception>
 #include <utility>
 #include <optional>
+#include <type_traits>
 
 #if defined(_WIN32)
 #include <Windows.h>
@@ -30,10 +31,16 @@ struct Error {
 
 template <typename T>
 struct Expected {
+    static_assert(!std::is_reference_v<T>, "Expected does not support reference types");
+
     std::optional<T> value_;
     std::optional<Error> error_;
 
     Expected() = default;
+    Expected(const Expected&) = default;
+    Expected(Expected&&) = default;
+    Expected& operator=(const Expected&) = default;
+    Expected& operator=(Expected&&) = default;
     Expected(T&& v) : value_(std::move(v)) {}
     Expected(const T& v) : value_(v) {}
     Expected(Error&& e) : error_(std::move(e)) {}
@@ -41,11 +48,20 @@ struct Expected {
 
     [[nodiscard]] bool has_value() const noexcept { return value_.has_value() && !error_.has_value(); }
     [[nodiscard]] explicit operator bool() const noexcept { return has_value(); }
+    [[nodiscard]] bool operator!() const noexcept { return !has_value(); }
     [[nodiscard]] T& val() & noexcept { return *value_; }
     [[nodiscard]] const T& val() const& noexcept { return *value_; }
     [[nodiscard]] T&& val() && noexcept { return std::move(*value_); }
+    [[nodiscard]] T& value() & noexcept { return *value_; }
+    [[nodiscard]] const T& value() const& noexcept { return *value_; }
+    [[nodiscard]] T&& value() && noexcept { return std::move(*value_); }
+    [[nodiscard]] T& operator*() & noexcept { return *value_; }
+    [[nodiscard]] const T& operator*() const& noexcept { return *value_; }
+    [[nodiscard]] T&& operator*() && noexcept { return std::move(*value_); }
     [[nodiscard]] Error& err() & noexcept { return *error_; }
     [[nodiscard]] const Error& err() const& noexcept { return *error_; }
+    [[nodiscard]] Error& error() & noexcept { return *error_; }
+    [[nodiscard]] const Error& error() const& noexcept { return *error_; }
 };
 
 template <>
@@ -62,14 +78,17 @@ struct Expected<void> {
 
     [[nodiscard]] bool has_value() const noexcept { return has_value_ && !error_.has_value(); }
     [[nodiscard]] explicit operator bool() const noexcept { return has_value(); }
+    [[nodiscard]] bool operator!() const noexcept { return !has_value(); }
     [[nodiscard]] void value() const noexcept {}
     [[nodiscard]] Error& err() & noexcept { return *error_; }
     [[nodiscard]] const Error& err() const& noexcept { return *error_; }
+    [[nodiscard]] Error& error() & noexcept { return *error_; }
+    [[nodiscard]] const Error& error() const& noexcept { return *error_; }
 };
 
 template <typename T>
-[[nodiscard]] inline Expected<T> Success(T&& value) {
-    return Expected<T>(std::move(value));
+[[nodiscard]] inline Expected<std::decay_t<T>> Success(T&& value) {
+    return Expected<std::decay_t<T>>(std::move(value));
 }
 
 [[nodiscard]] inline Expected<int> Success() {
@@ -77,18 +96,18 @@ template <typename T>
 }
 
 template <typename T>
-[[nodiscard]] inline Expected<T> Failure(const Error& error) {
-    return Expected<T>(error);
+[[nodiscard]] inline Expected<std::decay_t<T>> Failure(const Error& error) {
+    return Expected<std::decay_t<T>>(error);
 }
 
 template <typename T>
-[[nodiscard]] inline Expected<T> Failure(Error&& error) {
-    return Expected<T>(std::move(error));
+[[nodiscard]] inline Expected<std::decay_t<T>> Failure(Error&& error) {
+    return Expected<std::decay_t<T>>(std::move(error));
 }
 
 template <typename T>
-[[nodiscard]] inline Expected<T> Failure(std::string_view message, std::string_view code = "ERROR") {
-    return Expected<T>(Error(std::string(message), code));
+[[nodiscard]] inline Expected<std::decay_t<T>> Failure(std::string_view message, std::string_view code = "ERROR") {
+    return Expected<std::decay_t<T>>(Error(std::string(message), code));
 }
 
 [[nodiscard]] inline Expected<int> Failure(const Error& error) {

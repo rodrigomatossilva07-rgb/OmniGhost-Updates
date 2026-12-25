@@ -33,7 +33,7 @@ public:
     [[nodiscard]] ValidationResult ValidateRegion(const MemoryRegion& region) noexcept;
 
     [[nodiscard]] ValidationResult ValidateAddressRange(uint64_t address,
-                                                         uint64_t size) noexcept;
+                                                         uint64_t size) const noexcept;
 
     [[nodiscard]] ValidationResult CheckRangeAgainstMap(uint64_t address,
                                                          uint64_t size,
