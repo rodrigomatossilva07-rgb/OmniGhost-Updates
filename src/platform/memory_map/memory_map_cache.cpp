@@ -465,7 +465,7 @@ void MemoryMapCache::CleanExpired() noexcept {
             std::filesystem::remove(CacheFilePath(key), ec);
             index_.erase(key);
         }
-    } catch (...) {}
+    } catch (...) { (void)0; }
 }
 
 uint32_t MemoryMapCache::EntryCount() const noexcept {

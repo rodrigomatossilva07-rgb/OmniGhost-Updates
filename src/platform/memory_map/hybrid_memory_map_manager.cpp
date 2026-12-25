@@ -67,7 +67,7 @@ void HybridMemoryMapManager::Shutdown() noexcept {
         try {
             auto log_path = OmniGhost::Paths::Logs() / "memory_map.log";
             (void)MemoryMapLogger::Instance().FlushToDisk(log_path.string());
-        } catch (...) {}
+        } catch (...) { (void)0; }
 
         std::unique_lock<std::shared_mutex> lock(mutex_);
         states_.clear();
@@ -81,7 +81,7 @@ void HybridMemoryMapManager::Shutdown() noexcept {
         // Do NOT invalidate cache on shutdown — preserve persisted maps
         cache_.reset();
         initialized_ = false;
-    } catch (...) {}
+    } catch (...) { (void)0; }
 }
 
 Expected<InitResult> HybridMemoryMapManager::InitializeForGame(
@@ -230,7 +230,7 @@ InitState HybridMemoryMapManager::GetState(std::string_view game_id) const noexc
         std::shared_lock<std::shared_mutex> lock(mutex_);
         auto it = states_.find(std::string(game_id));
         if (it != states_.end()) return it->second;
-    } catch (...) {}
+    } catch (...) { (void)0; }
     return InitState::Uninitialized;
 }
 
@@ -240,7 +240,7 @@ std::optional<InitResult> HybridMemoryMapManager::GetLastResult(
         std::shared_lock<std::shared_mutex> lock(mutex_);
         auto it = results_.find(std::string(game_id));
         if (it != results_.end()) return it->second;
-    } catch (...) {}
+    } catch (...) { (void)0; }
     return std::nullopt;
 }
 
@@ -254,7 +254,7 @@ std::shared_ptr<const MemoryMap> HybridMemoryMapManager::GetMemoryMap(
         std::shared_lock<std::shared_mutex> lock(mutex_);
         auto it = maps_.find(std::string(game_id));
         if (it != maps_.end()) return it->second;
-    } catch (...) {}
+    } catch (...) { (void)0; }
     return nullptr;
 }
 
@@ -297,7 +297,7 @@ Expected<bool> HybridMemoryMapManager::RefreshMap(std::string_view game_id) noex
     try {
         std::unique_lock<std::shared_mutex> lock(mutex_);
         states_[gid] = InitState::Uninitialized;
-    } catch (...) {}
+    } catch (...) { (void)0; }
 
     auto result = InitializeForGame(gid);
     return Expected<bool>(result.has_value());
@@ -309,7 +309,7 @@ Expected<bool> HybridMemoryMapManager::ReconnectBackend(std::string_view backend
         std::shared_lock<std::shared_mutex> lock(mutex_);
         auto it = backends_.find(std::string(backend_name));
         if (it != backends_.end()) backend = it->second;
-    } catch (...) {}
+    } catch (...) { (void)0; }
 
     if (!backend) {
         return Failure<bool>(
@@ -350,7 +350,7 @@ std::unordered_map<std::string, InitState> HybridMemoryMapManager::GetAllStates(
     try {
         std::shared_lock<std::shared_mutex> lock(mutex_);
         copy = states_;
-    } catch (...) {}
+    } catch (...) { (void)0; }
     return copy;
 }
 
@@ -359,7 +359,7 @@ std::unordered_map<std::string, InitResult> HybridMemoryMapManager::GetAllResult
     try {
         std::shared_lock<std::shared_mutex> lock(mutex_);
         copy = results_;
-    } catch (...) {}
+    } catch (...) { (void)0; }
     return copy;
 }
 
@@ -368,14 +368,14 @@ void HybridMemoryMapManager::RegisterBackend(std::unique_ptr<IMemoryMapBackend> 
         std::string name(backend->GetBackendName());
         owned_backends_[name] = std::move(backend);
         backends_[name] = owned_backends_[name].get();
-    } catch (...) {}
+    } catch (...) { (void)0; }
 }
 
 IMemoryMapBackend* HybridMemoryMapManager::GetBackend(std::string_view name) const noexcept {
     try {
         auto it = backends_.find(std::string(name));
         if (it != backends_.end()) return it->second;
-    } catch (...) {}
+    } catch (...) { (void)0; }
     return nullptr;
 }
 
@@ -386,7 +386,7 @@ std::vector<IMemoryMapBackend*> HybridMemoryMapManager::GetAllBackends() const n
         for (const auto& [name, backend] : backends_) {
             result.push_back(backend);
         }
-    } catch (...) {}
+    } catch (...) { (void)0; }
     return result;
 }
 
@@ -916,7 +916,7 @@ void HybridMemoryMapManager::LogOperation(std::string_view game_id,
         MemoryMapLogger::Instance().Log(
             game_id, backend_id, operation, severity, result,
             error_code, duration_us, method, details);
-    } catch (...) {}
+    } catch (...) { (void)0; }
 }
 
 void HybridMemoryMapManager::BackgroundMonitorLoop() noexcept {
@@ -947,11 +947,11 @@ void HybridMemoryMapManager::BackgroundMonitorLoop() noexcept {
                     MonitorGameState(gid, backend);
                 }
             }
-        } catch (...) {}
+        } catch (...) { (void)0; }
 
         try {
             std::this_thread::sleep_for(config_.monitor_interval);
-        } catch (...) {}
+        } catch (...) { (void)0; }
     }
 }
 
@@ -983,7 +983,7 @@ void HybridMemoryMapManager::MonitorGameState(std::string_view game_id,
                 }
             }
         }
-    } catch (...) {}
+    } catch (...) { (void)0; }
 }
 
 bool HybridMemoryMapManager::HasMapChanged(std::string_view game_id,
