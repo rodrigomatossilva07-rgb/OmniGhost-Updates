@@ -12,11 +12,13 @@
 #include <unordered_map>
 #include <atomic>
 #include <mutex>
-#include <tl/expected.hpp>
 
-#include "../../expected.h"
+#include "../expected.h"
 
 namespace OmniGhost::MemoryMap {
+
+template <typename T>
+using Expected = OmniGhost::Expected<T>;
 
 enum class RegionType : uint32_t {
     Unknown = 0,
@@ -96,7 +98,7 @@ struct BackendCapabilities {
     bool supports_reconnect = false;
     uint32_t max_regions = 0;
     uint32_t min_region_size = 1;
-    uint32_t max_region_size = 0xFFFFFFFFFFFFFFFF;
+    uint64_t max_region_size = 0xFFFFFFFFFFFFFFFF;
     std::string backend_name;
     std::string backend_version;
 };

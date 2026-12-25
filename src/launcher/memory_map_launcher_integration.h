@@ -2,6 +2,7 @@
 
 #include "../platform/memory_map/hybrid_memory_map_manager.h"
 #include "../platform/memory_map/memory_types.h"
+#include "../platform/expected.h"
 #include "../launcher/launcher_data.h"
 #include <string>
 #include <string_view>
@@ -63,7 +64,7 @@ public:
                                       uint64_t address,
                                       uint64_t size) const noexcept;
 
-    [[nodiscard]] OmniGhost::MemoryMap::Expected<bool> ValidateAddress(
+    [[nodiscard]] OmniGhost::Expected<bool> ValidateAddress(
         ::Launcher::GameId game_id,
         uint64_t address,
         uint64_t size) noexcept;

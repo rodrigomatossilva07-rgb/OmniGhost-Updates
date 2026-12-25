@@ -1,28 +1,21 @@
 #pragma once
 
-#include <tl/expected.hpp>
 #include <string>
 #include <string_view>
 #include <system_error>
 #include <exception>
 #include <utility>
-#include <cerrno>
+#include <optional>
 
-#ifdef _WIN32
+#if defined(_WIN32)
 #include <Windows.h>
 #endif
 
 namespace OmniGhost {
 
-
-
-
-
-
-
 struct Error {
     std::string message;
-    std::string_view code;
+    std::string code;
     std::error_code sysError;
 
     Error() = default;
@@ -35,133 +28,80 @@ struct Error {
     [[nodiscard]] const char* what() const noexcept { return message.c_str(); }
 };
 
-
 template <typename T>
-using Expected = tl::expected<T, Error>;
+struct Expected {
+    std::optional<T> value_;
+    std::optional<Error> error_;
 
+    Expected() = default;
+    Expected(T&& v) : value_(std::move(v)) {}
+    Expected(const T& v) : value_(v) {}
+    Expected(Error&& e) : error_(std::move(e)) {}
+    Expected(const Error& e) : error_(e) {}
 
-using VoidExpected = tl::expected<void, Error>;
+    [[nodiscard]] bool has_value() const noexcept { return value_.has_value() && !error_.has_value(); }
+    [[nodiscard]] explicit operator bool() const noexcept { return has_value(); }
+    [[nodiscard]] T& val() & noexcept { return *value_; }
+    [[nodiscard]] const T& val() const& noexcept { return *value_; }
+    [[nodiscard]] T&& val() && noexcept { return std::move(*value_); }
+    [[nodiscard]] Error& err() & noexcept { return *error_; }
+    [[nodiscard]] const Error& err() const& noexcept { return *error_; }
+};
 
+template <>
+struct Expected<void> {
+    bool has_value_ = true;
+    std::optional<Error> error_;
 
+    Expected() : has_value_(true) {}
+    Expected(Error&& e) : has_value_(false), error_(std::move(e)) {}
+    Expected(const Error& e) : has_value_(false), error_(e) {}
 
+    template <typename T>
+    Expected(const Expected<T>& e) : has_value_(e.has_value()), error_(e.error_ ? std::optional<Error>(*e.error_) : std::nullopt) {}
 
-
-[[nodiscard]] inline Error MakeError(std::string_view message, std::string_view code = "ERROR") {
-    return Error(std::string(message), code);
-}
-
-[[nodiscard]] inline Error MakeError(const std::error_code& ec, std::string_view message, std::string_view code = "SYS_ERROR") {
-    return Error(std::string(message), ec, code);
-}
-
-[[nodiscard]] inline Error MakeSystemError(std::string_view message, std::string_view code = "SYS_ERROR") {
-    return MakeError(std::error_code(errno, std::generic_category()), message, code);
-}
-
-[[nodiscard]] inline Error MakeWin32Error(std::string_view message, DWORD win32Error, std::string_view code = "WIN32_ERROR") {
-    return MakeError(std::error_code(win32Error, std::system_category()), std::string(message), code);
-}
-
-
-
-
-
+    [[nodiscard]] bool has_value() const noexcept { return has_value_ && !error_.has_value(); }
+    [[nodiscard]] explicit operator bool() const noexcept { return has_value(); }
+    [[nodiscard]] void value() const noexcept {}
+    [[nodiscard]] Error& err() & noexcept { return *error_; }
+    [[nodiscard]] const Error& err() const& noexcept { return *error_; }
+};
 
 template <typename T>
 [[nodiscard]] inline Expected<T> Success(T&& value) {
-    return Expected<T>(std::forward<T>(value));
+    return Expected<T>(std::move(value));
 }
 
-[[nodiscard]] inline VoidExpected Success() {
-    return VoidExpected();
+[[nodiscard]] inline Expected<int> Success() {
+    return Expected<int>(0);
 }
-
 
 template <typename T>
 [[nodiscard]] inline Expected<T> Failure(const Error& error) {
-    return tl::make_unexpected(error);
+    return Expected<T>(error);
 }
 
 template <typename T>
 [[nodiscard]] inline Expected<T> Failure(Error&& error) {
-    return tl::make_unexpected(std::move(error));
+    return Expected<T>(std::move(error));
 }
 
 template <typename T>
 [[nodiscard]] inline Expected<T> Failure(std::string_view message, std::string_view code = "ERROR") {
-    return tl::make_unexpected(MakeError(message, code));
+    return Expected<T>(Error(std::string(message), code));
 }
 
-[[nodiscard]] inline VoidExpected Failure(const Error& error) {
-    return tl::make_unexpected(error);
+[[nodiscard]] inline Expected<int> Failure(const Error& error) {
+    return Expected<int>(error);
 }
 
-[[nodiscard]] inline VoidExpected Failure(Error&& error) {
-    return tl::make_unexpected(std::move(error));
+[[nodiscard]] inline Expected<int> Failure(Error&& error) {
+    return Expected<int>(std::move(error));
 }
 
-[[nodiscard]] inline VoidExpected Failure(std::string_view message, std::string_view code = "ERROR") {
-    return tl::make_unexpected(MakeError(message, code));
+[[nodiscard]] inline Expected<int> Failure(std::string_view message, std::string_view code = "ERROR") {
+    return Expected<int>(Error(std::string(message), code));
 }
-
-
-
-
-
-
-template <typename T, typename F>
-[[nodiscard]] inline auto Map(Expected<T>&& exp, F&& func)
-    -> Expected<std::invoke_result_t<F, T>> {
-    return std::move(exp).map(std::forward<F>(func));
-}
-
-template <typename T, typename F>
-[[nodiscard]] inline auto Map(const Expected<T>& exp, F&& func)
-    -> Expected<std::invoke_result_t<F, T>> {
-    return exp.map(std::forward<F>(func));
-}
-
-
-template <typename T, typename F>
-[[nodiscard]] inline auto MapError(Expected<T>&& exp, F&& func)
-    -> Expected<T> {
-    return std::move(exp).map_error(std::forward<F>(func));
-}
-
-template <typename T, typename F>
-[[nodiscard]] inline auto MapError(const Expected<T>& exp, F&& func)
-    -> Expected<T> {
-    return exp.map_error(std::forward<F>(func));
-}
-
-
-template <typename T, typename F>
-[[nodiscard]] inline auto AndThen(Expected<T>&& exp, F&& func)
-    -> std::invoke_result_t<F, T> {
-    return std::move(exp).and_then(std::forward<F>(func));
-}
-
-template <typename T, typename F>
-[[nodiscard]] inline auto AndThen(const Expected<T>& exp, F&& func)
-    -> std::invoke_result_t<F, T> {
-    return exp.and_then(std::forward<F>(func));
-}
-
-
-template <typename T, typename F>
-[[nodiscard]] inline auto OrElse(Expected<T>&& exp, F&& func)
-    -> Expected<T> {
-    return std::move(exp).or_else(std::forward<F>(func));
-}
-
-template <typename T, typename F>
-[[nodiscard]] inline auto OrElse(const Expected<T>& exp, F&& func)
-    -> Expected<T> {
-    return exp.or_else(std::forward<F>(func));
-}
-
-
-
 
 namespace ErrorCode {
     constexpr std::string_view InvalidArgument = "INVALID_ARGUMENT";
@@ -189,10 +129,6 @@ namespace ErrorCode {
     constexpr std::string_view UnsupportedOperation = "UNSUPPORTED_OPERATION";
 }
 
-
-
-
-
 template <typename T>
 [[nodiscard]] inline bool IsSuccess(const Expected<T>& exp) noexcept {
     return exp.has_value();
@@ -205,39 +141,33 @@ template <typename T>
 
 template <typename T>
 [[nodiscard]] inline const Error& GetError(const Expected<T>& exp) {
-    return exp.error();
+    return exp.err();
 }
-
 
 template <typename T>
 [[nodiscard]] inline T* TryGetValue(Expected<T>& exp) noexcept {
-    return exp ? &exp.value() : nullptr;
+    return exp.has_value() ? &exp.value() : nullptr;
 }
 
 template <typename T>
 [[nodiscard]] inline const T* TryGetValue(const Expected<T>& exp) noexcept {
-    return exp ? &exp.value() : nullptr;
+    return exp.has_value() ? &exp.value() : nullptr;
 }
-
 
 template <typename T>
 [[nodiscard]] inline T& AssumeValue(Expected<T>& exp) noexcept {
-    return *exp;
+    return exp.value();
 }
 
 template <typename T>
 [[nodiscard]] inline const T& AssumeValue(const Expected<T>& exp) noexcept {
-    return *exp;
+    return exp.value();
 }
-
-
-
-
 
 template <typename T>
 void LogIfError(const Expected<T>& exp, std::string_view context = "") {
     if (!exp) {
-        const auto& err = exp.error();
+        const auto& err = exp.err();
         OGS_LOG_ERROR("{}: {} - {} (code: {})", context, err.code, err.message, err.sysError ? err.sysError.message() : "none");
     }
 }
@@ -249,11 +179,6 @@ void LogAndReturnIfError(const Expected<T>& exp, std::string_view context = "") 
 
 }
 
-
-
-
-
-
 #define OGS_TRY(expr) \
     do { \
         auto&& _ogs_result = (expr); \
@@ -262,7 +187,6 @@ void LogAndReturnIfError(const Expected<T>& exp, std::string_view context = "") 
         } \
     } while (0)
 
-
 #define OGS_TRY_VOID(expr) \
     do { \
         auto&& _ogs_result = (expr); \
@@ -270,7 +194,6 @@ void LogAndReturnIfError(const Expected<T>& exp, std::string_view context = "") 
             return OmniGhost::Failure(std::move(_ogs_result.error())); \
         } \
     } while (0)
-
 
 #define OGS_EXPECT_VAL(exp, ...) \
     ([] (auto&& e) -> decltype(auto) { \

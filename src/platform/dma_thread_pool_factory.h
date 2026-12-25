@@ -17,7 +17,7 @@ public:
         if (threadCount == 0) {
             threadCount = std::thread::hardware_concurrency();
         }
-        return Success(std::make_unique<DmaThreadPool>(threadCount));
+        return Expected<std::unique_ptr<IDmaThreadPool>>(std::make_unique<DmaThreadPool>(threadCount));
     }
 };
 

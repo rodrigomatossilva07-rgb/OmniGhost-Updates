@@ -13,7 +13,7 @@ namespace OmniGhost::Platform {
 class HardwareManagerFactory final {
 public:
     Expected<std::unique_ptr<IHardwareManager>> Create() {
-        return Success(std::make_unique<Hardware::Manager>());
+        return Expected<std::unique_ptr<IHardwareManager>>(std::make_unique<Hardware::Manager>());
     }
 };
 

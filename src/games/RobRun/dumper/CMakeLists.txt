@@ -19,8 +19,10 @@ set(DUMPER_SOURCES
 add_executable(RobRunDumper ${DUMPER_SOURCES})
 
 target_compile_options(RobRunDumper PRIVATE
-    $<$<CXX_COMPILER_ID:MSVC>:/W4 /O2>
+    $<$<CXX_COMPILER_ID:MSVC>:/W4>
     $<$<CXX_COMPILER_ID:MSVC>:/bigobj>
+    $<$<AND:$<CXX_COMPILER_ID:MSVC>,$<CONFIG:Release>>:/O2>
+    $<$<AND:$<CXX_COMPILER_ID:MSVC>,$<CONFIG:Debug>>:/Od>
 )
 
 target_link_libraries(RobRunDumper PRIVATE

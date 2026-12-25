@@ -1,0 +1,4 @@
+C:/Users/Rodrigo Silva/Downloads/OmniGhost/src/games/RobRun/dumper/build/Release/CMakeFiles/RobRunDumper.dir
+C:/Users/Rodrigo Silva/Downloads/OmniGhost/src/games/RobRun/dumper/build/Release/CMakeFiles/INSTALL.dir
+C:/Users/Rodrigo Silva/Downloads/OmniGhost/src/games/RobRun/dumper/build/Release/CMakeFiles/ALL_BUILD.dir
+C:/Users/Rodrigo Silva/Downloads/OmniGhost/src/games/RobRun/dumper/build/Release/CMakeFiles/ZERO_CHECK.dir

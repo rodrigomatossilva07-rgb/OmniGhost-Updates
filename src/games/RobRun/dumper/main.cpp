@@ -1,7 +1,18 @@
 #include "dumper.h"
+#include <conio.h>
 #include <iostream>
 #include <string>
 #include <string_view>
+
+namespace {
+
+void WaitForKey() {
+    std::cout << "\nPressione qualquer tecla para fechar..." << std::flush;
+    (void)_getch();
+    std::cout << '\n';
+}
+
+} // namespace
 
 int main(int argc, char* argv[]) {
     using namespace OmniGhost::RobRun::Dumper;
@@ -28,6 +39,7 @@ int main(int argc, char* argv[]) {
             std::cout << "Auto-detection:\n";
             std::cout << "  Scans C:\\Program Files (x86)\\Steam\\steamapps\\common\\Rob Run\n";
             std::cout << "  for GameAssembly.dll and global-metadata.dat\n";
+            WaitForKey();
             return 0;
         }
 
@@ -47,9 +59,11 @@ int main(int argc, char* argv[]) {
 
     if (!dumper.Run(il2cpp_path, metadata_path, output_dir)) {
         std::cerr << "[Dumper] Dumper execution failed\n";
+        WaitForKey();
         return 1;
     }
 
     std::cout << "[Dumper] Success\n";
+    WaitForKey();
     return 0;
 }

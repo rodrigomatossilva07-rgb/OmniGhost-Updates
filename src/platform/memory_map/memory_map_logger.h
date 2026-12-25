@@ -12,7 +12,7 @@
 #include <fstream>
 #include <fmt/format.h>
 
-#include "../../logging.h"
+#include "../logging.h"
 
 namespace OmniGhost::MemoryMap {
 
@@ -131,7 +131,7 @@ public:
         Log(game_id, backend_id, operation, "SUCCESS", result, "", duration_us, method, details);
     }
 
-    [[nodiscard]] std::deque<LogEntry> GetRecentLogs() const noexcept {
+    [[nodiscard]] std::deque<LogEntry> GetRecentLogs() noexcept {
         std::lock_guard<std::mutex> lock(mutex_);
         return recent_logs_;
     }

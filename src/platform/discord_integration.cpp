@@ -6,6 +6,7 @@
 #include <nlohmann/json.hpp>
 #include <fstream>
 #include <filesystem>
+#include <Windows.h>
 
 namespace OmniGhost::Discord {
 
@@ -30,6 +31,14 @@ bool DiscordWebhook::Initialize(std::string_view webhook_url) noexcept {
     return initialized_;
 }
 
+static std::wstring ToWide(const std::string& s) noexcept {
+    if (s.empty()) return L"";
+    int len = MultiByteToWideChar(CP_UTF8, 0, s.c_str(), static_cast<int>(s.size()), nullptr, 0);
+    std::wstring result(len, L'\0');
+    MultiByteToWideChar(CP_UTF8, 0, s.c_str(), static_cast<int>(s.size()), &result[0], len);
+    return result;
+}
+
 bool DiscordWebhook::SendJSON(std::string_view json_payload) noexcept {
     if (!initialized_) return false;
 
@@ -40,7 +49,8 @@ bool DiscordWebhook::SendJSON(std::string_view json_payload) noexcept {
     url_components.dwUrlPathLength = -1;
     url_components.dwExtraInfoLength = -1;
 
-    if (!WinHttpCrackUrl(webhook_url_.c_str(), static_cast<DWORD>(webhook_url_.size()), 0, &url_components)) {
+    std::wstring wide_url = ToWide(std::string(webhook_url_));
+    if (!WinHttpCrackUrl(wide_url.c_str(), static_cast<DWORD>(wide_url.size()), 0, &url_components)) {
         return false;
     }
 
@@ -81,11 +91,13 @@ bool DiscordWebhook::SendJSON(std::string_view json_payload) noexcept {
     WinHttpSetTimeouts(hRequest, 10000, 10000, 10000, 10000);
 
     std::string headers = "Content-Type: application/json\r\n";
+    std::wstring wide_headers = ToWide(headers);
+    std::wstring wide_payload = ToWide(std::string(json_payload));
 
     bool success = WinHttpSendRequest(hRequest,
-        headers.c_str(), static_cast<DWORD>(headers.size()),
-        const_cast<char*>(json_payload.data()), static_cast<DWORD>(json_payload.size()),
-        static_cast<DWORD>(json_payload.size()), 0);
+        wide_headers.c_str(), static_cast<DWORD>(wide_headers.size()),
+        const_cast<wchar_t*>(wide_payload.c_str()), static_cast<DWORD>(wide_payload.size() * sizeof(wchar_t)),
+        static_cast<DWORD>(wide_payload.size() * sizeof(wchar_t)), 0);
 
     if (success) {
         success = WinHttpReceiveResponse(hRequest, nullptr);
@@ -190,7 +202,6 @@ bool DiscordWebhook::UploadLogs(
     std::filesystem::path log_dir(log_directory);
     if (!std::filesystem::exists(log_dir)) return false;
 
-    // Collect recent log files
     std::vector<std::filesystem::path> log_files;
     for (auto& entry : std::filesystem::directory_iterator(log_dir)) {
         if (entry.is_regular_file()) {
@@ -200,13 +211,11 @@ bool DiscordWebhook::UploadLogs(
 
     if (log_files.empty()) return false;
 
-    // Sort by modification time, newest first
     std::sort(log_files.begin(), log_files.end(),
         [](const auto& a, const auto& b) {
             return std::filesystem::last_write_time(a) > std::filesystem::last_write_time(b);
         });
 
-    // Take the 3 most recent log files
     size_t max_files = std::min<size_t>(3, log_files.size());
 
     for (size_t i = 0; i < max_files; ++i) {
@@ -220,7 +229,6 @@ bool DiscordWebhook::UploadLogs(
 
         if (content.empty()) continue;
 
-        // Truncate if too large for a single message (Discord limit ~4000 chars per embed field)
         if (content.size() > 3500) {
             content = content.substr(0, 3500) + "\n...[truncated]...";
         }

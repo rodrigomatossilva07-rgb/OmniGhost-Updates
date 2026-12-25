@@ -365,7 +365,8 @@ bool MemoryMapCache::Store(const std::string& game_id,
                     }
                 }
                 if (!oldest_key.empty()) {
-                    std::filesystem::remove(CacheFilePath(oldest_key), std::error_code{});
+                    std::error_code ec;
+                    std::filesystem::remove(CacheFilePath(oldest_key), ec);
                     index_.erase(oldest_key);
                 }
             }
@@ -460,7 +461,8 @@ void MemoryMapCache::CleanExpired() noexcept {
         }
 
         for (const auto& key : to_remove) {
-            std::filesystem::remove(CacheFilePath(key), std::error_code{});
+            std::error_code ec;
+            std::filesystem::remove(CacheFilePath(key), ec);
             index_.erase(key);
         }
     } catch (...) {}

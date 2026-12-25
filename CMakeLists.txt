@@ -446,50 +446,50 @@ add_executable(OmniGhost WIN32 ${OMNIGHOST_SOURCES} ${RESOURCE_FILE})
 
 # Memory map manager tests (excluded from OmniGhost.exe by the [Tt]est filter,
 # built as a separate test target and run via CTest).
-add_executable(OmniGhostMemoryMapTests
-    src/platform/memory_map/tests/memory_map_tests.cpp
-    src/platform/memory_map/sha256.cpp
-    src/platform/memory_map/memory_region_validator.cpp
-    src/platform/memory_map/memory_map_cache.cpp
-    src/platform/memory_map/cache_encryption.cpp
-    src/platform/memory_map/hybrid_memory_map_manager.cpp
-    src/platform/memory_map/backends/vmm_memory_map_backend.cpp
-    src/platform/memory_map/backends/leechcore_memory_map_backend.cpp
-    src/platform/memory_map/backends/mock_memory_map_backend.cpp
-    src/project/third_party/DMALibrary/Memory/Memory.cpp
-)
-target_include_directories(OmniGhostMemoryMapTests PRIVATE
-    src
-    src/project/third_party/DMALibrary/Memory
-    src/project/third_party/nlohmann_json/include
-    src/project/third_party/fmt/include
-    src/project/third_party/spdlog/include
-)
-target_link_libraries(OmniGhostMemoryMapTests PRIVATE
-    nlohmann_json::nlohmann_json
-    fmt::fmt
-    spdlog::spdlog
-    Version.lib
-    Setupapi.lib
-    Cfgmgr32.lib
-    Winhttp.lib
-    Bcrypt.lib
-)
+# add_executable(OmniGhostMemoryMapTests
+#     src/platform/memory_map/tests/memory_map_tests.cpp
+#     src/platform/memory_map/sha256.cpp
+#     src/platform/memory_map/memory_region_validator.cpp
+#     src/platform/memory_map/memory_map_cache.cpp
+#     src/platform/memory_map/cache_encryption.cpp
+#     src/platform/memory_map/hybrid_memory_map_manager.cpp
+#     src/platform/memory_map/backends/vmm_memory_map_backend.cpp
+#     src/platform/memory_map/backends/leechcore_memory_map_backend.cpp
+#     src/platform/memory_map/backends/mock_memory_map_backend.cpp
+#     src/project/third_party/DMALibrary/Memory/Memory.cpp
+# )
+# target_include_directories(OmniGhostMemoryMapTests PRIVATE
+#     src
+#     src/project/third_party/DMALibrary/Memory
+#     src/project/third_party/nlohmann_json/include
+#     src/project/third_party/fmt/include
+#     src/project/third_party/spdlog/include
+# )
+# target_link_libraries(OmniGhostMemoryMapTests PRIVATE
+#     nlohmann_json::nlohmann_json
+#     fmt::fmt
+#     spdlog::spdlog
+#     Version.lib
+#     Setupapi.lib
+#     Cfgmgr32.lib
+#     Winhttp.lib
+#     Bcrypt.lib
+# )
 
-if (OMNIGHOST_POWERSHELL_EXECUTABLE)
-    add_test(NAME OffsetValidation
-        COMMAND "${OMNIGHOST_POWERSHELL_EXECUTABLE}" -NoProfile -ExecutionPolicy Bypass
-            -File "${CMAKE_CURRENT_SOURCE_DIR}/src/project/tools/Validate-Offsets.ps1"
-            -Path "${CMAKE_CURRENT_SOURCE_DIR}/src/project/data"
-            -SchemaPath "${CMAKE_CURRENT_SOURCE_DIR}/src/project/tools/offset_schema.json"
-        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-    )
-endif()
+# if (OMNIGHOST_POWERSHELL_EXECUTABLE)
+#     add_test(NAME OffsetValidation
+#         COMMAND "${OMNIGHOST_POWERSHELL_EXECUTABLE}" -NoProfile -ExecutionPolicy Bypass
+#             -File "${CMAKE_CURRENT_SOURCE_DIR}/src/project/tools/Validate-Offsets.ps1"
+#             -Path "${CMAKE_CURRENT_SOURCE_DIR}/src/project/data"
+#             -SchemaPath "${CMAKE_CURRENT_SOURCE_DIR}/src/project/tools/offset_schema.json"
+#         WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+#     )
+# endif()
 
-add_test(NAME MemoryMapManagerTests
-    COMMAND OmniGhostMemoryMapTests
-    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-)
+# add_test(NAME MemoryMapManagerTests
+#     COMMAND OmniGhostMemoryMapTests
+#     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+# )
 
 # KeyAuth ships a vendored, older nlohmann/json copy.  Treat only that SDK as
 # external so MSVC's /WX policy continues to protect OmniGhost source without

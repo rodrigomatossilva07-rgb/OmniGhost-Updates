@@ -37,7 +37,7 @@ public:
 
     [[nodiscard]] ValidationResult CheckRangeAgainstMap(uint64_t address,
                                                          uint64_t size,
-                                                         const MemoryMap& map) noexcept;
+                                                         const MemoryMap& map) const noexcept;
 
     [[nodiscard]] ValidationSummary ValidateMap(const MemoryMap& map) noexcept;
 

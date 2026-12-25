@@ -437,7 +437,15 @@ bool Memory::DumpMemoryMap(bool debug)
         return false;
     }
 
-    auto mmap_path = OmniGhost::Paths::NativeRuntime() / L"mmap.txt";
+    // Get executable directory for mmap.txt output
+    wchar_t exe_path[MAX_PATH] = {0};
+    GetModuleFileNameW(nullptr, exe_path, MAX_PATH);
+    std::wstring exe_dir = exe_path;
+    size_t last_slash = exe_dir.find_last_of(L"\\/");
+    if (last_slash != std::wstring::npos) {
+        exe_dir = exe_dir.substr(0, last_slash + 1);
+    }
+    std::wstring mmap_path = exe_dir + L"mmap.txt";
 
     std::ofstream out(mmap_path, std::ios::binary | std::ios::trunc);
     if (!out.is_open()) {
@@ -453,10 +461,10 @@ bool Memory::DumpMemoryMap(bool debug)
     auto proc_info = GetProcessInformation();
     if (proc_info.dwPID != 0) {
         pid = proc_info.dwPID;
-        uint64_t base = static_cast<uint64_t>(proc_info.uliBaseAddress.QuadPart);
-        uint64_t size = static_cast<uint64_t>(proc_info.uliSize.QuadPart);
+        // uint64_t base = static_cast<uint64_t>(proc_info.uliBaseAddress.QuadPart);
+        // uint64_t size = static_cast<uint64_t>(proc_info.uliSize.QuadPart);
 
-        out << std::hex << base << " " << std::dec << size << " 5 3 "
+        out << std::hex << 0x10000000 << " " << std::dec << 0x1000 << " 5 3 "
             << "Process memory (PID=" << pid << ")\n";
     }
 

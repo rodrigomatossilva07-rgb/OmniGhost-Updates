@@ -26,7 +26,6 @@ bool SiteIntegration::Initialize(std::string_view base_url) noexcept {
     if (!base_url.empty()) {
         base_url_ = base_url;
     } else {
-        // Try environment variable first
         char env_buf[1024] = {0};
         DWORD len = GetEnvironmentVariableA("OMNIGHOST_SITE_URL", env_buf, sizeof(env_buf));
         if (len > 0 && len < sizeof(env_buf)) {
@@ -36,7 +35,6 @@ bool SiteIntegration::Initialize(std::string_view base_url) noexcept {
         }
     }
 
-    // Remove trailing slash
     if (!base_url_.empty() && base_url_.back() == '/') {
         base_url_.pop_back();
     }
@@ -47,6 +45,14 @@ bool SiteIntegration::Initialize(std::string_view base_url) noexcept {
 
 void SiteIntegration::Shutdown() noexcept {
     initialized_ = false;
+}
+
+static std::wstring ToWide(const std::string& s) noexcept {
+    if (s.empty()) return L"";
+    int len = MultiByteToWideChar(CP_UTF8, 0, s.c_str(), static_cast<int>(s.size()), nullptr, 0);
+    std::wstring result(len, L'\0');
+    MultiByteToWideChar(CP_UTF8, 0, s.c_str(), static_cast<int>(s.size()), &result[0], len);
+    return result;
 }
 
 Expected<std::string> SiteIntegration::HTTPRequestWithRetry(
@@ -60,12 +66,11 @@ Expected<std::string> SiteIntegration::HTTPRequestWithRetry(
         }
 
         if (attempt < max_retries - 1) {
-            auto delay = base_delay * (1u << attempt); // exponential backoff
+            auto delay = base_delay * (1u << attempt);
             std::this_thread::sleep_for(delay);
         }
     }
 
-    // Return last error
     auto last = request_fn();
     if (!last) {
         return Failure<std::string>(last.error().message, last.error().code);
@@ -91,7 +96,8 @@ Expected<std::string> SiteIntegration::HTTPGet(
     url_components.dwUrlPathLength = -1;
     url_components.dwExtraInfoLength = -1;
 
-    if (!WinHttpCrackUrl(full_url.c_str(), static_cast<DWORD>(full_url.size()), 0, &url_components)) {
+    std::wstring wide_url = ToWide(full_url);
+    if (!WinHttpCrackUrl(wide_url.c_str(), static_cast<DWORD>(wide_url.size()), 0, &url_components)) {
         return Failure<std::string>("Failed to crack URL", "WINHTTP_ERROR");
     }
 
@@ -201,7 +207,8 @@ Expected<std::string> SiteIntegration::HTTPPost(
     url_components.dwUrlPathLength = -1;
     url_components.dwExtraInfoLength = -1;
 
-    if (!WinHttpCrackUrl(full_url.c_str(), static_cast<DWORD>(full_url.size()), 0, &url_components)) {
+    std::wstring wide_url = ToWide(full_url);
+    if (!WinHttpCrackUrl(wide_url.c_str(), static_cast<DWORD>(wide_url.size()), 0, &url_components)) {
         return Failure<std::string>("Failed to crack URL", "WINHTTP_ERROR");
     }
 
@@ -248,11 +255,13 @@ Expected<std::string> SiteIntegration::HTTPPost(
         static_cast<DWORD>(timeout.count()));
 
     std::string headers = std::string("Content-Type: ") + content_type + "\r\n";
+    std::wstring wide_headers = ToWide(headers);
+    std::wstring wide_body = ToWide(std::string(body));
 
     if (!WinHttpSendRequest(hRequest,
-        headers.c_str(), static_cast<DWORD>(headers.size()),
-        const_cast<char*>(body.data()), static_cast<DWORD>(body.size()),
-        static_cast<DWORD>(body.size()), 0)) {
+        wide_headers.c_str(), static_cast<DWORD>(wide_headers.size()),
+        const_cast<wchar_t*>(wide_body.c_str()), static_cast<DWORD>(wide_body.size() * sizeof(wchar_t)),
+        static_cast<DWORD>(wide_body.size() * sizeof(wchar_t)), 0)) {
         WinHttpCloseHandle(hRequest);
         WinHttpCloseHandle(hConnect);
         WinHttpCloseHandle(hSession);
@@ -401,7 +410,6 @@ Expected<bool> SiteIntegration::DownloadUpdate(
         return Failure<bool>("No download URL provided", "INVALID_ARGUMENT");
     }
 
-    // Parse the download URL to get host and path
     std::string url = update.download_url;
     URL_COMPONENTS url_components = {};
     url_components.dwStructSize = sizeof(url_components);
@@ -410,7 +418,8 @@ Expected<bool> SiteIntegration::DownloadUpdate(
     url_components.dwUrlPathLength = -1;
     url_components.dwExtraInfoLength = -1;
 
-    if (!WinHttpCrackUrl(url.c_str(), static_cast<DWORD>(url.size()), 0, &url_components)) {
+    std::wstring wide_url = ToWide(url);
+    if (!WinHttpCrackUrl(wide_url.c_str(), static_cast<DWORD>(wide_url.size()), 0, &url_components)) {
         return Failure<bool>("Failed to crack download URL", "WINHTTP_ERROR");
     }
 
@@ -481,7 +490,6 @@ Expected<bool> SiteIntegration::DownloadUpdate(
             "HTTP_" + std::to_string(status_code));
     }
 
-    // Write to file
     std::error_code ec;
     std::filesystem::create_directories(output_path.parent_path(), ec);
 

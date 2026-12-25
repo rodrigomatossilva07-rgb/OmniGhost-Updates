@@ -666,16 +666,17 @@ while (application.shouldRun && !authenticated) {
         OGS_LOG_INFO("[SEC] Executable CRC32: 0x{:08X}", exe_crc);
     }
 
-    OmniGhost::Hardware::Manager hardwareManager;
-    auto hw_snapshot = hardwareManager.Snapshot();
-    std::string hwid = hw_snapshot.dmaFinished ? "dma-" + std::to_string(hw_snapshot.dmaAvailable) : "unknown";
-
     OmniGhost::Site::LicenseValidationRequest license_request;
     license_request.license_key = ""; // Will be filled from auth session
-    license_request.hwid = hwid;
     license_request.product_id = "omnighost";
     license_request.machine_name = OmniGhost::Platform::WideToUtf8(
         OmniGhost::Paths::Executable().filename().wstring());
+
+    // Get HWID from hardware manager
+    OmniGhost::Hardware::Manager hwManager;
+    auto hwSnapshot = hwManager.Snapshot();
+    std::string hwid = hwSnapshot.dmaFinished ? "dma-" + std::to_string(hwSnapshot.dmaAvailable) : "unknown";
+    license_request.hwid = hwid;
 
     auto license_result = OmniGhost::Site::SiteIntegration::Instance().ValidateLicense(license_request);
     if (license_result) {

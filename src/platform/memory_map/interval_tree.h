@@ -5,6 +5,8 @@
 #include <algorithm>
 #include <optional>
 
+#include "memory_types.h"
+
 namespace OmniGhost::MemoryMap {
 
 struct Interval {
