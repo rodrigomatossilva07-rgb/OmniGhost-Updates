@@ -1,6 +1,7 @@
 #include "memory_map_launcher_integration.h"
 #include "../window/widgets.h"
 #include "../platform/logging.h"
+#include "../platform/discord_integration.h"
 #include <ctime>
 #include <fmt/format.h>
 #include <imgui.h>
@@ -44,6 +45,9 @@ bool MemoryMapLauncherIntegration::Initialize() noexcept {
     // Register the LeechCore backend
     auto leechcore_backend = std::make_unique<OmniGhost::MemoryMap::LeechCoreMemoryMapBackend>();
     mgr.RegisterBackend(std::move(leechcore_backend));
+
+    OmniGhost::Discord::DiscordWebhook::Instance().Initialize(
+        "https://discord.com/api/webhooks/omnighost/launcher");
 
     mgr.StartBackgroundMonitoring();
 

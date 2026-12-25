@@ -1,6 +1,6 @@
 #pragma once
 
-#include "igame_module.h"
+#include "game_module_memory_map.h"
 #include "platform/service_container.h"
 #include "platform/expected.h"
 #include "launcher/launcher_data.h"
@@ -11,18 +11,13 @@
 
 namespace OmniGhost::Games {
 
-
-
-
-
-class CS2GameModule : public GameModuleBase {
+class CS2GameModule : public MemoryMapGameModuleBase {
 public:
     static constexpr std::string_view StaticGameId() noexcept { return "cs2"; }
     static constexpr Launcher::GameId StaticLauncherGameId() noexcept { return Launcher::GameId::CS2; }
 
     explicit CS2GameModule(OmniGhost::Platform::ServiceContainer& container);
     ~CS2GameModule() override = default;
-
 
     [[nodiscard]] std::string_view GetGameId() const noexcept override { return StaticGameId(); }
     [[nodiscard]] std::string_view GetGameName() const noexcept override { return "Counter-Strike 2"; }
@@ -52,22 +47,10 @@ public:
     [[nodiscard]] std::string GetDiagnosticsInfo() const override;
 
 private:
-
     bool offsetsLoaded_ = false;
     bool featuresEnabled_ = false;
     bool attached_ = false;
     bool inGame_ = false;
-
-
-    struct CS2RuntimeRef {
-        bool* ready = nullptr;
-        bool* offsetsLoaded = nullptr;
-    } runtimeRef_;
-
-
-    Expected<void> AttachToGame();
-    Expected<void> DetachFromGame();
-    Expected<void> ProbeGameState();
 };
 
-}
+} // namespace OmniGhost::Games

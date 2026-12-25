@@ -64,6 +64,8 @@
 #include "makcu/makcu_wrapper.h"
 #include "gameplay/process_monitor.h"
 #include "launcher/memory_map_launcher_integration.h"
+#include "platform/site_integration.h"
+#include "platform/discord_integration.h"
 
 #include <algorithm>
 #include <atomic>
@@ -652,6 +654,48 @@ while (application.shouldRun && !authenticated) {
 
     WritePostAuthStage("authenticated");
 
+    OmniGhost::Site::SiteIntegration::Instance().Initialize("https://omnighost.store");
+
+    OmniGhost::Platform::Hardware::Manager hardwareManager;
+    auto hw_snapshot = hardwareManager.Snapshot();
+    std::string hwid = hw_snapshot.dmaFinished ? "dma-" + std::to_string(hw_snapshot.dmaAvailable) : "unknown";
+
+    OmniGhost::Site::LicenseValidationRequest license_request;
+    license_request.license_key = ""; // Will be filled from auth session
+    license_request.hwid = hwid;
+    license_request.product_id = "omnighost";
+    license_request.machine_name = OmniGhost::Platform::WideToUtf8(
+        OmniGhost::Paths::Executable().filename().wstring());
+
+    auto license_result = OmniGhost::Site::SiteIntegration::Instance().ValidateLicense(license_request);
+    if (license_result) {
+        const auto& lr = license_result.value();
+        if (!lr.valid) {
+            OGS_LOG_WARN("[SITE] License validation failed: {} ({})",
+                lr.error_message, lr.error_code);
+        } else {
+            OGS_LOG_INFO("[SITE] License validated: user={} status={}",
+                lr.username, lr.status);
+        }
+    } else {
+        OGS_LOG_WARN("[SITE] License validation error: {}",
+            license_result.error().message);
+    }
+
+    auto hwid_result = OmniGhost::Site::SiteIntegration::Instance().BindHWID(
+        license_request.license_key, license_request.hwid);
+    if (hwid_result) {
+        if (!hwid_result.value().bound) {
+            OGS_LOG_WARN("[SITE] HWID binding failed: {}",
+                hwid_result.value().error_message);
+        } else {
+            OGS_LOG_INFO("[SITE] HWID bound successfully: {}", hwid);
+        }
+    } else {
+        OGS_LOG_WARN("[SITE] HWID binding error: {}",
+            hwid_result.error().message);
+    }
+
 #if defined(OMNIGHOST_PRIVATE_DEV_BUILD)
 
 
@@ -1221,6 +1265,14 @@ while (application.shouldRun && !authenticated) {
 
         Launcher::MarkGameUsed(selected);
         Launcher::RecordGameSession(selected, Launcher::SessionResult::None, {});
+
+        OmniGhost::Discord::DiscordWebhook::Instance().Initialize(
+            "https://discord.com/api/webhooks/omnighost/launcher");
+        OmniGhost::Discord::DiscordWebhook::Instance().SendGameLaunch(
+            OmniGhost::Licensing::CurrentUsername(),
+            selectedDefinition ? selectedDefinition->id : "unknown",
+            hwid,
+            true);
     }
 
     OmniGhost::UiFeedback::Play(OmniGhost::UiFeedback::SoundEvent::GameDetected);

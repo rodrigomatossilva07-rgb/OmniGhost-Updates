@@ -246,6 +246,13 @@ message(STATUS "Dependencies: FetchContent (ALL)")
 # Build Configurations
 # =============================================================================
 set(CMAKE_CONFIGURATION_TYPES "Debug;Release;Development;Publish" CACHE STRING "" FORCE)
+foreach(_omnighost_custom_config IN ITEMS DEVELOPMENT PUBLISH)
+    # CMake predefines linker flags for its built-in configurations only.
+    # Visual Studio still needs an initialized EXE linker-flags cache entry
+    # for each custom configuration when it generates the project files.
+    set("CMAKE_EXE_LINKER_FLAGS_${_omnighost_custom_config}" "" CACHE STRING
+        "Linker flags for the ${_omnighost_custom_config} configuration")
+endforeach()
 if (NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Build type" FORCE)
 endif()
