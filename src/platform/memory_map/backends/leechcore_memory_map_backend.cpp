@@ -8,7 +8,6 @@
 namespace OmniGhost::MemoryMap {
 
 LeechCoreMemoryMapBackend::LeechCoreMemoryMapBackend() = default;
-
 LeechCoreMemoryMapBackend::~LeechCoreMemoryMapBackend() = default;
 
 Expected<BackendCapabilities> LeechCoreMemoryMapBackend::DetectCapabilities() {
@@ -16,9 +15,9 @@ Expected<BackendCapabilities> LeechCoreMemoryMapBackend::DetectCapabilities() {
     caps.backend_name = "LeechCore";
     caps.supports_auto_acquisition = true;
     caps.supports_map_load = true;
-    caps.supports_map_save = true;
+    caps.supports_map_save = false;
     caps.supports_reconnect = true;
-    caps.max_regions = 2048;
+    caps.max_regions = 4096;
     caps.min_region_size = 4096;
 
     auto connected = IsConnected();
@@ -36,7 +35,7 @@ Expected<MemoryMap> LeechCoreMemoryMapBackend::AcquireMemoryMap() {
             "LeechCore backend not connected", "DMA_DEVICE_NOT_FOUND");
     }
 
-    return ParseLeechCoreMemoryMap();
+    return ParseLeechCorePhysicalMap();
 }
 
 Expected<bool> LeechCoreMemoryMapBackend::LoadMemoryMap(const std::filesystem::path& path) {
@@ -52,11 +51,13 @@ Expected<bool> LeechCoreMemoryMapBackend::LoadMemoryMap(const std::filesystem::p
 
     MemoryMap map;
     map.backend_name = "LeechCore";
+    map.address_space = AddressSpace::Physical;
     map.acquisition_timestamp = std::chrono::duration_cast<std::chrono::seconds>(
         std::chrono::system_clock::now().time_since_epoch()).count();
 
+    std::istringstream iss_content(content);
     std::string line;
-    while (std::getline(buffer, line)) {
+    while (std::getline(iss_content, line)) {
         if (line.empty() || line[0] == '#') continue;
 
         std::istringstream iss(line);
@@ -70,10 +71,12 @@ Expected<bool> LeechCoreMemoryMapBackend::LoadMemoryMap(const std::filesystem::p
         MemoryRegion region;
         region.base_address = base;
         region.size = size;
+        region.address_space = AddressSpace::Physical;
         region.type = static_cast<RegionType>(type);
         region.protection = prot;
         region.description = desc;
         map.regions.push_back(std::move(region));
+        map.total_mapped_bytes += size;
     }
 
     if (map.regions.empty()) {
@@ -81,7 +84,7 @@ Expected<bool> LeechCoreMemoryMapBackend::LoadMemoryMap(const std::filesystem::p
             "Memory map file contains no regions", "INVALID_MAP_FORMAT");
     }
 
-    return true;
+    return map;
 }
 
 Expected<bool> LeechCoreMemoryMapBackend::InitializeBackend() {
@@ -110,9 +113,10 @@ Expected<bool> LeechCoreMemoryMapBackend::Reconnect() {
     return mem.Reconnect(true, false);
 }
 
-Expected<MemoryMap> LeechCoreMemoryMapBackend::ParseLeechCoreMemoryMap() noexcept {
+Expected<MemoryMap> LeechCoreMemoryMapBackend::ParseLeechCorePhysicalMap() noexcept {
     MemoryMap map;
     map.backend_name = "LeechCore";
+    map.address_space = AddressSpace::Physical;
     map.acquisition_timestamp = std::chrono::duration_cast<std::chrono::seconds>(
         std::chrono::system_clock::now().time_since_epoch()).count();
 
@@ -122,34 +126,59 @@ Expected<MemoryMap> LeechCoreMemoryMapBackend::ParseLeechCoreMemoryMap() noexcep
                 "LeechCore handle not available", "DMA_DEVICE_NOT_FOUND");
         }
 
-        auto proc_info = mem.GetProcessInformation();
-        if (proc_info.dwPID != 0) {
-            uint64_t base = static_cast<uint64_t>(proc_info.uliBaseAddress.QuadPart);
-            uint64_t size = static_cast<uint64_t>(proc_info.uliSize.QuadPart);
+        // Read-only scan — no memory is ever written.
+        // Read each 4 KB page individually with a separate DMA Read call so
+        // that readability is known per page. An unreadable page simply ends
+        // the current region without corrupting the map.
+        constexpr uint64_t kPageSize = 4096;
+        constexpr uint64_t kMaxScan = 0x100000000ull; // 4 GiB scan limit
 
-            MemoryRegion region;
-            region.base_address = base;
-            region.size = size;
-            region.type = RegionType::Mapped;
-            region.protection = 1 | 2;
-            region.description = "LeechCore mapped process memory";
-            map.regions.push_back(std::move(region));
-            map.total_mapped_bytes += size;
+        std::vector<uint8_t> page(kPageSize);
+        uint64_t cursor = 0;
+        bool in_region = false;
+        uint64_t region_start = 0;
+
+        auto flush_region = [&](uint64_t end) {
+            if (!in_region) return;
+            uint64_t region_size = end - region_start;
+            if (region_size >= kPageSize) {
+                MemoryRegion region;
+                region.base_address = region_start;
+                region.size = region_size;
+                region.address_space = AddressSpace::Physical;
+                region.type = RegionType::Ram;
+                region.protection = 1; // Read only — never test write
+                region.description = "LeechCore physical memory";
+                map.regions.push_back(std::move(region));
+                map.total_mapped_bytes += region_size;
+            }
+            in_region = false;
+        };
+
+        while (cursor < kMaxScan) {
+            bool readable = mem.Read(cursor, page.data(), kPageSize, 0);
+
+            if (readable && !in_region) {
+                in_region = true;
+                region_start = cursor;
+            } else if (!readable && in_region) {
+                flush_region(cursor);
+            }
+
+            cursor += kPageSize;
         }
+
+        flush_region(kMaxScan);
 
         if (map.regions.empty()) {
             return Failure<MapErrorCode>(
-                "LeechCore returned no memory regions", "INVALID_MAP_FORMAT");
+                "LeechCore physical memory map is empty", "INVALID_MAP_FORMAT");
         }
 
         return map;
-    } catch (const std::exception& ex) {
-        return Failure<MapErrorCode>(
-            std::string("LeechCore memory map acquisition failed: ") + ex.what(),
-            "UNEXPECTED_EXCEPTION");
     } catch (...) {
         return Failure<MapErrorCode>(
-            "LeechCore memory map acquisition failed with unknown exception",
+            "LeechCore physical memory map acquisition failed with unknown exception",
             "UNEXPECTED_EXCEPTION");
     }
 }

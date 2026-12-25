@@ -7,6 +7,7 @@
 #include <chrono>
 #include <tl/expected.hpp>
 #include "../platform/expected.h"
+#include <filesystem>
 
 namespace OmniGhost::Site {
 
@@ -47,15 +48,12 @@ struct HWIDBindingResult {
 
 class SiteIntegration {
 public:
-    static SiteIntegration& Instance() noexcept {
-        static SiteIntegration instance;
-        return instance;
-    }
+    static SiteIntegration& Instance() noexcept;
 
     SiteIntegration(const SiteIntegration&) = delete;
     SiteIntegration& operator=(const SiteIntegration&) = delete;
 
-    [[nodiscard]] bool Initialize(std::string_view base_url) noexcept;
+    [[nodiscard]] bool Initialize(std::string_view base_url = "") noexcept;
     void Shutdown() noexcept;
 
     [[nodiscard]] bool IsInitialized() const noexcept { return initialized_; }
@@ -65,6 +63,10 @@ public:
 
     [[nodiscard]] Expected<UpdateInfo> CheckForUpdates(
         std::string_view current_version) noexcept;
+
+    [[nodiscard]] Expected<bool> DownloadUpdate(
+        const UpdateInfo& update,
+        const std::filesystem::path& output_path) noexcept;
 
     [[nodiscard]] Expected<HWIDBindingResult> BindHWID(
         std::string_view license_key,
@@ -89,6 +91,11 @@ private:
         std::string_view body,
         std::string_view content_type = "application/json",
         std::chrono::milliseconds timeout = std::chrono::seconds(15)) noexcept;
+
+    [[nodiscard]] Expected<std::string> HTTPRequestWithRetry(
+        std::function<Expected<std::string>()> request_fn,
+        uint32_t max_retries = 3,
+        std::chrono::milliseconds base_delay = std::chrono::seconds(1)) noexcept;
 
     std::string base_url_;
     bool initialized_ = false;

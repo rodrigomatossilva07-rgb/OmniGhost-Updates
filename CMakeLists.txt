@@ -399,6 +399,8 @@ list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*example.*\\.cpp$")
 list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/project/tools/.*\\.cpp$")
 # The FiveM dumper has its own main() and produces a separate command-line EXE.
 list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/games/Fivem/dumper/.*\\.cpp$")
+# The RobRun dumper has its own main() and produces a separate command-line EXE.
+list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/games/RobRun/dumper/.*\\.cpp$")
 # Source files retained for standalone/experimental components are not linked
 # into the launcher. Several own static initialisers and are not part of the
 # application lifecycle; linking them made OmniGhost crash before wWinMain.
@@ -442,6 +444,53 @@ endif()
 # =============================================================================
 add_executable(OmniGhost WIN32 ${OMNIGHOST_SOURCES} ${RESOURCE_FILE})
 
+# Memory map manager tests (excluded from OmniGhost.exe by the [Tt]est filter,
+# built as a separate test target and run via CTest).
+add_executable(OmniGhostMemoryMapTests
+    src/platform/memory_map/tests/memory_map_tests.cpp
+    src/platform/memory_map/sha256.cpp
+    src/platform/memory_map/memory_region_validator.cpp
+    src/platform/memory_map/memory_map_cache.cpp
+    src/platform/memory_map/cache_encryption.cpp
+    src/platform/memory_map/hybrid_memory_map_manager.cpp
+    src/platform/memory_map/backends/vmm_memory_map_backend.cpp
+    src/platform/memory_map/backends/leechcore_memory_map_backend.cpp
+    src/platform/memory_map/backends/mock_memory_map_backend.cpp
+    src/project/third_party/DMALibrary/Memory/Memory.cpp
+)
+target_include_directories(OmniGhostMemoryMapTests PRIVATE
+    src
+    src/project/third_party/DMALibrary/Memory
+    src/project/third_party/nlohmann_json/include
+    src/project/third_party/fmt/include
+    src/project/third_party/spdlog/include
+)
+target_link_libraries(OmniGhostMemoryMapTests PRIVATE
+    nlohmann_json::nlohmann_json
+    fmt::fmt
+    spdlog::spdlog
+    Version.lib
+    Setupapi.lib
+    Cfgmgr32.lib
+    Winhttp.lib
+    Bcrypt.lib
+)
+
+if (OMNIGHOST_POWERSHELL_EXECUTABLE)
+    add_test(NAME OffsetValidation
+        COMMAND "${OMNIGHOST_POWERSHELL_EXECUTABLE}" -NoProfile -ExecutionPolicy Bypass
+            -File "${CMAKE_CURRENT_SOURCE_DIR}/src/project/tools/Validate-Offsets.ps1"
+            -Path "${CMAKE_CURRENT_SOURCE_DIR}/src/project/data"
+            -SchemaPath "${CMAKE_CURRENT_SOURCE_DIR}/src/project/tools/offset_schema.json"
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    )
+endif()
+
+add_test(NAME MemoryMapManagerTests
+    COMMAND OmniGhostMemoryMapTests
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+)
+
 # KeyAuth ships a vendored, older nlohmann/json copy.  Treat only that SDK as
 # external so MSVC's /WX policy continues to protect OmniGhost source without
 # failing the build on warnings originating inside third-party headers.
@@ -451,7 +500,7 @@ target_include_directories(OmniGhost SYSTEM PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/libsodium
 )
 
-# Configuration serialization is only used for configuration I/O.  These
+# Configuration serialization is only used for configuration I/O.
 # translation units contain large JSON/dispatch tables where MSVC's Release
 # optimizer costs minutes while providing no measurable runtime benefit.
 file(GLOB _omnighost_config_sources "${CMAKE_CURRENT_SOURCE_DIR}/src/config/*.cpp")
@@ -701,6 +750,13 @@ endif()
 # it has not yet been split into its own CMake target.
 if (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/launcher/cloud_sync/CMakeLists.txt")
     add_subdirectory(src/launcher/cloud_sync)
+endif()
+
+# =============================================================================
+# RobRun IL2CPP Dumper (standalone tool)
+# =============================================================================
+if (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/games/RobRun/dumper/CMakeLists.txt")
+    add_subdirectory(src/games/RobRun/dumper)
 endif()
 
 # =============================================================================

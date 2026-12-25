@@ -1,0 +1,46 @@
+=== RobRun Offsets Dump ===
+Game: robrun
+Build: 20261217 (steam-27322087)
+Module: GameAssembly.dll
+Generated: 2026-12-25T19:28:16Z
+
+--- TypeInfos ---
+  (no type infos found - metadata parsing may need adjustment)
+
+--- Namespaces ---
+Namespace: Game.Battle.Entities.Player.Models
+  PrivateModel = 0x10 [resolved] BattleCharacterPrivateModel*
+  Role = 0x210 [resolved] IPrimitiveModel<PlayerRoleDescription>*
+  Transform = 0x58 [resolved] CharacterTransformModel*
+  Nickname = 0x1C0 [resolved] IPrimitiveModel<string>*
+  HealthModel = 0x1B0 [resolved] HealthModel*
+  IsDead = 0xF0 [resolved] IPrimitiveModel<bool>*
+
+Namespace: Game.Battle.EntityModel.Player
+  (no fields)
+
+Namespace: Game.Battle.Inventory
+  (no fields)
+
+Namespace: Game.Battle.Entities.Player.Spread
+  (no fields)
+
+Namespace: UnityEngine
+  (no fields)
+
+Namespace: globals
+  ReplicatedBattleEntitiesCollections = 0x0 [unresolved] Static list
+
+
+--- Decryptions ---
+Namespace: decryption
+  GetEntityList = 0x384AA80
+  GetCamera = 0x62CE10
+  GetLocalPlayer = 0x0
+  GetEntityPosition = 0x2BF4C0
+  WorldToScreen = 0x9F370
+
+--- Metadata Summary ---
+Metadata size: 32950984 bytes
+GameAssembly size: 158098944 bytes
+Strings extracted: 1059316

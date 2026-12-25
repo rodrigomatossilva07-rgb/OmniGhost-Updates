@@ -14,7 +14,7 @@ public:
 
     virtual Expected<MemoryMap> AcquireMemoryMap() = 0;
 
-    virtual Expected<bool> LoadMemoryMap(const std::filesystem::path& path) = 0;
+    virtual Expected<MemoryMap> LoadMemoryMap(const std::filesystem::path& path) = 0;
 
     virtual Expected<bool> InitializeBackend() = 0;
 

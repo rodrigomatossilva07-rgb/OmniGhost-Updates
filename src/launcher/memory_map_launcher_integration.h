@@ -6,6 +6,7 @@
 #include <string>
 #include <string_view>
 #include <functional>
+#include <future>
 
 namespace OmniGhost::Launcher::MemoryMap {
 
@@ -48,7 +49,7 @@ public:
     [[nodiscard]] Expected<OmniGhost::MemoryMap::InitResult> InitializeForGame(
         ::Launcher::GameId game_id) noexcept;
 
-    [[nodiscard]] Expected<OmniGhost::MemoryMap::InitResult> InitializeForGameAsync(
+    [[nodiscard]] std::future<Expected<OmniGhost::MemoryMap::InitResult>> InitializeForGameAsync(
         ::Launcher::GameId game_id) noexcept;
 
     [[nodiscard]] UiStatusInfo GetUiStatus(::Launcher::GameId game_id) const noexcept;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "memory_types.h"
+#include "interval_tree.h"
 #include <string>
 #include <vector>
 

@@ -8,6 +8,8 @@
 #include <string_view>
 #include <mutex>
 #include <deque>
+#include <filesystem>
+#include <fstream>
 #include <fmt/format.h>
 
 #include "../../logging.h"
@@ -46,6 +48,7 @@ public:
              uint64_t duration_us = 0,
              InitMethod init_method = InitMethod::None,
              std::string_view details = "") noexcept {
+        if (!initialized_) Initialize();
         if (!initialized_) return;
 
         auto now = std::chrono::system_clock::now();
@@ -61,14 +64,6 @@ public:
         else if (severity == "ERROR") level_tag = "[ERROR]";
         else if (severity == "SUCCESS") level_tag = "[SUCCESS]";
         else level_tag = fmt::format("[{}]", severity);
-
-        std::string method_tag;
-        switch (init_method) {
-            case InitMethod::AutomaticAcquisition: method_tag = "[AUTO]"; break;
-            case InitMethod::CachedMapFallback: method_tag = "[CACHE]"; break;
-            case InitMethod::ManualLoad: method_tag = "[MANUAL]"; break;
-            default: method_tag = "[NONE]"; break;
-        }
 
         std::string message = fmt::format(
             "[{}] [MMAP] {} [{}] [{}] {} {} {} {} {}",
@@ -136,8 +131,45 @@ public:
         Log(game_id, backend_id, operation, "SUCCESS", result, "", duration_us, method, details);
     }
 
-    [[nodiscard]] const std::deque<LogEntry>& GetRecentLogs() const noexcept {
+    [[nodiscard]] std::deque<LogEntry> GetRecentLogs() const noexcept {
+        std::lock_guard<std::mutex> lock(mutex_);
         return recent_logs_;
+    }
+
+    [[nodiscard]] bool FlushToDisk(std::string_view log_path) noexcept {
+        if (!initialized_) return false;
+
+        std::error_code ec;
+        std::filesystem::create_directories(std::filesystem::path(log_path).parent_path(), ec);
+
+        std::ofstream out(std::string(log_path), std::ios::binary | std::ios::app);
+        if (!out.is_open()) return false;
+
+        std::lock_guard<std::mutex> lock(mutex_);
+        for (const auto& entry : recent_logs_) {
+            auto time_t = std::chrono::system_clock::to_time_t(entry.timestamp);
+            std::tm tm{};
+            localtime_s(&tm, &time_t);
+            char time_buf[32];
+            std::strftime(time_buf, sizeof(time_buf), "%Y-%m-%d %H:%M:%S", &tm);
+
+            out << "[" << time_buf << "] [MMAP] [" << entry.severity << "] ["
+                << entry.game_id << "] [" << entry.backend_id << "] "
+                << entry.operation << ": " << entry.result;
+            if (!entry.error_code.empty()) {
+                out << " (" << entry.error_code << ")";
+            }
+            if (entry.duration_us > 0) {
+                out << " " << entry.duration_us << "us";
+            }
+            if (!entry.details.empty()) {
+                out << " | " << entry.details;
+            }
+            out << "\n";
+        }
+        out.flush();
+        out.close();
+        return true;
     }
 
 private:

@@ -1,7 +1,6 @@
 #include "vmm_memory_map_backend.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include <vmmdll.h>
-#include <leechcore.h>
 #include <algorithm>
 #include <fstream>
 #include <sstream>
@@ -9,7 +8,6 @@
 namespace OmniGhost::MemoryMap {
 
 VmmMemoryMapBackend::VmmMemoryMapBackend() = default;
-
 VmmMemoryMapBackend::~VmmMemoryMapBackend() = default;
 
 Expected<BackendCapabilities> VmmMemoryMapBackend::DetectCapabilities() {
@@ -17,9 +15,11 @@ Expected<BackendCapabilities> VmmMemoryMapBackend::DetectCapabilities() {
     caps.backend_name = "VMM";
     caps.supports_auto_acquisition = true;
     caps.supports_map_load = true;
-    caps.supports_map_save = true;
+    // NOTE: Interface has no save operation; save capability advertised
+    // for future extension when IMemoryMapBackend gains a Save method.
+    caps.supports_map_save = false;
     caps.supports_reconnect = true;
-    caps.max_regions = 1024;
+    caps.max_regions = 4096;
     caps.min_region_size = 4096;
 
     auto connected = IsConnected();
@@ -37,10 +37,10 @@ Expected<MemoryMap> VmmMemoryMapBackend::AcquireMemoryMap() {
             "VMM backend not connected", "DMA_DEVICE_NOT_FOUND");
     }
 
-    return ParseVmmMemoryMap();
+    return ParseVmmPhysicalMap();
 }
 
-Expected<bool> VmmMemoryMapBackend::LoadMemoryMap(const std::filesystem::path& path) {
+Expected<MemoryMap> VmmMemoryMapBackend::LoadMemoryMap(const std::filesystem::path& path) {
     std::ifstream in(path, std::ios::binary);
     if (!in.is_open()) {
         return Failure<MapErrorCode>(
@@ -51,14 +51,15 @@ Expected<bool> VmmMemoryMapBackend::LoadMemoryMap(const std::filesystem::path& p
     buffer << in.rdbuf();
     auto content = buffer.str();
 
-    // Parse simple text format: base_address size type protection description
     MemoryMap map;
     map.backend_name = "VMM";
+    map.address_space = AddressSpace::Physical;
     map.acquisition_timestamp = std::chrono::duration_cast<std::chrono::seconds>(
         std::chrono::system_clock::now().time_since_epoch()).count();
 
+    std::istringstream iss_content(content);
     std::string line;
-    while (std::getline(buffer, line)) {
+    while (std::getline(iss_content, line)) {
         if (line.empty() || line[0] == '#') continue;
 
         std::istringstream iss(line);
@@ -72,10 +73,12 @@ Expected<bool> VmmMemoryMapBackend::LoadMemoryMap(const std::filesystem::path& p
         MemoryRegion region;
         region.base_address = base;
         region.size = size;
+        region.address_space = AddressSpace::Physical;
         region.type = static_cast<RegionType>(type);
         region.protection = prot;
         region.description = desc;
         map.regions.push_back(std::move(region));
+        map.total_mapped_bytes += size;
     }
 
     if (map.regions.empty()) {
@@ -83,7 +86,7 @@ Expected<bool> VmmMemoryMapBackend::LoadMemoryMap(const std::filesystem::path& p
             "Memory map file contains no regions", "INVALID_MAP_FORMAT");
     }
 
-    return true;
+    return map;
 }
 
 Expected<bool> VmmMemoryMapBackend::InitializeBackend() {
@@ -112,61 +115,73 @@ Expected<bool> VmmMemoryMapBackend::Reconnect() {
     return mem.Reconnect(true, false);
 }
 
-Expected<MemoryMap> VmmMemoryMapBackend::ParseVmmMemoryMap() noexcept {
+Expected<MemoryMap> VmmMemoryMapBackend::ParseVmmPhysicalMap() noexcept {
     MemoryMap map;
     map.backend_name = "VMM";
+    map.address_space = AddressSpace::Physical;
     map.acquisition_timestamp = std::chrono::duration_cast<std::chrono::seconds>(
         std::chrono::system_clock::now().time_since_epoch()).count();
 
-    // Use VMM to query physical memory map
-    // VMMDLL_MemGetPhysicalMemoryMap or similar
-    // For now, generate from VMM's VAD/procinfo
-    if (!mem.vHandle) {
-        return Failure<MapErrorCode>(
-            "VMM handle not available", "DMA_DEVICE_NOT_FOUND");
-    }
-
-    // Query memory regions via VMM
-    // We iterate using VMMDLL_MemRead across physical pages or use
-    // the procinfo-based approach
     try {
-        DWORD pid = 0;
-        // Get system process list to identify memory regions
-        // Use VMM's built-in memory map enumeration
+        if (!mem.vHandle) {
+            return Failure<MapErrorCode>(
+                "VMM handle not available", "DMA_DEVICE_NOT_FOUND");
+        }
 
-        // Read memory map via VMM API if available
-        // VMMDLL_MemGetMemoryMap is not standard, so we use
-        // a conservative approach: scan physical memory ranges
+        // Use VMMDLL_Map_GetPhysMem to get the real physical memory map
+        PVMMDLL_MAP_PHYSMEM pPhysMemMap = nullptr;
+        if (!VMMDLL_Map_GetPhysMem(mem.vHandle, &pPhysMemMap)) {
+            return Failure<MapErrorCode>(
+                "VMMDLL_Map_GetPhysMem failed", "DMA_ERROR");
+        }
 
-        // Fallback: enumerate via VMM process info
-        auto proc_info = mem.GetProcessInformation();
-        if (proc_info.dwPID != 0) {
-            uint64_t base = static_cast<uint64_t>(proc_info.uliBaseAddress.QuadPart);
-            uint64_t size = static_cast<uint64_t>(proc_info.uliSize.QuadPart);
+        // RAII: ensure the map is freed even on exception
+        bool freed = false;
+        struct MapReleaser {
+            PVMMDLL_MAP_PHYSMEM* ptr;
+            bool& freed;
+            ~MapReleaser() { if (*ptr && !freed) VMMDLL_MemFree(*ptr); }
+        } releaser{&pPhysMemMap, freed};
+
+        if (!pPhysMemMap) {
+            return Failure<MapErrorCode>(
+                "VMM returned null physical memory map", "INVALID_MAP_FORMAT");
+        }
+
+        DWORD cEntries = pPhysMemMap->cEntries;
+        auto pEntries = pPhysMemMap->pEntries;
+
+        for (DWORD i = 0; i < cEntries; ++i) {
+            uint64_t base = static_cast<uint64_t>(pEntries[i].pAddr);
+            uint64_t size = static_cast<uint64_t>(pEntries[i].cbSize);
+
+            if (base == 0 || size == 0) continue;
 
             MemoryRegion region;
             region.base_address = base;
             region.size = size;
-            region.type = RegionType::Mapped;
-            region.protection = 1 | 2; // read | write
-            region.description = "VMM mapped process memory";
+            region.address_space = AddressSpace::Physical;
+            // Physical memory map — mark as physical domain
+            region.type = RegionType::Ram;
+            region.protection = 1 | 2; // Read | Write
+            region.description = "VMM physical memory";
             map.regions.push_back(std::move(region));
             map.total_mapped_bytes += size;
         }
 
+        freed = true;
+        VMMDLL_MemFree(pPhysMemMap);
+        pPhysMemMap = nullptr;
+
         if (map.regions.empty()) {
             return Failure<MapErrorCode>(
-                "VMM returned no memory regions", "INVALID_MAP_FORMAT");
+                "VMM physical memory map is empty", "INVALID_MAP_FORMAT");
         }
 
         return map;
-    } catch (const std::exception& ex) {
-        return Failure<MapErrorCode>(
-            std::string("VMM memory map acquisition failed: ") + ex.what(),
-            "UNEXPECTED_EXCEPTION");
     } catch (...) {
         return Failure<MapErrorCode>(
-            "VMM memory map acquisition failed with unknown exception",
+            "VMM physical memory map acquisition failed with unknown exception",
             "UNEXPECTED_EXCEPTION");
     }
 }

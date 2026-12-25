@@ -35,7 +35,7 @@ public:
 
     Expected<BackendCapabilities> DetectCapabilities() override;
     Expected<MemoryMap> AcquireMemoryMap() override;
-    Expected<bool> LoadMemoryMap(const std::filesystem::path& path) override;
+    Expected<MemoryMap> LoadMemoryMap(const std::filesystem::path& path) override;
     Expected<bool> InitializeBackend() override;
     Expected<bool> IsConnected() override;
     Expected<bool> Reconnect() override;

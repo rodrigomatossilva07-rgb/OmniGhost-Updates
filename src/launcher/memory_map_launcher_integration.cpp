@@ -3,6 +3,7 @@
 #include "../platform/logging.h"
 #include "../platform/discord_integration.h"
 #include <ctime>
+#include <future>
 #include <fmt/format.h>
 #include <imgui.h>
 
@@ -33,10 +34,14 @@ bool MemoryMapLauncherIntegration::Initialize() noexcept {
     config.cache_config.expiration_seconds = std::chrono::seconds(86400 * 7);
     config.cache_config.enable_sha256 = true;
     config.cache_config.atomic_writes = true;
+    config.cache_config.enable_encryption = true;
 
     if (!mgr.Initialize(config)) {
         return false;
     }
+
+    // Initialize the MMAP logger so log output is not silently dropped
+    OmniGhost::MemoryMap::MemoryMapLogger::Instance().Initialize();
 
     // Register the VMM backend
     auto vmm_backend = std::make_unique<OmniGhost::MemoryMap::VmmMemoryMapBackend>();
@@ -76,9 +81,23 @@ MemoryMapLauncherIntegration::InitializeForGame(::Launcher::GameId game_id) noex
     return mgr.InitializeForGame(gid);
 }
 
-Expected<OmniGhost::MemoryMap::InitResult>
+std::future<Expected<OmniGhost::MemoryMap::InitResult>>
 MemoryMapLauncherIntegration::InitializeForGameAsync(::Launcher::GameId game_id) noexcept {
-    return InitializeForGame(game_id);
+    if (!initialized_) {
+        auto p = std::make_shared<std::promise<OmniGhost::MemoryMap::InitResult>>();
+        p->set_value(OmniGhost::MemoryMap::Failure<OmniGhost::MemoryMap::InitResult>(
+            "Launcher integration not initialized", "INTERNAL_ERROR"));
+        return p->get_future();
+    }
+
+    auto& mgr = OmniGhost::MemoryMap::HybridMemoryMapManager::Instance();
+    std::string gid = GameIdToString(game_id);
+    return mgr.InitializeForGameAsync(gid);
+}
+
+std::future<Expected<OmniGhost::MemoryMap::InitResult>>
+MemoryMapLauncherIntegration::InitializeForGameAsyncFuture(::Launcher::GameId game_id) noexcept {
+    return InitializeForGameAsync(game_id);
 }
 
 UiStatusInfo MemoryMapLauncherIntegration::GetUiStatus(

@@ -8,6 +8,7 @@
 #include <memory>
 #include <string>
 #include <string_view>
+#include <atomic>
 
 namespace OmniGhost::Games {
 
@@ -47,10 +48,16 @@ public:
     [[nodiscard]] std::string GetDiagnosticsInfo() const override;
 
 private:
-    bool offsetsLoaded_ = false;
-    bool featuresEnabled_ = false;
-    bool attached_ = false;
-    bool inGame_ = false;
+    std::atomic<bool> offsetsLoaded_{false};
+    std::atomic<bool> featuresEnabled_{false};
+    std::atomic<bool> attached_{false};
+    std::atomic<bool> inGame_{false};
+    std::atomic<uint32_t> processId_{0};
+
+    Expected<void> AttachToGame();
+    Expected<void> DetachFromGame();
+
+    [[nodiscard]] bool ValidateProcess() const noexcept;
 };
 
 } // namespace OmniGhost::Games

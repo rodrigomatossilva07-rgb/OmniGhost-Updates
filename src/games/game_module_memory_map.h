@@ -2,7 +2,9 @@
 
 #include "igame_module.h"
 #include "launcher/memory_map_launcher_integration.h"
+#include "../platform/memory_map/memory_types.h"
 #include <atomic>
+#include <string>
 
 namespace OmniGhost::Games {
 
@@ -33,7 +35,7 @@ public:
     }
 
 protected:
-    Expected<void> InitializeMemoryMap() noexcept {
+    OmniGhost::MemoryMap::Expected<void> InitializeMemoryMap() noexcept {
         auto& integration = OmniGhost::Launcher::MemoryMap::MemoryMapLauncherIntegration::Instance();
         auto result = integration.InitializeForGame(GetLauncherGameId());
         if (result) {
@@ -41,7 +43,7 @@ protected:
             if (result.value().succeeded) {
                 return Success();
             }
-            return Failure<MapErrorCode>(
+            return Failure<OmniGhost::MemoryMap::MapErrorCode>(
                 result.value().error_message,
                 std::string(result.value().error_code));
         }

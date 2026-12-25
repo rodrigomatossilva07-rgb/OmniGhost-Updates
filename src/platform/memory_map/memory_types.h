@@ -27,10 +27,17 @@ enum class RegionType : uint32_t {
     Mapped = 5
 };
 
+enum class AddressSpace : uint32_t {
+    Unknown = 0,
+    Physical = 1,
+    Virtual = 2
+};
+
 struct MemoryRegion {
     uint64_t base_address = 0;
     uint64_t size = 0;
     RegionType type = RegionType::Unknown;
+    AddressSpace address_space = AddressSpace::Unknown;
     uint32_t protection = 0; // 1=read, 2=write, 4=execute
     std::string description;
 
@@ -60,6 +67,7 @@ struct MemoryMap {
     std::string backend_name;
     std::string hardware_fingerprint;
     std::string map_version;
+    AddressSpace address_space = AddressSpace::Unknown;
     uint64_t total_mapped_bytes = 0;
     uint64_t acquisition_timestamp = 0;
     std::array<uint8_t, 32> content_hash{};

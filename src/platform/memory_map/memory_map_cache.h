@@ -8,6 +8,7 @@
 #include <mutex>
 #include <optional>
 #include <shared_mutex>
+#include <future>
 
 namespace OmniGhost::MemoryMap {
 
@@ -37,6 +38,10 @@ public:
                               const MemoryMap& map,
                               const HardwareFingerprint& hardware) noexcept;
 
+    [[nodiscard]] std::future<bool> StoreAsync(const std::string& game_id,
+                                                const MemoryMap& map,
+                                                const HardwareFingerprint& hardware) noexcept;
+
     [[nodiscard]] bool Invalidate(const std::string& game_id,
                                    const HardwareFingerprint& hardware) noexcept;
 
@@ -62,7 +67,8 @@ private:
                                        const CacheEntry& entry) noexcept;
 
     [[nodiscard]] std::optional<CacheEntry> ReadCacheFile(
-        const std::filesystem::path& path) noexcept;
+        const std::filesystem::path& path,
+        const HardwareFingerprint* hardware_hint = nullptr) noexcept;
 
     [[nodiscard]] static std::string SerializeEntry(const CacheEntry& entry) noexcept;
     [[nodiscard]] static std::optional<CacheEntry> DeserializeEntry(
@@ -72,10 +78,6 @@ private:
 
     [[nodiscard]] std::vector<uint8_t> EncryptPayload(
         const std::string& plaintext,
-        const HardwareFingerprint& hardware) noexcept;
-
-    [[nodiscard]] std::optional<std::string> DecryptPayload(
-        const std::vector<uint8_t>& ciphertext,
         const HardwareFingerprint& hardware) noexcept;
 
     CacheConfig config_;

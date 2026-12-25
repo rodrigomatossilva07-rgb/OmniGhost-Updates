@@ -113,6 +113,14 @@ if errorlevel 1 (
     exit /b 5
 )
 
+where cl.exe >nul 2>&1
+if errorlevel 1 (
+    echo [ERRO] cl.exe nao encontrado no PATH apos vcvarsall.bat.
+    echo Verifique a instalacao do Visual C++ Build Tools.
+    pause
+    exit /b 9
+)
+
 set "BUILD_DIR=%ROOT%\.cache\cmake\%CONFIG%"
 set "LOG_DIR=%ROOT%\.cache\logs"
 set "LOG_FILE=%LOG_DIR%\cmake-%CONFIG%.log"

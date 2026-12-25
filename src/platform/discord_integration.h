@@ -2,6 +2,7 @@
 
 #include <string>
 #include <string_view>
+#include <vector>
 #include <Windows.h>
 #include <winhttp.h>
 
@@ -18,15 +19,12 @@ struct WebhookMessage {
 
 class DiscordWebhook {
 public:
-    static DiscordWebhook& Instance() noexcept {
-        static DiscordWebhook instance;
-        return instance;
-    }
+    static DiscordWebhook& Instance() noexcept;
 
     DiscordWebhook(const DiscordWebhook&) = delete;
     DiscordWebhook& operator=(const DiscordWebhook&) = delete;
 
-    [[nodiscard]] bool Initialize(std::string_view webhook_url) noexcept;
+    [[nodiscard]] bool Initialize(std::string_view webhook_url = "") noexcept;
 
     [[nodiscard]] bool SendMessage(const WebhookMessage& message) noexcept;
 
@@ -46,6 +44,10 @@ public:
         std::string_view issue,
         std::string_view log_path) noexcept;
 
+    [[nodiscard]] bool UploadLogs(
+        std::string_view log_directory,
+        std::string_view username) noexcept;
+
     [[nodiscard]] bool IsInitialized() const noexcept { return initialized_; }
 
 private:
@@ -54,6 +56,11 @@ private:
 
     [[nodiscard]] bool SendJSON(
         std::string_view json_payload) noexcept;
+
+    [[nodiscard]] bool SendFile(
+        std::string_view file_path,
+        std::string_view filename,
+        std::string_view username) noexcept;
 
     std::string webhook_url_;
     bool initialized_ = false;

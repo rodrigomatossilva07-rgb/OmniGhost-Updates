@@ -2,14 +2,30 @@
 #include <iostream>
 #include <sstream>
 #include <chrono>
+#include <algorithm>
 #include <nlohmann/json.hpp>
+#include <fstream>
+#include <filesystem>
 
 namespace OmniGhost::Discord {
 
 using json = nlohmann::json;
 
+DiscordWebhook& DiscordWebhook::Instance() noexcept {
+    static DiscordWebhook instance;
+    return instance;
+}
+
 bool DiscordWebhook::Initialize(std::string_view webhook_url) noexcept {
-    webhook_url_ = webhook_url;
+    if (!webhook_url.empty()) {
+        webhook_url_ = webhook_url;
+    } else {
+        char env_buf[1024] = {0};
+        DWORD len = GetEnvironmentVariableA("OMNIGHOST_DISCORD_WEBHOOK", env_buf, sizeof(env_buf));
+        if (len > 0 && len < sizeof(env_buf)) {
+            webhook_url_ = env_buf;
+        }
+    }
     initialized_ = !webhook_url_.empty();
     return initialized_;
 }
@@ -164,6 +180,72 @@ bool DiscordWebhook::SendSupportTicket(
     payload["username"] = "OmniGhost";
 
     return SendJSON(payload.dump());
+}
+
+bool DiscordWebhook::UploadLogs(
+    std::string_view log_directory,
+    std::string_view username) noexcept {
+    if (!initialized_) return false;
+
+    std::filesystem::path log_dir(log_directory);
+    if (!std::filesystem::exists(log_dir)) return false;
+
+    // Collect recent log files
+    std::vector<std::filesystem::path> log_files;
+    for (auto& entry : std::filesystem::directory_iterator(log_dir)) {
+        if (entry.is_regular_file()) {
+            log_files.push_back(entry.path());
+        }
+    }
+
+    if (log_files.empty()) return false;
+
+    // Sort by modification time, newest first
+    std::sort(log_files.begin(), log_files.end(),
+        [](const auto& a, const auto& b) {
+            return std::filesystem::last_write_time(a) > std::filesystem::last_write_time(b);
+        });
+
+    // Take the 3 most recent log files
+    size_t max_files = std::min<size_t>(3, log_files.size());
+
+    for (size_t i = 0; i < max_files; ++i) {
+        auto& file_path = log_files[i];
+        std::ifstream in(file_path, std::ios::binary);
+        if (!in.is_open()) continue;
+
+        std::string content((std::istreambuf_iterator<char>(in)),
+                            std::istreambuf_iterator<char>());
+        in.close();
+
+        if (content.empty()) continue;
+
+        // Truncate if too large for a single message (Discord limit ~4000 chars per embed field)
+        if (content.size() > 3500) {
+            content = content.substr(0, 3500) + "\n...[truncated]...";
+        }
+
+        json embed;
+        embed["title"] = "OmniGhost - Log File: " + file_path.filename().string();
+        embed["color"] = 0x95A5A6;
+        embed["timestamp"] = std::to_string(
+            std::chrono::duration_cast<std::chrono::seconds>(
+                std::chrono::system_clock::now().time_since_epoch()).count());
+
+        json fields;
+        fields.push_back(json{{"name", "User"}, {"value", username}, {"inline", true}});
+        fields.push_back(json{{"name", "File"}, {"value", file_path.filename().string()}, {"inline", true}});
+        fields.push_back(json{{"name", "Logs"}, {"value", "```\n" + content + "\n```"}, {"inline", false}});
+        embed["fields"] = fields;
+
+        json payload;
+        payload["embeds"] = json::array({embed});
+        payload["username"] = "OmniGhost";
+
+        SendJSON(payload.dump());
+    }
+
+    return true;
 }
 
 } // namespace OmniGhost::Discord

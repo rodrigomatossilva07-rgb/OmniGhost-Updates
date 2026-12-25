@@ -66,6 +66,8 @@
 #include "launcher/memory_map_launcher_integration.h"
 #include "platform/site_integration.h"
 #include "platform/discord_integration.h"
+#include "platform/security/self_crc.h"
+#include "platform/hardware_manager.h"
 
 #include <algorithm>
 #include <atomic>
@@ -656,7 +658,15 @@ while (application.shouldRun && !authenticated) {
 
     OmniGhost::Site::SiteIntegration::Instance().Initialize("https://omnighost.store");
 
-    OmniGhost::Platform::Hardware::Manager hardwareManager;
+    // Self-integrity check: verify executable CRC
+    auto exe_crc = OmniGhost::Security::SelfCRC::ComputeExecutableCRC();
+    if (exe_crc == 0) {
+        OGS_LOG_ERROR("[SEC] Self CRC check failed: cannot read executable");
+    } else {
+        OGS_LOG_INFO("[SEC] Executable CRC32: 0x{:08X}", exe_crc);
+    }
+
+    OmniGhost::Hardware::Manager hardwareManager;
     auto hw_snapshot = hardwareManager.Snapshot();
     std::string hwid = hw_snapshot.dmaFinished ? "dma-" + std::to_string(hw_snapshot.dmaAvailable) : "unknown";
 
@@ -1269,7 +1279,7 @@ while (application.shouldRun && !authenticated) {
         OmniGhost::Discord::DiscordWebhook::Instance().Initialize(
             "https://discord.com/api/webhooks/omnighost/launcher");
         OmniGhost::Discord::DiscordWebhook::Instance().SendGameLaunch(
-            OmniGhost::Licensing::CurrentUsername(),
+            OmniGhost::Licensing::RemoteUsername(),
             selectedDefinition ? selectedDefinition->id : "unknown",
             hwid,
             true);

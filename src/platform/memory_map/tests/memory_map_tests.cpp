@@ -467,6 +467,80 @@ void TestManager_ValidateAddress() {
     std::filesystem::remove_all(config.cache_config.cache_directory);
 }
 
+// --- Cache persistence tests (save / restart / load) ---
+
+void TestCache_SaveRestartLoad() {
+    CacheConfig config;
+    config.cache_directory = std::filesystem::temp_directory_path() / "omnighost_mmap_test_persist";
+    config.max_entries = 10;
+    config.expiration_seconds = std::chrono::seconds(86400 * 7);
+    config.enable_sha256 = true;
+    config.enable_encryption = false; // disable encryption for simpler persist test
+
+    {
+        // First instance: store a map
+        MemoryMapCache cache1(config);
+        ASSERT_TRUE(cache1.Initialize());
+
+        auto map = CreateTestMap();
+        auto hw = CreateTestFingerprint();
+
+        bool stored = cache1.Store("cs2", map, hw);
+        ASSERT_TRUE(stored);
+
+        auto looked_up = cache1.Lookup("cs2", hw);
+        ASSERT_TRUE(looked_up.has_value());
+        ASSERT_EQ(looked_up->map.regions.size(), 2);
+    }
+
+    {
+        // Second instance: simulate restart, load from disk
+        MemoryMapCache cache2(config);
+        ASSERT_TRUE(cache2.Initialize());
+
+        auto hw = CreateTestFingerprint();
+        auto looked_up = cache2.Lookup("cs2", hw);
+        ASSERT_TRUE(looked_up.has_value());
+        ASSERT_EQ(looked_up->map.regions.size(), 2);
+        ASSERT_EQ(looked_up->map.backend_name, "Mock");
+        ASSERT_EQ(looked_up->map.total_mapped_bytes, 0x2000);
+    }
+
+    std::filesystem::remove_all(config.cache_directory);
+}
+
+void TestCache_HashNotCircular() {
+    CacheConfig config;
+    config.cache_directory = std::filesystem::temp_directory_path() / "omnighost_mmap_test_hash";
+    config.max_entries = 10;
+    config.expiration_seconds = std::chrono::seconds(86400 * 7);
+    config.enable_sha256 = true;
+    config.enable_encryption = false;
+
+    MemoryMapCache cache(config);
+    ASSERT_TRUE(cache.Initialize());
+
+    auto map = CreateTestMap();
+    auto hw = CreateTestFingerprint();
+
+    bool stored = cache.Store("cs2", map, hw);
+    ASSERT_TRUE(stored);
+
+    // Verify hash is stable: compute expected hash independently
+    auto expected_hash_str = cache.ComputeMapContentHash(map);
+    ASSERT_FALSE(expected_hash_str.empty());
+
+    // Lookup should succeed and hash should match
+    auto looked_up = cache.Lookup("cs2", hw);
+    ASSERT_TRUE(looked_up.has_value());
+
+    std::array<uint8_t, 32> expected_hash{};
+    Sha256::HexToHash(expected_hash_str, expected_hash);
+    ASSERT_EQ(looked_up->file_hash, expected_hash);
+
+    std::filesystem::remove_all(config.cache_directory);
+}
+
 // --- Main ---
 
 int main() {
@@ -491,6 +565,8 @@ int main() {
     TEST(TestCache_Invalidate);
     TEST(TestCache_HardwareMismatch);
     TEST(TestCache_Expiration);
+    TEST(TestCache_SaveRestartLoad);
+    TEST(TestCache_HashNotCircular);
 
     // Manager tests
     std::cout << "\n[Manager Tests]" << std::endl;

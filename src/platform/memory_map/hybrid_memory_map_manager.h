@@ -15,6 +15,8 @@
 #include <condition_variable>
 #include <functional>
 #include <vector>
+#include <optional>
+#include <future>
 
 namespace OmniGhost::MemoryMap {
 
@@ -50,9 +52,15 @@ public:
         std::string_view game_id,
         std::string_view backend_name = "") noexcept;
 
-    [[nodiscard]] Expected<InitResult> InitializeForGameAsync(
+    [[nodiscard]] std::future<Expected<InitResult>> InitializeForGameAsync(
         std::string_view game_id,
         std::string_view backend_name = "") noexcept;
+
+    [[nodiscard]] std::future<Expected<InitResult>> InitializeForGameAsyncWithTimeout(
+        std::string_view game_id,
+        std::string_view backend_name = "",
+        std::chrono::milliseconds timeout = std::chrono::milliseconds(30000),
+        uint32_t max_retries = 3) noexcept;
 
     [[nodiscard]] InitState GetState(std::string_view game_id) const noexcept;
 
@@ -61,7 +69,8 @@ public:
 
     [[nodiscard]] bool IsReady(std::string_view game_id) const noexcept;
 
-    [[nodiscard]] const MemoryMap* GetMemoryMap(std::string_view game_id) const noexcept;
+    [[nodiscard]] std::shared_ptr<const MemoryMap> GetMemoryMap(
+        std::string_view game_id) const noexcept;
 
     [[nodiscard]] bool IsAddressMapped(std::string_view game_id,
                                         uint64_t address) const noexcept;
@@ -76,15 +85,15 @@ public:
 
     [[nodiscard]] Expected<bool> RefreshMap(std::string_view game_id) noexcept;
 
-    [[nodiscard]] Expected<bool> ReconnectBackend(std::string_view game_id) noexcept;
+    [[nodiscard]] Expected<bool> ReconnectBackend(std::string_view backend_name) noexcept;
 
     [[nodiscard]] void StartBackgroundMonitoring() noexcept;
 
     [[nodiscard]] void StopBackgroundMonitoring() noexcept;
 
-    [[nodiscard]] const std::unordered_map<std::string, InitState>& GetAllStates() const noexcept;
+    [[nodiscard]] std::unordered_map<std::string, InitState> GetAllStates() const noexcept;
 
-    [[nodiscard]] const std::unordered_map<std::string, InitResult>& GetAllResults() const noexcept;
+    [[nodiscard]] std::unordered_map<std::string, InitResult> GetAllResults() const noexcept;
 
     [[nodiscard]] void RegisterBackend(std::unique_ptr<IMemoryMapBackend> backend) noexcept;
 
@@ -98,7 +107,10 @@ public:
 
     [[nodiscard]] const MemoryRegionValidator& GetValidator() const noexcept { return validator_; }
 
-    [[nodiscard]] MemoryMapCache& GetCache() noexcept { return cache_; }
+    [[nodiscard]] MemoryMapCache& GetCache() noexcept { return *cache_; }
+
+    [[nodiscard]] bool HasMapChanged(std::string_view game_id,
+                                      const MemoryMap& new_map) const noexcept;
 
     // Try automatic acquisition from all available backends simultaneously
     [[nodiscard]] Expected<MemoryMap> AcquireFromAllBackends(
@@ -148,7 +160,10 @@ private:
 
     void BackgroundMonitorLoop() noexcept;
 
-    void MonitorGameState(std::string_view game_id) noexcept;
+    void MonitorGameState(std::string_view game_id,
+                           IMemoryMapBackend* assigned_backend) noexcept;
+
+    [[nodiscard]] static std::string ErrorCodeToString(MapErrorCode code) noexcept;
 
     ManagerConfig config_;
     std::atomic<bool> initialized_{false};
@@ -158,12 +173,15 @@ private:
     mutable std::shared_mutex mutex_;
     std::unordered_map<std::string, InitState> states_;
     std::unordered_map<std::string, InitResult> results_;
-    std::unordered_map<std::string, MemoryMap> maps_;
+    std::unordered_map<std::string, std::shared_ptr<const MemoryMap>> maps_;
+    std::unordered_map<std::string, std::string> game_backend_map_; // game_id -> backend name
     std::unordered_map<std::string, IMemoryMapBackend*> backends_;
     std::unordered_map<std::string, std::unique_ptr<IMemoryMapBackend>> owned_backends_;
 
+    std::unordered_map<std::string, MemoryMap> previous_maps_;
+
     MemoryRegionValidator validator_;
-    MemoryMapCache cache_;
+    std::unique_ptr<MemoryMapCache> cache_;
 };
 
 } // namespace OmniGhost::MemoryMap

@@ -87,20 +87,45 @@ ValidationResult MemoryRegionValidator::ValidateAddressRange(uint64_t address,
 }
 
 ValidationResult MemoryRegionValidator::CheckRangeAgainstMap(uint64_t address,
-                                                              uint64_t size,
-                                                              const MemoryMap& map) noexcept {
+                                                               uint64_t size,
+                                                               const MemoryMap& map) noexcept {
     ValidationResult result;
     result.valid = true;
 
     auto range_result = ValidateAddressRange(address, size);
-    if (!range_result.valid) {
-        return range_result;
-    }
+    if (!range_result.valid) return range_result;
 
     uint64_t end = address + size;
-    uint64_t covered = 0;
 
-    for (const auto& region : map.regions) {
+    // Filter regions by address space: only regions matching the map's
+    // address_space (or Unknown) are valid for range validation. This prevents
+    // mixing physical and virtual addresses.
+    auto region_matches_space = [&](const MemoryRegion& r) -> bool {
+        if (map.address_space == AddressSpace::Unknown) return true;
+        if (r.address_space == AddressSpace::Unknown) return true;
+        return r.address_space == map.address_space;
+    };
+
+    IntervalTree tree;
+    std::vector<MemoryRegion> filtered_regions;
+    for (const auto& r : map.regions) {
+        if (region_matches_space(r)) filtered_regions.push_back(r);
+    }
+    tree.Build(filtered_regions);
+
+    auto containing = tree.FindContaining(address);
+    if (!containing) {
+        result.valid = false;
+        result.error_code = MapErrorCode::InvalidRegion;
+        result.error_message = "Start address not within any mapped region";
+        result.offending_address = address;
+        result.offending_size = size;
+        return result;
+    }
+
+    // Check full coverage using filtered regions
+    uint64_t covered = 0;
+    for (const auto& region : filtered_regions) {
         if (region.contains(address)) {
             uint64_t region_end = region.end_address();
             if (end <= region_end + 1) {
@@ -129,6 +154,10 @@ ValidationSummary MemoryRegionValidator::ValidateMap(const MemoryMap& map) noexc
     ValidationSummary summary;
     summary.total_regions = static_cast<uint32_t>(map.regions.size());
 
+    IntervalTree tree;
+    tree.Build(map.regions);
+    summary.has_overlaps = tree.HasOverlaps();
+
     for (const auto& region : map.regions) {
         auto result = ValidateRegion(region);
         if (result.valid) {
@@ -138,23 +167,6 @@ ValidationSummary MemoryRegionValidator::ValidateMap(const MemoryMap& map) noexc
             summary.invalid_regions++;
             summary.errors.push_back(result);
         }
-    }
-
-    for (size_t i = 0; i < map.regions.size(); ++i) {
-        for (size_t j = i + 1; j < map.regions.size(); ++j) {
-            if (map.regions[i].overlaps(map.regions[j])) {
-                summary.has_overlaps = true;
-                ValidationResult overlap_err;
-                overlap_err.valid = false;
-                overlap_err.error_code = MapErrorCode::RegionOverlap;
-                overlap_err.error_message = "Regions overlap";
-                overlap_err.offending_address = map.regions[i].base_address;
-                overlap_err.offending_size = map.regions[i].size;
-                summary.errors.push_back(overlap_err);
-                break;
-            }
-        }
-        if (summary.has_overlaps) break;
     }
 
     for (const auto& region : map.regions) {
@@ -169,10 +181,9 @@ ValidationSummary MemoryRegionValidator::ValidateMap(const MemoryMap& map) noexc
 
 bool MemoryRegionValidator::IsAddressMapped(uint64_t address,
                                              const MemoryMap& map) const noexcept {
-    for (const auto& region : map.regions) {
-        if (region.contains(address)) return true;
-    }
-    return false;
+    IntervalTree tree;
+    tree.Build(map.regions);
+    return tree.FindContaining(address).has_value();
 }
 
 bool MemoryRegionValidator::IsRangeMapped(uint64_t address, uint64_t size,
@@ -184,10 +195,11 @@ bool MemoryRegionValidator::IsRangeMapped(uint64_t address, uint64_t size,
 
 const MemoryRegion* MemoryRegionValidator::FindContainingRegion(uint64_t address,
                                                                  const MemoryMap& map) const noexcept {
-    for (const auto& region : map.regions) {
-        if (region.contains(address)) return &region;
-    }
-    return nullptr;
+    IntervalTree tree;
+    tree.Build(map.regions);
+    auto idx = tree.FindContaining(address);
+    if (!idx) return nullptr;
+    return &map.regions[*idx];
 }
 
 } // namespace OmniGhost::MemoryMap

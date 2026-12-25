@@ -17,7 +17,7 @@ public:
 
     Expected<MemoryMap> AcquireMemoryMap() override;
 
-    Expected<bool> LoadMemoryMap(const std::filesystem::path& path) override;
+    Expected<MemoryMap> LoadMemoryMap(const std::filesystem::path& path) override;
 
     Expected<bool> InitializeBackend() override;
 
@@ -34,7 +34,7 @@ public:
     }
 
 private:
-    Expected<MemoryMap> ParseLeechCoreMemoryMap() noexcept;
+    Expected<MemoryMap> ParseLeechCorePhysicalMap() noexcept;
 
     bool hardware_initialized_ = false;
     HardwareFingerprint hardware_;

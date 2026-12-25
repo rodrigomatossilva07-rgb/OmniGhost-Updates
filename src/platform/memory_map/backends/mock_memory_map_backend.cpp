@@ -47,12 +47,12 @@ Expected<MemoryMap> MockMemoryMapBackend::AcquireMemoryMap() {
     return memory_map_;
 }
 
-Expected<bool> MockMemoryMapBackend::LoadMemoryMap(const std::filesystem::path& path) {
+Expected<MemoryMap> MockMemoryMapBackend::LoadMemoryMap(const std::filesystem::path& path) {
     if (memory_map_.regions.empty()) {
         return Failure<MapErrorCode>(
             "Mock map empty", "INVALID_MAP_FORMAT");
     }
-    return true;
+    return memory_map_;
 }
 
 Expected<bool> MockMemoryMapBackend::InitializeBackend() {
