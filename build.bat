@@ -149,10 +149,17 @@ if errorlevel 1 (
     echo.
     echo [ERRO] Nao foi possivel limpar a cache antes da compilacao.
     rmdir "%LOCK_DIR%" >nul 2>&1
+    pause
     exit /b 1
 )
 
 if not exist "%LOG_DIR%" mkdir "%LOG_DIR%" >nul 2>&1
+if not exist "%LOG_DIR%\" (
+    echo [ERRO] Nao foi possivel criar o diretorio de logs: "%LOG_DIR%"
+    rmdir "%LOCK_DIR%" >nul 2>&1
+    pause
+    exit /b 1
+)
 if /I "%CONFIG%"=="Publish" (
     if /I not "%ACTION%"=="compile-only" (
         echo [OmniGhost] A preparar a release...
@@ -211,11 +218,11 @@ exit /b 0
 echo.
 if /I "%BUILD_PHASE%"=="configure" (
     echo [ERRO] A configuracao CMake falhou. Detalhes:
-    type "%LOG_FILE%"
+    call :show_log "%LOG_FILE%" all
     echo Log: .cache\logs\cmake-%CONFIG%.log
 ) else if /I "%BUILD_PHASE%"=="prepare-commit" (
     echo [ERRO] Nao foi possivel preparar o commit automatico da release. Detalhes:
-    type "%LOG_DIR%\prepare-publish-commit.log"
+    call :show_log "%LOG_DIR%\prepare-publish-commit.log" all
     echo Log: .cache\logs\prepare-publish-commit.log
 ) else if /I "%BUILD_PHASE%"=="publish" (
     echo [ERRO] A compilacao terminou, mas a publicacao stable no GitHub falhou.
@@ -226,13 +233,25 @@ if /I "%BUILD_PHASE%"=="configure" (
     echo [ERRO] A compilacao Development terminou, mas a publicacao privada falhou.
     echo Confirma as variaveis Supabase e consulta a saida acima.
 ) else (
-    echo [ERRO] A compilacao falhou. Os erros relevantes estao acima.
-    findstr /I /N /C:"error " /C:"fatal error" /C:"warning C" "%LOG_DIR%\build-%CONFIG%.log"
+    echo [ERRO] A compilacao falhou. Diagnosticos do compilador:
+    call :show_log "%LOG_DIR%\build-%CONFIG%.log" diagnostics
     echo Log completo: .cache\logs\build-%CONFIG%.log
 )
 if defined LOCK_HELD rmdir "%LOCK_DIR%" >nul 2>&1
 pause
 exit /b 1
+
+:show_log
+setlocal DisableDelayedExpansion
+set "OG_DIAGNOSTIC_LOG=%~1"
+set "OG_DIAGNOSTIC_MODE=%~2"
+if not exist "%OG_DIAGNOSTIC_LOG%" (
+    echo [ERRO] O ficheiro de log nao foi criado.
+    exit /b 1
+)
+rem Read UTF-8 logs when valid; otherwise use the Windows ANSI code page.
+"%PS_EXE%" -NoProfile -Command "$bytes = [IO.File]::ReadAllBytes($env:OG_DIAGNOSTIC_LOG); try { $utf8 = New-Object System.Text.UTF8Encoding($false, $true); $log = $utf8.GetString($bytes) } catch { $log = [Text.Encoding]::Default.GetString($bytes) }; $lines = $log -split '\r?\n'; if ($env:OG_DIAGNOSTIC_MODE -eq 'diagnostics') { $matches = $lines | Select-String -Pattern 'error\s|warning\s|fatal\s'; if ($matches) { $matches | ForEach-Object { Write-Host ('{0}: {1}' -f $_.LineNumber, $_.Line) } } else { $lines | Select-Object -Last 40 | ForEach-Object { Write-Host $_ } } } else { Write-Host $log }"
+exit /b %errorlevel%
 
 :clean
 echo [OmniGhost] A limpar cache e artifacts do projeto...
@@ -251,6 +270,7 @@ if /I "%~2"=="force" (
 )
 if errorlevel 1 (
     rmdir "%LOCK_DIR%" >nul 2>&1
+    pause
     exit /b 1
 )
 rmdir "%LOCK_DIR%" >nul 2>&1
