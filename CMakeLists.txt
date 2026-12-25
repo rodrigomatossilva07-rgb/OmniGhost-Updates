@@ -583,31 +583,14 @@ if (WIN32)
     # its crypto/HTTP dependencies are supplied as bundled import libraries.
     # Link them explicitly so Publish retains the configured entitlement
     # provider instead of leaving unresolved KeyAuth::api symbols.
-    # ATL is required by the KeyAuth library; only link if ATL is available.
-    find_path(ATL_INCLUDE_DIR atlbase.h
-        PATHS "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/atlmfc/include"
-              "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.52.37025/atlmfc/include"
-        NO_DEFAULT_PATH
+    # KeyAuth prebuilt library plus its bundled crypto/HTTP dependencies.
+    target_link_libraries(OmniGhost PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/library_x64.lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/curl/libcurl.lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/libsodium/libsodium.lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/curl/zlib.lib"
     )
-    find_library(ATL_LIBRARY atls.lib
-        PATHS "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/atlmfc/lib/x64"
-              "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.52.37025/atlmfc/lib/x64"
-        NO_DEFAULT_PATH
-    )
-    if (ATL_INCLUDE_DIR AND ATL_LIBRARY)
-        target_link_libraries(OmniGhost PRIVATE
-            "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/library_x64.lib"
-            ${ATL_LIBRARY}
-        )
-        target_compile_definitions(OmniGhost PRIVATE OMNIGHOST_KEYAUTH_AVAILABLE=1)
-    else()
-        message(WARNING "ATL not found; KeyAuth library will not be linked. KeyAuth features will be limited.")
-        target_compile_definitions(OmniGhost PRIVATE OMNIGHOST_KEYAUTH_AVAILABLE=0)
-        # Add stub implementations when KeyAuth library is not available
-        target_sources(OmniGhost PRIVATE
-            "${CMAKE_CURRENT_SOURCE_DIR}/src/auth/keyauth_gateway_stub.cpp"
-        )
-    endif()
+    target_compile_definitions(OmniGhost PRIVATE OMNIGHOST_KEYAUTH_AVAILABLE=1)
 endif()
 
 # Build channel definition
