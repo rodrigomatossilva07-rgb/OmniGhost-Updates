@@ -26,7 +26,7 @@
                                                                                "comment":  "Game entity system pointer"
                                                                            },
                                                     "dwGameEntitySystem_highestEntityIndex":  {
-                                                                                                  "offset":  "0x002120",
+                                                                                                  "offset":  "0x2120",
                                                                                                   "resolved":  true,
                                                                                                   "comment":  "Highest entity index"
                                                                                               },
@@ -136,7 +136,7 @@
                                                                           "resolved":  true
                                                                       },
                                                     "dwSensitivity_sensitivity":  {
-                                                                                      "offset":  "0x000058",
+                                                                                      "offset":  "0x58",
                                                                                       "comment":  "",
                                                                                       "resolved":  true
                                                                                   },

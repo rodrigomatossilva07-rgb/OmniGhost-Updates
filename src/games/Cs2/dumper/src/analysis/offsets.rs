@@ -82,7 +82,7 @@ pattern_map! {
         // Function RVAs requested by OmniGhost. The leading save atom captures
         // the start of the matched function; embedded wildcards are not
         // interpreted as global pointers.
-        "GetLocalPawn" => pattern!("' 4883ec? 83f9ff 75? 488b0d???? 488d5424? 488b01 ff90???????? 8b08 4863c1") => None,
+        "GetLocalPawn" => pattern!("' 4883ec? 83f9? 75? 488b0d${'} 488d5424???? ff90?????? 4863c1 4c8d05") => None,
         "C_CSPlayerPawn_GetAimPunch" => pattern!("' 48895c2408 55 56 57 488d6c24b9 4881ec") => None,
         "GetViewAngles" => pattern!("' 4c8bc1 85d2 7408 488d05???? c3 8b") => None,
         "SetViewAngles" => pattern!("' 85d2 753d 486381500b0000 f2410f1000") => None,
@@ -100,7 +100,7 @@ pattern_map! {
         "dwGlobalVars" => pattern!("488915${'} 488942") => None,
         "dwGlowManager" => pattern!("488b05${'} c3 cccccccccccccccc 8b41") => None,
         "dwLocalPlayerController" => pattern!("488b05${'} 4189be") => None,
-        "dwPlantedC4" => pattern!("488b1d${'} 4532f6") => None,
+        "dwPlantedC4" => pattern!("488b15${'} 488b5c24? ffc0 8905${} 488bc6 488934ea 80be") => None,
         "dwPrediction" => pattern!("488d05${'} c3 cccccccccccccccc 405356 4154") => Some(|view, map, rva| {
             let mut save = [0; 2];
 
@@ -151,6 +151,11 @@ pattern_map! {
         "pWeaponC4" => pattern!("488b15${'} 488b5c24? ffc0 8905${} 488bc6 488934ea 80be") => None,
         "pWeaponRecoilTable" => pattern!("4c8d05${'} 66893b") => None,
         "pWorldToProjectionMatrix" => pattern!("488d0d${'} 48c1e006") => None,
+        "GetChatObject" => pattern!("488b05${'} c3 cccccccccccccccc 488b05${} 488d0d") => None,
+        "GetClientSystem" => pattern!("488d05${'} c3 cccccccccccccccc 48895c2408 4889742410 57 4883ec30 488bfa") => None,
+        "GetCooldownReason" => pattern!("8b05${'} 488d15${} ffc8") => None,
+        "GetCooldownType" => pattern!("8b15${'} 8d42? 83f8") => None,
+        "GetPersonaLevel" => pattern!("4883ec28 8b05${'} c1e80d") => None,
     },
     engine2 => {
         "dwBuildNumber" => pattern!("8905${'} 488d0d${} ff15${} 488b0d") => None,
@@ -171,6 +176,10 @@ pattern_map! {
         "pPVSManager" => pattern!("488d0d${'} 33d2 ff50") => None,
         "pWindowHeight" => pattern!("8b05${'} 8903") => None,
         "pWindowWidth" => pattern!("8b05${'} 8907") => None,
+        "DisablePvsAccessor" => pattern!("488d0d${'} 33d2 ff50") => None,
+        "Engine_IsConnected" => pattern!("488b05${'} 4885c0 74? 83b8????? 0f9dc0") => None,
+        "GetNetChannelInfo" => pattern!("4c8b05${'} 4d85c0 74? 4863ca") => None,
+        "IsInGame" => pattern!("488b05${'} 4885c0 74? 80b8????00 75? 83b8????? 7c") => None,
     },
     input_system => {
         "dwInputSystem" => pattern!("488905${'} 33c0") => None,
@@ -193,12 +202,13 @@ pattern_map! {
         "dwSoundSystem" => pattern!("488d0d${'} e8${} 488b0d${} [3] 4c8b82") => Some(|_view, map, rva| {
             map.insert("pSoundSystem".to_string(), rva);
         }),
-        "dwSoundSystem_engineViewData" => pattern!("0f1147u1 0f104e? 0f118f") => None,
+        "dwSoundSystem_engineViewData" => pattern!("0f1147? 0f104e? 0f118f") => None,
         "pSoundChannels" => pattern!("488b15${'} 85c9 78") => None,
     },
     tier0 => {
         "pCVar" => pattern!("488d05${'} c3 cccccccccccccccc e9") => None,
         "pCvarRegistry" => pattern!("488b0d${'} 4885c9 74? 488b01 ff9048010000") => None,
+        "CreateInterface" => pattern!("4c8b0d${'} 4c8bd2 4c8bd9 4d85c9 742e 498b4108 4d8bc3 4c2bc0") => None,
     },
 }
 
@@ -297,6 +307,16 @@ mod tests {
         assert!(engine2::PATTERNS.contains_key("pFrameInputRing"));
         assert!(scenesystem::PATTERNS.contains_key("pSceneSystem"));
         assert!(tier0::PATTERNS.contains_key("pCvarRegistry"));
+        assert!(client::PATTERNS.contains_key("GetChatObject"));
+        assert!(client::PATTERNS.contains_key("GetClientSystem"));
+        assert!(client::PATTERNS.contains_key("GetCooldownReason"));
+        assert!(client::PATTERNS.contains_key("GetCooldownType"));
+        assert!(client::PATTERNS.contains_key("GetPersonaLevel"));
+        assert!(engine2::PATTERNS.contains_key("DisablePvsAccessor"));
+        assert!(engine2::PATTERNS.contains_key("Engine_IsConnected"));
+        assert!(engine2::PATTERNS.contains_key("GetNetChannelInfo"));
+        assert!(engine2::PATTERNS.contains_key("IsInGame"));
+        assert!(tier0::PATTERNS.contains_key("CreateInterface"));
     }
 
     #[test]
