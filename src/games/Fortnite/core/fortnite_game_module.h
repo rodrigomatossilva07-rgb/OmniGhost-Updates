@@ -3,7 +3,7 @@
 #include "game_module_memory_map.h"
 #include "platform/services/service_container.h"
 #include "platform/core/expected.h"
-#include "launcher/launcher_data.h"
+#include "launcher/core/launcher_data.h"
 
 #include <memory>
 #include <string>
@@ -61,4 +61,5 @@ private:
 };
 
 } // namespace OmniGhost::Games
+
 

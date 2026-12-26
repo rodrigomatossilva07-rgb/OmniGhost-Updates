@@ -11,7 +11,7 @@
 #include "../auth/providers/launcher_account_service.h"
 #include "../window/ui/ui_feedback.h"
 #include "game_select.h"
-#include "../launcher/launcher_data.h"
+#include "../core/launcher_data.h"
 
 #include <Windows.h>
 #include <winhttp.h>

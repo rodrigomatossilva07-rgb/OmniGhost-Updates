@@ -1,10 +1,10 @@
 ﻿#include "game_select.h"
 
-#include "launcher_assets.h"
+#include "../ui/launcher_assets.h"
 #include "changelog_service.h"
-#include "steam_game_update_check.h"
-#include "epic_game_update_check.h"
-#include "launcher_status.h"
+#include "../update/steam_game_update_check.h"
+#include "../update/epic_game_update_check.h"
+#include "../ui/launcher_status.h"
 #include "remote_usage_service.h"
 #include "../config/app_version.h"
 #include "../updater/update_ui.h"
@@ -204,10 +204,10 @@ ActiveGame ToActiveGame(GameId id);
 void RequestOffsetRefresh(GameId id, bool silent);
 std::string BuildDiagnosticsText();
 
-#include "game_select_session.inl"
-#include "game_select_presentation.inl"
-#include "game_select_pages.inl"
-#include "game_select_modals.inl"
+#include "../ui/game_select_session.inl"
+#include "../ui/game_select_presentation.inl"
+#include "../ui/game_select_pages.inl"
+#include "../ui/game_select_modals.inl"
 }
 
 void DrainBackgroundWorkBeforeLaunch() {

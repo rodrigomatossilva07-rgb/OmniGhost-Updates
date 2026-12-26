@@ -9,15 +9,15 @@
 #include "window/onboarding/onboarding.h"
 #include "config/ui/app_settings.h"
 #include "config/core/config_manager.h"
-#include "launcher/game_select.h"
-#include "launcher/changelog_service.h"
-#include "launcher/steam_game_update_check.h"
-#include "launcher/epic_game_update_check.h"
-#include "launcher/auth_page.h"
-#include "launcher/application_transitions.h"
-#include "launcher/game_launch_service.h"
-#include "launcher/game_adapter_registry.h"
-#include "launcher/remote_usage_service.h"
+#include "launcher/core/game_select.h"
+#include "launcher/core/changelog_service.h"
+#include "launcher/update/steam_game_update_check.h"
+#include "launcher/update/epic_game_update_check.h"
+#include "launcher/core/auth_page.h"
+#include "launcher/ui/application_transitions.h"
+#include "launcher/core/game_launch_service.h"
+#include "launcher/core/game_adapter_registry.h"
+#include "launcher/core/remote_usage_service.h"
 #include "auth/licensing/license_service.h"
 #include "updater/update_service.h"
 #include "updater/updater_mode.h"
@@ -63,7 +63,7 @@
 #include "src/project/third_party/ImGui/imgui.h"
 #include "hardware/makcu/makcu_wrapper.h"
 #include "gameplay/process_monitor.h"
-#include "launcher/memory_map_launcher_integration.h"
+#include "launcher/ui/memory_map_launcher_integration.h"
 #include "platform/hardware/site_integration.h"
 #include "platform/hardware/discord_integration.h"
 #include "platform/security/self_crc.h"
@@ -1563,6 +1563,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         LocalFree(argv);
     return result;
 }
+
 
 
 

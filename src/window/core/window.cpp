@@ -37,7 +37,7 @@
 #include "src/gameplay/triggerbot_integration.h"
 #include <shellapi.h>
 #ifndef UI_PREVIEW
-#include "../launcher/launcher_assets.h"
+#include "../launcher/ui/launcher_assets.h"
 #include "src/games/Fivem/aimbot/aimbot.h"
 #endif
 #ifdef UI_PREVIEW
@@ -863,6 +863,7 @@ void Overlay::WaitForEvents(std::chrono::milliseconds timeout) {
         QS_ALLINPUT, MWMO_ALERTABLE);
     (void)result;
 }
+
 
 
 

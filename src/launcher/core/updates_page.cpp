@@ -4,7 +4,7 @@
 #include "launcher_assets.h"
 #include "launcher_data.h"
 #include "update_time_utils.h"
-#include "update_change_icons.h"
+#include "../ui/update_change_icons.h"
 #include "window/ui/fonts.h"
 #include "../window/theme/theme.h"
 #include "../window/ui/ui_format.h"

@@ -1,7 +1,7 @@
 ﻿#include "license_service.h"
 #include "../auth/core/keyauth_remote_provider.h"
 #include "../auth/providers/launcher_account_service.h"
-#include "../launcher/remote_usage_service.h"
+#include "../launcher/core/remote_usage_service.h"
 #include "../platform/core/app_paths.h"
 #include "../platform/core/scope_exit.h"
 #include "../platform/core/session_log.h"
@@ -557,5 +557,6 @@ void ClearRememberedRemoteCredentials() noexcept {
 }
 
 }
+
 
 

@@ -13,7 +13,7 @@
 #include "../ui/ui_feedback.h"
 #include "ui/brand_assets.h"
 #include "../updater/update_service.h"
-#include "../launcher/launcher_assets.h"
+#include "../launcher/ui/launcher_assets.h"
 #include "../platform/offsets/offset_auto.h"
 #include "../gameplay/dma_telemetry_log.h"
 #include "../config/globals.h"
@@ -987,6 +987,7 @@ LRESULT CALLBACK Overlay::WindowProc(
         lparam
     );
 }
+
 
 
 

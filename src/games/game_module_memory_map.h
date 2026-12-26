@@ -1,7 +1,7 @@
-#pragma once
+﻿#pragma once
 
 #include "igame_module.h"
-#include "launcher/memory_map_launcher_integration.h"
+#include "launcher/ui/memory_map_launcher_integration.h"
 #include "../platform/memory_map/memory_types.h"
 #include <atomic>
 #include <string>
@@ -55,3 +55,4 @@ protected:
 };
 
 } // namespace OmniGhost::Games
+

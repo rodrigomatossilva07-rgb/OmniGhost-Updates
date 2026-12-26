@@ -7,7 +7,7 @@
 #include "../../components/InputDevicesCard.h"
 #include "config/ui/app_settings.h"
 #include "../../../config/globals.h"
-#include "../../../launcher/launcher_assets.h"
+#include "../../../launcher/ui/launcher_assets.h"
 #include "../../ui/brand_assets.h"
 #include "../../../auth/providers/local_auth_service.h"
 #include "../../../auth/licensing/license_service.h"

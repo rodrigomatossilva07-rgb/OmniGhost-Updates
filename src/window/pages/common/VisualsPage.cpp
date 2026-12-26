@@ -3,7 +3,7 @@
 #include "../../theme/theme.h"
 #include "../../ui/fonts.h"
 #include "../../localization/localization.h"
-#include "../../../launcher/launcher_assets.h"
+#include "../../../launcher/ui/launcher_assets.h"
 #include "config/ui/app_settings.h"
 #ifdef UI_PREVIEW
 #include "preview/preview_runtime.h"

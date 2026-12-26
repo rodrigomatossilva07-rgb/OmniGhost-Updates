@@ -10,7 +10,7 @@
 
 #include "platform/services/service_container.h"
 #include "platform/core/expected.h"
-#include "launcher/launcher_data.h"
+#include "launcher/core/launcher_data.h"
 
 namespace OmniGhost::Games {
 
@@ -171,4 +171,5 @@ protected:
 };
 
 }
+
 

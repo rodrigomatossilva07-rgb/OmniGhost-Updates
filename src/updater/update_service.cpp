@@ -6,7 +6,7 @@
 #include "../platform/core/thread_utils.h"
 #include "../platform/core/text_encoding.h"
 #include "../platform/core/unique_handle.h"
-#include "../launcher/remote_usage_service.h"
+#include "../launcher/core/remote_usage_service.h"
 #include "../auth/licensing/license_service.h"
 #include "crypto.h"
 #include "github_release_resolver.h"
@@ -1293,6 +1293,7 @@ bool ConfirmUpdaterStartupFromCommandLine(int argc, wchar_t** argv) {
     return static_cast<bool>(stream);
 }
 }
+
 
 
 
