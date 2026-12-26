@@ -18,7 +18,7 @@ if ($Version -notmatch '^(0|[1-9]\d*)\.[0-9]\.[0-9]$') {
 }
 
 $required = @(
-    'OmniGhost.zip', 'update.json', 'install-manifest.sha256',
+    'OmniGhost.exe', 'update.json', 'install-manifest.sha256',
     'SBOM.cdx.json', 'changelog.json', 'release-notes.md', 'release-meta.json', 'SHA256SUMS.txt'
 )
 foreach ($name in $required) {
@@ -29,7 +29,7 @@ foreach ($name in $required) {
 }
 
 $sumsPath = Join-Path $ReleaseDirectory 'SHA256SUMS.txt'
-$expectedNames = @('OmniGhost.zip','update.json',
+$expectedNames = @('OmniGhost.exe','update.json',
     'install-manifest.sha256',
     'SBOM.cdx.json','changelog.json','release-notes.md','release-meta.json')
 $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
@@ -45,7 +45,7 @@ foreach ($name in $expectedNames) {
 }
 if (-not $Quiet) { Write-Host "[HASH] SHA256SUMS.txt validado: $($seen.Count) artefactos." }
 
-$zipPath = Join-Path $ReleaseDirectory 'OmniGhost.zip'
+$exePath = Join-Path $ReleaseDirectory 'OmniGhost.exe'
 $manifest = Get-Content -LiteralPath (Join-Path $ReleaseDirectory 'update.json') -Raw | ConvertFrom-Json
 if ([string]$manifest.version -cne $Version -or [string]$manifest.channel -cne 'stable') {
     throw 'update.json não corresponde à versão/canal da release.'
@@ -54,47 +54,19 @@ $package = @($manifest.packages | Where-Object {
     [string]$_.platform -ceq 'windows' -and [string]$_.architecture -ceq 'x64'
 } | Select-Object -First 1)
 if ($package.Count -ne 1) { throw 'update.json não contém exatamente um pacote Windows x64 utilizável.' }
-$actualSize = (Get-Item -LiteralPath $zipPath).Length
-$actualHash = Get-OmniGhostSha256 -LiteralPath $zipPath
+$actualSize = (Get-Item -LiteralPath $exePath).Length
+$actualHash = Get-OmniGhostSha256 -LiteralPath $exePath
 if ([int64]$package[0].size -ne $actualSize -or [string]$package[0].sha256 -cne $actualHash) {
-    throw 'O tamanho/SHA-256 de OmniGhost.zip não corresponde ao update.json.'
+    throw 'O tamanho/SHA-256 de OmniGhost.exe não corresponde ao update.json.'
 }
 
-$archive = [IO.Compression.ZipFile]::OpenRead($zipPath)
-$validationDirectory = Join-Path ([IO.Path]::GetTempPath()) ('OmniGhost-Integrity-' + [Guid]::NewGuid().ToString('N'))
-$validationExecutable = Join-Path $validationDirectory 'OmniGhost.exe'
-try {
-    $names = @($archive.Entries | ForEach-Object { $_.FullName.Replace('\','/') })
-	if ($names.Count -ne 1 -or $names[0] -cne 'OmniGhost.exe') {
-		throw 'O ZIP de cliente tem de conter exclusivamente OmniGhost.exe na raiz.'
-	}
-    $forbidden = @($names | Where-Object {
-        $_ -match '(^|/)(fortnite_offsets|warzone_offsets)\.json$' -or
-        $_ -match '\.(pdb|obj|ilk|tlog|pfx|p12|pem|key)$' -or
-        $_ -match '(^|/)\.git(/|$)'
-    })
-    if ($forbidden.Count -gt 0) { throw "O ZIP contém conteúdo proibido: $($forbidden[0])" }
-    foreach ($entry in $archive.Entries) {
-        $name = $entry.FullName.Replace('\','/')
-        if ($name.StartsWith('/') -or $name -match '^[A-Za-z]:' -or @($name.Split('/')) -contains '..') {
-            throw "Entrada ZIP insegura: $name"
-        }
-    }
-    [void](New-Item -ItemType Directory -Path $validationDirectory)
-    [IO.Compression.ZipFileExtensions]::ExtractToFile($archive.Entries[0], $validationExecutable)
-    $installLines = @([IO.File]::ReadAllLines((Join-Path $ReleaseDirectory 'install-manifest.sha256')) | Where-Object { $_.Length -gt 0 })
-    if ($installLines.Count -ne 1 -or $installLines[0] -cnotmatch '^([0-9a-f]{64})\t([0-9]+)\tOmniGhost\.exe$') {
-        throw 'The install manifest must describe exactly the single packaged executable.'
-    }
-    $installedHash = Get-OmniGhostSha256 -LiteralPath $validationExecutable
-    if ($installedHash -cne $Matches[1] -or (Get-Item -LiteralPath $validationExecutable).Length -ne [int64]$Matches[2]) {
-        throw 'The installation manifest does not match the packaged executable.'
-    }
+$installLines = @([IO.File]::ReadAllLines((Join-Path $ReleaseDirectory 'install-manifest.sha256')) | Where-Object { $_.Length -gt 0 })
+if ($installLines.Count -ne 1 -or $installLines[0] -cnotmatch '^([0-9a-f]{64})\t([0-9]+)\tOmniGhost\.exe$') {
+    throw 'The install manifest must describe exactly the single packaged executable.'
 }
-finally {
-    $archive.Dispose()
-    Remove-Item -LiteralPath $validationExecutable -Force -ErrorAction SilentlyContinue
-    if (Test-Path -LiteralPath $validationDirectory -PathType Container) { Remove-Item -LiteralPath $validationDirectory -Force }
+$installedHash = Get-OmniGhostSha256 -LiteralPath $exePath
+if ($installedHash -cne $Matches[1] -or (Get-Item -LiteralPath $exePath).Length -ne [int64]$Matches[2]) {
+    throw 'The installation manifest does not match the packaged executable.'
 }
 
 $runtimeDir = Join-Path $ProjectDir 'build\Publish'
@@ -114,6 +86,6 @@ else {
 }
 
 if (-not $Quiet) {
-    Write-Host "[OmniGhost Release] Artefactos $Version validados: ZIP, manifesto, SHA-256, caminhos e SBOM."
+    Write-Host "[OmniGhost Release] Artefactos $Version validados: EXE, manifesto, SHA-256, caminhos e SBOM."
 }
 

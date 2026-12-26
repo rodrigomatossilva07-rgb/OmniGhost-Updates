@@ -218,14 +218,14 @@ if (-not $ValidateOnly -and -not $SkipRemoteUpload -and -not $usingApprovedSourc
 	}
     Remove-Item -LiteralPath (Join-Path $ProjectDir 'artifacts\version-backup\pending-version.json') -Force -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath (Join-Path $ProjectDir 'artifacts\.version-build.lock') -Force -ErrorAction SilentlyContinue
-	$nextVersion = ([IO.File]::ReadAllText($versionPath)).Trim()
+    $nextVersion = ([IO.File]::ReadAllText($versionPath)).Trim()
     $releaseUrl = "https://github.com/$([string]$config.repository)/releases/tag/$tag"
-    $zipPath = Join-Path $ReleaseDirectory 'OmniGhost.zip'
-    $zipSize = if (Test-Path -LiteralPath $zipPath -PathType Leaf) { (Get-Item -LiteralPath $zipPath).Length } else { 0 }
-    Write-Host '═════════════════════════════════════════════'
+    $exePath = Join-Path $ReleaseDirectory 'OmniGhost.exe'
+    $exeSize = if (Test-Path -LiteralPath $exePath -PathType Leaf) { (Get-Item -LiteralPath $exePath).Length } else { 0 }
+    Write-Host '═════════════════════════════════════════════════════'
     Write-Host "OMNIGHOST $tag PUBLICADO COM SUCESSO"
     Write-Host "Release: $releaseUrl"
-    Write-Host "Pacote: $(Format-OmniBytes $zipSize)"
+    Write-Host "Pacote: $(Format-OmniBytes $exeSize)"
     Write-Host 'Reprodutibilidade: PASS'
     Write-Host 'Integridade SHA-256: PASS'
     Write-Host 'Artefactos: 7/7 validados'

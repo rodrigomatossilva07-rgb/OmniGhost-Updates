@@ -29,7 +29,7 @@ function Test-SafeReleasePath {
         return $false
     }
     $leaf = Split-Path -Leaf $full
-    return $leaf -eq 'OmniGhost.zip' -or
+    return $leaf -eq 'OmniGhost.exe' -or
            $leaf -eq 'OmniGhost-Release' -or
            $leaf -like 'OmniGhost-Release_*' -or
            $leaf -like '.omnighost-release-cleanup-*'
@@ -86,7 +86,7 @@ $downloads = Get-DownloadsFolder
 if (-not (Test-Path -LiteralPath $downloads -PathType Container)) { exit 0 }
 
 $targets = @(
-    (Join-Path $downloads 'OmniGhost.zip'),
+    (Join-Path $downloads 'OmniGhost.exe'),
     (Join-Path $downloads 'OmniGhost-Release')
 )
 $targets += @(Get-ChildItem -LiteralPath $downloads -Force -ErrorAction SilentlyContinue |

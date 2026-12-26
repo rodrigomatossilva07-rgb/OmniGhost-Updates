@@ -92,7 +92,7 @@ function Find-Gh {
 
 function Get-RequiredAssets {
     return @(
-        'OmniGhost.zip',
+        'OmniGhost.exe',
         'update.json'
     )
 }
@@ -411,14 +411,14 @@ $Required = Get-RequiredAssets
 $LocalInfo = Get-LocalAssetInfo -Names $Required
 $AssetPaths = @($Required | ForEach-Object { $LocalInfo[$_].Path })
 
-$UpdateManifest = Get-Content -LiteralPath $LocalInfo['update.json'].Path -Raw | ConvertFrom-Json
-if ([string]$UpdateManifest.version -ne $Version -or
-    [string]$UpdateManifest.packages[0].fileName -ne 'OmniGhost.zip' -or
-    [int64]$UpdateManifest.packages[0].size -ne [int64]$LocalInfo['OmniGhost.zip'].Size -or
-    [string]$UpdateManifest.packages[0].sha256 -ne [string]$LocalInfo['OmniGhost.zip'].Sha256 -or
-    [string]$UpdateManifest.packages[0].url -notlike "*/$Tag/OmniGhost.zip") {
-    throw 'update.json não corresponde ao OmniGhost.zip ou à tag calculada.'
-}
+    $UpdateManifest = Get-Content -LiteralPath $LocalInfo['update.json'].Path -Raw | ConvertFrom-Json
+    if ([string]$UpdateManifest.version -ne $Version -or
+        [string]$UpdateManifest.packages[0].fileName -ne 'OmniGhost.exe' -or
+        [int64]$UpdateManifest.packages[0].size -ne [int64]$LocalInfo['OmniGhost.exe'].Size -or
+        [string]$UpdateManifest.packages[0].sha256 -ne [string]$LocalInfo['OmniGhost.exe'].Sha256 -or
+        [string]$UpdateManifest.packages[0].url -notlike "*/$Tag/OmniGhost.exe") {
+        throw 'update.json não corresponde ao OmniGhost.exe ou à tag calculada.'
+    }
 $Gh = Find-Gh
 if (-not $Gh) {
     throw "GitHub CLI (gh) não encontrada. Instala com: winget install --id GitHub.cli -e ; depois fecha e abre o Visual Studio e executa: gh auth login"

@@ -42,16 +42,16 @@ $LogFile = [System.IO.Path]::GetFullPath($LogFile)
 $VersionFile = Join-Path $ProjectDir 'src\project\config\release\version.txt'
 $ManifestPath = Join-Path $ProjectDir 'artifacts\update.json'
 $ArtifactOutputDir = Join-Path $ProjectDir 'artifacts\release'
-$ZipName = 'OmniGhost.zip'
+$ExecutableName = 'OmniGhost.exe'
 $Utf8NoBom = New-Object System.Text.UTF8Encoding -ArgumentList $false
 $HistoryPath = Join-Path $ProjectDir 'artifacts\changelog-history.json'
 $TransactionBackupDir = Join-Path $ProjectDir 'artifacts\release-transaction-backup'
 $ManifestBackupPath = Join-Path $TransactionBackupDir 'update.json.bak'
 $HistoryBackupPath = Join-Path $TransactionBackupDir 'changelog-history.json.bak'
 $ReleaseOutputDir = $null
-$DownloadsZipPath = $null
-$DownloadsZipExistedBefore = $false
-$DownloadsZipBackupPath = Join-Path $TransactionBackupDir 'OmniGhost.zip.bak'
+$DownloadsExecutablePath = $null
+$DownloadsExecutableExistedBefore = $false
+$DownloadsExecutableBackupPath = Join-Path $TransactionBackupDir 'OmniGhost.exe.bak'
 $ManifestExistedBefore = $false
 $HistoryExistedBefore = $false
 $StageDir = Join-Path ([System.IO.Path]::GetTempPath()) ('OmniGhost-Package-' + [guid]::NewGuid().ToString('N'))
@@ -174,12 +174,12 @@ function Backup-ReleaseTransaction {
         Remove-Item -LiteralPath $HistoryBackupPath -Force -ErrorAction SilentlyContinue
     }
 
-    $script:DownloadsZipExistedBefore = Test-Path -LiteralPath $DownloadsZipPath -PathType Leaf
-    if ($script:DownloadsZipExistedBefore) {
-        Copy-Item -LiteralPath $DownloadsZipPath -Destination $DownloadsZipBackupPath -Force
+    $script:DownloadsExecutableExistedBefore = Test-Path -LiteralPath $DownloadsExecutablePath -PathType Leaf
+    if ($script:DownloadsExecutableExistedBefore) {
+        Copy-Item -LiteralPath $DownloadsExecutablePath -Destination $DownloadsExecutableBackupPath -Force
     }
     else {
-        Remove-Item -LiteralPath $DownloadsZipBackupPath -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath $DownloadsExecutableBackupPath -Force -ErrorAction SilentlyContinue
     }
 }
 
@@ -198,12 +198,12 @@ function Restore-ReleaseTransaction {
         Remove-Item -LiteralPath $HistoryPath -Force -ErrorAction SilentlyContinue
     }
 
-    if ($script:DownloadsZipExistedBefore -and
-        (Test-Path -LiteralPath $DownloadsZipBackupPath -PathType Leaf)) {
-        Copy-Item -LiteralPath $DownloadsZipBackupPath -Destination $DownloadsZipPath -Force
+    if ($script:DownloadsExecutableExistedBefore -and
+        (Test-Path -LiteralPath $DownloadsExecutableBackupPath -PathType Leaf)) {
+        Copy-Item -LiteralPath $DownloadsExecutableBackupPath -Destination $DownloadsExecutablePath -Force
     }
-    elseif (-not $script:DownloadsZipExistedBefore) {
-        Remove-Item -LiteralPath $DownloadsZipPath -Force -ErrorAction SilentlyContinue
+    elseif (-not $script:DownloadsExecutableExistedBefore) {
+        Remove-Item -LiteralPath $DownloadsExecutablePath -Force -ErrorAction SilentlyContinue
     }
 
     Remove-Item -LiteralPath $ArtifactOutputDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -217,7 +217,7 @@ function Complete-ReleaseTransaction {
 }
 
 
-$script:DownloadsZipPath = Join-Path (Get-DownloadsFolder) $ZipName
+$script:DownloadsExecutablePath = Join-Path (Get-DownloadsFolder) $ExecutableName
 $LogDirectory = Split-Path -Parent $LogFile
 if ($LogDirectory) { New-Item -ItemType Directory -Path $LogDirectory -Force | Out-Null }
 [System.IO.File]::WriteAllText($LogFile, '', $Utf8NoBom)
@@ -416,21 +416,14 @@ try {
         throw 'O pacote temporário contém ficheiros de compilação proibidos.'
     }
 
-    $ArtifactZip = Join-Path $ArtifactOutputDir $ZipName
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
-    [System.IO.Compression.ZipFile]::CreateFromDirectory(
-        $StageDir,
-        $ArtifactZip,
+    $ArtifactExecutable = Join-Path $ArtifactOutputDir $ExecutableName
+    Copy-Item -LiteralPath $StagedExecutable -Destination $ArtifactExecutable -Force
+    Assert-CopyMatches -Source $StagedExecutable -Destination $ArtifactExecutable
 
-
-
-        [System.IO.Compression.CompressionLevel]::Fastest,
-        $false)
-
-    $ZipItem = Get-Item -LiteralPath $ArtifactZip
-    $Size = [int64]$ZipItem.Length
-    if ($Size -le 0) { throw 'OmniGhost.zip foi criado com tamanho zero.' }
-    $Sha256 = Get-LowerSha256 -Path $ArtifactZip
+    $ExecutableItem = Get-Item -LiteralPath $ArtifactExecutable
+    $Size = [int64]$ExecutableItem.Length
+    if ($Size -le 0) { throw 'OmniGhost.exe foi copiado com tamanho zero.' }
+    $Sha256 = Get-LowerSha256 -Path $ArtifactExecutable
     Write-ReleaseLog "Pacote final: $(Format-OmniBytes $Size); SHA-256: $Sha256"
 
 
@@ -473,8 +466,8 @@ try {
             [ordered]@{
                 platform = 'windows'
                 architecture = 'x64'
-                fileName = $ZipName
-                url = "$BaseUrl/download/$Tag/$ZipName"
+                fileName = $ExecutableName
+                url = "$BaseUrl/download/$Tag/$ExecutableName"
                 size = $Size
                 sha256 = $Sha256
             }
@@ -490,10 +483,10 @@ try {
 
     $ManifestCheck = Get-Content -LiteralPath $ArtifactManifest -Raw | ConvertFrom-Json
     if ([string]$ManifestCheck.version -ne $Version -or
-        [string]$ManifestCheck.packages[0].fileName -ne $ZipName -or
+        [string]$ManifestCheck.packages[0].fileName -ne $ExecutableName -or
         [int64]$ManifestCheck.packages[0].size -ne $Size -or
         [string]$ManifestCheck.packages[0].sha256 -ne $Sha256 -or
-        [string]$ManifestCheck.packages[0].url -notlike "*/$Tag/$ZipName") {
+        [string]$ManifestCheck.packages[0].url -notlike "*/$Tag/$ExecutableName") {
         throw 'A validação final de update.json falhou.'
     }
     Write-ReleaseLog 'update.json gerado e validado.'
@@ -544,7 +537,7 @@ try {
 
 
 
-    $SumNames = @('OmniGhost.zip','update.json','install-manifest.sha256',
+    $SumNames = @('OmniGhost.exe','update.json','install-manifest.sha256',
         'SBOM.cdx.json','changelog.json','release-notes.md','release-meta.json')
     $SumLines = foreach ($name in ($SumNames | Sort-Object)) {
         $path = Join-Path $ArtifactOutputDir $name
@@ -555,7 +548,7 @@ try {
     [IO.File]::WriteAllLines($ArtifactSums, [string[]]$SumLines, $Utf8NoBom)
     Write-ReleaseLog "[HASH] SHA256SUMS.txt gerado: $($SumNames.Count) artefactos."
 
-    $ReleaseZip = Join-Path $ReleaseOutputDir $ZipName
+    $ReleaseExecutable = Join-Path $ReleaseOutputDir $ExecutableName
     $ReleaseManifest = Join-Path $ReleaseOutputDir 'update.json'
     $ReleaseInstallManifest = Join-Path $ReleaseOutputDir 'install-manifest.sha256'
     $ReleaseChangelog = Join-Path $ReleaseOutputDir 'changelog.json'
@@ -564,7 +557,7 @@ try {
     $ReleaseSbom = Join-Path $ReleaseOutputDir 'SBOM.cdx.json'
     $ReleaseSums = Join-Path $ReleaseOutputDir 'SHA256SUMS.txt'
 
-    Copy-Item -LiteralPath $ArtifactZip -Destination $ReleaseZip -Force
+    Copy-Item -LiteralPath $ArtifactExecutable -Destination $ReleaseExecutable -Force
     Copy-Item -LiteralPath $ArtifactManifest -Destination $ReleaseManifest -Force
     Copy-Item -LiteralPath $ArtifactInstallManifest -Destination $ReleaseInstallManifest -Force
     Copy-Item -LiteralPath $ChangelogSource -Destination $ReleaseChangelog -Force
@@ -573,7 +566,7 @@ try {
     Copy-Item -LiteralPath $ArtifactSbom -Destination $ReleaseSbom -Force
     Copy-Item -LiteralPath $ArtifactSums -Destination $ReleaseSums -Force
 
-    Assert-CopyMatches -Source $ArtifactZip -Destination $ReleaseZip
+    Assert-CopyMatches -Source $ArtifactExecutable -Destination $ReleaseExecutable
     Assert-CopyMatches -Source $ArtifactManifest -Destination $ReleaseManifest
     Assert-CopyMatches -Source $ArtifactInstallManifest -Destination $ReleaseInstallManifest
     Assert-CopyMatches -Source $ChangelogSource -Destination $ReleaseChangelog
@@ -590,9 +583,9 @@ try {
         Write-ReleaseLog 'Pacote comercial validado: HTTPS, manifestos, tamanho e SHA-256.'
     }
 
-    Copy-Item -LiteralPath $ArtifactZip -Destination $DownloadsZipPath -Force
-    Assert-CopyMatches -Source $ArtifactZip -Destination $DownloadsZipPath
-    Write-ReleaseLog "ZIP final copiado para as Transferências: $DownloadsZipPath"
+    Copy-Item -LiteralPath $ArtifactExecutable -Destination $DownloadsExecutablePath -Force
+    Assert-CopyMatches -Source $ArtifactExecutable -Destination $DownloadsExecutablePath
+    Write-ReleaseLog "EXE final copiado para as Transferências: $DownloadsExecutablePath"
 
 
 
@@ -607,7 +600,7 @@ try {
 
     Write-ReleaseLog "Packaging concluído em $(Format-OmniDuration $packageTimer.Elapsed): $Tag, $(Format-OmniBytes $Size), 7 artefactos validados."
     if ($env:OMNIGHOST_VERBOSE_BUILD -eq '1') {
-        Write-ReleaseLog "ZIP nas Transferências: $DownloadsZipPath"
+        Write-ReleaseLog "EXE nas Transferências: $DownloadsExecutablePath"
         Write-ReleaseLog "Pasta local: $ReleaseOutputDir"
     }
 }
