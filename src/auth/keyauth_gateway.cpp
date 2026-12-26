@@ -67,7 +67,7 @@ std::optional<ProviderIdentity> ComputeProviderIdentity(std::string_view moduleP
     }
     ProviderIdentity identity;
     identity.moduleHash = *hash;
-    identity.version = "1.3.3";
+    identity.version = "3.0.0";
     return identity;
 }
 

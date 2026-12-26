@@ -1,10 +1,10 @@
-cmake_minimum_required(VERSION 3.25 FATAL_ERROR)
+﻿cmake_minimum_required(VERSION 3.25 FATAL_ERROR)
 
 # =============================================================================
 # OmniGhost - Modern CMake Build System (FetchContent Only - No vcpkg)
 # =============================================================================
 project(OmniGhost
-    VERSION 1.3.4
+    VERSION 1.5.7
     LANGUAGES CXX
     DESCRIPTION "OmniGhost DMA Overlay - Premium External Cheat Framework"
     HOMEPAGE_URL "https://omnighost.dev"
@@ -394,32 +394,18 @@ endif()
 list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*[Tt]est.*\\.cpp$")
 list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*example.*\\.cpp$")
 
-# Standalone tools are separate executables/scripts, never launcher code.
-# Keep every launcher module under src in the OmniGhost target, but never pull
-# an independent tool (including the map/collision extractor) into OmniGhost.exe.
+# Standalone tools sÃ£o executÃ¡veis/scripts separados, nunca cÃ³digo do launcher.
 list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/project/tools/.*\\.cpp$")
-# The FiveM dumper has its own main() and produces a separate command-line EXE.
+# O dumper do FiveM tem own main() e produz um EXE de linha de comando separado.
 list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/games/Fivem/dumper/.*\\.cpp$")
-# The RobRun dumper has its own main() and produces a separate command-line EXE.
+# O dumper do RobRun tem own main() e produz um EXE de linha de comando separado.
 list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/games/RobRun/dumper/.*\\.cpp$")
-# Source files retained for standalone/experimental components are not linked
-# into the launcher. Several own static initialisers and are not part of the
-# application lifecycle; linking them made OmniGhost crash before wWinMain.
-list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/config/advanced/.*\\.cpp$")
-list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/updater/auto/.*\\.cpp$")
-list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/launcher/cloud_sync\\.cpp$")
-list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/window/widgets_(core|card|input|layout)\\.cpp$")
-list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/window/localization_extended\\.cpp$")
-list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/config/config_schema_validator\\.cpp$")
-list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/config/config_profiles\\.cpp$")
-list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/security/(anti_debug|anti_tamper|anti_dump|hardware_bp|timing_check|heap_check|peb_check|self_crc|integrity_check|crc32|string_obfuscation|xorstr|compile_time_hash)\\.cpp$")
-# KeyAuth is supplied by its prebuilt SDK library below.  Its vendored source
-# tree must not also be globbed into OmniGhost.exe: that duplicates SDK static
-# initialisers and can crash before wWinMain on a clean machine.
-list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/project/third_party/keyauth/.*\\.cpp$")
 
-# qrcodegen (vendored with KeyAuth SDK) is excluded by the glob filter above;
-# add it explicitly so QrCode symbols resolve at link time.
+# Todos os mÃ³dulos de launcher, config, updater, window, security e keyauth
+# sÃ£o agora compilados dentro do OmniGhost.exe. Nenhum Ã© excluÃ­do por glob.
+
+# qrcodegen (vendored com o SDK KeyAuth) Ã© adicionado explicitamente para que
+# os sÃ­mbolos QrCode resolvam no tempo de link.
 set(OMNIGHOST_QRCODE_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/QRCode/qrcode.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/QRCode/qr.png.cpp"
@@ -427,9 +413,9 @@ set(OMNIGHOST_QRCODE_SOURCES
 )
 list(APPEND OMNIGHOST_SOURCES ${OMNIGHOST_QRCODE_SOURCES})
 
-# These restored widget-split files are a preserved compatibility layer. The
-# active UI is implemented by window/widgets.cpp, so compile this layer into
-# its own namespace instead of emitting duplicate CyberWidgets symbols.
+# Esses arquivos de widget divididos sÃ£o uma camada de compatibilidade preservada.
+# A UI ativa Ã© implementada por window/widgets.cpp, entÃ£o esta camada Ã©
+# compilada em seu prÃ³prio namespace para evitar sÃ­mbolos CyberWidgets duplicados.
 set(OMNIGHOST_LEGACY_WIDGET_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/src/window/widgets_core.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/window/widgets_card.cpp"
@@ -438,8 +424,8 @@ set(OMNIGHOST_LEGACY_WIDGET_SOURCES
 )
 set_source_files_properties(${OMNIGHOST_LEGACY_WIDGET_SOURCES}
     PROPERTIES COMPILE_DEFINITIONS "CyberWidgets=OmniGhostLegacyWidgets")
-# OmniGhost uses the KeyAuth SDK binary linked below. The application-owned
-# hardware identifier implementation remains in auth/keyauth_hwid_override.cpp.
+# OmniGhost usa o SDK binÃ¡rio do KeyAuth vinculado abaixo. A implementaÃ§Ã£o
+# prÃ³pria de identificador de hardware permanece em auth/keyauth_hwid_override.cpp.
 
 # =============================================================================
 # Resources
@@ -858,3 +844,4 @@ else()
     message(STATUS "  Python:      NOT FOUND (custom targets disabled)")
 endif()
 message(STATUS "")
+

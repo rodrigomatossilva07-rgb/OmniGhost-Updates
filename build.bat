@@ -63,8 +63,7 @@ if not defined VALID_CONFIG (
 )
 
 set "CMAKE_EXE="
-if exist "!VSWHERE!" for /f "usebackq delims=" %%P in (`"!VSWHERE!" -latest -products * -property installationPath`) do if exist "%%P\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" set "CMAKE_EXE=%%P\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
-for %%P in (
+if exist "!VSWHERE!" for /f "usebackq delims=" %%P in (`"!VSWHERE!" -latest -products * -property installationPath`) do if exist "%%P\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" set "CMAKE_EXE=%%P\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"for %%P in (
     "%ProgramFiles%\CMake\bin\cmake.exe"
     "%ProgramFiles%\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
     "%ProgramFiles%\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
@@ -124,6 +123,25 @@ if errorlevel 1 (
 set "BUILD_DIR=%ROOT%\.cache\cmake\%CONFIG%"
 set "LOG_DIR=%ROOT%\.cache\logs"
 set "LOG_FILE=%LOG_DIR%\cmake-%CONFIG%.log"
+
+rem ============================================================================
+rem Sincronizacao de versao com o GitHub (opcional)
+rem Uso: build.bat [Config] [compile-only] sync-version [bump: major|minor|patch]
+rem ============================================================================
+if /I "%~3"=="sync-version" (
+    set "SYNC_BUMP=%~4"
+    if not defined SYNC_BUMP set "SYNC_BUMP=patch"
+    echo [OmniGhost] Sincronizando versao com o GitHub (bump: !SYNC_BUMP!)...
+    set "BUILD_PHASE=sync-version"
+    "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Sync-Version.ps1" -ProjectDir "%ROOT%" -Bump !SYNC_BUMP! -Force > "%LOG_DIR%\sync-version.log" 2>&1
+    if errorlevel 1 (
+        echo [ERRO] Falha na sincronizacao de versao. Consulte .cache\logs\sync-version.log
+        pause
+        exit /b 7
+    )
+    echo [OK] Versao sincronizada.
+)
+
 set "OUTPUT_CONFIG=%CONFIG%"
 if /I "%CONFIG%"=="Publish" set "OUTPUT_CONFIG=publish"
 if /I "%CONFIG%"=="Release" set "OUTPUT_CONFIG=release"

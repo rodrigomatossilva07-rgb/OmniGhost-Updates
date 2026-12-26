@@ -1,153 +1,108 @@
-[CmdletBinding()]
+# Clear-BuildCache.ps1
+# Limpa a cache de build, artifacts temporários e o lock do build do OmniGhost.
+# Uso: Clear-BuildCache.ps1 -ProjectDir <caminho> [-Scope All|BuildOnly|ArtifactsOnly] [-RemoveArtifacts] [-Force]
+#
+# Escopos:
+#   All            - Limpa cache CMake, artifacts e remove o lock (padrão)
+#   BuildOnly      - Apenas cache CMake (.cache\cmake) + lock
+#   ArtifactsOnly  - Apenas artifacts de saída (build/, publish/, artifacts/)
+#
+# Parâmetros:
+#   -ProjectDir    - Diretório raiz do projeto OmniGhost (obrigatório)
+#   -Scope         - Escopo da limpeza (padrão: All)
+#   -RemoveArtifacts - Remove também os binários de saída
+#   -Force         - Não pede confirmação; remove arquivos bloqueados quando possível
+
+[CmdletBinding(SupportsShouldProcess = $true)]
 param(
     [Parameter(Mandatory = $true)]
     [string]$ProjectDir,
 
-    [ValidateSet('All', 'Configuration')]
-    [string]$Scope = 'All',
-
-    [string]$Configuration = '',
+    [ValidateSet("All", "BuildOnly", "ArtifactsOnly")]
+    [string]$Scope = "All",
 
     [switch]$RemoveArtifacts,
 
     [switch]$Force
 )
 
-$ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
 
-$projectRoot = [IO.Path]::GetFullPath($ProjectDir)
-$cacheRoot = [IO.Path]::GetFullPath((Join-Path $projectRoot '.cache'))
-$artifactsRoot = [IO.Path]::GetFullPath((Join-Path $projectRoot 'artifacts'))
-$target = $cacheRoot
+try {
+    $projectRoot = Resolve-Path -LiteralPath $ProjectDir -ErrorAction Stop
+} catch {
+    Write-Error "ProjectDir não encontrado: $ProjectDir"
+    exit 1
+}
 
-function Stop-ProjectBuildProcesses {
-    param([string]$Root, [string]$Cache)
+$cacheDir    = Join-Path $projectRoot ".cache"
+$cmakeCache  = Join-Path $cacheDir "cmake"
+$buildDir    = Join-Path $projectRoot "build"
+$publishDir  = Join-Path $projectRoot "publish"
+$artifactsDir= Join-Path $projectRoot "artifacts"
+$lockDir     = Join-Path $projectRoot ".omnighost-build.lock"
+$logsDir     = Join-Path $cacheDir "logs"
 
-    # Only terminate build tools that were started for this exact repository.
-    # This deliberately does not touch Visual Studio, Explorer or builds from
-    # other projects.
+function Remove-PathForce {
+    param([string]$Path)
+    if (-not (Test-Path -LiteralPath $Path)) { return $true }
     try {
-        $all = @(Get-CimInstance Win32_Process -ErrorAction Stop)
-    }
-    catch {
-        $all = @()
-    }
-    $buildNames = @('cmake.exe', 'msbuild.exe', 'cl.exe', 'link.exe', 'rc.exe')
-    $childNames = $buildNames + @('git.exe', 'git-remote-http.exe', 'git-remote-https.exe')
-    $ids = [Collections.Generic.HashSet[int]]::new()
-    $repoPath = [regex]::Escape($Root.TrimEnd('\'))
-    $cachePath = [regex]::Escape($Cache.TrimEnd('\'))
-    $projectPath = '(?:^|[\s"=])(?:' + $repoPath + '|' + $cachePath + ')(?=[\s"\\]|$)'
-    foreach ($process in $all) {
-        if ($buildNames -notcontains $process.Name.ToLowerInvariant()) { continue }
-        $command = ([string]$process.CommandLine).Replace('/', '\')
-        if ($command -match $projectPath) {
-            [void]$ids.Add([int]$process.ProcessId)
+        if ($PSCmdlet.ShouldProcess($Path, "Remover")) {
+            Remove-Item -LiteralPath $Path -Recurse -Force -ErrorAction Stop
         }
+        return $true
+    } catch {
+        Write-Warning "Falha ao remover '$Path': $($_.Exception.Message)"
+        return $false
     }
+}
 
-    # Git and compiler children can retain open handles after CMake is cancelled.
-    # Match them only through an already identified project build process.
-    $added = $true
-    while ($added) {
-        $added = $false
-        foreach ($process in $all) {
-            if ($childNames -notcontains $process.Name.ToLowerInvariant()) { continue }
-            if ($ids.Contains([int]$process.ParentProcessId) -and $ids.Add([int]$process.ProcessId)) {
-                $added = $true
+$removedAny = $false
+
+# ---------------------------------------------------------------------------
+# Escopo BuildOnly / All: limpa cache CMake e lock
+# ---------------------------------------------------------------------------
+if ($Scope -in @("BuildOnly", "All")) {
+    if ($RemoveArtifacts -or $Scope -eq "All") {
+        # Remove a cache de cmake por configuração
+        if (Test-Path -LiteralPath $cmakeCache -PathType Container) {
+            Get-ChildItem -LiteralPath $cmakeCache -Directory | ForEach-Object {
+                $removedAny = $(Remove-PathForce $_.FullName) -or $removedAny
             }
         }
     }
 
-    foreach ($id in $ids) {
-        try {
-            Stop-Process -Id $id -Force -ErrorAction Stop
-            Write-Host "[INFO] Processo de compilacao do projeto terminado: PID $id"
-        }
-        catch {
-            # A process can finish naturally between discovery and termination.
+    # Remove logs antigos de build
+    if (Test-Path -LiteralPath $logsDir -PathType Container) {
+        $removedAny = $(Remove-PathForce $logsDir) -or $removedAny
+    }
+
+    # Remove o diretório de lock (libera qualquer build travado)
+    if (Test-Path -LiteralPath $lockDir -PathType Container) {
+        $removedAny = $(Remove-PathForce $lockDir) -or $removedAny
+    }
+}
+
+# ---------------------------------------------------------------------------
+# Escopo ArtifactsOnly / All: limpa binários de saída
+# ---------------------------------------------------------------------------
+if ($Scope -in @("ArtifactsOnly", "All") -or $RemoveArtifacts) {
+    foreach ($dir in @($buildDir, $publishDir, $artifactsDir)) {
+        if (Test-Path -LiteralPath $dir -PathType Container) {
+            $removedAny = $(Remove-PathForce $dir) -or $removedAny
         }
     }
 }
 
-if ($Scope -eq 'Configuration') {
-    if ([string]::IsNullOrWhiteSpace($Configuration) -or
-        $Configuration -notmatch '^(Debug|Release|Development|Publish)$') {
-        throw 'Uma configuracao CMake valida e obrigatoria para limpeza parcial.'
-    }
-    $target = [IO.Path]::GetFullPath((Join-Path $cacheRoot (Join-Path 'cmake' $Configuration)))
+if (-not $removedAny) {
+    Write-Host "[OK] Nada para limpar em '$ProjectDir' (escopo: $Scope)."
+} else {
+    Write-Host "[OK] Cache e artifacts limpos em '$ProjectDir' (escopo: $Scope)."
 }
 
-$cachePrefix = $cacheRoot.TrimEnd('\') + '\'
-if (-not $target.StartsWith($cachePrefix, [StringComparison]::OrdinalIgnoreCase) -and
-    -not $target.Equals($cacheRoot, [StringComparison]::OrdinalIgnoreCase)) {
-    throw "Destino de limpeza inválido: $target"
-}
-
-$locksDirectory = Join-Path $cacheRoot 'locks'
-$locks = @()
-if (Test-Path -LiteralPath $locksDirectory -PathType Container) {
-    $locks = @(Get-ChildItem -LiteralPath $locksDirectory -Directory -Filter 'build-*.lock' -ErrorAction SilentlyContinue)
-}
-if ($Scope -eq 'All' -and $locks.Count -gt 0 -and -not $Force) {
-    $names = $locks.Name -join ', '
-    throw "Existe uma compilacao possivelmente ativa ($names). Fecha-a ou executa 'build.bat clean force' apenas se tiver ficado bloqueada."
-}
-if ($Force) {
-    Stop-ProjectBuildProcesses -Root $projectRoot -Cache $cacheRoot
-    Start-Sleep -Milliseconds 300
-}
-
-if (-not (Test-Path -LiteralPath $target)) {
-    Write-Host "[OK] Nao existe cache para limpar: $target"
-}
-else {
-    $cacheRemoved = $false
-    for ($attempt = 1; $attempt -le 5; ++$attempt) {
-        try {
-            # Antivirus e ferramentas de indexacao podem deixar atributos de so
-            # leitura nos .tlog/.obj. Normaliza-los antes de remover reduz falhas
-            # de limpeza depois de builds interrompidas.
-            Get-ChildItem -LiteralPath $target -Force -Recurse -ErrorAction SilentlyContinue |
-                ForEach-Object { $_.Attributes = [IO.FileAttributes]::Normal }
-            (Get-Item -LiteralPath $target -Force).Attributes = [IO.FileAttributes]::Normal
-            Remove-Item -LiteralPath $target -Force -Recurse -ErrorAction Stop
-            if (-not (Test-Path -LiteralPath $target)) {
-                Write-Host "[OK] Cache removida: $target"
-                $cacheRemoved = $true
-                break
-            }
-        }
-        catch {
-            if ($attempt -eq 5) {
-                throw "Nao foi possivel remover '$target' apos 5 tentativas. Fecha Visual Studio, Explorer aberto nessa pasta e qualquer build em execucao. Detalhe: $($_.Exception.Message)"
-            }
-            Start-Sleep -Milliseconds (350 * $attempt)
-        }
-    }
-    if (-not $cacheRemoved) {
-        throw "A limpeza nao foi concluida: $target"
-    }
-}
-
-if ($RemoveArtifacts -and (Test-Path -LiteralPath $artifactsRoot)) {
-    for ($attempt = 1; $attempt -le 5; ++$attempt) {
-        try {
-            Get-ChildItem -LiteralPath $artifactsRoot -Force -Recurse -ErrorAction SilentlyContinue |
-                ForEach-Object { $_.Attributes = [IO.FileAttributes]::Normal }
-            (Get-Item -LiteralPath $artifactsRoot -Force).Attributes = [IO.FileAttributes]::Normal
-            Remove-Item -LiteralPath $artifactsRoot -Force -Recurse -ErrorAction Stop
-            if (-not (Test-Path -LiteralPath $artifactsRoot)) {
-                Write-Host "[OK] Artifacts removidos: $artifactsRoot"
-                break
-            }
-        }
-        catch {
-            if ($attempt -eq 5) {
-                throw "Nao foi possivel remover '$artifactsRoot' apos 5 tentativas. Fecha qualquer processo que esteja a usar ficheiros de release. Detalhe: $($_.Exception.Message)"
-            }
-            Start-Sleep -Milliseconds (350 * $attempt)
-        }
-    }
+exit 0
+} catch {
+    Write-Error "Clear-BuildCache falhou: $($_.Exception.Message)"
+    exit 1
 }
