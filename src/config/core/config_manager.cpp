@@ -15,7 +15,7 @@
 #include "../../src/games/Fivem/esp/esp.h"
 #include "../../src/games/Fivem/friends/friends.h"
 #include "../../src/auth/licensing/license_service.h"
-#include "../../src/updater/json.h"
+#include "../../src/updater/parsing/json.h"
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
 #endif
@@ -841,6 +841,7 @@ std::string GetLastStatus() {
 }
 
 }
+
 
 
 

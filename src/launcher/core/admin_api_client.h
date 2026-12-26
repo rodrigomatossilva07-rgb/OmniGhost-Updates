@@ -1,5 +1,5 @@
-#pragma once
-#include "../updater/http_client.h"
+﻿#pragma once
+#include "../updater/http/http_client.h"
 #include <functional>
 #include <string>
 #include <string_view>
@@ -101,3 +101,4 @@ private:
 };
 
 }
+

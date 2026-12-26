@@ -1,7 +1,7 @@
 ﻿#include "installation_integrity.h"
 #include "../platform/hardware/runtime_bootstrap.h"
 #include "../platform/core/text_encoding.h"
-#include "crypto.h"
+#include "../security/crypto.h"
 #include "../platform/core/text_encoding.h"
 #include <charconv>
 #include <fstream>

@@ -19,8 +19,8 @@
 #include "launcher/core/game_adapter_registry.h"
 #include "launcher/core/remote_usage_service.h"
 #include "auth/licensing/license_service.h"
-#include "updater/update_service.h"
-#include "updater/updater_mode.h"
+#include "updater/core/update_service.h"
+#include "updater/core/updater_mode.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include "src/games/Fivem/game/game.h"
 #include "src/games/Fivem/aimbot/aim_type.h"
@@ -1563,6 +1563,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         LocalFree(argv);
     return result;
 }
+
 
 
 

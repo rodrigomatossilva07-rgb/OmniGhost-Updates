@@ -3,7 +3,7 @@
 #include "launcher_data.h"
 #include "../config/app_version.h"
 #include "../auth/licensing/license_service.h"
-#include "../updater/json.h"
+#include "../updater/parsing/json.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -237,5 +237,6 @@ bool TryGetSummary(::Launcher::GameId game, Summary& summary) noexcept {
     return true;
 }
 }
+
 
 

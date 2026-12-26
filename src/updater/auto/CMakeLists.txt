@@ -3,9 +3,6 @@
 
 add_library(omnighost_auto_updater STATIC
     auto_updater.cpp
-    github_release_client.cpp
-    update_installer.cpp
-    update_verifier.cpp
 )
 
 target_include_directories(omnighost_auto_updater PUBLIC

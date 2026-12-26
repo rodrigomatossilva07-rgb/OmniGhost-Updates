@@ -1,5 +1,5 @@
 ﻿#include "github_release_resolver.h"
-#include "json.h"
+#include "../parsing/json.h"
 
 #include <algorithm>
 #include <cstddef>

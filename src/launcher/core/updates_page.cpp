@@ -10,7 +10,7 @@
 #include "../window/ui/ui_format.h"
 #include "../window/ui/widgets.h"
 #include "../window/localization/localization.h"
-#include "../updater/update_service.h"
+#include "../updater/core/update_service.h"
 
 #include <Windows.h>
 #include <shellapi.h>
@@ -2076,5 +2076,6 @@ namespace LauncherUpdates {
     }
 
 }
+
 
 

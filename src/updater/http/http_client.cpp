@@ -1,8 +1,8 @@
 ﻿#include "http_client.h"
 #include "http_policy.h"
-#include "update_log.h"
+#include "../io/update_log.h"
 #include "wininet_fallback.h"
-#include "update_types.h"
+#include "../core/update_types.h"
 #include "../platform/core/text_encoding.h"
 #include "../platform/io/internet_handle.h"
 

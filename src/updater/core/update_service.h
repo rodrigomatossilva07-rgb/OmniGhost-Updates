@@ -1,5 +1,5 @@
 #pragma once
-#include "http_client.h"
+#include "../http/http_client.h"
 #include "update_types.h"
 #include <atomic>
 #include <filesystem>

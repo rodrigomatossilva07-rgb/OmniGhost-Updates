@@ -4,7 +4,7 @@
 #include "../platform/io/internet_handle.h"
 #include "../platform/core/scope_exit.h"
 #include "../platform/core/system_info.h"
-#include "../updater/json.h"
+#include "../updater/parsing/json.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -852,6 +852,7 @@ void LauncherAccountService::ClearLocked() noexcept {
 }
 
 }
+
 
 
 

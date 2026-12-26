@@ -4,11 +4,11 @@
 #include "../platform/core/scope_exit.h"
 #include "../platform/core/thread_utils.h"
 #include "../config/app_version.h"
-#include "../updater/http_client.h"
-#include "../updater/json.h"
-#include "../updater/github_release_resolver.h"
-#include "../updater/update_log.h"
-#include "../updater/update_types.h"
+#include "../updater/http/http_client.h"
+#include "../updater/parsing/json.h"
+#include "../updater/resolution/github_release_resolver.h"
+#include "../updater/io/update_log.h"
+#include "../updater/core/update_types.h"
 #include "../platform/core/session_log.h"
 
 #include <algorithm>
@@ -574,6 +574,7 @@ void ChangelogService::Shutdown() {
 }
 
 }
+
 
 
 

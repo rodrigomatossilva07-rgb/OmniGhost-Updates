@@ -7,8 +7,8 @@
 #include "../ui/launcher_status.h"
 #include "remote_usage_service.h"
 #include "../config/app_version.h"
-#include "../updater/update_ui.h"
-#include "../updater/update_service.h"
+#include "../updater/core/update_ui.h"
+#include "../updater/core/update_service.h"
 #include "../platform/core/app_paths.h"
 #include "../platform/hardware/runtime_bootstrap.h"
 #include "../platform/core/build_info.h"
@@ -496,6 +496,7 @@ bool ConsumeLogoutRequest() {
 }
 
 }
+
 
 
 

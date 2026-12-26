@@ -1,6 +1,6 @@
 ﻿#include "wininet_fallback.h"
 #include "http_policy.h"
-#include "update_log.h"
+#include "../io/update_log.h"
 #include "../platform/core/text_encoding.h"
 #include "../platform/io/internet_handle.h"
 

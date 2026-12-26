@@ -4,7 +4,7 @@
 #include "ui/fonts.h"
 #include "localization/localization.h"
 #include "../config/ui/app_settings.h"
-#include "../updater/json.h"
+#include "../updater/parsing/json.h"
 #include <algorithm>
 #include <fstream>
 #include <sstream>
@@ -470,4 +470,5 @@ namespace Changelog {
     }
 
 }
+
 

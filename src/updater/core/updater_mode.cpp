@@ -4,11 +4,11 @@
 #include "../platform/core/scope_exit.h"
 #include "../platform/core/unique_handle.h"
 #include "../platform/core/text_encoding.h"
-#include "crypto.h"
-#include "http_client.h"
-#include "install_engine.h"
-#include "installation_integrity.h"
-#include "update_log.h"
+#include "../security/crypto.h"
+#include "../http/http_client.h"
+#include "../integrity/install_engine.h"
+#include "../integrity/installation_integrity.h"
+#include "../io/update_log.h"
 #include "update_types.h"
 #include <Windows.h>
 #include <algorithm>

@@ -1,5 +1,5 @@
 #pragma once
-#include "installation_integrity.h"
+#include "../integrity/installation_integrity.h"
 #include <atomic>
 #include <chrono>
 #include <cstdint>

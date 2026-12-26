@@ -8,10 +8,10 @@
 #include "../platform/core/unique_handle.h"
 #include "../launcher/core/remote_usage_service.h"
 #include "../auth/licensing/license_service.h"
-#include "crypto.h"
-#include "github_release_resolver.h"
-#include "installation_integrity.h"
-#include "update_log.h"
+#include "../security/crypto.h"
+#include "../resolution/github_release_resolver.h"
+#include "../integrity/installation_integrity.h"
+#include "../io/update_log.h"
 #include <Windows.h>
 #include <Shellapi.h>
 #include <wininet.h>

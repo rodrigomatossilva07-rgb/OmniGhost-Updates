@@ -1,5 +1,5 @@
-﻿#include "update_types.h"
-#include "json.h"
+﻿#include "../core/update_types.h"
+#include "../parsing/json.h"
 
 #include <algorithm>
 #include <cctype>
