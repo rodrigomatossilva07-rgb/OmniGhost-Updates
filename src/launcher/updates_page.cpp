@@ -5,11 +5,11 @@
 #include "launcher_data.h"
 #include "update_time_utils.h"
 #include "update_change_icons.h"
-#include "window/fonts.h"
-#include "../window/theme.h"
-#include "../window/ui_format.h"
-#include "../window/widgets.h"
-#include "../window/localization.h"
+#include "window/ui/fonts.h"
+#include "../window/theme/theme.h"
+#include "../window/ui/ui_format.h"
+#include "../window/ui/widgets.h"
+#include "../window/localization/localization.h"
 #include "../updater/update_service.h"
 
 #include <Windows.h>
@@ -2076,4 +2076,5 @@ namespace LauncherUpdates {
     }
 
 }
+
 

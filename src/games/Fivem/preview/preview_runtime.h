@@ -1,6 +1,6 @@
-#pragma once
+﻿#pragma once
 
-#include "ui/ui_models.h"
+#include "window/ui/ui_models.h"
 
 #include <mutex>
 #include <string>
@@ -92,3 +92,4 @@ namespace preview_runtime {
 namespace makcu_wrapper {
     bool IsConnected();
 }
+

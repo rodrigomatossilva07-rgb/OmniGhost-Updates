@@ -1,6 +1,6 @@
-#pragma once
+﻿#pragma once
 #include "src/project/third_party/ImGui/imgui.h"
-#include "ui/ui_models.h"
+#include "window/ui/ui_models.h"
 #include <string>
 #include <vector>
 #include <cstdint>
@@ -31,3 +31,4 @@ namespace friends {
     bool ExportFriendsClipboard();
     bool ImportFriendsClipboard();
 }
+

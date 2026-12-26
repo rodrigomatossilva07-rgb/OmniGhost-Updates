@@ -1,6 +1,6 @@
-#include "../../widgets.h"
-#include "../../widgets_input.h"
-#include "../../widgets_layout.h"
+﻿#include "../../ui/widgets.h"
+#include "../../ui/widgets_input.h"
+#include "../../ui/widgets_layout.h"
 #include "gameplay/triggerbot_ui.h"
 
 void DrawFortniteAim() {
@@ -16,3 +16,4 @@ void DrawFortniteAim() {
         // Config changed - would sync to Fortnite runtime here
     }
 }
+

@@ -9,7 +9,7 @@
 #include "../licensing/license_service.h"
 #include "../auth/keyauth_gateway.h"
 #include "../auth/launcher_account_service.h"
-#include "../window/ui_feedback.h"
+#include "../window/ui/ui_feedback.h"
 #include "game_select.h"
 #include "../launcher/launcher_data.h"
 

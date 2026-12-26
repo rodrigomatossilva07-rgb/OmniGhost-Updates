@@ -1,6 +1,6 @@
-﻿#include "../../widgets.h"
-#include "../../theme.h"
-#include "../../localization.h"
+﻿#include "../../ui/widgets.h"
+#include "../../theme/theme.h"
+#include "../../localization/localization.h"
 #include "config/cs2_config.h"
 #include "aimbot/cs2_aim.h"
 #include "aimbot/aim_type.h"
@@ -10,7 +10,7 @@
 #include <cstdio>
 #include <algorithm>
 #include <cmath>
-#include "../../fa_icons.h"
+#include "../../ui/fa_icons.h"
 
 namespace {
 
@@ -286,4 +286,5 @@ void DrawCs2Aim() {
     }
     CyberWidgets::EndCard();
 }
+
 

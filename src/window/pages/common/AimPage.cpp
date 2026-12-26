@@ -1,6 +1,6 @@
-#include "../../widgets.h"
-#include "../../theme.h"
-#include "../../localization.h"
+﻿#include "../../ui/widgets.h"
+#include "../../theme/theme.h"
+#include "../../localization/localization.h"
 #include "aimbot/aim_type.h"
 #include "config/app_settings.h"
 #include "gameplay/triggerbot_ui.h"
@@ -12,12 +12,12 @@
 #include <Windows.h>
 #include <cstdio>
 #include <cstring>
-#include "../../fa_icons.h"
+#include "../../ui/fa_icons.h"
 
 namespace {
 
 const char* VkName(int vk) {
-    if (vk <= 0) return "—";
+    if (vk <= 0) return "â€”";
     switch (vk) {
     case 1:  return "Mouse Esquerdo";
     case 2:  return "Mouse Direito";
@@ -119,7 +119,7 @@ void DrawFovPreview(float previewWidth, float previewHeight) {
     }
     dl->AddText(ImVec2(p.x + 12.f, p.y + 10.f),
                 CyberTheme::U32(CyberTheme::Colors.TextDisabled),
-                aimbot::config.show_fov ? "FOV VISÍVEL" : "FOV OCULTO");
+                aimbot::config.show_fov ? "FOV VISÃVEL" : "FOV OCULTO");
     ImGui::Dummy(ImVec2(previewWidth, previewHeight));
 }
 
@@ -146,7 +146,7 @@ void DrawAim()
         CyberWidgets::SliderFloat(Loc::Tr("vis.max_dist"), &aimbot::config.max_distance, 10.f, 500.f, "%.0f m");
         CyberWidgets::SliderFloat(Loc::Tr("aim.smooth"), &aimbot::config.smooth_x, 0.f, 100.f, "%.0f");
         aimbot::config.smooth_y = aimbot::config.smooth_x;
-        CyberWidgets::ToggleSwitch(app_settings::T("Humanizar movimento", "Humanize movement", "Bewegung humanisieren", "Humanizar movimiento", "Humaniser le mouvement", "Umanizzare il movimento", "Очеловечить движение"), &aimbot::config.humanize);
+        CyberWidgets::ToggleSwitch(app_settings::T("Humanizar movimento", "Humanize movement", "Bewegung humanisieren", "Humanizar movimiento", "Humaniser le mouvement", "Umanizzare il movimento", "ÐžÑ‡ÐµÐ»Ð¾Ð²ÐµÑ‡Ð¸Ñ‚ÑŒ Ð´Ð²Ð¸Ð¶ÐµÐ½Ð¸Ðµ"), &aimbot::config.humanize);
         CyberWidgets::Separator();
         CyberWidgets::SectionTitle(Loc::Tr("aim.target_stability"));
         CyberWidgets::ToggleSwitch(Loc::Tr("aim.sticky"), &aimbot::config.sticky_aim);
@@ -197,7 +197,7 @@ void DrawAim()
 
 
     if (aimbot::config.aimbot_enabled) {
-        ImGui::TextUnformatted(app_settings::T("Tecla secundária", "Secondary key", "Sekundäre Taste", "Tecla secundaria", "Touche secondaire", "Tasto secondario", "Вторичная клавиша"));
+        ImGui::TextUnformatted(app_settings::T("Tecla secundÃ¡ria", "Secondary key", "SekundÃ¤re Taste", "Tecla secundaria", "Touche secondaire", "Tasto secondario", "Ð’Ñ‚Ð¾Ñ€Ð¸Ñ‡Ð½Ð°Ñ ÐºÐ»Ð°Ð²Ð¸ÑˆÐ°"));
         ImGui::SameLine(160.f);
         HotkeyCaptureButton("aim2", &aimbot::config.aimbot_bind2);
     }
@@ -223,7 +223,7 @@ void DrawAim()
         CyberWidgets::ToggleSwitch(Loc::Tr("aim.trigger_head"), &aimbot::config.trigger_head_only);
         CyberWidgets::SliderFloat(Loc::Tr("aim.trigger_fov"), &aimbot::config.trigger_fov, 4.f, 80.f, "%.0f px");
         CyberWidgets::SliderFloat(Loc::Tr("aim.trigger_reaction"), &aimbot::config.trigger_delay, 0.f, .5f, "%.3f s");
-        CyberWidgets::SliderFloat(app_settings::T("Cooldown", "Cooldown", "Cooldown", "Enfriamiento", "Rechargement", "Cooldown", "Перезарядка"),
+        CyberWidgets::SliderFloat(app_settings::T("Cooldown", "Cooldown", "Cooldown", "Enfriamiento", "Rechargement", "Cooldown", "ÐŸÐµÑ€ÐµÐ·Ð°Ñ€ÑÐ´ÐºÐ°"),
             &aimbot::config.trigger_cooldown, 0.f, 1.f, "%.2f s");
         CyberWidgets::ToggleSwitch(Loc::Tr("aim.burst"), &aimbot::config.trigger_burst);
         if (aimbot::config.trigger_burst) {
@@ -238,7 +238,7 @@ void DrawAim()
 
         // Advanced triggerbot config button
         ImGui::Separator();
-        if (ImGui::Button("[...] Configuração Avançada Triggerbot", ImVec2(-1, 0))) {
+        if (ImGui::Button("[...] ConfiguraÃ§Ã£o AvanÃ§ada Triggerbot", ImVec2(-1, 0))) {
             ImGui::OpenPopup("##triggerbot_advanced");
         }
         if (ImGui::BeginPopupModal("##triggerbot_advanced", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
@@ -259,7 +259,7 @@ void DrawAim()
                 first_open = false;
             }
             
-            if (OmniGhost::Gameplay::UI::DrawTriggerbotConfig("Triggerbot Avançado (FiveM)", adv_config, "FiveM")) {
+            if (OmniGhost::Gameplay::UI::DrawTriggerbotConfig("Triggerbot AvanÃ§ado (FiveM)", adv_config, "FiveM")) {
                 // Sync back to aimbot config
                 aimbot::config.trigger_enabled = adv_config.enabled;
                 aimbot::config.trigger_visibility_check = adv_config.visible_only;
@@ -317,3 +317,4 @@ void DrawAim()
     CyberWidgets::EndCard();
     ImGui::EndGroup();
 }
+

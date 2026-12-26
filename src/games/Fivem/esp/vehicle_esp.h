@@ -1,7 +1,7 @@
-#pragma once
+﻿#pragma once
 #include "src/project/third_party/ImGui/imgui.h"
 #include "math/math.h"
-#include "ui/ui_models.h"
+#include "window/ui/ui_models.h"
 #include <vector>
 #include <cstdint>
 #include <string>
@@ -21,7 +21,7 @@ namespace vehicle_esp {
         float engine_health = 0.f;
         float speed_kmh = 0.f;
         float heading_degrees = 0.f;
-        std::string display_name{"Veículo"};
+        std::string display_name{"VeÃ­culo"};
         bool valid = false;
         uint64_t sample_ms = 0;
     };
@@ -38,3 +38,4 @@ namespace vehicle_esp {
     void Shutdown();
 
 }
+

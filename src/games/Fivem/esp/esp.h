@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <cstdint>
 #include <cstddef>
 #include <unordered_map>
@@ -7,7 +7,7 @@
 #include <array>
 #include "math/math.h"
 #include "../game/game.h"
-#include "ui/ui_models.h"
+#include "window/ui/ui_models.h"
 #include "src/project/third_party/ImGui/imgui.h"
 #include "../playerInfo/PedData.h"
 
@@ -167,3 +167,4 @@ namespace esp {
 
     extern ESPStats esp_stats;
 }
+

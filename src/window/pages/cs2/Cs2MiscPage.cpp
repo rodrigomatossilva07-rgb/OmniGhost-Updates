@@ -1,9 +1,9 @@
-﻿#include "../../widgets.h"
+﻿#include "../../ui/widgets.h"
 #include "../../platform/strprotect/strprotect.h"
 #include "cs2_game.h"
 #include "config/cs2_config.h"
 #include "config/app_settings.h"
-#include "../../localization.h"
+#include "../../localization/localization.h"
 #include "imgui.h"
 #include "gameplay/dma_telemetry_log.h"
 #include "platform/session_log.h"
@@ -69,4 +69,5 @@ void DrawCs2Misc()
 
     ImGui::PopID();
 }
+
 

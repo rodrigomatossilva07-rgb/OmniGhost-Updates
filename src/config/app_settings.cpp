@@ -1,6 +1,6 @@
 ﻿#include "app_settings.h"
 #include "../platform/app_paths.h"
-#include "../window/theme.h"
+#include "../window/theme/theme.h"
 #include "../platform/session_log.h"
 #include "../gameplay/dma_telemetry_log.h"
 
@@ -585,4 +585,5 @@ namespace app_settings {
     }
 
 }
+
 

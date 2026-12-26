@@ -1,5 +1,5 @@
-#include "launcher_status.h"
-#include "../window/localization.h"
+﻿#include "launcher_status.h"
+#include "../window/localization/localization.h"
 #include "src/games/Fivem/aimbot/aim_type.h"
 #include "../makcu/makcu_wrapper.h"
 #include "../kmbox/kmbox_net.h"
@@ -53,3 +53,4 @@ const char* LocalizedChannelLabel(std::string_view channel) {
 }
 
 }
+

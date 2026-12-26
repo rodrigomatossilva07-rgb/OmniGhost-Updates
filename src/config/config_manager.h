@@ -1,6 +1,6 @@
-#pragma once
+﻿#pragma once
 
-#include "../ui/ui_models.h"
+#include "../window/ui/ui_models.h"
 #include <sstream>
 #include <string>
 #include <vector>
@@ -214,3 +214,4 @@ void ApplyMinimalProfileForActiveGame();
 void ApplyVisualProfileForActiveGame();
 
 }
+

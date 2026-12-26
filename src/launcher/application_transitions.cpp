@@ -2,13 +2,13 @@
 
 #include "../config/app_settings.h"
 #include "../platform/shutdown_coordinator.h"
-#include "../window/brand_assets.h"
-#include "../window/digital_rain.h"
-#include "../window/fonts.h"
-#include "../window/performance_mode.h"
-#include "../window/theme.h"
-#include "../window/transition_overlay.h"
-#include "../window/window.hpp"
+#include "../window/ui/brand_assets.h"
+#include "../window/animation/digital_rain.h"
+#include "../window/ui/fonts.h"
+#include "../window/diagnostics/performance_mode.h"
+#include "../window/theme/theme.h"
+#include "../window/animation/transition_overlay.h"
+#include "../window/core/window.hpp"
 #include "src/project/third_party/ImGui/imgui.h"
 
 #include <algorithm>
@@ -163,4 +163,5 @@ void EndGameSessionWithTransition(Overlay& application,
 }
 
 }
+
 

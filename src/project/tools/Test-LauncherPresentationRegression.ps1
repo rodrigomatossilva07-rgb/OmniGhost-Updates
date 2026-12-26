@@ -20,8 +20,8 @@ function Forbid-Match([string]$Text, [string]$Pattern, [string]$Reason) {
 }
 
 $auth = Read-Source 'src/launcher/auth_page.cpp'
-$cards = Read-Source 'src/window/cards.cpp'
-$widgets = Read-Source 'src/window/widgets.cpp'
+$cards = Read-Source 'src/window/ui/cards.cpp'
+$widgets = Read-Source 'src/window/ui/widgets.cpp'
 $admin = Read-Source 'src/launcher/admin/admin_panel.inl'
 
 Forbid-Match $auth 'Usar login antigo|Usar conta OmniGhost|Usar registo antigo|Criar conta OmniGhost' `

@@ -19,19 +19,19 @@
 #include "../platform/text_encoding.h"
 #include "../config/app_settings.h"
 #include "../config/config_manager.h"
-#include "../window/digital_rain.h"
-#include "../window/animations.h"
-#include "../window/brand_assets.h"
-#include "../window/localization.h"
-#include "../window/performance_mode.h"
-#include "../window/theme.h"
-#include "../window/ui_format.h"
-#include "../window/widgets.h"
-#include "../window/ui_feedback.h"
-#include "../window/InputDevicesCard.h"
+#include "../window/animation/digital_rain.h"
+#include "../window/animation/animations.h"
+#include "../window/ui/brand_assets.h"
+#include "../window/localization/localization.h"
+#include "../window/diagnostics/performance_mode.h"
+#include "../window/theme/theme.h"
+#include "../window/ui/ui_format.h"
+#include "../window/ui/widgets.h"
+#include "../window/ui/ui_feedback.h"
+#include "../window/components/InputDevicesCard.h"
 #include "../platform/monitor_utils.h"
-#include "../window/window.hpp"
-#include "../window/onboarding.h"
+#include "../window/core/window.hpp"
+#include "../window/onboarding/onboarding.h"
 #include "../globals.h"
 #include "../auth/local_auth_service.h"
 #include "../licensing/license_service.h"
@@ -43,7 +43,7 @@
 #include "../makcu/makcu_wrapper.h"
 #include "../kmbox/kmbox_net.h"
 #include "../ferrum/ferrum_device.h"
-#include "window/fonts.h"
+#include "window/ui/fonts.h"
 #include "imgui.h"
 #include <misc/cpp/imgui_stdlib.h>
 #include "admin_api_client.h"
@@ -496,4 +496,5 @@ bool ConsumeLogoutRequest() {
 }
 
 }
+
 

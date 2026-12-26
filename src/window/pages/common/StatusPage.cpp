@@ -1,5 +1,5 @@
-﻿#include "../../widgets.h"
-#include "../../menu_tab.h"
+﻿#include "../../ui/widgets.h"
+#include "../../components/menu_tab.h"
 #include "../../platform/strprotect/strprotect.h"
 #include "../../../globals.h"
 #include "config/app_settings.h"
@@ -16,9 +16,9 @@
 #include "imgui.h"
 #include <algorithm>
 #include <cstdio>
-#include "../../hardware_monitor.h"
-#include "../../config_history.h"
-#include "../../changelog.h"
+#include "../../diagnostics/hardware_monitor.h"
+#include "../../config/config_history.h"
+#include "../../config/changelog.h"
 
 #ifndef UI_PREVIEW
 namespace {
@@ -148,4 +148,5 @@ void DrawFiveMStatus()
 
     ImGui::PopID();
 }
+
 

@@ -417,10 +417,10 @@ list(APPEND OMNIGHOST_SOURCES ${OMNIGHOST_QRCODE_SOURCES})
 # A UI ativa Ã© implementada por window/widgets.cpp, entÃ£o esta camada Ã©
 # compilada em seu prÃ³prio namespace para evitar sÃ­mbolos CyberWidgets duplicados.
 set(OMNIGHOST_LEGACY_WIDGET_SOURCES
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/window/widgets_core.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/window/widgets_card.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/window/widgets_input.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/window/widgets_layout.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/window/ui/widgets_core.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/window/ui/widgets_card.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/window/ui/widgets_input.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/window/ui/widgets_layout.cpp"
 )
 set_source_files_properties(${OMNIGHOST_LEGACY_WIDGET_SOURCES}
     PROPERTIES COMPILE_DEFINITIONS "CyberWidgets=OmniGhostLegacyWidgets")

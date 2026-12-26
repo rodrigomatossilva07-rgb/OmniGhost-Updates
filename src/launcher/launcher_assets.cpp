@@ -1,7 +1,7 @@
-#include "launcher_assets.h"
+﻿#include "launcher_assets.h"
 #include "../platform/app_paths.h"
 #include "../platform/embedded_resources.h"
-#include "../window/theme.h"
+#include "../window/theme/theme.h"
 
 #include <Windows.h>
 #include <wincodec.h>
@@ -356,3 +356,4 @@ bool ImportProfileAvatar(const fs::path& source) {
 }
 
 }
+

@@ -1,4 +1,4 @@
-#include "config_manager.h"
+﻿#include "config_manager.h"
 #include "config_core.h"
 #include "config_games.h"
 #include "config_esp.h"
@@ -6,7 +6,7 @@
 #include "config_vehicle.h"
 #include "config_friends.h"
 #include "config_aimtype.h"
-#include "../window/hotkeys.h"
+#include "../window/input/hotkeys.h"
 #include "../globals.h"
 #include "../constants.h"
 #include "../app_version.h"
@@ -841,3 +841,4 @@ std::string GetLastStatus() {
 }
 
 }
+

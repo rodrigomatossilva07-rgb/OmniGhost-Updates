@@ -2,10 +2,10 @@
 #include "update_service.h"
 #include "../app_version.h"
 #include "../platform/app_paths.h"
-#include "../window/theme.h"
-#include "../window/ui_format.h"
-#include "../window/widgets.h"
-#include "../window/ui_feedback.h"
+#include "../window/theme/theme.h"
+#include "../window/ui/ui_format.h"
+#include "../window/ui/widgets.h"
+#include "../window/ui/ui_feedback.h"
 #include "src/project/third_party/ImGui/imgui.h"
 
 #include <Windows.h>
@@ -315,4 +315,5 @@ void Draw() {
 }
 
 }
+
 

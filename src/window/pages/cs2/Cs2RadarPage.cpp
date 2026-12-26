@@ -1,5 +1,5 @@
-﻿#include "../../widgets.h"
-#include "../../theme.h"
+﻿#include "../../ui/widgets.h"
+#include "../../theme/theme.h"
 #include "../../platform/strprotect/strprotect.h"
 #include "config/cs2_config.h"
 #include "cs2_game.h"
@@ -344,4 +344,5 @@ void DrawCs2Status() {
     EndCard();
     EndCardRow();
 }
+
 

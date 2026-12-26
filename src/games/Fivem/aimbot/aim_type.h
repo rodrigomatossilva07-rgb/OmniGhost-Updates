@@ -1,5 +1,5 @@
-#pragma once
-#include "ui/ui_models.h"
+﻿#pragma once
+#include "window/ui/ui_models.h"
 #include <string>
 #include <cstdint>
 
@@ -24,3 +24,4 @@ namespace aim_type {
     std::string LastError(DeviceType type);
 
 }
+

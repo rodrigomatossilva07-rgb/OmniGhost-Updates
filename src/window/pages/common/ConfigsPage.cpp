@@ -1,14 +1,14 @@
-﻿#include "../../window.hpp"
-#include "../../widgets.h"
-#include "../../theme.h"
-#include "../../localization.h"
-#include "../../global_search.h"
-#include "../../hotkeys.h"
-#include "../../InputDevicesCard.h"
+﻿#include "../../core/window.hpp"
+#include "../../ui/widgets.h"
+#include "../../theme/theme.h"
+#include "../../localization/localization.h"
+#include "../../search/global_search.h"
+#include "../../input/hotkeys.h"
+#include "../../components/InputDevicesCard.h"
 #include "config/app_settings.h"
 #include "../../../globals.h"
 #include "../../../launcher/launcher_assets.h"
-#include "../../brand_assets.h"
+#include "../../ui/brand_assets.h"
 #include "../../../auth/local_auth_service.h"
 #include "../../../licensing/license_service.h"
 #include "platform/monitor_utils.h"
@@ -359,4 +359,5 @@ void DrawConfigs(Overlay* self)
         CyberWidgets::EndCard();
     }
 }
+
 

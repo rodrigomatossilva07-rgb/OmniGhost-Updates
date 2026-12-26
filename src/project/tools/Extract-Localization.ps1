@@ -28,7 +28,7 @@ $LANGUAGES = @{
     'ru' = 'Русский'
 }
 
-$SRC_FILE = "src/window/localization.cpp"
+$SRC_FILE = "src/window/localization/localization.cpp"
 $LOCALE_DIR = "src/window/locales"
 
 

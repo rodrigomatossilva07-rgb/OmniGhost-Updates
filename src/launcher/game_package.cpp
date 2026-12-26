@@ -4,7 +4,7 @@
 #include "../platform/embedded_resources.h"
 #include "../platform/strprotect/strprotect.h"
 #include "../licensing/license_service.h"
-#include "../window/ui_feedback.h"
+#include "../window/ui/ui_feedback.h"
 
 #include <Windows.h>
 #include <wincrypt.h>

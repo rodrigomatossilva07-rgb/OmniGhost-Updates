@@ -1,6 +1,6 @@
-#pragma once
+﻿#pragma once
 #include "src/project/third_party/ImGui/imgui.h"
-#include "../window/theme.h"
+#include "../window/theme/theme.h"
 #include <filesystem>
 #include <string>
 #include <Windows.h>
@@ -169,3 +169,4 @@ struct Config {
     }
 
 }
+

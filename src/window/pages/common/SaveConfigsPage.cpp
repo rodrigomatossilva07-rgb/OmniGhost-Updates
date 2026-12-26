@@ -1,7 +1,7 @@
-﻿#include "../../widgets.h"
-#include "../../theme.h"
+﻿#include "../../ui/widgets.h"
+#include "../../theme/theme.h"
 #include "../../platform/strprotect/strprotect.h"
-#include "../../localization.h"
+#include "../../localization/localization.h"
 #include "../../../globals.h"
 #include "../../../licensing/license_service.h"
 #include "../../../app_version.h"
@@ -857,4 +857,5 @@ void DrawSaveConfigs()
     CyberWidgets::EndSurfaceList();
     CyberWidgets::EndCard();
 }
+
 

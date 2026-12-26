@@ -1,6 +1,6 @@
-﻿#include "../../widgets.h"
-#include "../../theme.h"
-#include "../../localization.h"
+﻿#include "../../ui/widgets.h"
+#include "../../theme/theme.h"
+#include "../../localization/localization.h"
 #ifdef UI_PREVIEW
 #include "preview/preview_runtime.h"
 #else
@@ -217,4 +217,5 @@ void DrawFriends()
     ImGui::EndGroup();
 
 }
+
 

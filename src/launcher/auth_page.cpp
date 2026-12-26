@@ -3,14 +3,14 @@
 #include "../config/app_settings.h"
 #include "../config/config_manager.h"
 #include "../licensing/license_service.h"
-#include "../window/animations.h"
-#include "../window/brand_assets.h"
-#include "../window/digital_rain.h"
-#include "../window/fonts.h"
-#include "../window/localization.h"
-#include "../window/theme.h"
-#include "../window/widgets.h"
-#include "../window/ui_feedback.h"
+#include "../window/animation/animations.h"
+#include "../window/ui/brand_assets.h"
+#include "../window/animation/digital_rain.h"
+#include "../window/ui/fonts.h"
+#include "../window/localization/localization.h"
+#include "../window/theme/theme.h"
+#include "../window/ui/widgets.h"
+#include "../window/ui/ui_feedback.h"
 #include "imgui.h"
 
 #include <Windows.h>
@@ -1505,4 +1505,5 @@ bool ConsumeCloseRequest() {
 }
 
 }
+
 

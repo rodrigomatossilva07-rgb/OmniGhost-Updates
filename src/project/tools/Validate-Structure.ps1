@@ -52,7 +52,6 @@ $REQUIRED_DIRS = @(
     "src/project",
     "src/runtime",
     "src/security",
-    "src/ui",
     "src/updater",
     "src/window"
 )

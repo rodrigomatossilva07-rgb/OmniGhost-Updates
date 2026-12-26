@@ -1,9 +1,9 @@
-﻿#include "../../widgets.h"
-#include "../../theme.h"
-#include "../../localization.h"
+﻿#include "../../ui/widgets.h"
+#include "../../theme/theme.h"
+#include "../../localization/localization.h"
 #include "../../../launcher/launcher_assets.h"
 #include "../../../games/Fivem/esp/esp.h"
-#include "../../../ui/ui_models.h"
+#include "../ui/ui_models.h"
 #include "../common/EspPreview.h"
 #include "imgui.h"
 
@@ -360,4 +360,5 @@ void DrawFivemVisuals() {
     CyberWidgets::EndCard();
     ImGui::EndChild();
 }
+
 

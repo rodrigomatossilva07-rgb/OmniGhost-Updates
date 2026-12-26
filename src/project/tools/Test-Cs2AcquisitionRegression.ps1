@@ -19,7 +19,7 @@ $bonesSource = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src/games/Cs2/bone
 $memoryIoSource = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src/project/third_party/DMALibrary/Memory/MemoryIO.cpp'))
 $memoryLifecycleSource = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src/project/third_party/DMALibrary/Memory/MemoryLifecycle.cpp'))
 $commonBuildProps = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src/project/config/build/OmniGhost.Common.props'))
-$windowRuntimeSource = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src/window/window_runtime.cpp'))
+$windowRuntimeSource = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src/window/core/window_runtime.cpp'))
 $offsetSnapshot = Get-Content -Raw -LiteralPath (Join-Path $ProjectDir 'src/project/data/cs2_offsets.json') | ConvertFrom-Json
 $dumperSchema = Get-Content -Raw -LiteralPath (Join-Path $ProjectDir 'src/games/Cs2/dumper/output/client_dll.json') | ConvertFrom-Json
 

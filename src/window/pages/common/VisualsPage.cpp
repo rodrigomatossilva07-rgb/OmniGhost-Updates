@@ -1,8 +1,8 @@
-#include "../../window.hpp"
-#include "../../widgets.h"
-#include "../../theme.h"
-#include "../../fonts.h"
-#include "../../localization.h"
+﻿#include "../../core/window.hpp"
+#include "../../ui/widgets.h"
+#include "../../theme/theme.h"
+#include "../../ui/fonts.h"
+#include "../../localization/localization.h"
 #include "../../../launcher/launcher_assets.h"
 #include "config/app_settings.h"
 #ifdef UI_PREVIEW
@@ -361,3 +361,4 @@ void DrawVisuals()
     CyberWidgets::EndCard();
     ImGui::EndGroup();
 }
+

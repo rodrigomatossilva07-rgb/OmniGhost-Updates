@@ -1,8 +1,8 @@
-#include "esp_text_slots.h"
+﻿#include "esp_text_slots.h"
 #include <algorithm>
-#include "../window/theme.h"
-#include "../window/icons.h"
-#include "../window/fa_icons.h"
+#include "../window/theme/theme.h"
+#include "../window/ui/icons.h"
+#include "../window/ui/fa_icons.h"
 
 namespace OmniGhost::Gameplay::ESPText {
 
@@ -19,19 +19,19 @@ const std::array<SlotMeta, SLOT_COUNT> g_base_slots = {{
     // K/D Ratio
     { SlotID::KDRatio, "kd", "K/D", "Kill/Death ratio", ICON_FA_CHART_LINE, true, 0, 5, 1 },
     // Win Rate
-    { SlotID::WinRate, "winrate", "Winrate", "Taxa de vitórias %", ICON_FA_PERCENTAGE, false, 0, 5, 1 },
+    { SlotID::WinRate, "winrate", "Winrate", "Taxa de vitÃ³rias %", ICON_FA_PERCENTAGE, false, 0, 5, 1 },
     // Battle Pass
-    { SlotID::BattlePass, "battlepass", "Passe de Batalha", "Nível do Battle Pass", ICON_FA_MEDAL, false, 0, 5, 1 },
+    { SlotID::BattlePass, "battlepass", "Passe de Batalha", "NÃ­vel do Battle Pass", ICON_FA_MEDAL, false, 0, 5, 1 },
     // Stream Snipe
     { SlotID::StreamSnipe, "streamsnipe", "Stream Sniper", "Alerta de stream sniper", ICON_FA_EYE_SLASH, true, 0, 5, 1 },
     // State
     { SlotID::State, "state", "Estado", "Estado do jogador (building, etc.)", ICON_FA_INFO, true, 3, 1, 1 },
     // Distance
-    { SlotID::Distance, "distance", "Distância", "Distância em metros", ICON_FA_ARROWS_ALT_H, true, 1, 5, 2 },
+    { SlotID::Distance, "distance", "DistÃ¢ncia", "DistÃ¢ncia em metros", ICON_FA_ARROWS_ALT_H, true, 1, 5, 2 },
     // Weapon Name
     { SlotID::WeaponName, "weapon", "Arma", "Nome da arma atual", ICON_FA_GUN, true, 1, 1, 1 },
     // Weapon Ammo
-    { SlotID::WeaponAmmo, "ammo", "Munição", "Munição atual / total", ICON_FA_BULLET, true, 1, 5, 1 },
+    { SlotID::WeaponAmmo, "ammo", "MuniÃ§Ã£o", "MuniÃ§Ã£o atual / total", ICON_FA_BULLET, true, 1, 5, 1 },
     // Weapon Damage
     { SlotID::WeaponDamage, "damage", "Dano", "Dano da arma", ICON_FA_BOLT, true, 1, 4, 1 },
     // Reloading
@@ -131,7 +131,7 @@ void RenderEntitySlots(ImDrawList* dl,
 
         const SlotMeta& meta = GetSlotMeta(id);
 
-        // Obtém valor
+        // ObtÃ©m valor
         auto value_opt = provider(id, entity_context);
         if (!value_opt) continue;
 
@@ -172,14 +172,14 @@ void RenderEntitySlots(ImDrawList* dl,
 
         ImVec2 text_size = font->CalcTextSizeA(info.font_size, FLT_MAX, 0.0f, info.text.c_str());
 
-        // Ajusta posição baseada no anchor
+        // Ajusta posiÃ§Ã£o baseada no anchor
         ImVec2 draw_pos = info.pos;
         switch (sc.anchor) {
-            case 0: // Left - alinha à esquerda do box
+            case 0: // Left - alinha Ã  esquerda do box
                 draw_pos.x -= 4.0f;
                 draw_pos.y -= text_size.y * 0.5f;
                 break;
-            case 1: // Right - alinha à direita do box
+            case 1: // Right - alinha Ã  direita do box
                 draw_pos.x += 4.0f + text_size.x;
                 draw_pos.y -= text_size.y * 0.5f;
                 break;
@@ -455,21 +455,21 @@ namespace GameSlots {
 const std::vector<SlotMeta> g_fortnite_slots = {
     { static_cast<SlotID>(FortniteSlotID::BuildingMaterial), "mats", "Materiais", "Madeira/Tijolo/Metal", ICON_FA_HAMMER, true, 3, 2, 1 },
     { static_cast<SlotID>(FortniteSlotID::Shield), "shield", "Escudo", "Vida de escudo", ICON_FA_SHIELD_ALT, true, 1, 2, 1 },
-    { static_cast<SlotID>(FortniteSlotID::Ping), "ping", "Ping", "Latência do jogador", ICON_FA_WIFI, false, 1, 6, 0 },
-    { static_cast<SlotID>(FortniteSlotID::EliminationCount), "elims", "Elims", "Eliminações na partida", ICON_FA_SKULL, true, 1, 3, 1 },
+    { static_cast<SlotID>(FortniteSlotID::Ping), "ping", "Ping", "LatÃªncia do jogador", ICON_FA_WIFI, false, 1, 6, 0 },
+    { static_cast<SlotID>(FortniteSlotID::EliminationCount), "elims", "Elims", "EliminaÃ§Ãµes na partida", ICON_FA_SKULL, true, 1, 3, 1 },
     { static_cast<SlotID>(FortniteSlotID::CreativeMode), "creative", "Criativo", "Indicador modo criativo", ICON_FA_PAINT_BRUSH, false, 3, 4, 0 },
 };
 
 const std::vector<SlotMeta> g_cs2_slots = {
     { static_cast<SlotID>(CS2SlotID::Armor), "armor", "Armadura", "Kevlar + Helmet", ICON_FA_SHIELD_ALT, true, 1, 2, 1 },
     { static_cast<SlotID>(CS2SlotID::DefuseKit), "defuse", "Kit Desarme", "Possui defuse kit", ICON_FA_BOMB, true, 3, 4, 0 },
-    { static_cast<SlotID>(CS2SlotID::ScopeZoom), "zoom", "Zoom", "Nível de zoom da sniper", ICON_FA_SEARCH, false, 1, 5, 0 },
+    { static_cast<SlotID>(CS2SlotID::ScopeZoom), "zoom", "Zoom", "NÃ­vel de zoom da sniper", ICON_FA_SEARCH, false, 1, 5, 0 },
     { static_cast<SlotID>(CS2SlotID::FlashDuration), "flash", "Flash", "Tempo restante de flash", ICON_FA_EYE, false, 3, 5, 0 },
 };
 
 const std::vector<SlotMeta>& GetGameSlots(uint32_t game_hash) {
     // Hash simples baseado no nome do jogo
-    // Em produção, usar enum ActiveGame
+    // Em produÃ§Ã£o, usar enum ActiveGame
     if (game_hash == 0x466E6974) return g_fortnite_slots; // "Fort" hash
     if (game_hash == 0x435332) return g_cs2_slots;       // "CS2" hash
     static const std::vector<SlotMeta> empty;
@@ -479,3 +479,4 @@ const std::vector<SlotMeta>& GetGameSlots(uint32_t game_hash) {
 } // namespace GameSlots
 
 } // namespace OmniGhost::Gameplay::ESPText
+
