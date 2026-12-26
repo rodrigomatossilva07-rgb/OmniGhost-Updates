@@ -1,6 +1,6 @@
 ﻿#pragma warning(disable: 4100 4458 4244)
 #include "animation/animations.h"
-#include "../config/app_settings.h"
+#include "../config/ui/app_settings.h"
 #include <cmath>
 #include <unordered_map>
 #include <algorithm>
@@ -263,4 +263,5 @@ namespace CyberAnimations {
     }
 
 }
+
 

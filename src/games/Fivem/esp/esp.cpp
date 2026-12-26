@@ -1,4 +1,4 @@
-#include "esp.h"
+﻿#include "esp.h"
 #include "prepared_esp_data.h"
 #include "vehicle_esp.h"
 #include "math/math.h"
@@ -8,7 +8,7 @@
 #include "../playerInfo/PedData.h"
 #include "../friends/friends.h"
 #include "../aimbot/aimbot.h"
-#include "config/app_settings.h"
+#include "config/ui/app_settings.h"
 #include "gameplay/esp_core.h"
 #include "gameplay/trail_history.h"
 #include "gameplay/esp_fx.h"
@@ -407,7 +407,7 @@ esp::ESPMode esp::get_esp_mode() {
 
 const char* esp::get_esp_mode_name(ESPMode mode) {
     switch (mode) {
-    case ESPMode::HEAD_CIRCLE: return "Círculo na cabeça";
+    case ESPMode::HEAD_CIRCLE: return "CÃ­rculo na cabeÃ§a";
     case ESPMode::SKELETON_BONES: return "Ossos do esqueleto";
     default: return "Desconhecido";
     }
@@ -415,7 +415,7 @@ const char* esp::get_esp_mode_name(ESPMode mode) {
 
 std::vector<const char*> esp::get_esp_mode_names() {
     return {
-        "Círculo na cabeça",
+        "CÃ­rculo na cabeÃ§a",
         "Ossos do esqueleto"
     };
 }
@@ -3093,8 +3093,8 @@ void esp::DrawPlayerRadar(const Matrix& , uintptr_t localplayer) {
         if (config.radar_show_names) try_get_prepared_player_name(ped, name, sizeof(name));
         const float dz = pos.z - localPos.z;
         if (config.radar_show_names && name[0]) snprintf(label, sizeof(label), "%s", name);
-        if (config.radar_show_distances) snprintf(label + strlen(label), sizeof(label) - strlen(label), "%s%.0fm", label[0] ? " · " : "", dist);
-        if (config.radar_show_height && std::fabs(dz) >= 2.f) snprintf(label + strlen(label), sizeof(label) - strlen(label), "%s%c%.0fm", label[0] ? " · " : "", dz > 0 ? '^' : 'v', std::fabs(dz));
+        if (config.radar_show_distances) snprintf(label + strlen(label), sizeof(label) - strlen(label), "%s%.0fm", label[0] ? " Â· " : "", dist);
+        if (config.radar_show_height && std::fabs(dz) >= 2.f) snprintf(label + strlen(label), sizeof(label) - strlen(label), "%s%c%.0fm", label[0] ? " Â· " : "", dz > 0 ? '^' : 'v', std::fabs(dz));
         if (label[0]) dl->AddText(ImVec2(marker.x + markerSize + 3.f, marker.y - 7.f), col, label);
         if (app_settings::menu_open && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
             const float clickDistance = std::hypot(io.MousePos.x - marker.x, io.MousePos.y - marker.y);
@@ -3523,3 +3523,4 @@ void esp::DrawWaypointAndBlips(const Matrix& view, uintptr_t localplayer) {
         }
     }
 }
+

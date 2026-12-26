@@ -1,11 +1,11 @@
-#include "cs2_esp.h"
+﻿#include "cs2_esp.h"
 
 #include "../cs2_game.h"
 #include "../config/cs2_config.h"
 #include "../weapons/cs2_weapon_icons.h"
 #include "gameplay/dma_telemetry_log.h"
 #include "src/project/third_party/ImGui/imgui.h"
-#include "../../src/config/app_settings.h"
+#include "../../src/config/ui/app_settings.h"
 #include "../../src/window/window.hpp"
 
 #include <Windows.h>
@@ -1173,3 +1173,4 @@ void DrawPlayers(const Runtime& snapshot, const Config& settings) {
 }
 
 }
+

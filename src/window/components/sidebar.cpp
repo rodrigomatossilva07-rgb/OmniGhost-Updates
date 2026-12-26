@@ -5,7 +5,7 @@
 #include "components/menu_tab.h"
 #include "localization/localization.h"
 #include "config/globals.h"
-#include "../config/app_settings.h"
+#include "../config/ui/app_settings.h"
 #include "../launcher/launcher_assets.h"
 #include "ui/brand_assets.h"
 #include "../auth/local_auth_service.h"
@@ -184,5 +184,6 @@ namespace CyberWidgets {
     }
 
 }
+
 
 

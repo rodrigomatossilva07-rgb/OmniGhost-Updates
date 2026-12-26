@@ -19,9 +19,9 @@
 #include "search/global_search.h"
 #include "animation/toast_notifications.h"
 #include "gameplay/dma_telemetry_log.h"
-#include "../config/app_settings.h"
-#include "../config/config_manager.h"
-#include "../config/config_versioning.h"
+#include "../config/ui/app_settings.h"
+#include "../config/core/config_manager.h"
+#include "../config/profiles/config_versioning.h"
 #include "../platform/app_paths.h"
 #include "../platform/monitor_utils.h"
 #include "../platform/text_encoding.h"
@@ -863,6 +863,7 @@ void Overlay::WaitForEvents(std::chrono::milliseconds timeout) {
         QS_ALLINPUT, MWMO_ALERTABLE);
     (void)result;
 }
+
 
 
 

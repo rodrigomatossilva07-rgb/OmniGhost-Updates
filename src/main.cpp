@@ -7,8 +7,8 @@
 #include "window/core/window.hpp"
 #include "window/theme/theme.h"
 #include "window/onboarding/onboarding.h"
-#include "config/app_settings.h"
-#include "config/config_manager.h"
+#include "config/ui/app_settings.h"
+#include "config/core/config_manager.h"
 #include "launcher/game_select.h"
 #include "launcher/changelog_service.h"
 #include "launcher/steam_game_update_check.h"
@@ -50,7 +50,7 @@
 #include "platform/ioffset_manager.h"
 #include "platform/offset_manager_factory.h"
 #include "config/iconfig_manager.h"
-#include "config/config_manager_factory.h"
+#include "config/core/config_manager_factory.h"
 #include "platform/ihardware_manager.h"
 #include "platform/hardware_manager_factory.h"
 #include "platform/idma_thread_pool.h"
@@ -1563,6 +1563,8 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         LocalFree(argv);
     return result;
 }
+
+
 
 
 

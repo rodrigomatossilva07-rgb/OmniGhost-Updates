@@ -1,7 +1,7 @@
 ﻿#include "../../ui/widgets.h"
 #include "../../theme/theme.h"
 #include "../../localization/localization.h"
-#include "config/app_settings.h"
+#include "config/ui/app_settings.h"
 #include <cstdio>
 #ifdef UI_PREVIEW
 #include "preview/preview_runtime.h"
@@ -77,6 +77,7 @@ void DrawVehicles()
     CyberWidgets::EndCard();
     ImGui::EndGroup();
 }
+
 
 
 

@@ -2,7 +2,7 @@
 #include "theme/theme.h"
 #include "ui/fonts.h"
 #include "animation/animations.h"
-#include "../config/app_settings.h"
+#include "../config/ui/app_settings.h"
 #include "src/project/third_party/ImGui/imgui_internal.h"
 
 #include <algorithm>
@@ -269,4 +269,5 @@ namespace CyberWidgets {
     }
 
 }
+
 

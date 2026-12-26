@@ -1,5 +1,5 @@
 #include "config_vehicle.h"
-#include "config_core.h"
+#include "../core/config_core.h"
 #include "../src/games/Fivem/esp/vehicle_esp.h"
 
 namespace config_manager {

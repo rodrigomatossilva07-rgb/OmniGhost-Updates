@@ -3,7 +3,7 @@
 #include "animation/animations.h"
 #include "localization/localization.h"
 #include "ui_feedback.h"
-#include "config/app_settings.h"
+#include "config/ui/app_settings.h"
 #include "src/project/third_party/ImGui/imgui_internal.h"
 
 #include <algorithm>
@@ -285,4 +285,5 @@ bool ToggleSwitch(const char* label, bool* value) {
 }
 
 } // namespace CyberWidgets
+
 

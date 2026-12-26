@@ -1,8 +1,8 @@
 ﻿param([string]$ProjectDir = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))))
 $ErrorActionPreference = 'Stop'
 $files = @{
-    manager = Join-Path $ProjectDir 'src/config/config_manager.h'
-    core = Join-Path $ProjectDir 'src/config/config_core.cpp'
+    manager = Join-Path $ProjectDir 'src/config/core/config_manager.h'
+    core = Join-Path $ProjectDir 'src/config/core/config_core.cpp'
     configs = Join-Path $ProjectDir 'src/window/pages/common/SaveConfigsPage.cpp'
     marketplace = Join-Path $ProjectDir 'src/launcher/game_select_pages.inl'
 }

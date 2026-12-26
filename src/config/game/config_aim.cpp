@@ -1,5 +1,5 @@
 #include "config_aim.h"
-#include "config_core.h"
+#include "../core/config_core.h"
 #include "../src/games/Fivem/aimbot/aimbot.h"
 #include "../src/games/Fivem/aimbot/aim_type.h"
 #include <algorithm>

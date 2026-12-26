@@ -1,7 +1,7 @@
 ﻿#include "animation/digital_rain.h"
 #include "ui/fonts.h"
 #include "diagnostics/performance_mode.h"
-#include "../config/app_settings.h"
+#include "../config/ui/app_settings.h"
 
 #include <algorithm>
 #include <cmath>
@@ -787,4 +787,5 @@ float GetDynamicConstellationDensity() noexcept {
 }
 
 }
+
 

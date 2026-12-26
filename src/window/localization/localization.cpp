@@ -1,5 +1,5 @@
 ﻿#include "localization/localization.h"
-#include "../config/app_settings.h"
+#include "../config/ui/app_settings.h"
 
 #include <array>
 #include <string>
@@ -822,4 +822,5 @@ const char* TrID(std::string_view key) {
 }
 
 } // namespace Loc
+
 

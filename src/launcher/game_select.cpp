@@ -17,8 +17,8 @@
 #include "../platform/system_info.h"
 #include "../platform/support_error.h"
 #include "../platform/text_encoding.h"
-#include "../config/app_settings.h"
-#include "../config/config_manager.h"
+#include "../config/ui/app_settings.h"
+#include "../config/core/config_manager.h"
 #include "../window/animation/digital_rain.h"
 #include "../window/animation/animations.h"
 #include "../window/ui/brand_assets.h"
@@ -496,6 +496,7 @@ bool ConsumeLogoutRequest() {
 }
 
 }
+
 
 
 

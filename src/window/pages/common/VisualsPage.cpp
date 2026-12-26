@@ -4,7 +4,7 @@
 #include "../../ui/fonts.h"
 #include "../../localization/localization.h"
 #include "../../../launcher/launcher_assets.h"
-#include "config/app_settings.h"
+#include "config/ui/app_settings.h"
 #ifdef UI_PREVIEW
 #include "preview/preview_runtime.h"
 #else
@@ -361,4 +361,5 @@ void DrawVisuals()
     CyberWidgets::EndCard();
     ImGui::EndGroup();
 }
+
 

@@ -499,7 +499,7 @@ target_include_directories(OmniGhost SYSTEM PRIVATE
 # Configuration serialization is only used for configuration I/O.
 # translation units contain large JSON/dispatch tables where MSVC's Release
 # optimizer costs minutes while providing no measurable runtime benefit.
-file(GLOB _omnighost_config_sources "${CMAKE_CURRENT_SOURCE_DIR}/src/config/*.cpp")
+file(GLOB_RECURSE _omnighost_config_sources "${CMAKE_CURRENT_SOURCE_DIR}/src/config/*.cpp")
 set_source_files_properties(${_omnighost_config_sources}
     PROPERTIES COMPILE_OPTIONS "$<$<CXX_COMPILER_ID:MSVC>:/Od>")
 

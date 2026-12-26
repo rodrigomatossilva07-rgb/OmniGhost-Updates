@@ -1,5 +1,5 @@
 #include "config_esp.h"
-#include "config_core.h"
+#include "../core/config_core.h"
 #include "../src/games/Fivem/esp/esp.h"
 #include <algorithm>
 

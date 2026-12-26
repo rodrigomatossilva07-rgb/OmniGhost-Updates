@@ -2,7 +2,7 @@
 #include "theme/theme.h"
 #include "ui/fonts.h"
 #include "ui/brand_assets.h"
-#include "../config/config_manager.h"
+#include "../config/core/config_manager.h"
 
 #include <cmath>
 #include <string>
@@ -86,4 +86,5 @@ namespace CyberWidgets {
     }
 
 }
+
 

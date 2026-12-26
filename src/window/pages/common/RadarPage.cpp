@@ -2,7 +2,7 @@
 #include "../../theme/theme.h"
 #include "../../localization/localization.h"
 #include "../../platform/strprotect/strprotect.h"
-#include "config/app_settings.h"
+#include "config/ui/app_settings.h"
 #include "../../../project/third_party/keyauth/x64/lib/QRCode/qrcode.hpp"
 #include <cmath>
 #include <memory>
@@ -203,5 +203,6 @@ void DrawRadar()
 
     ImGui::EndGroup();
 }
+
 
 

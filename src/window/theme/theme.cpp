@@ -1,5 +1,5 @@
 ﻿#include "theme/theme.h"
-#include "../config/app_settings.h"
+#include "../config/ui/app_settings.h"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -656,4 +656,5 @@ namespace CyberTheme {
     }
 
 }
+
 

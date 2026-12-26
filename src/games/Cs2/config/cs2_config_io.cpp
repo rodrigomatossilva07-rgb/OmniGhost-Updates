@@ -1,5 +1,5 @@
-#include "cs2_config.h"
-#include "../src/config/config_manager.h"
+﻿#include "cs2_config.h"
+#include "../src/config/core/config_manager.h"
 
 #include <string>
 #include <cctype>
@@ -33,3 +33,4 @@ bool LoadConfig(const char* name) {
 }
 
 }
+

@@ -3,8 +3,8 @@
 #include "theme/theme.h"
 #include "localization/localization.h"
 #include "imgui.h"
-#include "../config/app_settings.h"
-#include "../config/config_manager.h"
+#include "../config/ui/app_settings.h"
+#include "../config/core/config_manager.h"
 #include "../platform/app_paths.h"
 #include "../platform/screenshot.h"
 #include "../config/globals.h"
@@ -729,5 +729,6 @@ namespace Hotkeys {
     }
 
 }
+
 
 

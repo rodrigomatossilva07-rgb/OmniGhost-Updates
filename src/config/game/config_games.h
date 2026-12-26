@@ -1,6 +1,6 @@
 #pragma once
 
-#include "config_manager.h"
+#include "../core/config_manager.h"
 #include "../src/games/Cs2/cs2_game.h"
 #include "../src/games/Fortnite/fortnite_game.h"
 #include <string>

@@ -5,7 +5,7 @@
 #include "animation/animations.h"
 #include "localization/localization.h"
 #include "ui_feedback.h"
-#include "config/app_settings.h"
+#include "config/ui/app_settings.h"
 #include "src/project/third_party/ImGui/imgui.h"
 
 #include <string>
@@ -192,4 +192,5 @@ ImU32 WithAlpha(const ImVec4& color, float alpha);
 ImVec4 Mix(const ImVec4& a, const ImVec4& b, float amount);
 
 } // namespace CyberWidgets
+
 

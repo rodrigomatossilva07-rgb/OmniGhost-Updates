@@ -1,5 +1,5 @@
 #include "config_legacy.h"
-#include "config_manager.h"
+#include "../core/config_manager.h"
 
 namespace config_manager {
 

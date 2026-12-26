@@ -5,7 +5,7 @@
 #include "../../search/global_search.h"
 #include "../../input/hotkeys.h"
 #include "../../components/InputDevicesCard.h"
-#include "config/app_settings.h"
+#include "config/ui/app_settings.h"
 #include "../../../config/globals.h"
 #include "../../../launcher/launcher_assets.h"
 #include "../../ui/brand_assets.h"
@@ -15,7 +15,7 @@
 #include "Memory/Memory.h"
 #include "src/games/Cs2/cs2_game.h"
 #include "src/games/Fivem/game/game_setup.h"
-#include "config/config_manager.h"
+#include "config/core/config_manager.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -359,6 +359,8 @@ void DrawConfigs(Overlay* self)
         CyberWidgets::EndCard();
     }
 }
+
+
 
 
 

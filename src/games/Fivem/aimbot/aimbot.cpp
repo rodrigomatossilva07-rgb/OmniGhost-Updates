@@ -37,7 +37,7 @@ namespace aimbot {
 #include "../game/offsets.h"
 #include "../game/visibility.h"
 #include "math/math.h"
-#include "config/app_settings.h"
+#include "config/ui/app_settings.h"
 #include "src/project/third_party/ImGui/imgui.h"
 #include <Memory/Memory.h>
 #include <Windows.h>
@@ -1155,6 +1155,7 @@ static bool g_trigger_initialized = false;
 }
 
 #endif
+
 
 
 

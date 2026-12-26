@@ -1,6 +1,6 @@
-﻿#include "config_manager.h"
-#include "config_games.h"
-#include "../config/globals.h"
+﻿#include "core/config_manager.h"
+#include "game/config_games.h"
+#include "globals.h"
 #include "../platform/app_paths.h"
 
 #ifndef WIN32_LEAN_AND_MEAN

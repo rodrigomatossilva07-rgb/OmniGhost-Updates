@@ -2,7 +2,7 @@
 #include "../../theme/theme.h"
 #include "../../localization/localization.h"
 #include "aimbot/aim_type.h"
-#include "config/app_settings.h"
+#include "config/ui/app_settings.h"
 #include "gameplay/triggerbot_ui.h"
 #ifdef UI_PREVIEW
 #include "preview/preview_runtime.h"
@@ -317,4 +317,5 @@ void DrawAim()
     CyberWidgets::EndCard();
     ImGui::EndGroup();
 }
+
 

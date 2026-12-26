@@ -1,5 +1,5 @@
 #include "config_games.h"
-#include "config_core.h"
+#include "../core/config_core.h"
 #include "../src/games/Cs2/cs2_game.h"
 #include "../src/games/Fortnite/fortnite_game.h"
 #include <cstring>

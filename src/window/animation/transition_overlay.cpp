@@ -4,7 +4,7 @@
 #include "animation/digital_rain.h"
 #include "diagnostics/performance_mode.h"
 #include "theme/theme.h"
-#include "../config/app_settings.h"
+#include "../config/ui/app_settings.h"
 #include "src/project/third_party/ImGui/imgui.h"
 
 #include <algorithm>
@@ -154,4 +154,5 @@ void DrawTransitionOverlay(const TransitionOverlayOptions& options) {
 }
 
 }
+
 

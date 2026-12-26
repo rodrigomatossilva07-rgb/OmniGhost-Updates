@@ -1,6 +1,6 @@
 ﻿#include "window.hpp"
 
-#include "../config/app_settings.h"
+#include "../config/ui/app_settings.h"
 #include "../platform/monitor_utils.h"
 #include "ui/fonts.h"
 #include "theme/theme.h"
@@ -987,6 +987,7 @@ LRESULT CALLBACK Overlay::WindowProc(
         lparam
     );
 }
+
 
 
 

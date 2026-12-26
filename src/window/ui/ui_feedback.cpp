@@ -1,6 +1,6 @@
-#include "ui_feedback.h"
+﻿#include "ui_feedback.h"
 
-#include "../config/app_settings.h"
+#include "../config/ui/app_settings.h"
 
 #include <Windows.h>
 #include <mmsystem.h>
@@ -171,3 +171,4 @@ void PlayStartupOnce() noexcept {
 }
 
 }
+

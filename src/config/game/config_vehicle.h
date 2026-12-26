@@ -1,7 +1,7 @@
 #pragma once
 
-#include "config_manager.h"
-#include "config_core.h"
+#include "../core/config_manager.h"
+#include "../core/config_core.h"
 #include <sstream>
 
 namespace config_manager {

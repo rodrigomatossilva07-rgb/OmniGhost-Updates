@@ -5,14 +5,14 @@
 #include "../../../config/globals.h"
 #include "../../../auth/licensing/license_service.h"
 #include "../../../config/app_version.h"
-#include "config/app_settings.h"
+#include "config/ui/app_settings.h"
 #include "src/games/Cs2/config/cs2_config.h"
 #include "aimbot/aimbot.h"
 #include "esp/esp.h"
 #ifdef UI_PREVIEW
 #include "preview/preview_runtime.h"
 #else
-#include "config/config_manager.h"
+#include "config/core/config_manager.h"
 #endif
 
 #include <algorithm>
@@ -857,6 +857,8 @@ void DrawSaveConfigs()
     CyberWidgets::EndSurfaceList();
     CyberWidgets::EndCard();
 }
+
+
 
 
 

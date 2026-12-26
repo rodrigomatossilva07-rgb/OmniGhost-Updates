@@ -1,6 +1,6 @@
 ﻿#include "application_transitions.h"
 
-#include "../config/app_settings.h"
+#include "../config/ui/app_settings.h"
 #include "../platform/shutdown_coordinator.h"
 #include "../window/ui/brand_assets.h"
 #include "../window/animation/digital_rain.h"
@@ -163,5 +163,6 @@ void EndGameSessionWithTransition(Overlay& application,
 }
 
 }
+
 
 

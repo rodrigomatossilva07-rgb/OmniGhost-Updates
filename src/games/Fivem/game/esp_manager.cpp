@@ -1,12 +1,12 @@
 ﻿#include "esp_manager.h"
-#include "config/app_settings.h"
+#include "config/ui/app_settings.h"
 #include "src/project/third_party/ImGui/imgui.h"
 #include "offsets.h"
 #include "../esp/esp.h"
 #include "../esp/vehicle_esp.h"
 #include "../radar/fivem_web_radar.h"
 #include "../collision/fivem_collision_world.h"
-#include "config/config_manager.h"
+#include "config/core/config_manager.h"
 #include "../aimbot/aimbot.h"
 #include "../friends/friends.h"
 #include "visibility.h"
@@ -1900,4 +1900,6 @@ namespace FiveM {
         }
     }
 }
+
+
 

@@ -1,7 +1,7 @@
 ﻿#include "ui/layout.h"
 #include "theme/theme.h"
 #include "localization/localization.h"
-#include "../config/app_settings.h"
+#include "../config/ui/app_settings.h"
 #include "../platform/session_log.h"
 #include <algorithm>
 #include <mutex>
@@ -302,4 +302,5 @@ void AuditLocalizationCoverage() {
 }
 
 }
+
 

@@ -9,7 +9,7 @@
 #include "../platform/file_integrity.h"
 #include "input/hotkeys.h"
 #include "animation/animations.h"
-#include "../config/app_settings.h"
+#include "../config/ui/app_settings.h"
 #include "../platform/app_paths.h"
 #include "../platform/embedded_resources.h"
 #include <Windows.h>
@@ -749,4 +749,5 @@ namespace Onboarding {
     }
 
 }
+
 

@@ -1,5 +1,5 @@
 #include "config_friends.h"
-#include "config_core.h"
+#include "../core/config_core.h"
 #include "../src/games/Fivem/friends/friends.h"
 
 namespace config_manager {

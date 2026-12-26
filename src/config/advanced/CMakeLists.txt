@@ -1,12 +1,14 @@
 # Advanced Config Manager CMakeLists.txt
 # Backup/Restore, Cloud Sync, Game Profiles
+# NOTE: Subdirectory not activated by root CMakeLists.txt (config_manager_advanced.cpp missing).
+# Kept for reference only; no sources compiled.
 
 add_library(omnighost_config_advanced STATIC
-    config_manager_advanced.cpp
-    config_backup.cpp
-    config_cloud_sync.cpp
-    game_profile_manager.cpp
-    config_migration.cpp
+    # config_manager_advanced.cpp - missing
+    # config_backup.cpp - removed (unused)
+    # config_cloud_sync.cpp - removed (unused)
+    # game_profile_manager.cpp - removed (unused)
+    # config_migration.cpp - removed (unused)
 )
 
 target_include_directories(omnighost_config_advanced PUBLIC

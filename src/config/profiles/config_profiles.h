@@ -11,7 +11,7 @@
 #include <mutex>
 #include <nlohmann/json.hpp>
 
-#include "config_core.h"
+#include "../core/config_core.h"
 
 namespace OmniGhost::Config {
 

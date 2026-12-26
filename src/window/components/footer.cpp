@@ -5,7 +5,7 @@
 #include "config/globals.h"
 #include "src/games/Cs2/cs2_game.h"
 #include "src/games/Rust/rust_game.h"
-#include "../config/app_settings.h"
+#include "../config/ui/app_settings.h"
 #include "game/offsets.h"
 #include "../platform/session_log.h"
 
@@ -159,5 +159,6 @@ namespace CyberWidgets {
     }
 
 }
+
 
 

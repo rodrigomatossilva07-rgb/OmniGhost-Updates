@@ -1,7 +1,7 @@
 ﻿#include "auth_page.h"
 
-#include "../config/app_settings.h"
-#include "../config/config_manager.h"
+#include "../config/ui/app_settings.h"
+#include "../config/core/config_manager.h"
 #include "../auth/licensing/license_service.h"
 #include "../window/animation/animations.h"
 #include "../window/ui/brand_assets.h"
@@ -1505,6 +1505,7 @@ bool ConsumeCloseRequest() {
 }
 
 }
+
 
 
 
