@@ -284,7 +284,7 @@ if not exist "%OG_DIAGNOSTIC_LOG%" (
     echo [ERRO] O ficheiro de log nao foi criado.
     exit /b 1
 )
-"%PS_EXE%" -NoProfile -Command "$bytes = [IO.File]::ReadAllBytes('$OG_DIAGNOSTIC_LOG'); try { $utf8 = New-Object System.Text.UTF8Encoding($false, $true); $log = $utf8.GetString($bytes) } catch { $log = [Text.Encoding]::Default.GetString($bytes) }; $lines = $log -split ''\r?\n''; if ($env:OG_DIAGNOSTIC_MODE -eq 'diagnostics') { $matches = $lines | Select-String -Pattern 'error\s|warning\s|fatal\s'; if ($matches) { $matches | ForEach-Object { Write-Host ('{0}: {1}' -f $_.LineNumber, $_.Line) } } else { $lines | Select-Object -Last 40 | ForEach-Object { Write-Host $_ } } } else { Write-Host $log }"
+"%PS_EXE%" -NoProfile -Command "$bytes = [IO.File]::ReadAllBytes('$OG_DIAGNOSTIC_LOG'); try { $utf8 = New-Object System.Text.UTF8Encoding($false, $true); $log = $utf8.GetString($bytes) } catch { $log = [Text.Encoding]::Default.GetString($bytes) }; $lines = $log -split '\r?\n'; if ($env:OG_DIAGNOSTIC_MODE -eq 'diagnostics') { $matches = $lines | Select-String -Pattern 'error\s|warning\s|fatal\s'; if ($matches) { $matches | ForEach-Object { Write-Host ('{0}: {1}' -f $_.LineNumber, $_.Line) } } else { $lines | Select-Object -Last 40 | ForEach-Object { Write-Host $_ } } } else { Write-Host $log }"
 exit /b %errorlevel%
 
 :clear_cache
