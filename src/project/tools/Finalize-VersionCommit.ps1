@@ -12,7 +12,7 @@ $versionFiles = @(
     'src/project/config/release/version.txt',
     'src/project/resources/app.manifest',
     'src/project/resources/app.rc',
-    'src/app_version.h'
+    'src/config/app_version.h'
 )
 $status = @(& $git.Source -C $ProjectDir status --porcelain --untracked-files=normal --ignore-submodules)
 if ($LASTEXITCODE -ne 0 -or $status.Count -eq 0) { return }
@@ -22,7 +22,7 @@ if ($unrelated.Count -gt 0) { return }
 
 $version = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\project\config\release\version.txt')).Trim()
 if ($version -notmatch '^(0|[1-9]\d*)\.[0-9]\.[0-9]$') { return }
-$header = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\app_version.h'))
+$header = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\config\app_version.h'))
 $resource = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\project\resources\app.rc'))
 $manifest = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\project\resources\app.manifest'))
 $parts = $version.Split('.')
@@ -45,4 +45,5 @@ if ([string]::IsNullOrWhiteSpace($userEmail)) { $identityArgs += @('-c', 'user.e
 & $git.Source -C $ProjectDir @identityArgs commit -m "chore(release): prepare v$version" -- @versionFiles
 if ($LASTEXITCODE -ne 0) { throw "Falha ao guardar automaticamente a versão $version." }
 Write-Host "[OmniGhost Version] Versão $version guardada automaticamente; working tree limpo."
+
 

@@ -1,9 +1,9 @@
-#include "game_package.h"
+﻿#include "game_package.h"
 
 #include "../platform/app_paths.h"
 #include "../platform/embedded_resources.h"
 #include "../platform/strprotect/strprotect.h"
-#include "../licensing/license_service.h"
+#include "../auth/licensing/license_service.h"
 #include "../window/ui/ui_feedback.h"
 
 #include <Windows.h>

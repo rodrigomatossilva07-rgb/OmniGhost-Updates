@@ -3,7 +3,7 @@
 #include "src/games/Fivem/aimbot/aim_type.h"
 #include "../makcu/makcu_wrapper.h"
 #include "../kmbox/kmbox_net.h"
-#include "../ferrum/ferrum_device.h"
+#include "../hardware/ferrum/ferrum_device.h"
 
 #include <string>
 
@@ -53,4 +53,5 @@ const char* LocalizedChannelLabel(std::string_view channel) {
 }
 
 }
+
 

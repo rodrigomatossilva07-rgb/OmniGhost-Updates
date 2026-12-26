@@ -1,7 +1,7 @@
 ﻿#include "game_adapter_registry.h"
 #include "game_launch_service.h"
 
-#include "../globals.h"
+#include "../config/globals.h"
 #include "../makcu/makcu_wrapper.h"
 #include "../platform/offset_auto.h"
 #include "../config/config_manager.h"
@@ -510,4 +510,5 @@ AdapterStartResult StartGameAdapter(::Launcher::GameId game) {
     return { true, {} };
 }
 }
+
 

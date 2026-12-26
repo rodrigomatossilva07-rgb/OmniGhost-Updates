@@ -5,7 +5,7 @@
 #include "cs2_game.h"
 #include "platform/offset_auto.h"
 #include "Memory/Memory.h"
-#include "globals.h"
+#include "config/globals.h"
 #include "games/Cs2/radar/cs2_web_radar.h"
 #include "../../../project/third_party/keyauth/x64/lib/QRCode/qrcode.hpp"
 #include "imgui.h"
@@ -344,5 +344,6 @@ void DrawCs2Status() {
     EndCard();
     EndCardRow();
 }
+
 
 

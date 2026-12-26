@@ -5,7 +5,7 @@
 #include "unique_handle.h"
 #include "scope_exit.h"
 #include "text_encoding.h"
-#include "../app_version.h"
+#include "../config/app_version.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -381,4 +381,5 @@ const char* PreviousRunStateName(PreviousRunState state) noexcept {
 }
 
 }
+
 

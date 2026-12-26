@@ -21,7 +21,7 @@ if ($main -notmatch 'OMNIGHOST_PUBLISH_BUILD.*OMNIGHOST_SKIP_KEYAUTH') {
 }
 
 $version = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\project\config\release\version.txt')).Trim()
-$header = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\app_version.h'))
+$header = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\config\app_version.h'))
 if ($version -notmatch '^(0|[1-9]\d*)\.[0-9]\.[0-9]$' -or
     $header -notmatch ('Version\[\]\s*=\s*"' + [regex]::Escape($version) + '"')) {
     throw 'A versão de release e app_version.h estão dessincronizados.'
@@ -49,4 +49,5 @@ foreach ($invalid in $invalidCollisionFiles) {
     Write-Warning "Collision map incompleto será excluído dos recursos embedded: $($invalid.Name)"
 }
 Write-Host "[PASS] Release readiness: versão $version, licença local ausente, $(@($offsets.builds.PSObject.Properties).Count) builds FiveM e $($validCollisionFiles.Count) mapas CS2 válidos verificados."
+
 

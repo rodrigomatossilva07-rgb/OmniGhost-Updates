@@ -6,11 +6,11 @@
 #include "../../input/hotkeys.h"
 #include "../../components/InputDevicesCard.h"
 #include "config/app_settings.h"
-#include "../../../globals.h"
+#include "../../../config/globals.h"
 #include "../../../launcher/launcher_assets.h"
 #include "../../ui/brand_assets.h"
 #include "../../../auth/local_auth_service.h"
-#include "../../../licensing/license_service.h"
+#include "../../../auth/licensing/license_service.h"
 #include "platform/monitor_utils.h"
 #include "Memory/Memory.h"
 #include "src/games/Cs2/cs2_game.h"
@@ -359,5 +359,6 @@ void DrawConfigs(Overlay* self)
         CyberWidgets::EndCard();
     }
 }
+
 
 

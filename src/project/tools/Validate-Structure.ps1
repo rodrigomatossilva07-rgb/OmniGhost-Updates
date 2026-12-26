@@ -1,4 +1,4 @@
-
+﻿
 
 
 
@@ -65,9 +65,9 @@ $REQUIRED_FILES = @(
     ".editorconfig",
     ".pre-commit-config.yaml",
     "src/main.cpp",
-    "src/app_version.h",
-    "src/constants.h",
-    "src/globals.h",
+    "src/config/app_version.h",
+    "src/config/constants.h",
+    "src/config/globals.h",
     "src/project/data/rust_offsets.json",
     "src/project/data/cs2_offsets.json",
     "src/project/data/fivem_offsets.json",

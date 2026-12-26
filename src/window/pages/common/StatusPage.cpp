@@ -1,7 +1,7 @@
 ﻿#include "../../ui/widgets.h"
 #include "../../components/menu_tab.h"
 #include "../../platform/strprotect/strprotect.h"
-#include "../../../globals.h"
+#include "../../../config/globals.h"
 #include "config/app_settings.h"
 #include "game/offsets.h"
 #include "game/esp_manager.h"
@@ -148,5 +148,6 @@ void DrawFiveMStatus()
 
     ImGui::PopID();
 }
+
 
 

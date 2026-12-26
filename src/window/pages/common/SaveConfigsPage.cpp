@@ -2,9 +2,9 @@
 #include "../../theme/theme.h"
 #include "../../platform/strprotect/strprotect.h"
 #include "../../localization/localization.h"
-#include "../../../globals.h"
-#include "../../../licensing/license_service.h"
-#include "../../../app_version.h"
+#include "../../../config/globals.h"
+#include "../../../auth/licensing/license_service.h"
+#include "../../../config/app_version.h"
 #include "config/app_settings.h"
 #include "src/games/Cs2/config/cs2_config.h"
 #include "aimbot/aimbot.h"
@@ -857,5 +857,6 @@ void DrawSaveConfigs()
     CyberWidgets::EndSurfaceList();
     CyberWidgets::EndCard();
 }
+
 
 

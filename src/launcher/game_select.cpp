@@ -6,7 +6,7 @@
 #include "epic_game_update_check.h"
 #include "launcher_status.h"
 #include "remote_usage_service.h"
-#include "../app_version.h"
+#include "../config/app_version.h"
 #include "../updater/update_ui.h"
 #include "../updater/update_service.h"
 #include "../platform/app_paths.h"
@@ -32,9 +32,9 @@
 #include "../platform/monitor_utils.h"
 #include "../window/core/window.hpp"
 #include "../window/onboarding/onboarding.h"
-#include "../globals.h"
+#include "../config/globals.h"
 #include "../auth/local_auth_service.h"
-#include "../licensing/license_service.h"
+#include "../auth/licensing/license_service.h"
 #include "../platform/offset_auto.h"
 #include "src/games/Cs2/cs2_game.h"
 #include "src/games/Fortnite/fortnite_game.h"
@@ -42,7 +42,7 @@
 #include "src/games/Fivem/aimbot/aim_type.h"
 #include "../makcu/makcu_wrapper.h"
 #include "../kmbox/kmbox_net.h"
-#include "../ferrum/ferrum_device.h"
+#include "../hardware/ferrum/ferrum_device.h"
 #include "window/ui/fonts.h"
 #include "imgui.h"
 #include <misc/cpp/imgui_stdlib.h>
@@ -496,5 +496,6 @@ bool ConsumeLogoutRequest() {
 }
 
 }
+
 
 

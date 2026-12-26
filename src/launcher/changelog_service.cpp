@@ -3,7 +3,7 @@
 #include "../platform/app_paths.h"
 #include "../platform/scope_exit.h"
 #include "../platform/thread_utils.h"
-#include "../app_version.h"
+#include "../config/app_version.h"
 #include "../updater/http_client.h"
 #include "../updater/json.h"
 #include "../updater/github_release_resolver.h"
@@ -574,4 +574,5 @@ void ChangelogService::Shutdown() {
 }
 
 }
+
 

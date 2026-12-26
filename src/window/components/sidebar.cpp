@@ -4,12 +4,12 @@
 #include "ui/fonts.h"
 #include "components/menu_tab.h"
 #include "localization/localization.h"
-#include "globals.h"
+#include "config/globals.h"
 #include "../config/app_settings.h"
 #include "../launcher/launcher_assets.h"
 #include "ui/brand_assets.h"
 #include "../auth/local_auth_service.h"
-#include "../licensing/license_service.h"
+#include "../auth/licensing/license_service.h"
 #include <algorithm>
 #include <string>
 
@@ -184,4 +184,5 @@ namespace CyberWidgets {
     }
 
 }
+
 

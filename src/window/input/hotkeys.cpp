@@ -7,7 +7,7 @@
 #include "../config/config_manager.h"
 #include "../platform/app_paths.h"
 #include "../platform/screenshot.h"
-#include "../globals.h"
+#include "../config/globals.h"
 #include "src/games/Fivem/aimbot/aim_type.h"
 #include "src/games/Fivem/aimbot/aimbot.h"
 #include "src/games/Fivem/esp/esp.h"
@@ -729,4 +729,5 @@ namespace Hotkeys {
     }
 
 }
+
 

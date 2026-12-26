@@ -7,7 +7,7 @@
 #include "kmbox_net.h"
 #include "../platform/thread_utils.h"
 #include "../platform/unique_socket.h"
-#include "../platform/constants.h"
+#include "../config/constants.h"
 
 #include <algorithm>
 #include <array>
@@ -426,4 +426,5 @@ std::string LastError() {
 }
 
 }
+
 

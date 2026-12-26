@@ -1,7 +1,7 @@
 ﻿#include "config_core.h"
 #include "config_manager.h"
 #include "app_settings.h"
-#include "globals.h"
+#include "config/globals.h"
 
 #include <nlohmann/json.hpp>
 

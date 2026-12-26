@@ -1,8 +1,8 @@
 ﻿#include "remote_usage_service.h"
 
 #include "launcher_data.h"
-#include "../app_version.h"
-#include "../licensing/license_service.h"
+#include "../config/app_version.h"
+#include "../auth/licensing/license_service.h"
 #include "../updater/json.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
@@ -237,4 +237,5 @@ bool TryGetSummary(::Launcher::GameId game, Summary& summary) noexcept {
     return true;
 }
 }
+
 

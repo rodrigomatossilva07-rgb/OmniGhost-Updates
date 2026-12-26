@@ -7,7 +7,7 @@
 #include "weapons/cs2_weapons.h"
 #include "weapons/cs2_weapon_icons.h"
 #include "Memory/Memory.h"
-#include "globals.h"
+#include "config/globals.h"
 #include "gameplay/esp_core.h"
 #include "gameplay/entity_cache_hub.h"
 #include "gameplay/frame_pipeline.h"
@@ -760,4 +760,5 @@ static bool ShouldYieldToCameraQuick() noexcept {
 #include "session/cs2_lifecycle.inl"
 #include "offsets/cs2_offset_validation.inl"
 }
+
 

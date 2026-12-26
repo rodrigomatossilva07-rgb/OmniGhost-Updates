@@ -1,6 +1,6 @@
-#include "config_manager.h"
+﻿#include "config_manager.h"
 #include "config_games.h"
-#include "../globals.h"
+#include "../config/globals.h"
 #include "../platform/app_paths.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
@@ -293,3 +293,4 @@ bool WithdrawCommunityConfig(const std::string&) { SetStatus("Comunidade ainda n
 bool RevertCommunityConfig() { SetStatus("Nao existe configuracao comunitaria para reverter."); return false; }
 
 }
+

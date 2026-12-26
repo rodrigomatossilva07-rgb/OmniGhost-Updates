@@ -2,8 +2,8 @@
 #include <TlHelp32.h>
 #include <Shellapi.h>
 
-#include "globals.h"
-#include "app_version.h"
+#include "config/globals.h"
+#include "config/app_version.h"
 #include "window/core/window.hpp"
 #include "window/theme/theme.h"
 #include "window/onboarding/onboarding.h"
@@ -18,7 +18,7 @@
 #include "launcher/game_launch_service.h"
 #include "launcher/game_adapter_registry.h"
 #include "launcher/remote_usage_service.h"
-#include "licensing/license_service.h"
+#include "auth/licensing/license_service.h"
 #include "updater/update_service.h"
 #include "updater/updater_mode.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
@@ -1563,6 +1563,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         LocalFree(argv);
     return result;
 }
+
 
 
 

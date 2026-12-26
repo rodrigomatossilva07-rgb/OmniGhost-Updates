@@ -1,6 +1,6 @@
 ﻿#include "offsets.h"
 
-#include "globals.h"
+#include "config/globals.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include "../../../platform/offset_source.h"
 #include "../../../platform/logging.h"
@@ -613,4 +613,5 @@ bool HasAnyCriticalOffsets() {
 }
 
 }
+
 

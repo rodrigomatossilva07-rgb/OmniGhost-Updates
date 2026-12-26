@@ -1,8 +1,8 @@
-#pragma once
+﻿#pragma once
 
 #include "platform/expected.h"
 #include "platform/offset_auto.h"
-#include "globals.h"
+#include "config/globals.h"
 #include <memory>
 #include <string>
 #include <string_view>
@@ -62,3 +62,4 @@ public:
 };
 
 }
+

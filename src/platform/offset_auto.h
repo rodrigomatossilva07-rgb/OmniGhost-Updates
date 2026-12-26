@@ -1,9 +1,9 @@
-#pragma once
+﻿#pragma once
 #include <atomic>
 #include <mutex>
 #include <string>
 #include <string_view>
-#include "../globals.h"
+#include "../config/globals.h"
 
 namespace OmniGhost::OffsetAuto {
 
@@ -69,3 +69,4 @@ bool SupportsAutomaticRefresh(ActiveGame game);
 int RefreshAllSupported(bool force = false);
 
 }
+

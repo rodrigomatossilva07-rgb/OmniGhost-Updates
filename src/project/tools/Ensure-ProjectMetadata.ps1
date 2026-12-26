@@ -9,7 +9,7 @@ Set-StrictMode -Version Latest
 
 $ProjectDir = [System.IO.Path]::GetFullPath((Join-Path $ProjectDir '.'))
 $VersionFile = Join-Path $ProjectDir 'src\project\config\release\version.txt'
-$HeaderFile = Join-Path $ProjectDir 'src\app_version.h'
+$HeaderFile = Join-Path $ProjectDir 'src\config\app_version.h'
 $ResourceFile = Join-Path $ProjectDir 'src\project\resources\app.rc'
 $ManifestFile = Join-Path $ProjectDir 'src\project\resources\app.manifest'
 $IconFile = Join-Path $ProjectDir 'src\project\resources\OmniGhost.ico'
@@ -68,7 +68,7 @@ function Get-VersionFromResource {
 
 
 Require-SourceFile -Path $VersionFile -DisplayName 'version.txt'
-Require-SourceFile -Path $HeaderFile -DisplayName 'src\app_version.h'
+Require-SourceFile -Path $HeaderFile -DisplayName 'src\config\app_version.h'
 Require-SourceFile -Path $ResourceFile -DisplayName 'src\project\resources\app.rc'
 Require-SourceFile -Path $ManifestFile -DisplayName 'src\project\resources\app.manifest'
 Require-SourceFile -Path $IconFile -DisplayName 'src\project\resources\OmniGhost.ico'
@@ -106,4 +106,5 @@ if (($HeaderVersion -ne $Version) -or ($ResourceVersion -ne $Version) -or ($Mani
     Write-MetadataLog "Validação concluída: versão $Version sincronizada."
 }
 exit 0
+
 

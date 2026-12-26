@@ -1,7 +1,7 @@
-#include "game_launch_service.h"
+﻿#include "game_launch_service.h"
 #include "game_adapter_registry.h"
 
-#include "../globals.h"
+#include "../config/globals.h"
 #include "../platform/offset_auto.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include "src/games/Fivem/game/game.h"
@@ -147,3 +147,4 @@ bool Initialize(::Launcher::GameId selected) {
 }
 
 }
+

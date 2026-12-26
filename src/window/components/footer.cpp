@@ -2,7 +2,7 @@
 #include "theme/theme.h"
 #include "ui/fonts.h"
 #include "localization/localization.h"
-#include "globals.h"
+#include "config/globals.h"
 #include "src/games/Cs2/cs2_game.h"
 #include "src/games/Rust/rust_game.h"
 #include "../config/app_settings.h"
@@ -159,4 +159,5 @@ namespace CyberWidgets {
     }
 
 }
+
 

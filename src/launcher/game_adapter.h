@@ -1,7 +1,7 @@
-#pragma once
+﻿#pragma once
 
 #include "launcher_data.h"
-#include "../globals.h"
+#include "../config/globals.h"
 
 #include <cstdint>
 #include <string>
@@ -116,3 +116,4 @@ public:
 };
 
 }
+

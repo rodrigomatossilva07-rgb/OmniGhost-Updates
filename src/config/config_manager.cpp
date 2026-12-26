@@ -7,14 +7,14 @@
 #include "config_friends.h"
 #include "config_aimtype.h"
 #include "../window/input/hotkeys.h"
-#include "../globals.h"
-#include "../constants.h"
-#include "../app_version.h"
+#include "../config/globals.h"
+#include "../config/constants.h"
+#include "../config/app_version.h"
 #include "../platform/app_paths.h"
 #include "../../src/games/Fivem/aimbot/aimbot.h"
 #include "../../src/games/Fivem/esp/esp.h"
 #include "../../src/games/Fivem/friends/friends.h"
-#include "../../src/licensing/license_service.h"
+#include "../../src/auth/licensing/license_service.h"
 #include "../../src/updater/json.h"
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -841,4 +841,5 @@ std::string GetLastStatus() {
 }
 
 }
+
 

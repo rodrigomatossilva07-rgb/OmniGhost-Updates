@@ -9,7 +9,7 @@
 #include "../platform/thread_utils.h"
 #include "../platform/text_encoding.h"
 #include "../platform/unique_handle.h"
-#include "../platform/constants.h"
+#include "../config/constants.h"
 
 #include <algorithm>
 #include <atomic>
@@ -372,4 +372,5 @@ std::string LastError() {
 }
 
 }
+
 

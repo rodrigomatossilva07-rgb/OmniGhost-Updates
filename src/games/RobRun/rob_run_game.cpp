@@ -1,6 +1,6 @@
-#include "rob_run_game.h"
+﻿#include "rob_run_game.h"
 #include "config/rob_run_config.h"
-#include "globals.h"
+#include "config/globals.h"
 #include "imgui.h"
 #include "platform/app_paths.h"
 #include "platform/offset_source.h"
@@ -146,7 +146,7 @@ bool LoadRuntimeOffsets() {
     if (!g_offsets.battle_character_id || !g_offsets.battle_character_transform ||
         !g_offsets.transform_x || !g_offsets.transform_y || !g_offsets.transform_z ||
         !g_offsets.camera_position) {
-        SetStatus("Offsets cr�ticos IL2CPP ausentes no JSON");
+        SetStatus("Offsets crï¿½ticos IL2CPP ausentes no JSON");
         return false;
     }
 
@@ -282,7 +282,7 @@ bool Attach() {
     }
 
     if (!OmniGhost::GameLaunch::IsProcessPresent(::Launcher::GameId::RobRun)) {
-        SetStatus("Processo ROB RUN n�o encontrado.");
+        SetStatus("Processo ROB RUN nï¿½o encontrado.");
         return false;
     }
 
@@ -311,7 +311,7 @@ bool Attach() {
         }
     }
     if (executable.empty()) {
-        SetStatus("Processo ROB RUN n�o encontrado.");
+        SetStatus("Processo ROB RUN nï¿½o encontrado.");
         return false;
     }
 
@@ -324,7 +324,7 @@ bool Attach() {
     runtime.unityplayer_base = mem.GetBaseDaddy("UnityPlayer.dll");
 
     if (!runtime.gameassembly_base) {
-        SetStatus("GameAssembly.dll n�o encontrado.");
+        SetStatus("GameAssembly.dll nï¿½o encontrado.");
         mem.InvalidateProcess();
         return false;
     }
@@ -572,3 +572,4 @@ bool GiveCameraPriorityBeforeOptionalDma() {
 }
 
 }
+

@@ -1,4 +1,4 @@
-#include "esp_manager.h"
+﻿#include "esp_manager.h"
 #include "config/app_settings.h"
 #include "src/project/third_party/ImGui/imgui.h"
 #include "offsets.h"
@@ -12,7 +12,7 @@
 #include "visibility.h"
 #include "../playerInfo/PedData.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
-#include "globals.h"
+#include "config/globals.h"
 #include <iostream>
 #include <cstdio>
 #include <algorithm>
@@ -1900,3 +1900,4 @@ namespace FiveM {
         }
     }
 }
+

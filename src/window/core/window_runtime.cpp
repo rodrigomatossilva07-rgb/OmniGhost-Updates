@@ -16,7 +16,7 @@
 #include "../launcher/launcher_assets.h"
 #include "../platform/offset_auto.h"
 #include "../gameplay/dma_telemetry_log.h"
-#include "../globals.h"
+#include "../config/globals.h"
 
 #include <dwmapi.h>
 #include <mmsystem.h>
@@ -987,5 +987,6 @@ LRESULT CALLBACK Overlay::WindowProc(
         lparam
     );
 }
+
 
 

@@ -9,7 +9,7 @@ Set-StrictMode -Version Latest
 
 $ProjectDir = [System.IO.Path]::GetFullPath($ProjectDir)
 $VersionFile = Join-Path $ProjectDir 'src\project\config\release\version.txt'
-$HeaderFile = Join-Path $ProjectDir 'src\app_version.h'
+$HeaderFile = Join-Path $ProjectDir 'src\config\app_version.h'
 $ResourceFile = Join-Path $ProjectDir 'src\project\resources\app.rc'
 $ManifestFile = Join-Path $ProjectDir 'src\project\resources\app.manifest'
 $Utf8NoBom = New-Object System.Text.UTF8Encoding -ArgumentList $false
@@ -74,4 +74,5 @@ if ($UpdatedManifest -ceq $Manifest -and $Manifest -notmatch ('\bversion="' + [r
 Write-IfChanged -Path $ManifestFile -Content $UpdatedManifest
 
 Write-Host "[OmniGhost] Versão preparada: $Version"
+
 

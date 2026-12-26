@@ -1,9 +1,9 @@
-#include "package_store.h"
+﻿#include "package_store.h"
 #include "game_package.h"
 
 #include "../platform/app_paths.h"
 #include "../platform/strprotect/strprotect.h"
-#include "../licensing/license_service.h"
+#include "../auth/licensing/license_service.h"
 
 #include <Windows.h>
 #include <wincred.h>

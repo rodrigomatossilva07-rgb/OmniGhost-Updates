@@ -1,10 +1,10 @@
-#ifndef WIN32_LEAN_AND_MEAN
+﻿#ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
 #endif
 #include <Windows.h>
 
 #include "aim_type.h"
-#include "ferrum/ferrum_device.h"
+#include "hardware/ferrum/ferrum_device.h"
 #include "kmbox/kmbox_net.h"
 #include "makcu/makcu_wrapper.h"
 
@@ -292,3 +292,4 @@ std::string LastError(DeviceType type) {
 }
 
 }
+

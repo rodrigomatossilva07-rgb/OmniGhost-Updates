@@ -1,5 +1,5 @@
 ﻿#include "update_service.h"
-#include "../app_version.h"
+#include "../config/app_version.h"
 #include "../platform/app_paths.h"
 #include "../platform/scope_exit.h"
 #include "../platform/session_log.h"
@@ -7,7 +7,7 @@
 #include "../platform/text_encoding.h"
 #include "../platform/unique_handle.h"
 #include "../launcher/remote_usage_service.h"
-#include "../licensing/license_service.h"
+#include "../auth/licensing/license_service.h"
 #include "crypto.h"
 #include "github_release_resolver.h"
 #include "installation_integrity.h"
@@ -1293,4 +1293,5 @@ bool ConfirmUpdaterStartupFromCommandLine(int argc, wchar_t** argv) {
     return static_cast<bool>(stream);
 }
 }
+
 

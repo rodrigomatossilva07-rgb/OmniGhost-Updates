@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$ProjectDir
 )
@@ -53,7 +53,7 @@ foreach ($propertySheet in @('OmniGhost.Common.props', 'OmniGhost.Release.props'
 }
 
 $version = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\project\config\release\version.txt')).Trim()
-$header = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\app_version.h'))
+$header = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\config\app_version.h'))
 $resource = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\project\resources\app.rc'))
 Assert (Is-Version $version) "version.txt is invalid: $version"
 Assert ($header -match ('Version\[\]\s*=\s*"' + [regex]::Escape($version) + '"')) 'app_version.h is not synchronized.'
@@ -123,3 +123,4 @@ Assert ($workflow -match '\$expected\s*=\s*@\(''OmniGhost\.zip'',''update\.json'
 Assert ($workflow -notmatch 'uses:\s*[^\r\n]+@v\d') 'A GitHub Action still uses a mutable major-version reference.'
 
 Write-Host '[OmniGhost Tests] Version rollover, synchronized metadata, publication policy and CI workflow: PASS'
+

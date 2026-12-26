@@ -1,4 +1,4 @@
-#include "license_installer.h"
+﻿#include "license_installer.h"
 
 #include "game_package.h"
 #include "package_store.h"
@@ -6,7 +6,7 @@
 #include "../platform/app_paths.h"
 #include "../platform/offset_source.h"
 #include "../platform/embedded_resources.h"
-#include "../licensing/license_service.h"
+#include "../auth/licensing/license_service.h"
 #include "../auth/keyauth_gateway.h"
 #include "../auth/launcher_account_service.h"
 #include "../window/ui/ui_feedback.h"
@@ -74,7 +74,7 @@ struct LicenseInstaller::Impl {
         switch (session.state) {
             case InstallFlowState::Idle:
                 session.state = InstallFlowState::CheckingLicense;
-                session.currentOperation = "Verificando licença...";
+                session.currentOperation = "Verificando licenÃ§a...";
                 progressCb(session);
                 break;
 
@@ -82,7 +82,7 @@ struct LicenseInstaller::Impl {
                 session.licenseResult = CheckLicenseOnline(session.gameId);
                 if (session.licenseResult == LicenseCheckResult::Authorized) {
                     session.state = InstallFlowState::LicenseValid;
-                    session.currentOperation = "Licença válida. Preparando download...";
+                    session.currentOperation = "LicenÃ§a vÃ¡lida. Preparando download...";
                 } else if (session.licenseResult == LicenseCheckResult::OfflineAllowed) {
                     session.state = InstallFlowState::LicenseValid;
                     session.currentOperation = "Modo offline autorizado.";
@@ -100,7 +100,7 @@ struct LicenseInstaller::Impl {
                 auto configIt = gameConfigs_.find(session.gameId);
                 if (configIt == gameConfigs_.end()) {
                     session.state = InstallFlowState::Failed;
-                    session.error = "Configuração do jogo não encontrada";
+                    session.error = "ConfiguraÃ§Ã£o do jogo nÃ£o encontrada";
                     completeCb(session.gameId, false, session.error);
                     break;
                 }
@@ -135,7 +135,7 @@ struct LicenseInstaller::Impl {
                 auto manifestOpt = Packages::PackageManager::Instance().GetManifest(session.gameId, configIt->second.packageName);
                 if (!manifestOpt) {
                     session.state = InstallFlowState::Failed;
-                    session.error = "Manifesto não encontrado";
+                    session.error = "Manifesto nÃ£o encontrado";
                     completeCb(session.gameId, false, session.error);
                     break;
                 }
@@ -198,7 +198,7 @@ struct LicenseInstaller::Impl {
 
                 if (verifyStatus != Packages::VerificationStatus::Verified) {
                     session.state = InstallFlowState::Failed;
-                    session.error = "Verificação de integridade falhou";
+                    session.error = "VerificaÃ§Ã£o de integridade falhou";
                     completeCb(session.gameId, false, session.error);
                     break;
                 }
@@ -244,7 +244,7 @@ struct LicenseInstaller::Impl {
                     session.progress = 0.95f;
                 } else {
                     session.state = InstallFlowState::Failed;
-                    session.error = "Instalação falhou: " + installResult.error;
+                    session.error = "InstalaÃ§Ã£o falhou: " + installResult.error;
                     completeCb(session.gameId, false, session.error);
                 }
                 progressCb(session);
@@ -252,14 +252,14 @@ struct LicenseInstaller::Impl {
             }
 
             case InstallFlowState::Finalizing: {
-                session.currentOperation = "Finalizando instalação...";
+                session.currentOperation = "Finalizando instalaÃ§Ã£o...";
                 session.progress = 1.0f;
                 progressCb(session);
 
                 OfflineLicensePolicy::RecordOnlineCheck(session.gameId);
 
                 session.state = InstallFlowState::Completed;
-                session.currentOperation = "Concluído";
+                session.currentOperation = "ConcluÃ­do";
                 progressCb(session);
 
                 if (session.autoLaunch) {
@@ -299,13 +299,13 @@ struct LicenseInstaller::Impl {
 
     std::string GetLicenseErrorMessage(LicenseCheckResult result) {
         switch (result) {
-            case LicenseCheckResult::NotAuthorized: return "Licença não autorizada para este jogo";
-            case LicenseCheckResult::Expired: return "Licença expirada";
-            case LicenseCheckResult::Revoked: return "Licença revogada";
-            case LicenseCheckResult::OfflineDenied: return "Acesso offline não permitido";
-            case LicenseCheckResult::NetworkError: return "Erro de rede ao verificar licença";
-            case LicenseCheckResult::ServerError: return "Erro do servidor de licenças";
-            default: return "Erro desconhecido na verificação de licença";
+            case LicenseCheckResult::NotAuthorized: return "LicenÃ§a nÃ£o autorizada para este jogo";
+            case LicenseCheckResult::Expired: return "LicenÃ§a expirada";
+            case LicenseCheckResult::Revoked: return "LicenÃ§a revogada";
+            case LicenseCheckResult::OfflineDenied: return "Acesso offline nÃ£o permitido";
+            case LicenseCheckResult::NetworkError: return "Erro de rede ao verificar licenÃ§a";
+            case LicenseCheckResult::ServerError: return "Erro do servidor de licenÃ§as";
+            default: return "Erro desconhecido na verificaÃ§Ã£o de licenÃ§a";
         }
     }
 
@@ -566,3 +566,4 @@ void OfflineLicensePolicy::RecordOfflineAccess(const std::string& gameId) {
 }
 
 } // namespace OmniGhost::Launcher
+

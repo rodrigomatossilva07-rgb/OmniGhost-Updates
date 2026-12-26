@@ -1,8 +1,8 @@
-
+﻿
 #include "peddata.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include "../game/game.h"
-#include "globals.h"
+#include "config/globals.h"
 #include "../esp/esp.h"
 #include "../aimbot/aimbot.h"
 #include <iostream>
@@ -294,3 +294,4 @@ void PedCacheManager::cleanupUnlocked() {
         }
     }
 }
+

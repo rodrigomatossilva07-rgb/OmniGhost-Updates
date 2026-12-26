@@ -2,7 +2,7 @@
 
 #include "../config/app_settings.h"
 #include "../config/config_manager.h"
-#include "../licensing/license_service.h"
+#include "../auth/licensing/license_service.h"
 #include "../window/animation/animations.h"
 #include "../window/ui/brand_assets.h"
 #include "../window/animation/digital_rain.h"
@@ -1505,5 +1505,6 @@ bool ConsumeCloseRequest() {
 }
 
 }
+
 
 

@@ -1,6 +1,6 @@
 ﻿#include "launcher_account_service.h"
 
-#include "../app_version.h"
+#include "../config/app_version.h"
 #include "../platform/internet_handle.h"
 #include "../platform/scope_exit.h"
 #include "../platform/system_info.h"
@@ -852,4 +852,5 @@ void LauncherAccountService::ClearLocked() noexcept {
 }
 
 }
+
 

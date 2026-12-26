@@ -2,7 +2,7 @@
 #include "esp_manager.h"
 #include "offsets.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
-#include "globals.h"
+#include "config/globals.h"
 #include "../playerInfo/PedData.h"
 #include "gameplay/weapon_name_registry.h"
 #include <cmath>
@@ -181,4 +181,5 @@ bool ReinitDma() {
 }
 
 }
+
 

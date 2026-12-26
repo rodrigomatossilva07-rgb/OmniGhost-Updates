@@ -2,7 +2,7 @@
 
 #include "ui/fonts.h"
 #include "components/menu_tab.h"
-#include "globals.h"
+#include "config/globals.h"
 #include "theme/theme.h"
 #include "ui/widgets.h"
 #include "localization/localization.h"
@@ -863,5 +863,6 @@ void Overlay::WaitForEvents(std::chrono::milliseconds timeout) {
         QS_ALLINPUT, MWMO_ALERTABLE);
     (void)result;
 }
+
 
 

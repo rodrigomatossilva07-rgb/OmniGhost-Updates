@@ -11,7 +11,7 @@ Set-StrictMode -Version Latest
 
 $ProjectDir = [System.IO.Path]::GetFullPath((Join-Path $ProjectDir '.'))
 $VersionFile = Join-Path $ProjectDir 'src\project\config\release\version.txt'
-$HeaderFile = Join-Path $ProjectDir 'src\app_version.h'
+$HeaderFile = Join-Path $ProjectDir 'src\config\app_version.h'
 $ResourceFile = Join-Path $ProjectDir 'src\project\resources\app.rc'
 $ManifestFile = Join-Path $ProjectDir 'src\project\resources\app.manifest'
 $BackupDir = Join-Path $ProjectDir 'artifacts\version-backup'
@@ -217,4 +217,5 @@ catch {
     Remove-StateAndLock
     throw
 }
+
 
