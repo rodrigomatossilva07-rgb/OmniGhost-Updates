@@ -584,7 +584,7 @@ if (WIN32)
     target_compile_definitions(OmniGhost PRIVATE OMNIGHOST_KEYAUTH_AVAILABLE=1)
     # ATL stub for the prebuilt KeyAuth library (ATL SDK not installed).
     target_sources(OmniGhost PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/auth/atl_stub.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/auth/stubs/atl_stub.cpp"
     )
 endif()
 

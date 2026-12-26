@@ -5,8 +5,8 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $ProjectDir = [IO.Path]::GetFullPath($ProjectDir)
 
-$license = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\licensing\license_service.cpp'))
-$licenseHeader = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\licensing\license_service.h'))
+$license = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src/auth/licensing/license_service.cpp'))
+$licenseHeader = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src/auth/licensing/license_service.h'))
 if ($license -match 'TemporaryDevelopmentLicense|CreateTemporaryLocalLicense|ActivateLocalKey|kLocalVerifierSha256|localLicenseValid' -or
     $licenseHeader -match 'CreateTemporaryLocalLicense|ActivateLocalKey|localLicenseValid') {
     throw 'Uma via de licença local de desenvolvimento continua no código.'
@@ -49,5 +49,6 @@ foreach ($invalid in $invalidCollisionFiles) {
     Write-Warning "Collision map incompleto será excluído dos recursos embedded: $($invalid.Name)"
 }
 Write-Host "[PASS] Release readiness: versão $version, licença local ausente, $(@($offsets.builds.PSObject.Properties).Count) builds FiveM e $($validCollisionFiles.Count) mapas CS2 válidos verificados."
+
 
 

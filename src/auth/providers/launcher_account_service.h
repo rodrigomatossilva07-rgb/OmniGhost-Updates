@@ -1,6 +1,6 @@
 #pragma once
 
-#include "keyauth_gateway.h"
+#include "../core/keyauth_gateway.h"
 
 #include <chrono>
 #include <memory>

@@ -33,7 +33,7 @@
 #include "../window/core/window.hpp"
 #include "../window/onboarding/onboarding.h"
 #include "../config/globals.h"
-#include "../auth/local_auth_service.h"
+#include "../auth/providers/local_auth_service.h"
 #include "../auth/licensing/license_service.h"
 #include "../platform/offset_auto.h"
 #include "src/games/Cs2/cs2_game.h"
@@ -496,6 +496,7 @@ bool ConsumeLogoutRequest() {
 }
 
 }
+
 
 
 

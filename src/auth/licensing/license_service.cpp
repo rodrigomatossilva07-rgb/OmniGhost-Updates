@@ -1,6 +1,6 @@
 #include "license_service.h"
-#include "../auth/keyauth_remote_provider.h"
-#include "../auth/launcher_account_service.h"
+#include "../auth/core/keyauth_remote_provider.h"
+#include "../auth/providers/launcher_account_service.h"
 #include "../launcher/remote_usage_service.h"
 #include "../platform/app_paths.h"
 #include "../platform/scope_exit.h"

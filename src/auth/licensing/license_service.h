@@ -5,8 +5,8 @@
 #include <string_view>
 #include <vector>
 
-#include "../auth/keyauth_gateway.h"
-#include "../auth/launcher_account_service.h"
+#include "../auth/core/keyauth_gateway.h"
+#include "../auth/providers/launcher_account_service.h"
 
 namespace OmniGhost::Licensing {
 

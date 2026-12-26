@@ -65,7 +65,7 @@ foreach ($file in @(
     'src\platform\runtime_bootstrap.cpp','src\platform\runtime_bootstrap.h',
 	'src\project\tools\Build-EmbeddedOffsets.ps1','src\project\tools\Build-EmbeddedRuntime.ps1','src\project\tools\Build-EmbeddedResources.ps1','src\project\tools\Build-CompilePhase.ps1','src\project\tools\ReleaseOutput.ps1','src\project\tools\Verify-BuildMatrix.ps1','src\project\tools\Finalize-VersionCommit.ps1',
     'src\project\data\fortnite_offsets.json','src\project\data\warzone_offsets.json',
-    'src\licensing\license_service.cpp'
+    'src/auth/licensing/license_service.cpp'
 )) { Require-File $file }
 
 foreach ($path in @('src\project\third_party\DMALibrary\libs','src\project\third_party\DMALibrary\info.db','src\project\libs\info.db','src\launcher\calibration_page.cpp','src\launcher\calibration_page.h')) {
@@ -267,7 +267,7 @@ Forbid-Text $cryptoSource 'VerifyDetachedManifestSignature|VerifyAuthenticode|ex
 $symbolsPackager = Read-Utf8Text (Join-Path $ProjectDir 'src\project\tools\Create-SymbolsPackage.ps1')
 Require-Text $symbolsPackager '\.cache\\symbols\\\$Configuration' 'Private symbol package reads the selected configuration PDBs from .cache, not build/.'
 
-$license = Read-Utf8Text (Join-Path $ProjectDir 'src\licensing\license_service.cpp')
+$license = Read-Utf8Text (Join-Path $ProjectDir 'src/auth/licensing/license_service.cpp')
 Require-Text $license 'CryptProtectData' 'Local license cache uses Windows DPAPI.'
 Require-Text $license 'CryptUnprotectData' 'Local license cache can be restored with Windows DPAPI.'
 Require-Text $license 'RemoteEntitlementGrants' 'Game access is checked against remote entitlements.'
@@ -360,3 +360,4 @@ Write-Host ("[OmniGhost Validation] OK - {0} verificações concluídas" -f $scr
 if (-not $script:VerbosePasses) {
     Write-Host '  Detalhes ocultos para manter o output legível. Define OMNIGHOST_VERBOSE_VALIDATION=1 para os mostrar.' -ForegroundColor DarkGray
 }
+

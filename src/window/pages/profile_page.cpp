@@ -1,7 +1,7 @@
 ﻿#include "../ui/widgets.h"
 #include "../theme/theme.h"
-#include "../../auth/user_profile.h"
-#include "../../auth/discord_ipc.h"
+#include "../../auth/providers/user_profile.h"
+#include "../../auth/providers/discord_ipc.h"
 #include "imgui.h"
 #include "../ui/fa_icons.h"
 #include "../animation/toast_notifications.h"
@@ -199,4 +199,5 @@ void DrawProfile() {
     }
     CyberWidgets::EndCard();
 }
+
 

@@ -9,7 +9,7 @@
 #include "../../../config/globals.h"
 #include "../../../launcher/launcher_assets.h"
 #include "../../ui/brand_assets.h"
-#include "../../../auth/local_auth_service.h"
+#include "../../../auth/providers/local_auth_service.h"
 #include "../../../auth/licensing/license_service.h"
 #include "platform/monitor_utils.h"
 #include "Memory/Memory.h"
@@ -359,6 +359,7 @@ void DrawConfigs(Overlay* self)
         CyberWidgets::EndCard();
     }
 }
+
 
 
 

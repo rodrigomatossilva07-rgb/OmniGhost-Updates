@@ -7,8 +7,8 @@
 #include "../platform/offset_source.h"
 #include "../platform/embedded_resources.h"
 #include "../auth/licensing/license_service.h"
-#include "../auth/keyauth_gateway.h"
-#include "../auth/launcher_account_service.h"
+#include "../auth/core/keyauth_gateway.h"
+#include "../auth/providers/launcher_account_service.h"
 #include "../window/ui/ui_feedback.h"
 #include "game_select.h"
 #include "../launcher/launcher_data.h"
@@ -566,4 +566,5 @@ void OfflineLicensePolicy::RecordOfflineAccess(const std::string& gameId) {
 }
 
 } // namespace OmniGhost::Launcher
+
 

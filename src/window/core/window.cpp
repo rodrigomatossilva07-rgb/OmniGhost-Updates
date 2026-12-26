@@ -32,8 +32,8 @@
 #include "src/games/RobRun/esp/rob_run_esp.h"
 #include "src/games/RobRun/aimbot/rob_run_aimbot.h"
 #include "src/games/RobRun/config/rob_run_config.h"
-#include "src/auth/discord_ipc.h"
-#include "src/auth/user_profile.h"
+#include "src/auth/providers/discord_ipc.h"
+#include "src/auth/providers/user_profile.h"
 #include "src/gameplay/triggerbot_integration.h"
 #include <shellapi.h>
 #ifndef UI_PREVIEW
@@ -863,6 +863,7 @@ void Overlay::WaitForEvents(std::chrono::milliseconds timeout) {
         QS_ALLINPUT, MWMO_ALERTABLE);
     (void)result;
 }
+
 
 
 
