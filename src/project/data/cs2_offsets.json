@@ -269,7 +269,12 @@
                                                                         "offset":  "0x25722C0",
                                                                         "comment":  "",
                                                                         "resolved":  true
-                                                                    }
+                                                                    },
+                                                    "GetLocalPawn":  {
+                                                                         "offset":  "0x255EAB8",
+                                                                         "comment":  "Local player pawn pointer",
+                                                                         "resolved":  true
+                                                                     }
                                                 }
                                  },
                        "CBaseEntity":  {

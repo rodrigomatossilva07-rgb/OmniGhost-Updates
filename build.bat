@@ -134,6 +134,12 @@ if defined VSWHERE for /f "usebackq delims=" %%V in (`"!VSWHERE!" -latest -produ
 if "%VS_MAJOR%"=="18" (set "VS_GENERATOR=Visual Studio 18 2026") else (set "VS_GENERATOR=Visual Studio 17 2022")
 set "LOCK_DIR=%ROOT%\.omnighost-build.lock"
 
+rem Encerra compilacoes anteriores automaticamente antes de travar.
+taskkill /F /IM OmniGhost.exe >nul 2>&1
+taskkill /F /IM cmake.exe >nul 2>&1
+taskkill /F /IM MSBuild.exe >nul 2>&1
+rmdir /S /Q "%LOCK_DIR%" >nul 2>&1
+
 rem Every build clears the shared cache, so serialize all configurations.
 mkdir "%LOCK_DIR%" >nul 2>&1
 if errorlevel 1 (
@@ -174,6 +180,11 @@ set "BUILD_PHASE=deps-check"
 "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Update-DmaDependencies.ps1" -EnsureLatest > "%LOG_DIR%\dma-deps-%CONFIG%.log" 2>&1
 if errorlevel 1 goto :failure
 echo [OK] Dependencias DMA verificadas.
+echo [OmniGhost] A verificar cloudflared...
+set "BUILD_PHASE=cloudflared-check"
+"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Update-Cloudflared.ps1" -EnsureLatest -ProjectDir "%ROOT%" > "%LOG_DIR%\cloudflared-deps-%CONFIG%.log" 2>&1
+if errorlevel 1 goto :failure
+echo [OK] cloudflared verificado.
 
 echo [OmniGhost] A configurar CMake (%CONFIG%)...
 set "BUILD_PHASE=configure"
@@ -266,6 +277,10 @@ exit /b %errorlevel%
 :clean
 echo [OmniGhost] A limpar cache e artifacts do projeto...
 set "LOCK_DIR=%ROOT%\.omnighost-build.lock"
+taskkill /F /IM OmniGhost.exe >nul 2>&1
+taskkill /F /IM cmake.exe >nul 2>&1
+taskkill /F /IM MSBuild.exe >nul 2>&1
+rmdir /S /Q "%LOCK_DIR%" >nul 2>&1
 mkdir "%LOCK_DIR%" >nul 2>&1
 if errorlevel 1 (
     echo [ERRO] Ja existe uma compilacao OmniGhost em execucao.
