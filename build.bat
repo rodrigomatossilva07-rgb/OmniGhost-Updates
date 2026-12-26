@@ -169,6 +169,12 @@ if /I "%CONFIG%"=="Publish" (
         echo [OK] Fonte da release preparada.
     )
 )
+echo [OmniGhost] A verificar dependencias DMA (MemProcFS, LeechCore, PCILeech)...
+set "BUILD_PHASE=deps-check"
+"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Update-DmaDependencies.ps1" -EnsureLatest > "%LOG_DIR%\dma-deps-%CONFIG%.log" 2>&1
+if errorlevel 1 goto :failure
+echo [OK] Dependencias DMA verificadas.
+
 echo [OmniGhost] A configurar CMake (%CONFIG%)...
 set "BUILD_PHASE=configure"
 "%CMAKE_EXE%" -S "%ROOT%" -B "%BUILD_DIR%" -G "%VS_GENERATOR%" -A x64 -DCMAKE_BUILD_TYPE=%CONFIG% > "%LOG_FILE%" 2>&1
@@ -216,7 +222,11 @@ exit /b 0
 
 :failure
 echo.
-if /I "%BUILD_PHASE%"=="configure" (
+if /I "%BUILD_PHASE%"=="deps-check" (
+    echo [ERRO] Nao foi possivel verificar/atualizar as dependencias DMA. Detalhes:
+    call :show_log "%LOG_DIR%\dma-deps-%CONFIG%.log" all
+    echo Log: .cache\logs\dma-deps-%CONFIG%.log
+) else if /I "%BUILD_PHASE%"=="configure" (
     echo [ERRO] A configuracao CMake falhou. Detalhes:
     call :show_log "%LOG_FILE%" all
     echo Log: .cache\logs\cmake-%CONFIG%.log

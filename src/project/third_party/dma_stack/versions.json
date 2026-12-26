@@ -1,38 +1,107 @@
 ﻿{
-    "updated_at":  "2026-10-11T18:49:14.2856465Z",
-    "text_hash_normalization":  "UTF-8/LF",
     "source":  "Update-DmaDependencies.ps1",
     "architecture":  "win-x64",
+    "updated_at":  "2026-12-26T15:56:13.0212396Z",
     "leechcore":  {
-                      "detected_version":  "2.23.4.104",
+                      "detected_version":  "2.23.5.105",
                       "runtime_source":  "MemProcFS bundle (paired with vmm.dll)",
                       "sha256":  {
-                                     "leechcore.dll":  "87b69a036772e58d6d9297982f6029d02ea0dbaf98c91f366e3fbb28f6045673",
+                                     "leechcore.dll":  "d1ee02255107258d279e713122d5d12e0407523695bdab221a6fc257deee5cb1",
                                      "leechcore.h":  "d3dd1553cd3dc57e620722e6d4456e9aaa819a97066119c921db43aac1c3f6e3",
-                                     "leechcore.lib":  "de1259b698736a83c13f9731f7b823278e0b35df648f5a17552ae6490fb9b562"
+                                     "leechcore.lib":  "b07dd4285e564e4d6c3a9b1ff221bfcb6c8a20d4a809ca499869b52eeca67881"
                                  },
-                      "asset":  "LeechCore_files_and_binaries_v2.23.4-win_x64-20261005.zip",
+                      "asset":  "LeechCore_files_and_binaries_v2.23.5-win_x64-20261102.zip",
                       "header_source":  "LeechCore standalone package",
                       "standalone_dll":  {
-                                             "sha256":  "87b69a036772e58d6d9297982f6029d02ea0dbaf98c91f366e3fbb28f6045673",
-                                             "detected_version":  "2.23.4.104"
+                                             "sha256":  "d1ee02255107258d279e713122d5d12e0407523695bdab221a6fc257deee5cb1",
+                                             "detected_version":  "2.23.5.105"
                                          }
                   },
     "memprocfs":  {
                       "sha256":  {
-                                     "vmm.dll":  "1bfa5e308f18b61d38f9471aad5d2801410cae608e3e274242e7e788838a12df",
+                                     "vmm.dll":  "e309fe463655b62d79148bf6bdbb4f4266bb40dd63109dc51bc074c9daca2723",
                                      "vmmdll.h":  "0a44905d0b868da5dfb80fb25e7356db42c0abff437d02b41ca04ff40035d54f",
-                                     "vmm.lib":  "c44e701eaa80a95432b56c5603fc2da36c6d26fbbc0ddeb9cadc9256c81a68cf"
+                                     "vmm.lib":  "04471a96e1989f1ce0459062ec3495e3ffd968555689e8f99b7bd1dbc4625515"
                                  },
-                      "detected_version":  "5.19.0.251",
+                      "detected_version":  "5.19.7.258",
                       "asset":  "MemProcFS_files_and_binaries-win_x64-latest.zip"
                   },
-    "compatibility":  "VERIFIED_BY_IDENTICAL_IMPORT_LIBRARY",
     "d3xx":  {
                  "application_library":  {
                                              "FTD3XXWU.dll_version":  "1.4.0.1",
                                              "FTD3XX.dll_version":  "1.3.0.10"
                                          },
                  "note":  "FTD3XXWU.dll is the application library; the installed Windows D3XX kernel/WinUSB driver has its own version."
-             }
+             },
+    "pcileech":  {
+                     "dlls":  [
+                                  {
+                                      "sha256":  "13f0c74845318b52b76e6000564b1a99c37de48422b44ac74d034fa222c65a23",
+                                      "name":  "dbghelp.dll"
+                                  },
+                                  {
+                                      "sha256":  "3c0fc158fd4aa604c526d58ed8274ae830d53e69e01210cc5b5fa54ec5a9b7c0",
+                                      "name":  "FTD3XX.dll"
+                                  },
+                                  {
+                                      "sha256":  "c507cb40f188740c4a7ba3aae4f848a305192b9b7c9e8e9264b1d66335824bfa",
+                                      "name":  "FTD3XXWU.dll"
+                                  },
+                                  {
+                                      "sha256":  "d1ee02255107258d279e713122d5d12e0407523695bdab221a6fc257deee5cb1",
+                                      "name":  "leechcore.dll"
+                                  },
+                                  {
+                                      "sha256":  "4ed28d936e01a1f03a497e67bb26f35f9dc1f2e7b2db1beebb2f57d0dc7eed00",
+                                      "name":  "leechcore_device_hvsavedstate.dll"
+                                  },
+                                  {
+                                      "sha256":  "61eee3a7a51438bef13b124fce981d46aeb1a3630849cc094720f3241492f09b",
+                                      "name":  "leechcore_device_rawtcp.dll"
+                                  },
+                                  {
+                                      "sha256":  "594a0e79595e33ac18a388441ba229458b8fc8991c235ab551501bd548f63b78",
+                                      "name":  "leechcore_driver.dll"
+                                  },
+                                  {
+                                      "sha256":  "c67be7d3f54d44ac264a18e33909482f1f8ca7b7fbaaf5659ef71ed9f8092c34",
+                                      "name":  "symsrv.dll"
+                                  },
+                                  {
+                                      "sha256":  "b15e8f8931b75221d7b140fa5788db9304102c63ecada3495eac12349a3d2b23",
+                                      "name":  "tinylz4.dll"
+                                  },
+                                  {
+                                      "sha256":  "e309fe463655b62d79148bf6bdbb4f4266bb40dd63109dc51bc074c9daca2723",
+                                      "name":  "vmm.dll"
+                                  },
+                                  {
+                                      "sha256":  "38ff708cfa974d75e80c31ccd34d6ed917a9904b1578f326c6a86f046352cbcc",
+                                      "name":  "vmmyara.dll"
+                                  }
+                              ],
+                     "headers":  [
+                                     {
+                                         "sha256":  "d3dd1553cd3dc57e620722e6d4456e9aaa819a97066119c921db43aac1c3f6e3",
+                                         "name":  "leechcore.h"
+                                     },
+                                     {
+                                         "sha256":  "0a44905d0b868da5dfb80fb25e7356db42c0abff437d02b41ca04ff40035d54f",
+                                         "name":  "vmmdll.h"
+                                     }
+                                 ],
+                     "libs":  [
+                                  {
+                                      "sha256":  "b07dd4285e564e4d6c3a9b1ff221bfcb6c8a20d4a809ca499869b52eeca67881",
+                                      "name":  "leechcore.lib"
+                                  },
+                                  {
+                                      "sha256":  "04471a96e1989f1ce0459062ec3495e3ffd968555689e8f99b7bd1dbc4625515",
+                                      "name":  "vmm.lib"
+                                  }
+                              ],
+                     "asset":  "PCILeech_files_and_binaries_v4.20.0-win_x64-20261213.zip"
+                 },
+    "compatibility":  "VERIFIED_BY_IDENTICAL_IMPORT_LIBRARY",
+    "text_hash_normalization":  "UTF-8/LF"
 }

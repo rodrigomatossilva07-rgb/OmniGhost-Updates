@@ -134,7 +134,7 @@ if (-not [string]::IsNullOrWhiteSpace($VcToolsRedistDir) -and
     }
 }
 $cloudflared = Join-Path $ProjectDir 'src\runtime\cloudflared\cloudflared.exe'
-& (Join-Path $PSScriptRoot 'Update-Cloudflared.ps1') -Ensure -ProjectDir $ProjectDir
+& (Join-Path $PSScriptRoot 'Update-Cloudflared.ps1') -EnsureLatest -ProjectDir $ProjectDir
 if ($LASTEXITCODE -ne 0) {
     throw 'cloudflared.exe nao pode ser verificado/atualizado; consulta logs\cloudflared-update-*.log.'
 }

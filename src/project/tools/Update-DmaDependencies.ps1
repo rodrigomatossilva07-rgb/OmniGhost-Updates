@@ -21,6 +21,7 @@
 param(
     [string]$MemProcFSZip = "",
     [string]$LeechCoreZip = "",
+    [string]$PciLeechZip = "",
     [switch]$Latest,
     [switch]$EnsureLatest,
     [switch]$DryRun,
@@ -42,6 +43,7 @@ $TempRoot = Join-Path $Root ".cache\temp\dma_update"
 $FailedRoot = Join-Path $TempRoot "failed"
 $MaxArchiveEntries = 10000
 $MaxExpandedBytes = 2GB
+$ApiPciLeech = "https://api.github.com/repos/ufrisk/pcileech/releases/latest"
 
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 $Log = Join-Path $LogDir ("dependency-update-{0:yyyyMMdd-HHmmss}.log" -f (Get-Date))
@@ -304,6 +306,24 @@ function Install-FromExtracts([string]$MemProcDir, [string]$LeechCoreDir, [strin
             }
             note = "FTD3XXWU.dll is the application library; the installed Windows D3XX kernel/WinUSB driver has its own version."
         }
+        pcileech = @{
+            asset = (Split-Path -Leaf $PciLeechZip)
+            dlls = @(
+                foreach ($dll in Get-ChildItem -LiteralPath (Join-Path $Destination "bin") -Filter *.dll -File) {
+                    @{ name = $dll.Name; sha256 = (Get-Sha256 $dll.FullName) }
+                }
+            )
+            libs = @(
+                foreach ($lib in Get-ChildItem -LiteralPath (Join-Path $Destination "lib") -Filter *.lib -File) {
+                    @{ name = $lib.Name; sha256 = (Get-Sha256 $lib.FullName) }
+                }
+            )
+            headers = @(
+                foreach ($hdr in Get-ChildItem -LiteralPath (Join-Path $Destination "include") -Filter *.h -File) {
+                    @{ name = $hdr.Name; sha256 = (Get-NormalizedTextSha256 $hdr.FullName) }
+                }
+            )
+        }
     }
     Write-VersionsJson $Destination $meta
 }
@@ -364,6 +384,14 @@ function Invoke-Validate {
     Assert-ManifestHash $manifest.leechcore.sha256.'leechcore.lib' (Join-Path $Stack "lib\leechcore.lib") "leechcore.lib"
     Assert-ManifestHash $manifest.leechcore.sha256.'leechcore.h' (Join-Path $Stack "include\leechcore.h") "leechcore.h" -NormalizeText
 
+    if (-not $manifest.PSObject.Properties['pcileech']) {
+        throw "INVALID: versions.json missing pcileech section."
+    }
+    $plSection = $manifest.pcileech
+    if (-not $plSection.dlls -or $plSection.dlls.Count -eq 0) {
+        throw "INVALID: pcileech manifest section has no dlls recorded."
+    }
+
     $legacyManaged = @(
         "src\project\third_party\DMALibrary\libs\vmmdll.h","src\project\third_party\DMALibrary\libs\leechcore.h","src\project\third_party\DMALibrary\libs\vmm.lib","src\project\third_party\DMALibrary\libs\leechcore.lib",
         "src\project\third_party\DMALibrary\info.db"
@@ -379,13 +407,15 @@ function Invoke-Validate {
     }
 
     $projectPath = Join-Path $Root "OmiGhost.vcxproj"
+    if (Test-Path -LiteralPath $projectPath -PathType Leaf) {
     $project = Get-Content -LiteralPath $projectPath -Raw
-    if ($project -match 'src\project\third_party\DMALibrary\\libs') { throw "INVALID: OmiGhost.vcxproj still references src\project\third_party\DMALibrary\libs." }
+        if ($project -match 'src\project\third_party\DMALibrary\\libs') { throw "INVALID: OmiGhost.vcxproj still references src\project\third_party\DMALibrary\libs." }
 
 
 
 
-    if ($project -notmatch 'src\project\third_party\\dma_stack\\bin') { throw "INVALID: canonical runtime path not configured." }
+        if ($project -notmatch 'src\project\third_party\\dma_stack\\bin') { throw "INVALID: canonical runtime path not configured." }
+    }
 
     Write-Log "DMA dependency stack: VALID"
 }
@@ -437,12 +467,15 @@ if ($Check -or $Latest -or $EnsureLatest) {
     $apiLc = "https://api.github.com/repos/ufrisk/LeechCore/releases/latest"
     Assert-OfficialGitHubUri $apiMp "MemProcFS API"
     Assert-OfficialGitHubUri $apiLc "LeechCore API"
+    Assert-OfficialGitHubUri $ApiPciLeech "PCILeech API"
     Write-Log "Querying official GitHub releases..."
     $headers = @{ "User-Agent" = "OmniGhost-DependencyManager/2" }
     $mp = Invoke-RestMethod -Uri $apiMp -Headers $headers
     $lc = Invoke-RestMethod -Uri $apiLc -Headers $headers
+    $pl = Invoke-RestMethod -Uri $ApiPciLeech -Headers $headers
     Write-Log "Latest MemProcFS tag=$($mp.tag_name)"
     Write-Log "Latest LeechCore tag=$($lc.tag_name)"
+    Write-Log "Latest PCILeech tag=$($pl.tag_name)"
 
     $mpAsset = $mp.assets | Where-Object {
         $_.name -match 'files_and_binaries' -and $_.name -match 'win_x64' -and $_.name -notmatch 'linux|macos|aarch|arm'
@@ -450,13 +483,19 @@ if ($Check -or $Latest -or $EnsureLatest) {
     $lcAsset = $lc.assets | Where-Object {
         $_.name -match 'files_and_binaries' -and $_.name -match 'win_x64' -and $_.name -notmatch 'LeechAgent|linux|macos|aarch|arm'
     } | Select-Object -First 1
+    $plAsset = $pl.assets | Where-Object {
+        $_.name -match 'win_x64' -and $_.name -notmatch 'linux|macos|aarch|arm'
+    } | Select-Object -First 1
     if (-not $mpAsset) { throw "No official MemProcFS Windows x64 files_and_binaries asset found." }
     if (-not $lcAsset) { throw "No official LeechCore Windows x64 files_and_binaries asset found." }
+    if (-not $plAsset) { throw "No official PCILeech Windows x64 asset found." }
 
     Assert-OfficialGitHubUri $mpAsset.browser_download_url "MemProcFS asset"
     Assert-OfficialGitHubUri $lcAsset.browser_download_url "LeechCore asset"
+    Assert-OfficialGitHubUri $plAsset.browser_download_url "PCILeech asset"
     Write-Log "MemProcFS asset=$($mpAsset.name)"
     Write-Log "LeechCore asset=$($lcAsset.name)"
+    Write-Log "PCILeech asset=$($plAsset.name)"
 
     if ($Check -and -not $Latest -and -not $EnsureLatest) {
         Invoke-Status
@@ -469,22 +508,24 @@ if ($Check -or $Latest -or $EnsureLatest) {
 
         $currentMpAsset = ""
         $currentLcAsset = ""
+        $currentPlAsset = ""
         $manifestPath = Join-Path $Stack "versions.json"
         if (Test-Path -LiteralPath $manifestPath) {
             try {
                 $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
                 $currentMpAsset = [string]$manifest.memprocfs.asset
                 $currentLcAsset = [string]$manifest.leechcore.asset
+                $currentPlAsset = [string]$manifest.pcileech.asset
             } catch {
                 Write-Log "Existing manifest is unreadable; a verified refresh is required."
             }
         }
-        if ($currentMpAsset -eq [string]$mpAsset.name -and $currentLcAsset -eq [string]$lcAsset.name) {
-            Write-Log "Dependency check: CURRENT (MemProcFS=$currentMpAsset; LeechCore=$currentLcAsset)"
+        if ($currentMpAsset -eq [string]$mpAsset.name -and $currentLcAsset -eq [string]$lcAsset.name -and $currentPlAsset -eq [string]$plAsset.name) {
+            Write-Log "Dependency check: CURRENT (MemProcFS=$currentMpAsset; LeechCore=$currentLcAsset; PCILeech=$currentPlAsset)"
             Invoke-Validate
             return
         }
-        Write-Log "Dependency check: UPDATE REQUIRED (MemProcFS=$currentMpAsset -> $($mpAsset.name); LeechCore=$currentLcAsset -> $($lcAsset.name))"
+        Write-Log "Dependency check: UPDATE REQUIRED (MemProcFS=$currentMpAsset -> $($mpAsset.name); LeechCore=$currentLcAsset -> $($lcAsset.name); PCILeech=$currentPlAsset -> $($plAsset.name))"
         $Latest = $true
     }
 
@@ -493,21 +534,25 @@ if ($Check -or $Latest -or $EnsureLatest) {
         New-Item -ItemType Directory -Force -Path $downloadDir | Out-Null
         $MemProcFSZip = Join-Path $downloadDir $mpAsset.name
         $LeechCoreZip = Join-Path $downloadDir $lcAsset.name
+        $PciLeechZip = Join-Path $downloadDir $plAsset.name
         if ($DryRun) {
             Write-Log "DryRun: would download $($mpAsset.browser_download_url)"
             Write-Log "DryRun: would download $($lcAsset.browser_download_url)"
+            Write-Log "DryRun: would download $($plAsset.browser_download_url)"
             return
         }
         Invoke-WebRequest -Uri $mpAsset.browser_download_url -OutFile $MemProcFSZip -UseBasicParsing -Headers $headers
         Invoke-WebRequest -Uri $lcAsset.browser_download_url -OutFile $LeechCoreZip -UseBasicParsing -Headers $headers
+        Invoke-WebRequest -Uri $plAsset.browser_download_url -OutFile $PciLeechZip -UseBasicParsing -Headers $headers
     }
 }
 
-if (-not $MemProcFSZip -or -not $LeechCoreZip) {
-    throw "Provide -MemProcFSZip and -LeechCoreZip, or use -Latest."
+if (-not $MemProcFSZip -or -not $LeechCoreZip -or -not $PciLeechZip) {
+    throw "Provide -MemProcFSZip, -LeechCoreZip and -PciLeechZip, or use -Latest."
 }
 if (-not (Test-Path -LiteralPath $MemProcFSZip -PathType Leaf)) { throw "MemProcFS zip not found: $MemProcFSZip" }
 if (-not (Test-Path -LiteralPath $LeechCoreZip -PathType Leaf)) { throw "LeechCore zip not found: $LeechCoreZip" }
+if (-not (Test-Path -LiteralPath $PciLeechZip -PathType Leaf)) { throw "PCILeech zip not found: $PciLeechZip" }
 
 if ($DryRun) {
     Write-Log "DryRun: local archives validated as present; no files changed."
@@ -515,23 +560,42 @@ if ($DryRun) {
 }
 
 $work = Join-Path $TempRoot ([guid]::NewGuid().ToString("N"))
-$mpExt = Join-Path $work "memprocfs"
-$lcExt = Join-Path $work "leechcore"
-New-Item -ItemType Directory -Force -Path $work | Out-Null
-$installedNewStack = $false
+    $mpExt = Join-Path $work "memprocfs"
+    $lcExt = Join-Path $work "leechcore"
+    $plExt = Join-Path $work "pcileech"
+    New-Item -ItemType Directory -Force -Path $work | Out-Null
+    $installedNewStack = $false
 
-try {
-    Write-Log "Extracting MemProcFS into isolated staging..."
-    Expand-ZipNormalized $MemProcFSZip $mpExt
-    Write-Log "Extracting LeechCore into isolated staging..."
-    Expand-ZipNormalized $LeechCoreZip $lcExt
-    Get-Required $mpExt @("vmmdll.h","vmm.lib","vmm.dll","leechcore.dll","leechcore.lib")
-    Get-Required $lcExt @("leechcore.h","leechcore.lib","leechcore.dll")
+    try {
+        Write-Log "Extracting MemProcFS into isolated staging..."
+        Expand-ZipNormalized $MemProcFSZip $mpExt
+        Write-Log "Extracting LeechCore into isolated staging..."
+        Expand-ZipNormalized $LeechCoreZip $lcExt
+        Write-Log "Extracting PCILeech into isolated staging..."
+        Expand-ZipNormalized $PciLeechZip $plExt
+        Get-Required $mpExt @("vmmdll.h","vmm.lib","vmm.dll","leechcore.dll","leechcore.lib")
+        Get-Required $lcExt @("leechcore.h","leechcore.lib","leechcore.dll")
 
-    Install-FromExtracts $mpExt $lcExt $Staging
+        Install-FromExtracts $mpExt $lcExt $Staging
 
+        $plDll = Find-File $plExt "*.dll"
+        $plLib = Find-File $plExt "*.lib"
+        $plHdr = Find-File $plExt "*.h"
+        foreach ($dll in $plDll) {
+            if (-not (Test-PeX64 $dll)) { throw "PCILeech DLL $dll is not AMD64." }
+            Copy-Item -LiteralPath $dll -Destination (Join-Path $Staging "bin") -Force
+            Write-Log "PCILeech: copied $(Split-Path -Leaf $dll) to bin\"
+        }
+        foreach ($lib in $plLib) {
+            Copy-Item -LiteralPath $lib -Destination (Join-Path $Staging "lib") -Force
+            Write-Log "PCILeech: copied $(Split-Path -Leaf $lib) to lib\"
+        }
+        foreach ($hdr in $plHdr) {
+            Copy-Item -LiteralPath $hdr -Destination (Join-Path $Staging "include") -Force
+            Write-Log "PCILeech: copied $(Split-Path -Leaf $hdr) to include\"
+        }
 
-    foreach ($required in @("include\vmmdll.h","include\leechcore.h","lib\vmm.lib","lib\leechcore.lib",
+        foreach ($required in @("include\vmmdll.h","include\leechcore.h","lib\vmm.lib","lib\leechcore.lib",
                             "bin\vmm.dll","bin\leechcore.dll","versions.json")) {
         if (-not (Test-Path -LiteralPath (Join-Path $Staging $required))) {
             throw "Staging validation failed: missing $required"
