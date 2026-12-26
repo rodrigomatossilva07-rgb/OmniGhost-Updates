@@ -1,5 +1,5 @@
-#include "warzone_game.h"
-#include "platform/offset_source.h"
+﻿#include "warzone_game.h"
+#include "platform/offsets/offset_source.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include <Windows.h>
 #include <algorithm>
@@ -195,7 +195,7 @@ bool LoadRuntimeOffsets() {
 
     if (!g_offsets.ref_def || !g_offsets.entity_list || !g_offsets.camera_base ||
         !g_offsets.view_matrix || !g_offsets.player_size || !g_offsets.player_pos) {
-        runtime.status = "Offsets críticos ausentes no JSON";
+        runtime.status = "Offsets crÃ­ticos ausentes no JSON";
         return false;
     }
 
@@ -447,3 +447,4 @@ bool ValidateLiveOffsets() { Update(true); return runtime.modules_ok && runtime.
 const char* StatusLine() { return runtime.status.c_str(); }
 
 }
+

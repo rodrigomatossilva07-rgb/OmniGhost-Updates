@@ -1,7 +1,7 @@
 ﻿#include "keyauth_remote_provider.h"
-#include "../platform/app_paths.h"
-#include "../platform/session_log.h"
-#include "../platform/text_encoding.h"
+#include "../platform/core/app_paths.h"
+#include "../platform/core/session_log.h"
+#include "../platform/core/text_encoding.h"
 
 #if defined(OMNIGHOST_KEYAUTH_ENABLED) && !defined(OMNIGHOST_SKIP_KEYAUTH)
 #include "src/project/third_party/keyauth/x64/auth.hpp"
@@ -405,5 +405,6 @@ std::string KeyAuthRemoteLicenseProvider::GetModulePath() const {
 }
 
 }
+
 
 

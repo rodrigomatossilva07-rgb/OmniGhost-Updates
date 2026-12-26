@@ -2,7 +2,7 @@
 #include "InputManager.h"
 #include "Registry.h"
 #include "Memory/Memory.h"
-#include "platform/session_log.h"
+#include "platform/core/session_log.h"
 
 
 bool c_keys::InitKeyboard()
@@ -124,3 +124,4 @@ bool c_keys::IsKeyDown(uint32_t virtual_key_code)
 	}
 	return state_bitmap[(virtual_key_code * 2 / 8)] & 1 << virtual_key_code % 4 * 2;
 }
+

@@ -1,8 +1,8 @@
 ﻿#include "local_auth_service.h"
 
-#include "../platform/app_paths.h"
-#include "../platform/scope_exit.h"
-#include "../platform/session_log.h"
+#include "../platform/core/app_paths.h"
+#include "../platform/core/scope_exit.h"
+#include "../platform/core/session_log.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -382,4 +382,5 @@ void LocalAuthService::Logout(bool forgetRememberMe) {
 }
 
 }
+
 

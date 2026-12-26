@@ -5,8 +5,8 @@
 #include "imgui.h"
 #include "../config/ui/app_settings.h"
 #include "../config/core/config_manager.h"
-#include "../platform/app_paths.h"
-#include "../platform/screenshot.h"
+#include "../platform/core/app_paths.h"
+#include "../platform/ui/screenshot.h"
 #include "../config/globals.h"
 #include "src/games/Fivem/aimbot/aim_type.h"
 #include "src/games/Fivem/aimbot/aimbot.h"
@@ -729,6 +729,7 @@ namespace Hotkeys {
     }
 
 }
+
 
 
 

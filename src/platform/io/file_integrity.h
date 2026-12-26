@@ -7,7 +7,7 @@
 #include <string_view>
 #include <span>
 
-#include "memory_span.h"
+#include "../core/memory_span.h"
 
 namespace OmniGhost::Platform {
 [[nodiscard]] bool Sha256File(const std::filesystem::path& file,

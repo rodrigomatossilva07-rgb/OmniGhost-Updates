@@ -4,7 +4,7 @@
 #include "localization/localization.h"
 #include "ui_feedback.h"
 #include "config/ui/app_settings.h"
-#include "platform/logging.h"
+#include "platform/core/logging.h"
 #include "src/project/third_party/ImGui/imgui_internal.h"
 
 namespace CyberWidgets {
@@ -330,5 +330,6 @@ void NotifyInfo(const char* message, float duration) {
 }
 
 } // namespace CyberWidgets
+
 
 

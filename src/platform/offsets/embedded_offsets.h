@@ -7,7 +7,7 @@
 #include <vector>
 #include <span>
 
-#include "memory_span.h"
+#include "../core/memory_span.h"
 
 namespace OmniGhost::EmbeddedOffsets {
 

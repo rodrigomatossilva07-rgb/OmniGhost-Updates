@@ -1,6 +1,6 @@
-#pragma once
+﻿#pragma once
 
-#include "platform/expected.h"
+#include "platform/core/expected.h"
 #include <nlohmann/json.hpp>
 #include <string>
 #include <string_view>
@@ -94,3 +94,4 @@ Expected<void> WriteAllSchemas(const std::filesystem::path& outputDir);
 } // namespace SchemaHelpers
 
 } // namespace OmniGhost::Config
+

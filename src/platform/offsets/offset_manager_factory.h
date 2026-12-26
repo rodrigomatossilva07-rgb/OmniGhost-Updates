@@ -1,7 +1,7 @@
-#pragma once
+﻿#pragma once
 
 #include "ioffset_manager.h"
-#include "platform/expected.h"
+#include "platform/core/expected.h"
 #include <memory>
 
 namespace OmniGhost::Platform {
@@ -16,3 +16,4 @@ public:
 };
 
 }
+

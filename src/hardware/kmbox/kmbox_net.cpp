@@ -5,8 +5,8 @@
 #include <ws2tcpip.h>
 
 #include "kmbox_net.h"
-#include "../platform/thread_utils.h"
-#include "../platform/unique_socket.h"
+#include "../platform/core/thread_utils.h"
+#include "../platform/core/unique_socket.h"
 #include "../config/constants.h"
 
 #include <algorithm>
@@ -426,5 +426,6 @@ std::string LastError() {
 }
 
 }
+
 
 

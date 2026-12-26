@@ -1,6 +1,6 @@
 ﻿#include "launcher_data.h"
 #include "remote_usage_service.h"
-#include "../platform/app_paths.h"
+#include "../platform/core/app_paths.h"
 #include "../config/ui/app_settings.h"
 
 #include <Windows.h>
@@ -535,5 +535,6 @@ void ForgetLastPlayedGame() {
 }
 
 }
+
 
 

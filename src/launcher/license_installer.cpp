@@ -3,9 +3,9 @@
 #include "game_package.h"
 #include "package_store.h"
 #include "download_manager.h"
-#include "../platform/app_paths.h"
-#include "../platform/offset_source.h"
-#include "../platform/embedded_resources.h"
+#include "../platform/core/app_paths.h"
+#include "../platform/offsets/offset_source.h"
+#include "../platform/io/embedded_resources.h"
 #include "../auth/licensing/license_service.h"
 #include "../auth/core/keyauth_gateway.h"
 #include "../auth/providers/launcher_account_service.h"
@@ -566,5 +566,6 @@ void OfflineLicensePolicy::RecordOfflineAccess(const std::string& gameId) {
 }
 
 } // namespace OmniGhost::Launcher
+
 
 

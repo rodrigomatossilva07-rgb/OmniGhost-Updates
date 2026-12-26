@@ -1,7 +1,7 @@
-#include "config_schema_validator.h"
-#include "platform/expected.h"
-#include "platform/logging.h"
-#include "platform/app_paths.h"
+﻿#include "config_schema_validator.h"
+#include "platform/core/expected.h"
+#include "platform/core/logging.h"
+#include "platform/core/app_paths.h"
 
 #include <nlohmann/json.hpp>
 #include <fstream>
@@ -345,3 +345,4 @@ Expected<void> WriteAllSchemas(const std::filesystem::path& outputDir) {
 } // namespace SchemaHelpers
 
 } // namespace OmniGhost::Config
+

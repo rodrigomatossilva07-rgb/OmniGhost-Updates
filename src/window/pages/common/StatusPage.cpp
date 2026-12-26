@@ -5,7 +5,7 @@
 #include "config/ui/app_settings.h"
 #include "game/offsets.h"
 #include "game/esp_manager.h"
-#include "platform/offset_auto.h"
+#include "platform/offsets/offset_auto.h"
 #include "esp/esp.h"
 #include "esp/vehicle_esp.h"
 #include "games/Fivem/radar/fivem_web_radar.h"
@@ -148,6 +148,7 @@ void DrawFiveMStatus()
 
     ImGui::PopID();
 }
+
 
 
 

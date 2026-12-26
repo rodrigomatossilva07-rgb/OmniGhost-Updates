@@ -1,5 +1,5 @@
 ﻿#include "fivem_collision_world.h"
-#include "../../../platform/app_paths.h"
+#include "../../../platform/core/app_paths.h"
 
 #include <algorithm>
 #include <array>

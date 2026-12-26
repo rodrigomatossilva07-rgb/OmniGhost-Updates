@@ -9,14 +9,14 @@
 #include "../config/app_version.h"
 #include "../updater/update_ui.h"
 #include "../updater/update_service.h"
-#include "../platform/app_paths.h"
-#include "../platform/runtime_bootstrap.h"
-#include "../platform/build_info.h"
-#include "../platform/diagnostics_package.h"
-#include "../platform/session_log.h"
-#include "../platform/system_info.h"
-#include "../platform/support_error.h"
-#include "../platform/text_encoding.h"
+#include "../platform/core/app_paths.h"
+#include "../platform/hardware/runtime_bootstrap.h"
+#include "../platform/core/build_info.h"
+#include "../platform/diagnostics/diagnostics_package.h"
+#include "../platform/core/session_log.h"
+#include "../platform/core/system_info.h"
+#include "../platform/errors/support_error.h"
+#include "../platform/core/text_encoding.h"
 #include "../config/ui/app_settings.h"
 #include "../config/core/config_manager.h"
 #include "../window/animation/digital_rain.h"
@@ -29,13 +29,13 @@
 #include "../window/ui/widgets.h"
 #include "../window/ui/ui_feedback.h"
 #include "../window/components/InputDevicesCard.h"
-#include "../platform/monitor_utils.h"
+#include "../platform/hardware/monitor_utils.h"
 #include "../window/core/window.hpp"
 #include "../window/onboarding/onboarding.h"
 #include "../config/globals.h"
 #include "../auth/providers/local_auth_service.h"
 #include "../auth/licensing/license_service.h"
-#include "../platform/offset_auto.h"
+#include "../platform/offsets/offset_auto.h"
 #include "src/games/Cs2/cs2_game.h"
 #include "src/games/Fortnite/fortnite_game.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
@@ -496,6 +496,7 @@ bool ConsumeLogoutRequest() {
 }
 
 }
+
 
 
 

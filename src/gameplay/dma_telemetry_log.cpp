@@ -1,6 +1,6 @@
-#include "gameplay/dma_telemetry_log.h"
-#include "platform/session_log.h"
-#include "platform/resource_tracker.h"
+﻿#include "gameplay/dma_telemetry_log.h"
+#include "platform/core/session_log.h"
+#include "platform/diagnostics/resource_tracker.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 
 #include <algorithm>
@@ -664,3 +664,4 @@ void LogSpikeBreakdown(std::string_view tag, const SpikeBreakdown& b) noexcept {
 }
 
 }
+

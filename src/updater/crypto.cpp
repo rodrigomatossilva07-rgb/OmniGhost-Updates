@@ -1,5 +1,5 @@
 ﻿#include "crypto.h"
-#include "../platform/file_integrity.h"
+#include "../platform/io/file_integrity.h"
 #include <Windows.h>
 #include <bcrypt.h>
 #include <vector>
@@ -44,4 +44,5 @@ bool RandomTokenHex(std::size_t byteCount, std::wstring& token, std::string& err
 }
 
 }
+
 

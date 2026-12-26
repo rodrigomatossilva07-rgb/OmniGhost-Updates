@@ -5,13 +5,13 @@
 #include "ui/brand_assets.h"
 #include "animation/digital_rain.h"
 #include "localization/localization.h"
-#include "../platform/ihardware_manager.h"
-#include "../platform/file_integrity.h"
+#include "../platform/hardware/ihardware_manager.h"
+#include "../platform/io/file_integrity.h"
 #include "input/hotkeys.h"
 #include "animation/animations.h"
 #include "../config/ui/app_settings.h"
-#include "../platform/app_paths.h"
-#include "../platform/embedded_resources.h"
+#include "../platform/core/app_paths.h"
+#include "../platform/io/embedded_resources.h"
 #include <Windows.h>
 #include <Shellapi.h>
 #include <algorithm>
@@ -749,5 +749,6 @@ namespace Onboarding {
     }
 
 }
+
 
 

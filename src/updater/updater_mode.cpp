@@ -1,9 +1,9 @@
 ﻿#include "updater_mode.h"
 #include "../config/app_version.h"
-#include "../platform/app_paths.h"
-#include "../platform/scope_exit.h"
-#include "../platform/unique_handle.h"
-#include "../platform/text_encoding.h"
+#include "../platform/core/app_paths.h"
+#include "../platform/core/scope_exit.h"
+#include "../platform/core/unique_handle.h"
+#include "../platform/core/text_encoding.h"
 #include "crypto.h"
 #include "http_client.h"
 #include "install_engine.h"
@@ -568,5 +568,6 @@ std::optional<int> RunUpdaterModeIfRequested(int argc, wchar_t** argv) {
     return 0;
 }
 }
+
 
 

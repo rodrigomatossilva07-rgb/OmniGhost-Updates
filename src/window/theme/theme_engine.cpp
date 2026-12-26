@@ -1,7 +1,7 @@
 ﻿#include "theme_engine.h"
 #include "theme/theme.h"
-#include "../platform/app_paths.h"
-#include "../platform/logging.h"
+#include "../platform/core/app_paths.h"
+#include "../platform/core/logging.h"
 
 #include <fstream>
 #include <algorithm>
@@ -979,4 +979,5 @@ ThemeDefinition CreateHighContrastTheme() {
 }
 
 }
+
 

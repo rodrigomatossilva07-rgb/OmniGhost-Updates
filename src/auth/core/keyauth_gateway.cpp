@@ -1,12 +1,12 @@
-#include "keyauth_gateway.h"
+﻿#include "keyauth_gateway.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
 #endif
 #include <Windows.h>
 
-#include "../platform/file_integrity.h"
-#include "../platform/text_encoding.h"
+#include "../platform/io/file_integrity.h"
+#include "../platform/core/text_encoding.h"
 
 #include <array>
 #include <cstdint>
@@ -349,3 +349,4 @@ void LicenseGateway::SetOfflineGrantForTesting(
 #endif
 
 } // namespace OmniGhost::Auth
+

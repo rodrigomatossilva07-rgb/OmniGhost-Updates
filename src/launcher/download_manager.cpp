@@ -1,8 +1,8 @@
-#include "download_manager.h"
+﻿#include "download_manager.h"
 
-#include "../platform/app_paths.h"
+#include "../platform/core/app_paths.h"
 #include "../platform/strprotect/strprotect.h"
-#include "../platform/session_log.h"
+#include "../platform/core/session_log.h"
 
 #include <Windows.h>
 #include <winhttp.h>

@@ -1,6 +1,6 @@
 ﻿#include "fortnite_game.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
-#include "platform/offset_source.h"
+#include "platform/offsets/offset_source.h"
 #include "gameplay/snapshot_exchange.h"
 #include "gameplay/frame_pipeline.h"
 #include "gameplay/dma_telemetry_log.h"
@@ -1380,4 +1380,5 @@ const char* StatusText() {
 }
 
 }
+
 

@@ -1,8 +1,8 @@
-#include "ioffset_manager.h"
+﻿#include "ioffset_manager.h"
 #include "offset_manager_factory.h"
 #include "offset_auto.h"
-#include "platform/expected.h"
-#include "platform/logging.h"
+#include "platform/core/expected.h"
+#include "platform/core/logging.h"
 
 #include <chrono>
 #include <mutex>
@@ -132,3 +132,4 @@ void RegisterOffsetManagerFactory() {
 }
 
 }
+

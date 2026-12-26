@@ -7,7 +7,7 @@
 #include "src/games/Rust/rust_game.h"
 #include "../config/ui/app_settings.h"
 #include "game/offsets.h"
-#include "../platform/session_log.h"
+#include "../platform/core/session_log.h"
 
 #include <cmath>
 #include <cfloat>
@@ -159,6 +159,7 @@ namespace CyberWidgets {
     }
 
 }
+
 
 
 

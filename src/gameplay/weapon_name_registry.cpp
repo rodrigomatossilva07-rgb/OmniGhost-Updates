@@ -1,5 +1,5 @@
 #include "weapon_name_registry.h"
-#include "../../platform/embedded_resources.h"
+#include "../../platform/io/embedded_resources.h"
 #include <fstream>
 #include <sstream>
 #include <iostream>

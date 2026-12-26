@@ -2,7 +2,7 @@
 #include "game_adapter_registry.h"
 
 #include "../config/globals.h"
-#include "../platform/offset_auto.h"
+#include "../platform/offsets/offset_auto.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include "src/games/Fivem/game/game.h"
 #include "src/games/Fivem/aimbot/aim_type.h"
@@ -147,4 +147,5 @@ bool Initialize(::Launcher::GameId selected) {
 }
 
 }
+
 

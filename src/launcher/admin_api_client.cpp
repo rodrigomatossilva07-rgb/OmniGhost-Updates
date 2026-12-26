@@ -1,8 +1,8 @@
-// nlohmann/json MUST be included FIRST to avoid macro conflicts with STL headers
+﻿// nlohmann/json MUST be included FIRST to avoid macro conflicts with STL headers
 #include <nlohmann/json.hpp>
 
 #include "admin_api_client.h"
-#include "../platform/internet_handle.h"
+#include "../platform/io/internet_handle.h"
 #include <sstream>
 #include <algorithm>
 
@@ -54,7 +54,7 @@ AdminResponse AdminApiClient::RequestInternal(std::string_view method, const std
         return result;
     }
     if (comp.nScheme != INTERNET_SCHEME_HTTPS || comp.dwHostNameLength == 0) {
-        result.error = "A Admin API requer um endereço HTTPS válido.";
+        result.error = "A Admin API requer um endereÃ§o HTTPS vÃ¡lido.";
         return result;
     }
 
@@ -83,7 +83,7 @@ AdminResponse AdminApiClient::RequestInternal(std::string_view method, const std
     if (!request) { result.error = "WinHttpOpenRequest failed"; return result; }
     DWORD redirectPolicy = WINHTTP_OPTION_REDIRECT_POLICY_NEVER;
     if (!WinHttpSetOption(request.get(), WINHTTP_OPTION_REDIRECT_POLICY, &redirectPolicy, sizeof(redirectPolicy))) {
-        result.error = "Não foi possível proteger a ligação administrativa.";
+        result.error = "NÃ£o foi possÃ­vel proteger a ligaÃ§Ã£o administrativa.";
         return result;
     }
 
@@ -368,3 +368,4 @@ void* AdminResponse::JsonView::parse() {
 }
 
 } // namespace LauncherAdmin
+

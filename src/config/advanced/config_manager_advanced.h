@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 // Advanced Config Manager
 // Backup/Restore, Cloud Sync, Game Profiles, Migration
@@ -18,7 +18,7 @@
 #include <mutex>
 #include <atomic>
 #include <nlohmann/json.hpp>
-#include "platform/secure_annotations.h"
+#include "platform/errors/secure_annotations.h"
 
 namespace omnighost::config {
 
@@ -433,3 +433,4 @@ inline ConfigManagerAdvanced& config_advanced() {
 } // namespace omnighost::config
 
 #endif // OMNIGHOST_CONFIG_MANAGER_ADVANCED_H
+

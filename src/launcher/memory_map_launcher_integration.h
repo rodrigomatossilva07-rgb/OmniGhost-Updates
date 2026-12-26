@@ -1,8 +1,8 @@
-#pragma once
+﻿#pragma once
 
 #include "../platform/memory_map/hybrid_memory_map_manager.h"
 #include "../platform/memory_map/memory_types.h"
-#include "../platform/expected.h"
+#include "../platform/core/expected.h"
 #include "../launcher/launcher_data.h"
 #include <string>
 #include <string_view>
@@ -107,3 +107,4 @@ private:
 };
 
 } // namespace OmniGhost::Launcher::MemoryMap
+

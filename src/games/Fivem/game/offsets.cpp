@@ -2,8 +2,8 @@
 
 #include "config/globals.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
-#include "../../../platform/offset_source.h"
-#include "../../../platform/logging.h"
+#include "../../../platform/offsets/offset_source.h"
+#include "../../../platform/core/logging.h"
 
 #include <cctype>
 #include <iostream>

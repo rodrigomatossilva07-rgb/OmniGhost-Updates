@@ -1,6 +1,6 @@
-#pragma once
+﻿#pragma once
 
-#include "platform/expected.h"
+#include "platform/core/expected.h"
 #include <chrono>
 
 namespace OmniGhost::Platform {
@@ -47,3 +47,4 @@ public:
 };
 
 }
+

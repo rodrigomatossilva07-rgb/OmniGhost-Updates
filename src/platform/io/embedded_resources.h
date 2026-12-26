@@ -26,7 +26,7 @@ inline constexpr std::array<EmbeddedResourceDescriptor, 0> kEmbeddedResourceCata
 }
 #endif
 
-#include "memory_span.h"
+#include "../core/memory_span.h"
 
 namespace OmniGhost {
 

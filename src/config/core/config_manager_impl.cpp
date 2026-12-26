@@ -1,9 +1,9 @@
-#include "iconfig_manager.h"
+﻿#include "iconfig_manager.h"
 #include "config_manager.h"
 #include "config_manager_factory.h"
 #include "ui/app_settings.h"
-#include "platform/expected.h"
-#include "platform/logging.h"
+#include "platform/core/expected.h"
+#include "platform/core/logging.h"
 
 #include <filesystem>
 
@@ -161,3 +161,4 @@ Expected<std::unique_ptr<IConfigManager>> ConfigManagerFactory::Create() {
 }
 
 }
+

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include <string>
 #include <vector>
@@ -15,7 +15,7 @@
 
 #ifdef _WIN32
 #include <windows.h>
-#include "../platform/unique_handle.h"
+#include "../platform/core/unique_handle.h"
 #endif
 
 namespace makcu {
@@ -145,3 +145,4 @@ namespace makcu {
     };
 
 }
+

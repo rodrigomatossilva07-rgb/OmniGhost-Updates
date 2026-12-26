@@ -22,9 +22,9 @@
 #include "../config/ui/app_settings.h"
 #include "../config/core/config_manager.h"
 #include "../config/profiles/config_versioning.h"
-#include "../platform/app_paths.h"
-#include "../platform/monitor_utils.h"
-#include "../platform/text_encoding.h"
+#include "../platform/core/app_paths.h"
+#include "../platform/hardware/monitor_utils.h"
+#include "../platform/core/text_encoding.h"
 #include "game/esp_manager.h"
 #include "src/games/Cs2/cs2_game.h"
 #include "src/games/Rust/rust_game.h"
@@ -863,6 +863,7 @@ void Overlay::WaitForEvents(std::chrono::milliseconds timeout) {
         QS_ALLINPUT, MWMO_ALERTABLE);
     (void)result;
 }
+
 
 
 

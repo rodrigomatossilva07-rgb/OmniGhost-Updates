@@ -1,7 +1,7 @@
 ﻿#include "install_engine.h"
 #include "crypto.h"
-#include "../platform/app_paths.h"
-#include "../platform/unique_handle.h"
+#include "../platform/core/app_paths.h"
+#include "../platform/core/unique_handle.h"
 #include <Windows.h>
 #include <Sddl.h>
 #include <algorithm>
@@ -475,4 +475,5 @@ InstallResult InstallSingleExecutable(const InstallOptions& options) {
 }
 
 }
+
 

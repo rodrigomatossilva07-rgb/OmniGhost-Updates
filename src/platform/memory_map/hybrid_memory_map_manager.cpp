@@ -1,6 +1,6 @@
 #include "hybrid_memory_map_manager.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
-#include "../../platform/app_paths.h"
+#include "../../platform/core/app_paths.h"
 #include <chrono>
 #include <algorithm>
 #include <stop_token>

@@ -1,7 +1,7 @@
 ﻿#include "window.hpp"
 
 #include "../config/ui/app_settings.h"
-#include "../platform/monitor_utils.h"
+#include "../platform/hardware/monitor_utils.h"
 #include "ui/fonts.h"
 #include "theme/theme.h"
 #include "ui/widgets.h"
@@ -14,7 +14,7 @@
 #include "ui/brand_assets.h"
 #include "../updater/update_service.h"
 #include "../launcher/launcher_assets.h"
-#include "../platform/offset_auto.h"
+#include "../platform/offsets/offset_auto.h"
 #include "../gameplay/dma_telemetry_log.h"
 #include "../config/globals.h"
 
@@ -987,6 +987,7 @@ LRESULT CALLBACK Overlay::WindowProc(
         lparam
     );
 }
+
 
 
 

@@ -3,7 +3,7 @@
 #include "../../platform/strprotect/strprotect.h"
 #include "config/cs2_config.h"
 #include "cs2_game.h"
-#include "platform/offset_auto.h"
+#include "platform/offsets/offset_auto.h"
 #include "Memory/Memory.h"
 #include "config/globals.h"
 #include "games/Cs2/radar/cs2_web_radar.h"
@@ -344,6 +344,7 @@ void DrawCs2Status() {
     EndCard();
     EndCardRow();
 }
+
 
 
 

@@ -1,6 +1,6 @@
 ﻿#include "localization/localization_extended.h"
-#include "platform/app_paths.h"
-#include "platform/logging.h"
+#include "platform/core/app_paths.h"
+#include "platform/core/logging.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -1078,4 +1078,5 @@ void ExtendedLocalizationManager::CreateDefaultPortugueseLocale() {
 }
 
 } // namespace OmniGhost::I18n
+
 

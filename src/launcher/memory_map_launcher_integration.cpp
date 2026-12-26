@@ -2,8 +2,8 @@
 #include "../platform/memory_map/backends/vmm_memory_map_backend.h"
 #include "../platform/memory_map/backends/leechcore_memory_map_backend.h"
 #include "../window/ui/widgets.h"
-#include "../platform/logging.h"
-#include "../platform/discord_integration.h"
+#include "../platform/core/logging.h"
+#include "../platform/hardware/discord_integration.h"
 #include <ctime>
 #include <future>
 #include <fmt/format.h>
@@ -309,4 +309,5 @@ void MemoryMapLauncherIntegration::DrawLogPanel(
 }
 
 } // namespace OmniGhost::Launcher::MemoryMap
+
 

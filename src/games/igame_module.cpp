@@ -1,7 +1,7 @@
-#include "igame_module.h"
+﻿#include "igame_module.h"
 
-#include "platform/expected.h"
-#include "platform/logging.h"
+#include "platform/core/expected.h"
+#include "platform/core/logging.h"
 
 #include <algorithm>
 
@@ -90,3 +90,4 @@ bool GameModuleRegistry::IsRegistered(std::string_view gameId) const noexcept {
 }
 
 }
+

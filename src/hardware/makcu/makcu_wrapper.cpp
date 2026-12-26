@@ -1,5 +1,5 @@
 ﻿#include "makcu_wrapper.h"
-#include "../platform/session_log.h"
+#include "../platform/core/session_log.h"
 #include <Windows.h>
 #include <iostream>
 #include <map>
@@ -486,4 +486,5 @@ namespace makcu_wrapper {
         }
     }
 }
+
 

@@ -1,6 +1,6 @@
 ﻿#include "steam_game_update_check.h"
 
-#include "../platform/app_paths.h"
+#include "../platform/core/app_paths.h"
 #include "../updater/http_client.h"
 
 #include <algorithm>
@@ -198,4 +198,5 @@ Status Get(GameId game) {
     return result;
 }
 }
+
 

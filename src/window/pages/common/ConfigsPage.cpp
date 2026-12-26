@@ -11,7 +11,7 @@
 #include "../../ui/brand_assets.h"
 #include "../../../auth/providers/local_auth_service.h"
 #include "../../../auth/licensing/license_service.h"
-#include "platform/monitor_utils.h"
+#include "platform/hardware/monitor_utils.h"
 #include "Memory/Memory.h"
 #include "src/games/Cs2/cs2_game.h"
 #include "src/games/Fivem/game/game_setup.h"
@@ -359,6 +359,7 @@ void DrawConfigs(Overlay* self)
         CyberWidgets::EndCard();
     }
 }
+
 
 
 

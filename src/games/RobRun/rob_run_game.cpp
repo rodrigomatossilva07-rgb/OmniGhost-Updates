@@ -2,8 +2,8 @@
 #include "config/rob_run_config.h"
 #include "config/globals.h"
 #include "imgui.h"
-#include "platform/app_paths.h"
-#include "platform/offset_source.h"
+#include "platform/core/app_paths.h"
+#include "platform/offsets/offset_source.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include "src/launcher/game_launch_service.h"
 #include "src/games/RobRun/esp/rob_run_esp.h"
@@ -572,4 +572,5 @@ bool GiveCameraPriorityBeforeOptionalDma() {
 }
 
 }
+
 

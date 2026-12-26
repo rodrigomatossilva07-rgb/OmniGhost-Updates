@@ -1,5 +1,5 @@
 ﻿#include "cs2_game.h"
-#include "platform/session_log.h"
+#include "platform/core/session_log.h"
 #include "../src/platform/offset_auto.h"
 #include "../src/platform/app_paths.h"
 #include "../src/platform/embedded_offsets.h"
@@ -760,6 +760,7 @@ static bool ShouldYieldToCameraQuick() noexcept {
 #include "session/cs2_lifecycle.inl"
 #include "offsets/cs2_offset_validation.inl"
 }
+
 
 
 

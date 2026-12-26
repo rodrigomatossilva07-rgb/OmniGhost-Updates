@@ -1,8 +1,8 @@
 ﻿#include "wininet_fallback.h"
 #include "http_policy.h"
 #include "update_log.h"
-#include "../platform/text_encoding.h"
-#include "../platform/internet_handle.h"
+#include "../platform/core/text_encoding.h"
+#include "../platform/io/internet_handle.h"
 
 #include <Windows.h>
 #include <wininet.h>
@@ -922,3 +922,4 @@ namespace OmniGhost::Update {
     }
 
 }
+

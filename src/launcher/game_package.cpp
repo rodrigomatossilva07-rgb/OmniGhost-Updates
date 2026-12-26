@@ -1,7 +1,7 @@
 ﻿#include "game_package.h"
 
-#include "../platform/app_paths.h"
-#include "../platform/embedded_resources.h"
+#include "../platform/core/app_paths.h"
+#include "../platform/io/embedded_resources.h"
 #include "../platform/strprotect/strprotect.h"
 #include "../auth/licensing/license_service.h"
 #include "../window/ui/ui_feedback.h"
@@ -409,3 +409,4 @@ bool PackageInstaller::RollbackPackage(const std::string& gameId, const std::str
 }
 
 } // namespace OmniGhost::Launcher::Packages
+

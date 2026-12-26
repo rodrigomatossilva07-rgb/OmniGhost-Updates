@@ -1,15 +1,15 @@
 ﻿#include "changelog_service.h"
 
-#include "../platform/app_paths.h"
-#include "../platform/scope_exit.h"
-#include "../platform/thread_utils.h"
+#include "../platform/core/app_paths.h"
+#include "../platform/core/scope_exit.h"
+#include "../platform/core/thread_utils.h"
 #include "../config/app_version.h"
 #include "../updater/http_client.h"
 #include "../updater/json.h"
 #include "../updater/github_release_resolver.h"
 #include "../updater/update_log.h"
 #include "../updater/update_types.h"
-#include "../platform/session_log.h"
+#include "../platform/core/session_log.h"
 
 #include <algorithm>
 #include <cctype>
@@ -574,5 +574,6 @@ void ChangelogService::Shutdown() {
 }
 
 }
+
 
 

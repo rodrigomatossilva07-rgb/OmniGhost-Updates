@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 // Auto-Updater Module
 // GitHub Releases auto-updater with signature verification
@@ -16,7 +16,7 @@
 #include <optional>
 #include <filesystem>
 #include <nlohmann/json.hpp>
-#include "platform/secure_annotations.h"
+#include "platform/errors/secure_annotations.h"
 
 namespace omnighost::updater {
 
@@ -253,3 +253,4 @@ private:
 } // namespace omnighost::updater
 
 #endif // OMNIGHOST_AUTO_UPDATER_H
+

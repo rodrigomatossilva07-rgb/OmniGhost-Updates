@@ -1,8 +1,8 @@
 ﻿#include "config_profiles.h"
 
 #include "../core/config_core.h"
-#include "platform/app_paths.h"
-#include "../platform/logging.h"
+#include "platform/core/app_paths.h"
+#include "../platform/core/logging.h"
 
 #include <fstream>
 #include <algorithm>
@@ -811,3 +811,4 @@ ProfileData CreateDefaultProfile(std::string_view gameId) {
 }
 
 } // namespace OmniGhost::Config
+

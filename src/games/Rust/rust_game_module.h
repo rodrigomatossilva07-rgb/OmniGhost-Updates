@@ -1,8 +1,8 @@
-#pragma once
+﻿#pragma once
 
 #include "game_module_memory_map.h"
-#include "platform/service_container.h"
-#include "platform/expected.h"
+#include "platform/services/service_container.h"
+#include "platform/core/expected.h"
 #include "launcher/launcher_data.h"
 
 #include <memory>
@@ -61,3 +61,4 @@ private:
 };
 
 } // namespace OmniGhost::Games
+

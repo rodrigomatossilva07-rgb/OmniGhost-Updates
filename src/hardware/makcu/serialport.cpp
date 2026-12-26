@@ -1,6 +1,6 @@
 ﻿#include "serialport.h"
-#include "../platform/thread_utils.h"
-#include "../platform/text_encoding.h"
+#include "../platform/core/thread_utils.h"
+#include "../platform/core/text_encoding.h"
 #include <iostream>
 #include <sstream>
 #include <algorithm>
@@ -1016,4 +1016,5 @@ namespace makcu {
     }
 
 }
+
 

@@ -1,11 +1,11 @@
 ﻿#include "update_service.h"
 #include "../config/app_version.h"
-#include "../platform/app_paths.h"
-#include "../platform/scope_exit.h"
-#include "../platform/session_log.h"
-#include "../platform/thread_utils.h"
-#include "../platform/text_encoding.h"
-#include "../platform/unique_handle.h"
+#include "../platform/core/app_paths.h"
+#include "../platform/core/scope_exit.h"
+#include "../platform/core/session_log.h"
+#include "../platform/core/thread_utils.h"
+#include "../platform/core/text_encoding.h"
+#include "../platform/core/unique_handle.h"
 #include "../launcher/remote_usage_service.h"
 #include "../auth/licensing/license_service.h"
 #include "crypto.h"
@@ -1293,5 +1293,6 @@ bool ConfirmUpdaterStartupFromCommandLine(int argc, wchar_t** argv) {
     return static_cast<bool>(stream);
 }
 }
+
 
 

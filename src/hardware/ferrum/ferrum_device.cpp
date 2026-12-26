@@ -6,9 +6,9 @@
 #include <setupapi.h>
 
 #include "ferrum_device.h"
-#include "../platform/thread_utils.h"
-#include "../platform/text_encoding.h"
-#include "../platform/unique_handle.h"
+#include "../platform/core/thread_utils.h"
+#include "../platform/core/text_encoding.h"
+#include "../platform/core/unique_handle.h"
 #include "../config/constants.h"
 
 #include <algorithm>
@@ -372,5 +372,6 @@ std::string LastError() {
 }
 
 }
+
 
 

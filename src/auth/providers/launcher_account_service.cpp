@@ -1,9 +1,9 @@
 ﻿#include "launcher_account_service.h"
 
 #include "../config/app_version.h"
-#include "../platform/internet_handle.h"
-#include "../platform/scope_exit.h"
-#include "../platform/system_info.h"
+#include "../platform/io/internet_handle.h"
+#include "../platform/core/scope_exit.h"
+#include "../platform/core/system_info.h"
 #include "../updater/json.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
@@ -852,5 +852,6 @@ void LauncherAccountService::ClearLocked() noexcept {
 }
 
 }
+
 
 

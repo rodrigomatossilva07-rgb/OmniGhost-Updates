@@ -1,7 +1,7 @@
 ﻿#include "package_store.h"
 #include "game_package.h"
 
-#include "../platform/app_paths.h"
+#include "../platform/core/app_paths.h"
 #include "../platform/strprotect/strprotect.h"
 #include "../auth/licensing/license_service.h"
 
@@ -519,3 +519,4 @@ bool PackageStore::VerifyIntegrity(const fs::path& filePath, const std::string& 
 }
 
 } // namespace OmniGhost::Launcher::Packages
+

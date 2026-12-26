@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include <memory>
 #include <string>
@@ -8,8 +8,8 @@
 #include <shared_mutex>
 #include <unordered_map>
 
-#include "platform/service_container.h"
-#include "platform/expected.h"
+#include "platform/services/service_container.h"
+#include "platform/core/expected.h"
 #include "launcher/launcher_data.h"
 
 namespace OmniGhost::Games {
@@ -171,3 +171,4 @@ protected:
 };
 
 }
+

@@ -3,8 +3,8 @@
 #include "update_log.h"
 #include "wininet_fallback.h"
 #include "update_types.h"
-#include "../platform/text_encoding.h"
-#include "../platform/internet_handle.h"
+#include "../platform/core/text_encoding.h"
+#include "../platform/io/internet_handle.h"
 
 #include <Windows.h>
 #include <winhttp.h>
@@ -912,4 +912,5 @@ HttpResult WinHttpClient::Download(
 }
 
 }
+
 

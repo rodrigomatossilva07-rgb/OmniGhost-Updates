@@ -1,8 +1,8 @@
 ﻿#include "installation_integrity.h"
-#include "../platform/runtime_bootstrap.h"
-#include "../platform/text_encoding.h"
+#include "../platform/hardware/runtime_bootstrap.h"
+#include "../platform/core/text_encoding.h"
 #include "crypto.h"
-#include "../platform/text_encoding.h"
+#include "../platform/core/text_encoding.h"
 #include <charconv>
 #include <fstream>
 #include <iterator>
@@ -170,4 +170,5 @@ IntegrityReport VerifyInstallationFiles(const fs::path& installDirectory, std::s
     return report;
 }
 }
+
 

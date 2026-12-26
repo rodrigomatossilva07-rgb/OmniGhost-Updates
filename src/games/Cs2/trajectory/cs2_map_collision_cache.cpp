@@ -1,5 +1,5 @@
 ﻿#include "cs2_map_collision_cache.h"
-#include "../../../platform/embedded_resources.h"
+#include "../../../platform/io/embedded_resources.h"
 #include <algorithm>
 #include <cctype>
 #include <mutex>

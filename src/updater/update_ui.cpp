@@ -1,7 +1,7 @@
 ﻿#include "update_ui.h"
 #include "update_service.h"
 #include "../config/app_version.h"
-#include "../platform/app_paths.h"
+#include "../platform/core/app_paths.h"
 #include "../window/theme/theme.h"
 #include "../window/ui/ui_format.h"
 #include "../window/ui/widgets.h"
@@ -315,6 +315,7 @@ void Draw() {
 }
 
 }
+
 
 
 
