@@ -2,7 +2,7 @@
 #include "../platform/core/app_paths.h"
 #include "../window/theme/theme.h"
 #include "../platform/core/session_log.h"
-#include "../gameplay/dma_telemetry_log.h"
+#include "../gameplay/telemetry/dma_telemetry_log.h"
 
 #include <algorithm>
 #include <cmath>
@@ -585,6 +585,7 @@ namespace app_settings {
     }
 
 }
+
 
 
 

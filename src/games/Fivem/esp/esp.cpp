@@ -9,10 +9,10 @@
 #include "../friends/friends.h"
 #include "../aimbot/aimbot.h"
 #include "config/ui/app_settings.h"
-#include "gameplay/esp_core.h"
-#include "gameplay/trail_history.h"
-#include "gameplay/esp_fx.h"
-#include "gameplay/weapon_name_registry.h"
+#include "gameplay/core/esp_core.h"
+#include "gameplay/esp/trail_history.h"
+#include "gameplay/esp/esp_fx.h"
+#include "gameplay/weapons/weapon_name_registry.h"
 #include "../game/visibility.h"
 #include "../game/esp_manager.h"
 #include <cmath>
@@ -29,7 +29,7 @@
 #include <atomic>
 #include <cfloat>
 
-#include "gameplay/snapshot_exchange.h"
+#include "gameplay/snapshot/snapshot_exchange.h"
 
 
 esp::ESPStats esp::esp_stats;
@@ -3523,4 +3523,5 @@ void esp::DrawWaypointAndBlips(const Matrix& view, uintptr_t localplayer) {
         }
     }
 }
+
 

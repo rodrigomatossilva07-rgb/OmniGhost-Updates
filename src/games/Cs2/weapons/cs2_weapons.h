@@ -1,8 +1,8 @@
-#pragma once
+﻿#pragma once
 #include <cstdint>
 #include <cstring>
 #include <string>
-#include "gameplay/weapon_name_registry.h"
+#include "gameplay/weapons/weapon_name_registry.h"
 
 namespace CS2_Weapons {
 
@@ -110,3 +110,4 @@ inline const char* SafeName(int def) {
 }
 
 }
+

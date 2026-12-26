@@ -1,8 +1,8 @@
-#pragma once
+﻿#pragma once
 #include <vector>
 #include <chrono>
 #include "math/math.h"
-#include "gameplay/snapshot_exchange.h"
+#include "gameplay/snapshot/snapshot_exchange.h"
 #include "health_state.h"
 
 namespace FiveM {
@@ -102,3 +102,4 @@ namespace FiveM {
 
     }
 }
+

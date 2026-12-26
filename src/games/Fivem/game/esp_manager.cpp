@@ -26,10 +26,10 @@
 #include <shared_mutex>
 #include <unordered_map>
 #include <unordered_set>
-#include "gameplay/snapshot_exchange.h"
-#include "gameplay/frame_pipeline.h"
-#include "gameplay/dma_telemetry_log.h"
-#include "gameplay/camera_priority.h"
+#include "gameplay/snapshot/snapshot_exchange.h"
+#include "gameplay/snapshot/frame_pipeline.h"
+#include "gameplay/telemetry/dma_telemetry_log.h"
+#include "gameplay/core/camera_priority.h"
 
 namespace FiveM {
     namespace ESP {
@@ -1900,6 +1900,7 @@ namespace FiveM {
         }
     }
 }
+
 
 
 

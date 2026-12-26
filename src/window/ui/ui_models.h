@@ -1,7 +1,7 @@
-#pragma once
+﻿#pragma once
 
 #include "src/project/third_party/ImGui/imgui.h"
-#include "gameplay/esp_config_base.h"
+#include "gameplay/esp/esp_config_base.h"
 
 #include <cstdint>
 #include <string>
@@ -335,3 +335,4 @@ namespace friends {
 namespace config_manager {
 
 }
+

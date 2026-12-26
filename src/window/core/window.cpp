@@ -18,7 +18,7 @@
 #include "../ui/ui_feedback.h"
 #include "search/global_search.h"
 #include "animation/toast_notifications.h"
-#include "gameplay/dma_telemetry_log.h"
+#include "gameplay/telemetry/dma_telemetry_log.h"
 #include "../config/ui/app_settings.h"
 #include "../config/core/config_manager.h"
 #include "../config/profiles/config_versioning.h"
@@ -34,7 +34,7 @@
 #include "src/games/RobRun/config/rob_run_config.h"
 #include "src/auth/providers/discord_ipc.h"
 #include "src/auth/providers/user_profile.h"
-#include "src/gameplay/triggerbot_integration.h"
+#include "src/gameplay/aim/triggerbot_integration.h"
 #include <shellapi.h>
 #ifndef UI_PREVIEW
 #include "../launcher/ui/launcher_assets.h"
@@ -863,6 +863,7 @@ void Overlay::WaitForEvents(std::chrono::milliseconds timeout) {
         QS_ALLINPUT, MWMO_ALERTABLE);
     (void)result;
 }
+
 
 
 

@@ -1,7 +1,7 @@
 ﻿#include "../../ui/widgets.h"
 #include "../../ui/widgets_input.h"
 #include "../../ui/widgets_layout.h"
-#include "gameplay/triggerbot_ui.h"
+#include "gameplay/aim/triggerbot_ui.h"
 
 void DrawFortniteAim() {
     static OmniGhost::Gameplay::TriggerIntegrationConfig fortnite_trigger_config;
@@ -16,4 +16,5 @@ void DrawFortniteAim() {
         // Config changed - would sync to Fortnite runtime here
     }
 }
+
 

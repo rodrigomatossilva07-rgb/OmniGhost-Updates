@@ -1,12 +1,12 @@
-#pragma warning(disable: 4100 4244)
+﻿#pragma warning(disable: 4100 4244)
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
 #include "cs2_aim.h"
 #include "src/games/Fivem/aimbot/aim_type.h"
-#include "gameplay/aim_controller.h"
-#include "gameplay/smooth_curves.h"
-#include "gameplay/dma_telemetry_log.h"
+#include "gameplay/aim/aim_controller.h"
+#include "gameplay/aim/smooth_curves.h"
+#include "gameplay/telemetry/dma_telemetry_log.h"
 #include "../rcs/recoil_reader.h"
 #include "../rcs/rcs_controller.h"
 #include "../rcs/rcs_debug.h"
@@ -638,7 +638,7 @@ bool HandlePanic() {
         CS2::config.bomb_timer = false;
         CS2::SubmitAcquisitionConfig(CS2::config);
         MessageBeep(MB_OK);
-        std::snprintf(g_debug, sizeof(g_debug), "PANIC — tudo OFF");
+        std::snprintf(g_debug, sizeof(g_debug), "PANIC â€” tudo OFF");
         was_down = down;
         return true;
     }
@@ -982,3 +982,4 @@ void Run(const CS2::Runtime& rt, const CS2::Config& cfg_in) {
 }
 
 }
+

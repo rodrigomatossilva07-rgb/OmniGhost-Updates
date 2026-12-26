@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include <algorithm>
 #include <array>
@@ -10,7 +10,7 @@
 #include <string_view>
 #include <vector>
 
-#include "gameplay/snapshot_exchange.h"
+#include "gameplay/snapshot/snapshot_exchange.h"
 
 namespace RobRun {
 
@@ -309,3 +309,4 @@ bool IsGameProcessAlive();
 bool GiveCameraPriorityBeforeOptionalDma();
 
 }
+

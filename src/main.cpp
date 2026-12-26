@@ -59,10 +59,10 @@
 #include "window/ui/widgets.h"
 #include "window/ui/ui_feedback.h"
 #include "window/diagnostics/hardware_monitor.h"
-#include "gameplay/dma_telemetry_log.h"
+#include "gameplay/telemetry/dma_telemetry_log.h"
 #include "src/project/third_party/ImGui/imgui.h"
 #include "hardware/makcu/makcu_wrapper.h"
-#include "gameplay/process_monitor.h"
+#include "gameplay/telemetry/process_monitor.h"
 #include "launcher/ui/memory_map_launcher_integration.h"
 #include "platform/hardware/site_integration.h"
 #include "platform/hardware/discord_integration.h"
@@ -1563,6 +1563,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         LocalFree(argv);
     return result;
 }
+
 
 
 

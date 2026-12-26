@@ -1,6 +1,6 @@
-#pragma once
+﻿#pragma once
 
-#include "gameplay/esp_config_base.h"
+#include "gameplay/esp/esp_config_base.h"
 #include <array>
 
 namespace CS2 {
@@ -227,3 +227,4 @@ inline void ApplyRageProfile(Config& c) {
 extern Config config;
 
 }
+

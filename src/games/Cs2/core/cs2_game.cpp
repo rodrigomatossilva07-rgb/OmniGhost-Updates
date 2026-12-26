@@ -8,13 +8,13 @@
 #include "weapons/cs2_weapon_icons.h"
 #include "Memory/Memory.h"
 #include "config/globals.h"
-#include "gameplay/esp_core.h"
-#include "gameplay/entity_cache_hub.h"
-#include "gameplay/frame_pipeline.h"
-#include "gameplay/scoped_phase.h"
+#include "gameplay/core/esp_core.h"
+#include "gameplay/core/entity_cache_hub.h"
+#include "gameplay/snapshot/frame_pipeline.h"
+#include "gameplay/snapshot/scoped_phase.h"
 #include "trajectory/cs2_map_collision_cache.h"
 #include "trajectory/cs2_visibility.h"
-#include "gameplay/unified_esp.h"
+#include "gameplay/core/unified_esp.h"
 #include "runtime/cs2_camera.h"
 #include "runtime/cs2_runtime.h"
 #include "visibility/cs2_visibility_worker.h"
@@ -47,8 +47,8 @@
 #include <thread>
 #include "hardware/makcu/makcu_wrapper.h"
 #include "src/games/Fivem/aimbot/aim_type.h"
-#include "gameplay/dma_telemetry_log.h"
-#include "gameplay/camera_priority.h"
+#include "gameplay/telemetry/dma_telemetry_log.h"
+#include "gameplay/core/camera_priority.h"
 
 namespace fs = std::filesystem;
 
@@ -760,6 +760,7 @@ static bool ShouldYieldToCameraQuick() noexcept {
 #include "session/cs2_lifecycle.inl"
 #include "offsets/cs2_offset_validation.inl"
 }
+
 
 
 

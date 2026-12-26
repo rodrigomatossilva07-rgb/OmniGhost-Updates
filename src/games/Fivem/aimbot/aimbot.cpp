@@ -4,7 +4,7 @@
 #endif
 
 #include "aimbot.h"
-#include "src/gameplay/triggerbot_integration.h"
+#include "src/gameplay/aim/triggerbot_integration.h"
 
 #ifdef UI_PREVIEW
 
@@ -55,8 +55,8 @@ namespace aimbot {
 #undef max
 #endif
 
-#include "gameplay/unified_aim.h"
-#include "gameplay/triggerbot_integration.h"
+#include "gameplay/core/unified_aim.h"
+#include "gameplay/aim/triggerbot_integration.h"
 #include <memory>
 
 namespace aimbot {
@@ -1155,6 +1155,7 @@ static bool g_trigger_initialized = false;
 }
 
 #endif
+
 
 
 

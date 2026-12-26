@@ -1,4 +1,4 @@
-﻿#include "gameplay/dma_telemetry_log.h"
+﻿#include "dma_telemetry_log.h"
 #include "platform/core/session_log.h"
 #include "platform/diagnostics/resource_tracker.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"

@@ -4,7 +4,7 @@
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include "config/globals.h"
 #include "../playerInfo/PedData.h"
-#include "gameplay/weapon_name_registry.h"
+#include "gameplay/weapons/weapon_name_registry.h"
 #include <cmath>
 #include <iostream>
 
@@ -181,5 +181,6 @@ bool ReinitDma() {
 }
 
 }
+
 
 

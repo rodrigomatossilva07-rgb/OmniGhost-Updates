@@ -1,7 +1,7 @@
-#include "cs2_visibility_worker.h"
+﻿#include "cs2_visibility_worker.h"
 
 #include "../trajectory/cs2_visibility.h"
-#include "gameplay/dma_telemetry_log.h"
+#include "gameplay/telemetry/dma_telemetry_log.h"
 
 #include <Windows.h>
 
@@ -120,3 +120,4 @@ void Worker::Run() {
 }
 
 }
+

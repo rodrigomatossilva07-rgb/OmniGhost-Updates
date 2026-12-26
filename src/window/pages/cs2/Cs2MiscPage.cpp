@@ -5,7 +5,7 @@
 #include "config/ui/app_settings.h"
 #include "../../localization/localization.h"
 #include "imgui.h"
-#include "gameplay/dma_telemetry_log.h"
+#include "gameplay/telemetry/dma_telemetry_log.h"
 #include "platform/core/session_log.h"
 #include <cstdio>
 
@@ -69,6 +69,7 @@ void DrawCs2Misc()
 
     ImGui::PopID();
 }
+
 
 
 

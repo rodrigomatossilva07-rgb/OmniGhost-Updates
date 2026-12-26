@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -7,8 +7,8 @@
 #include <string_view>
 #include <vector>
 #include "config/cs2_config.h"
-#include "gameplay/snapshot_exchange.h"
-#include "gameplay/unified_esp.h"
+#include "gameplay/snapshot/snapshot_exchange.h"
+#include "gameplay/core/unified_esp.h"
 
 namespace CS2 {
 
@@ -527,3 +527,4 @@ bool IsGameProcessAlive();
 bool GiveCameraPriorityBeforeOptionalDma();
 
 }
+

@@ -4,7 +4,7 @@
 #include "config/cs2_config.h"
 #include "aimbot/cs2_aim.h"
 #include "aimbot/aim_type.h"
-#include "gameplay/triggerbot_ui.h"
+#include "gameplay/aim/triggerbot_ui.h"
 #include "imgui.h"
 #include <Windows.h>
 #include <cstdio>
@@ -286,5 +286,6 @@ void DrawCs2Aim() {
     }
     CyberWidgets::EndCard();
 }
+
 
 

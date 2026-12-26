@@ -1,10 +1,10 @@
 ﻿#include "../ui/widgets.h"
 #include "../theme/theme.h"
 #include "../localization/localization.h"
-#include "gameplay/unified_aim.h"
-#include "gameplay/triggerbot.h"
-#include "gameplay/triggerbot_ui.h"
-#include "gameplay/triggerbot_integration.h"
+#include "gameplay/core/unified_aim.h"
+#include "gameplay/aim/triggerbot.h"
+#include "gameplay/aim/triggerbot_ui.h"
+#include "gameplay/aim/triggerbot_integration.h"
 #include "aimbot/aimbot.h"
 #include "config/cs2_config.h"
 #include <imgui.h>
@@ -118,3 +118,4 @@ void DrawResolution() {
 void DrawGameAdapter() {
     ImGui::TextDisabled("Game Adapter configuration requires full build");
 }
+
