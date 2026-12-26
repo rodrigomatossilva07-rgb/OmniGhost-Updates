@@ -45,7 +45,7 @@
 #include <atomic>
 #include <mutex>
 #include <thread>
-#include "makcu/makcu_wrapper.h"
+#include "hardware/makcu/makcu_wrapper.h"
 #include "src/games/Fivem/aimbot/aim_type.h"
 #include "gameplay/dma_telemetry_log.h"
 #include "gameplay/camera_priority.h"
@@ -760,5 +760,6 @@ static bool ShouldYieldToCameraQuick() noexcept {
 #include "session/cs2_lifecycle.inl"
 #include "offsets/cs2_offset_validation.inl"
 }
+
 
 

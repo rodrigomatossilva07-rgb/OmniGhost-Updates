@@ -1,4 +1,4 @@
-{
+﻿{
     "schemaVersion":  1,
     "tool":  "Protect-Strings.ps1",
     "appVersion":  "1.3.6",
@@ -37782,7 +37782,7 @@
                         "fp":  "076a365beb734239",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  112,
                         "length":  32,
                         "status":  "protected"
@@ -37792,7 +37792,7 @@
                         "fp":  "f6d9f8acdddfd767",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  115,
                         "length":  43,
                         "status":  "protected"
@@ -37802,7 +37802,7 @@
                         "fp":  "25313fe12b5613ec",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  138,
                         "length":  25,
                         "status":  "protected"
@@ -37812,7 +37812,7 @@
                         "fp":  "6e443ccd20bf0df9",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  142,
                         "length":  27,
                         "status":  "protected"
@@ -37822,7 +37822,7 @@
                         "fp":  "81cd345a6d56f057",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  172,
                         "length":  37,
                         "status":  "protected"
@@ -37832,7 +37832,7 @@
                         "fp":  "e62973009d31102b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  200,
                         "length":  60,
                         "status":  "protected"
@@ -37842,7 +37842,7 @@
                         "fp":  "0f42cce99ffdf660",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  204,
                         "length":  11,
                         "status":  "protected"
@@ -37852,7 +37852,7 @@
                         "fp":  "29ade01d919defd1",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  205,
                         "length":  58,
                         "status":  "protected"
@@ -37862,7 +37862,7 @@
                         "fp":  "78c3449ab4b5cd22",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  278,
                         "length":  36,
                         "status":  "protected"
@@ -37872,7 +37872,7 @@
                         "fp":  "40b9a42970d5c6c0",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  281,
                         "length":  56,
                         "status":  "protected"
@@ -37882,7 +37882,7 @@
                         "fp":  "040247a845ef4407",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  311,
                         "length":  25,
                         "status":  "protected"
@@ -37892,7 +37892,7 @@
                         "fp":  "a581a35726676db1",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  316,
                         "length":  63,
                         "status":  "protected"
@@ -37902,7 +37902,7 @@
                         "fp":  "27bd78980a48dbd8",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  322,
                         "length":  43,
                         "status":  "protected"
@@ -37912,7 +37912,7 @@
                         "fp":  "1f0075eafae0395e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  328,
                         "length":  42,
                         "status":  "protected"
@@ -37922,7 +37922,7 @@
                         "fp":  "c92aaa7793e4a404",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  343,
                         "length":  36,
                         "status":  "protected"
@@ -37932,7 +37932,7 @@
                         "fp":  "bda5ca6fae2fbccb",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  364,
                         "length":  63,
                         "status":  "protected"
@@ -37942,7 +37942,7 @@
                         "fp":  "b5218078c8eeaf48",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  67,
                         "length":  36,
                         "status":  "unsafe"
@@ -37952,7 +37952,7 @@
                         "fp":  "2862623c858c8c9e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  68,
                         "length":  35,
                         "status":  "unsafe"
@@ -37962,7 +37962,7 @@
                         "fp":  "6d0e90635d7c158e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/kmbox/kmbox_net.cpp",
+                        "file":  "src/hardware/kmbox/kmbox_net.cpp",
                         "line":  69,
                         "length":  36,
                         "status":  "unsafe"
@@ -53072,7 +53072,7 @@
                         "fp":  "0303e18246708180",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  1041,
                         "length":  13,
                         "status":  "protected"
@@ -53082,7 +53082,7 @@
                         "fp":  "2cba9d25c1eaf7f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  1052,
                         "length":  4,
                         "status":  "protected"
@@ -53092,7 +53092,7 @@
                         "fp":  "c4ce3c7ad82c8235",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  1053,
                         "length":  5,
                         "status":  "protected"
@@ -53102,7 +53102,7 @@
                         "fp":  "b0db1518f3cdfd4d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  1054,
                         "length":  6,
                         "status":  "protected"
@@ -53112,7 +53112,7 @@
                         "fp":  "706a5ce611d8ea0a",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  1055,
                         "length":  5,
                         "status":  "protected"
@@ -53122,7 +53122,7 @@
                         "fp":  "f41ff9f86e7971f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  1056,
                         "length":  5,
                         "status":  "protected"
@@ -53132,7 +53132,7 @@
                         "fp":  "23759997b3c59884",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  1058,
                         "length":  7,
                         "status":  "protected"
@@ -53142,7 +53142,7 @@
                         "fp":  "2cba9d25c1eaf7f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  1066,
                         "length":  4,
                         "status":  "protected"
@@ -53152,7 +53152,7 @@
                         "fp":  "c4ce3c7ad82c8235",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  1067,
                         "length":  5,
                         "status":  "protected"
@@ -53162,7 +53162,7 @@
                         "fp":  "b0db1518f3cdfd4d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  1068,
                         "length":  6,
                         "status":  "protected"
@@ -53172,7 +53172,7 @@
                         "fp":  "706a5ce611d8ea0a",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  1069,
                         "length":  5,
                         "status":  "protected"
@@ -53182,7 +53182,7 @@
                         "fp":  "f41ff9f86e7971f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  1070,
                         "length":  5,
                         "status":  "protected"
@@ -53192,7 +53192,7 @@
                         "fp":  "10e5f4f22ae561fc",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  135,
                         "length":  46,
                         "status":  "protected"
@@ -53202,7 +53202,7 @@
                         "fp":  "ed6efbf93e319684",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  166,
                         "length":  54,
                         "status":  "protected"
@@ -53212,7 +53212,7 @@
                         "fp":  "9e27cde1d6c3c3f4",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  182,
                         "length":  58,
                         "status":  "protected"
@@ -53222,7 +53222,7 @@
                         "fp":  "2cba9d25c1eaf7f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  212,
                         "length":  4,
                         "status":  "protected"
@@ -53232,7 +53232,7 @@
                         "fp":  "c4ce3c7ad82c8235",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  212,
                         "length":  5,
                         "status":  "protected"
@@ -53242,7 +53242,7 @@
                         "fp":  "706a5ce611d8ea0a",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  213,
                         "length":  5,
                         "status":  "protected"
@@ -53252,7 +53252,7 @@
                         "fp":  "b0db1518f3cdfd4d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  213,
                         "length":  6,
                         "status":  "protected"
@@ -53262,7 +53262,7 @@
                         "fp":  "f41ff9f86e7971f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  213,
                         "length":  5,
                         "status":  "protected"
@@ -53272,7 +53272,7 @@
                         "fp":  "a5fadf7e50a3240c",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  23,
                         "length":  25,
                         "status":  "unprotected"
@@ -53282,7 +53282,7 @@
                         "fp":  "2cba9d25c1eaf7f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  232,
                         "length":  4,
                         "status":  "protected"
@@ -53292,7 +53292,7 @@
                         "fp":  "c4ce3c7ad82c8235",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  232,
                         "length":  5,
                         "status":  "protected"
@@ -53302,7 +53302,7 @@
                         "fp":  "706a5ce611d8ea0a",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  233,
                         "length":  5,
                         "status":  "protected"
@@ -53312,7 +53312,7 @@
                         "fp":  "b0db1518f3cdfd4d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  233,
                         "length":  6,
                         "status":  "protected"
@@ -53322,7 +53322,7 @@
                         "fp":  "f41ff9f86e7971f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  233,
                         "length":  5,
                         "status":  "protected"
@@ -53332,7 +53332,7 @@
                         "fp":  "20702b741dfd1ecb",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  24,
                         "length":  16,
                         "status":  "unprotected"
@@ -53342,7 +53342,7 @@
                         "fp":  "ed84b1cc99788cc4",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  292,
                         "length":  41,
                         "status":  "protected"
@@ -53352,7 +53352,7 @@
                         "fp":  "390edb934f225898",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  310,
                         "length":  51,
                         "status":  "protected"
@@ -53362,7 +53362,7 @@
                         "fp":  "2cba9d25c1eaf7f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  608,
                         "length":  4,
                         "status":  "protected"
@@ -53372,7 +53372,7 @@
                         "fp":  "b0db1518f3cdfd4d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  619,
                         "length":  6,
                         "status":  "protected"
@@ -53382,7 +53382,7 @@
                         "fp":  "c4ce3c7ad82c8235",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  630,
                         "length":  5,
                         "status":  "protected"
@@ -53392,7 +53392,7 @@
                         "fp":  "706a5ce611d8ea0a",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  641,
                         "length":  5,
                         "status":  "protected"
@@ -53402,7 +53402,7 @@
                         "fp":  "f41ff9f86e7971f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  652,
                         "length":  5,
                         "status":  "protected"
@@ -53412,7 +53412,7 @@
                         "fp":  "2cba9d25c1eaf7f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  667,
                         "length":  4,
                         "status":  "protected"
@@ -53422,7 +53422,7 @@
                         "fp":  "b0db1518f3cdfd4d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  671,
                         "length":  6,
                         "status":  "protected"
@@ -53432,7 +53432,7 @@
                         "fp":  "c4ce3c7ad82c8235",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  675,
                         "length":  5,
                         "status":  "protected"
@@ -53442,7 +53442,7 @@
                         "fp":  "706a5ce611d8ea0a",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  679,
                         "length":  5,
                         "status":  "protected"
@@ -53452,7 +53452,7 @@
                         "fp":  "f41ff9f86e7971f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  683,
                         "length":  5,
                         "status":  "protected"
@@ -53462,7 +53462,7 @@
                         "fp":  "2cba9d25c1eaf7f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  690,
                         "length":  4,
                         "status":  "protected"
@@ -53472,7 +53472,7 @@
                         "fp":  "c4ce3c7ad82c8235",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  691,
                         "length":  5,
                         "status":  "protected"
@@ -53482,7 +53482,7 @@
                         "fp":  "b0db1518f3cdfd4d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  692,
                         "length":  6,
                         "status":  "protected"
@@ -53492,7 +53492,7 @@
                         "fp":  "706a5ce611d8ea0a",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  693,
                         "length":  5,
                         "status":  "protected"
@@ -53502,7 +53502,7 @@
                         "fp":  "f41ff9f86e7971f3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  694,
                         "length":  5,
                         "status":  "protected"
@@ -53512,7 +53512,7 @@
                         "fp":  "1146ff16fceffca1",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  705,
                         "length":  13,
                         "status":  "protected"
@@ -53522,7 +53522,7 @@
                         "fp":  "66bcd376ff251830",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  712,
                         "length":  31,
                         "status":  "protected"
@@ -53532,7 +53532,7 @@
                         "fp":  "390d152c98eb15f4",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  716,
                         "length":  53,
                         "status":  "protected"
@@ -53542,7 +53542,7 @@
                         "fp":  "81374cc551473371",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  727,
                         "length":  13,
                         "status":  "protected"
@@ -53552,7 +53552,7 @@
                         "fp":  "e1b44395bf058e10",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  734,
                         "length":  33,
                         "status":  "protected"
@@ -53562,7 +53562,7 @@
                         "fp":  "2e28c5bc7ba7c558",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  738,
                         "length":  55,
                         "status":  "protected"
@@ -53572,7 +53572,7 @@
                         "fp":  "629ea594e1fffb75",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  749,
                         "length":  13,
                         "status":  "protected"
@@ -53582,7 +53582,7 @@
                         "fp":  "5701f8f37f786296",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  756,
                         "length":  32,
                         "status":  "protected"
@@ -53592,7 +53592,7 @@
                         "fp":  "8e49ec0d5a284cac",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  760,
                         "length":  54,
                         "status":  "protected"
@@ -53602,7 +53602,7 @@
                         "fp":  "9c85e1f791d54d44",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  771,
                         "length":  14,
                         "status":  "protected"
@@ -53612,7 +53612,7 @@
                         "fp":  "3d00a416d18042ba",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  778,
                         "length":  32,
                         "status":  "protected"
@@ -53622,7 +53622,7 @@
                         "fp":  "f23b1e5816110762",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  782,
                         "length":  54,
                         "status":  "protected"
@@ -53632,7 +53632,7 @@
                         "fp":  "a3bd0eea11f2c9ce",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  793,
                         "length":  14,
                         "status":  "protected"
@@ -53642,7 +53642,7 @@
                         "fp":  "90c052ccf285b517",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  800,
                         "length":  32,
                         "status":  "protected"
@@ -53652,7 +53652,7 @@
                         "fp":  "7414eab9ceab4cc4",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  804,
                         "length":  54,
                         "status":  "protected"
@@ -53662,7 +53662,7 @@
                         "fp":  "608b74ec6f94d9c7",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  836,
                         "length":  11,
                         "status":  "protected"
@@ -53672,7 +53672,7 @@
                         "fp":  "1622c8027134d1fb",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  860,
                         "length":  11,
                         "status":  "protected"
@@ -53682,7 +53682,7 @@
                         "fp":  "5fc552990f487385",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  869,
                         "length":  12,
                         "status":  "protected"
@@ -53692,7 +53692,7 @@
                         "fp":  "7ba5e6eda5342b78",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.cpp",
+                        "file":  "src/hardware/makcu/makcu.cpp",
                         "line":  890,
                         "length":  8,
                         "status":  "protected"
@@ -53702,7 +53702,7 @@
                         "fp":  "dc30e51ac267e4fa",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.h",
+                        "file":  "src/hardware/makcu/makcu.h",
                         "line":  103,
                         "length":  15,
                         "status":  "protected"
@@ -53712,7 +53712,7 @@
                         "fp":  "e3b0cedf0dca32a6",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.h",
+                        "file":  "src/hardware/makcu/makcu.h",
                         "line":  89,
                         "length":  18,
                         "status":  "protected"
@@ -53722,7 +53722,7 @@
                         "fp":  "710a8af3f063baf1",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu.h",
+                        "file":  "src/hardware/makcu/makcu.h",
                         "line":  96,
                         "length":  15,
                         "status":  "protected"
@@ -53732,7 +53732,7 @@
                         "fp":  "bfc4677049c84905",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_connection.cpp",
+                        "file":  "src/hardware/makcu/makcu_connection.cpp",
                         "line":  105,
                         "length":  29,
                         "status":  "protected"
@@ -53742,7 +53742,7 @@
                         "fp":  "819f8c779c77ccc1",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_connection.cpp",
+                        "file":  "src/hardware/makcu/makcu_connection.cpp",
                         "line":  22,
                         "length":  10,
                         "status":  "protected"
@@ -53752,7 +53752,7 @@
                         "fp":  "8e2dbe89126e733b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_connection.cpp",
+                        "file":  "src/hardware/makcu/makcu_connection.cpp",
                         "line":  38,
                         "length":  28,
                         "status":  "protected"
@@ -53762,7 +53762,7 @@
                         "fp":  "fdbf58e6a3eb8bd0",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_connection.cpp",
+                        "file":  "src/hardware/makcu/makcu_connection.cpp",
                         "line":  56,
                         "length":  21,
                         "status":  "protected"
@@ -53772,7 +53772,7 @@
                         "fp":  "fdbf58e6a3eb8bd0",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_connection.cpp",
+                        "file":  "src/hardware/makcu/makcu_connection.cpp",
                         "line":  68,
                         "length":  21,
                         "status":  "protected"
@@ -53782,7 +53782,7 @@
                         "fp":  "fdbf58e6a3eb8bd0",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_connection.cpp",
+                        "file":  "src/hardware/makcu/makcu_connection.cpp",
                         "line":  95,
                         "length":  21,
                         "status":  "protected"
@@ -53792,7 +53792,7 @@
                         "fp":  "8e99aee7de4be494",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  104,
                         "length":  8,
                         "status":  "protected"
@@ -53802,7 +53802,7 @@
                         "fp":  "27042f4e6eca7d0b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  111,
                         "length":  5,
                         "status":  "unprotected"
@@ -53812,7 +53812,7 @@
                         "fp":  "360f84035942243c",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  111,
                         "length":  4,
                         "status":  "unprotected"
@@ -53822,7 +53822,7 @@
                         "fp":  "a4888af4e46c129c",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  111,
                         "length":  6,
                         "status":  "unprotected"
@@ -53832,7 +53832,7 @@
                         "fp":  "6a6e056b8b428536",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  118,
                         "length":  9,
                         "status":  "protected"
@@ -53842,7 +53842,7 @@
                         "fp":  "ae12f6e5629e9092",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  123,
                         "length":  13,
                         "status":  "protected"
@@ -53852,7 +53852,7 @@
                         "fp":  "b1a592c538aa0ba0",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  123,
                         "length":  13,
                         "status":  "protected"
@@ -53862,7 +53862,7 @@
                         "fp":  "ae12f6e5629e9092",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  174,
                         "length":  13,
                         "status":  "protected"
@@ -53872,7 +53872,7 @@
                         "fp":  "b1a592c538aa0ba0",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  174,
                         "length":  13,
                         "status":  "protected"
@@ -53882,7 +53882,7 @@
                         "fp":  "d127c9bac01a080d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  279,
                         "length":  12,
                         "status":  "protected"
@@ -53892,7 +53892,7 @@
                         "fp":  "669ef1835a4a22ee",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  349,
                         "length":  5,
                         "status":  "protected"
@@ -53902,7 +53902,7 @@
                         "fp":  "a57edf9cec26af5e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  423,
                         "length":  14,
                         "status":  "unprotected"
@@ -53912,7 +53912,7 @@
                         "fp":  "674cb6127b8f01e1",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  424,
                         "length":  13,
                         "status":  "unprotected"
@@ -53922,7 +53922,7 @@
                         "fp":  "b764cdc0eab71374",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  426,
                         "length":  7,
                         "status":  "unprotected"
@@ -53932,7 +53932,7 @@
                         "fp":  "c165800065d11429",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  432,
                         "length":  9,
                         "status":  "unprotected"
@@ -53942,7 +53942,7 @@
                         "fp":  "54324658e2eba91c",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  433,
                         "length":  11,
                         "status":  "unprotected"
@@ -53952,7 +53952,7 @@
                         "fp":  "b764cdc0eab71374",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  434,
                         "length":  7,
                         "status":  "unprotected"
@@ -53962,7 +53962,7 @@
                         "fp":  "b23a6a8439c0dde5",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  439,
                         "length":  7,
                         "status":  "protected"
@@ -53972,7 +53972,7 @@
                         "fp":  "8e99aee7de4be494",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  86,
                         "length":  8,
                         "status":  "protected"
@@ -53982,7 +53982,7 @@
                         "fp":  "8e99aee7de4be494",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_protocol.cpp",
+                        "file":  "src/hardware/makcu/makcu_protocol.cpp",
                         "line":  94,
                         "length":  8,
                         "status":  "protected"
@@ -53992,7 +53992,7 @@
                         "fp":  "cca1e1b9809aaba6",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  108,
                         "length":  7,
                         "status":  "protected"
@@ -54002,7 +54002,7 @@
                         "fp":  "299232c708b91b7e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  117,
                         "length":  27,
                         "status":  "protected"
@@ -54012,7 +54012,7 @@
                         "fp":  "b941e340e7ac87e2",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  118,
                         "length":  18,
                         "status":  "unprotected"
@@ -54022,7 +54022,7 @@
                         "fp":  "426a5dad6b1a8aaa",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  119,
                         "length":  17,
                         "status":  "unprotected"
@@ -54032,7 +54032,7 @@
                         "fp":  "4c9424318b2a0f2c",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  120,
                         "length":  17,
                         "status":  "unprotected"
@@ -54042,7 +54042,7 @@
                         "fp":  "5e12e48e5f161280",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  121,
                         "length":  14,
                         "status":  "unprotected"
@@ -54052,7 +54052,7 @@
                         "fp":  "585b23871859d6d9",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  126,
                         "length":  27,
                         "status":  "protected"
@@ -54062,7 +54062,7 @@
                         "fp":  "982014ffeea4011b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  127,
                         "length":  18,
                         "status":  "unprotected"
@@ -54072,7 +54072,7 @@
                         "fp":  "a7c4280dcb669a6f",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  128,
                         "length":  17,
                         "status":  "unprotected"
@@ -54082,7 +54082,7 @@
                         "fp":  "fe099dbb7bae6687",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  129,
                         "length":  14,
                         "status":  "unprotected"
@@ -54092,7 +54092,7 @@
                         "fp":  "a2a16960e9db3f61",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  134,
                         "length":  27,
                         "status":  "protected"
@@ -54102,7 +54102,7 @@
                         "fp":  "06d122ae8bd3ed41",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  136,
                         "length":  17,
                         "status":  "unprotected"
@@ -54112,7 +54112,7 @@
                         "fp":  "d571a08327e9551c",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  137,
                         "length":  14,
                         "status":  "unprotected"
@@ -54122,7 +54122,7 @@
                         "fp":  "cd853ea5c1d47fb7",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  142,
                         "length":  14,
                         "status":  "protected"
@@ -54132,7 +54132,7 @@
                         "fp":  "67520209e48fd11d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  143,
                         "length":  15,
                         "status":  "unprotected"
@@ -54142,7 +54142,7 @@
                         "fp":  "0dda7c33da69942c",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  144,
                         "length":  30,
                         "status":  "unprotected"
@@ -54152,7 +54152,7 @@
                         "fp":  "b8bbc231000b8402",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  145,
                         "length":  19,
                         "status":  "unprotected"
@@ -54162,7 +54162,7 @@
                         "fp":  "584ca79d159afda6",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  150,
                         "length":  44,
                         "status":  "protected"
@@ -54172,7 +54172,7 @@
                         "fp":  "298f74493c445267",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  151,
                         "length":  28,
                         "status":  "unprotected"
@@ -54182,7 +54182,7 @@
                         "fp":  "97e2f60c26844d51",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  152,
                         "length":  31,
                         "status":  "unprotected"
@@ -54192,7 +54192,7 @@
                         "fp":  "2ad732b98b5f4645",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  158,
                         "length":  17,
                         "status":  "unprotected"
@@ -54202,7 +54202,7 @@
                         "fp":  "6da4a406fd5b8357",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  159,
                         "length":  20,
                         "status":  "unprotected"
@@ -54212,7 +54212,7 @@
                         "fp":  "84d6c4b6ea92c4f6",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  166,
                         "length":  24,
                         "status":  "unprotected"
@@ -54222,7 +54222,7 @@
                         "fp":  "a1e6f27b3c2cec31",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  167,
                         "length":  25,
                         "status":  "unprotected"
@@ -54232,7 +54232,7 @@
                         "fp":  "834b04bfd161e9a6",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  173,
                         "length":  22,
                         "status":  "unprotected"
@@ -54242,7 +54242,7 @@
                         "fp":  "89f76b4dcaf29f7a",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  179,
                         "length":  22,
                         "status":  "unprotected"
@@ -54252,7 +54252,7 @@
                         "fp":  "dec8479faec77b94",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  180,
                         "length":  20,
                         "status":  "unprotected"
@@ -54262,7 +54262,7 @@
                         "fp":  "0ee578b0f95c5542",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  187,
                         "length":  24,
                         "status":  "unprotected"
@@ -54272,7 +54272,7 @@
                         "fp":  "830b371cbb016f77",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  188,
                         "length":  24,
                         "status":  "unprotected"
@@ -54282,7 +54282,7 @@
                         "fp":  "8195bb965acbbf17",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  194,
                         "length":  19,
                         "status":  "unprotected"
@@ -54292,7 +54292,7 @@
                         "fp":  "190bd651276e3dbe",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  195,
                         "length":  25,
                         "status":  "unprotected"
@@ -54302,7 +54302,7 @@
                         "fp":  "01660d36a9eb05b6",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  210,
                         "length":  34,
                         "status":  "unprotected"
@@ -54312,7 +54312,7 @@
                         "fp":  "33429012dcb59e25",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  212,
                         "length":  32,
                         "status":  "unprotected"
@@ -54322,7 +54322,7 @@
                         "fp":  "622098779c05bf75",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  214,
                         "length":  32,
                         "status":  "unprotected"
@@ -54332,7 +54332,7 @@
                         "fp":  "25c79238b8d2aa2f",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  216,
                         "length":  38,
                         "status":  "unprotected"
@@ -54342,7 +54342,7 @@
                         "fp":  "b8b369ea43254b90",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  218,
                         "length":  32,
                         "status":  "unprotected"
@@ -54352,7 +54352,7 @@
                         "fp":  "db27fe723c7cbd17",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  220,
                         "length":  33,
                         "status":  "unprotected"
@@ -54362,7 +54362,7 @@
                         "fp":  "0575a8b77a4ef26c",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  222,
                         "length":  35,
                         "status":  "unprotected"
@@ -54372,7 +54372,7 @@
                         "fp":  "329753d79febb4d7",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  232,
                         "length":  26,
                         "status":  "unprotected"
@@ -54382,7 +54382,7 @@
                         "fp":  "c3c1f7e251395370",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  234,
                         "length":  44,
                         "status":  "unprotected"
@@ -54392,7 +54392,7 @@
                         "fp":  "7850fa63b90b73a5",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  236,
                         "length":  26,
                         "status":  "unprotected"
@@ -54402,7 +54402,7 @@
                         "fp":  "d53bc396aa0bc5dd",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  238,
                         "length":  30,
                         "status":  "unprotected"
@@ -54412,7 +54412,7 @@
                         "fp":  "1c4832de9ac03b26",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  240,
                         "length":  25,
                         "status":  "unprotected"
@@ -54422,7 +54422,7 @@
                         "fp":  "57056d41166a2c58",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  242,
                         "length":  38,
                         "status":  "unprotected"
@@ -54432,7 +54432,7 @@
                         "fp":  "ebf531ad80dc4cf1",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  254,
                         "length":  31,
                         "status":  "unprotected"
@@ -54442,7 +54442,7 @@
                         "fp":  "f4ab3871397b9a17",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  264,
                         "length":  26,
                         "status":  "unprotected"
@@ -54452,7 +54452,7 @@
                         "fp":  "3884fef7a1e395a0",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  266,
                         "length":  24,
                         "status":  "unprotected"
@@ -54462,7 +54462,7 @@
                         "fp":  "4c4959e878c31260",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  268,
                         "length":  24,
                         "status":  "unprotected"
@@ -54472,7 +54472,7 @@
                         "fp":  "8da36773214f79c3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  270,
                         "length":  62,
                         "status":  "unprotected"
@@ -54482,7 +54482,7 @@
                         "fp":  "2d575acd188a6495",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  272,
                         "length":  22,
                         "status":  "unprotected"
@@ -54492,7 +54492,7 @@
                         "fp":  "610ae66ca6852600",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  282,
                         "length":  42,
                         "status":  "unprotected"
@@ -54502,7 +54502,7 @@
                         "fp":  "f1ffcf8f432c78aa",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  294,
                         "length":  27,
                         "status":  "unprotected"
@@ -54512,7 +54512,7 @@
                         "fp":  "5aa9bf0b399a8db6",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  297,
                         "length":  32,
                         "status":  "unprotected"
@@ -54522,7 +54522,7 @@
                         "fp":  "6277fe78463a0913",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  299,
                         "length":  23,
                         "status":  "unprotected"
@@ -54532,7 +54532,7 @@
                         "fp":  "cd8e0fd610c1c968",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  301,
                         "length":  16,
                         "status":  "protected"
@@ -54542,7 +54542,7 @@
                         "fp":  "8d4aed54c94670b4",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  302,
                         "length":  40,
                         "status":  "unprotected"
@@ -54552,7 +54552,7 @@
                         "fp":  "2580725e54106f90",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  313,
                         "length":  33,
                         "status":  "unprotected"
@@ -54562,7 +54562,7 @@
                         "fp":  "a5ed06abc14cb9a9",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  314,
                         "length":  34,
                         "status":  "unprotected"
@@ -54572,7 +54572,7 @@
                         "fp":  "b33f83e120e18191",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  322,
                         "length":  19,
                         "status":  "unprotected"
@@ -54582,7 +54582,7 @@
                         "fp":  "dd1802a4abaabd85",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  325,
                         "length":  24,
                         "status":  "unprotected"
@@ -54592,7 +54592,7 @@
                         "fp":  "7e1bc6c1b095c4c3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  327,
                         "length":  17,
                         "status":  "unprotected"
@@ -54602,7 +54602,7 @@
                         "fp":  "20e8c935283df782",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  328,
                         "length":  28,
                         "status":  "unprotected"
@@ -54612,7 +54612,7 @@
                         "fp":  "33759ff9202b220b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  329,
                         "length":  26,
                         "status":  "unprotected"
@@ -54622,7 +54622,7 @@
                         "fp":  "88e7ac7cfdd5b164",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  330,
                         "length":  22,
                         "status":  "unprotected"
@@ -54632,7 +54632,7 @@
                         "fp":  "7894a2ac663127df",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  339,
                         "length":  22,
                         "status":  "unprotected"
@@ -54642,7 +54642,7 @@
                         "fp":  "002c8dc6a8ffeb71",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  340,
                         "length":  22,
                         "status":  "unprotected"
@@ -54652,7 +54652,7 @@
                         "fp":  "a604362596cd6a30",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  348,
                         "length":  19,
                         "status":  "unprotected"
@@ -54662,7 +54662,7 @@
                         "fp":  "ae182459888d0a07",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  351,
                         "length":  24,
                         "status":  "unprotected"
@@ -54672,7 +54672,7 @@
                         "fp":  "8a72ac859db3454c",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  353,
                         "length":  17,
                         "status":  "unprotected"
@@ -54682,7 +54682,7 @@
                         "fp":  "476c7c846cc46bd7",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  354,
                         "length":  24,
                         "status":  "unprotected"
@@ -54692,7 +54692,7 @@
                         "fp":  "02b8b511ac462de9",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  363,
                         "length":  22,
                         "status":  "unprotected"
@@ -54702,7 +54702,7 @@
                         "fp":  "1413c321f6e71339",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  364,
                         "length":  21,
                         "status":  "unprotected"
@@ -54712,7 +54712,7 @@
                         "fp":  "9fbd5fe5017be34a",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  374,
                         "length":  39,
                         "status":  "unprotected"
@@ -54722,7 +54722,7 @@
                         "fp":  "2542f23179655f30",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  377,
                         "length":  42,
                         "status":  "unprotected"
@@ -54732,7 +54732,7 @@
                         "fp":  "6c795beaedb77f0e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  379,
                         "length":  29,
                         "status":  "unprotected"
@@ -54742,7 +54742,7 @@
                         "fp":  "b33e2d0abf05eea0",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  380,
                         "length":  52,
                         "status":  "unprotected"
@@ -54752,7 +54752,7 @@
                         "fp":  "76940c5a63505a97",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  382,
                         "length":  36,
                         "status":  "unprotected"
@@ -54762,7 +54762,7 @@
                         "fp":  "79074b84567cfbc8",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  383,
                         "length":  35,
                         "status":  "unprotected"
@@ -54772,7 +54772,7 @@
                         "fp":  "472bae9aa461fcb5",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  385,
                         "length":  39,
                         "status":  "unprotected"
@@ -54782,7 +54782,7 @@
                         "fp":  "1773b1a4568cca0f",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  386,
                         "length":  36,
                         "status":  "unprotected"
@@ -54792,7 +54792,7 @@
                         "fp":  "8e6d5c63a7ef2954",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  391,
                         "length":  43,
                         "status":  "unprotected"
@@ -54802,7 +54802,7 @@
                         "fp":  "3b4fcfcb891de298",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  393,
                         "length":  37,
                         "status":  "unprotected"
@@ -54812,7 +54812,7 @@
                         "fp":  "fce3b76414dc9c45",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  403,
                         "length":  36,
                         "status":  "unprotected"
@@ -54822,7 +54822,7 @@
                         "fp":  "7520303f6c5f9d62",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  406,
                         "length":  21,
                         "status":  "unprotected"
@@ -54832,7 +54832,7 @@
                         "fp":  "766713ed1d4a4c28",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  406,
                         "length":  10,
                         "status":  "unprotected"
@@ -54842,7 +54842,7 @@
                         "fp":  "1dda05a0598f4449",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  412,
                         "length":  10,
                         "status":  "unprotected"
@@ -54852,7 +54852,7 @@
                         "fp":  "434930a2931ccdd1",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  412,
                         "length":  19,
                         "status":  "unprotected"
@@ -54862,7 +54862,7 @@
                         "fp":  "1afb1ab3963491e9",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  423,
                         "length":  35,
                         "status":  "unprotected"
@@ -54872,7 +54872,7 @@
                         "fp":  "3e791e87b2459f36",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  426,
                         "length":  13,
                         "status":  "unprotected"
@@ -54882,7 +54882,7 @@
                         "fp":  "51f8d8fe448cf2ef",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  426,
                         "length":  21,
                         "status":  "unprotected"
@@ -54892,7 +54892,7 @@
                         "fp":  "5ad4e85b5963658e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  430,
                         "length":  27,
                         "status":  "unprotected"
@@ -54902,7 +54902,7 @@
                         "fp":  "f1234d75178d892a",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  430,
                         "length":  7,
                         "status":  "unprotected"
@@ -54912,7 +54912,7 @@
                         "fp":  "d2b796bdf11761d1",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  437,
                         "length":  40,
                         "status":  "unprotected"
@@ -54922,7 +54922,7 @@
                         "fp":  "299232c708b91b7e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  447,
                         "length":  27,
                         "status":  "protected"
@@ -54932,7 +54932,7 @@
                         "fp":  "6b8aaefda6dfdffa",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  449,
                         "length":  4,
                         "status":  "protected"
@@ -54942,7 +54942,7 @@
                         "fp":  "8e328bf91e195aec",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  450,
                         "length":  28,
                         "status":  "unprotected"
@@ -54952,7 +54952,7 @@
                         "fp":  "b95864a84049763d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  451,
                         "length":  23,
                         "status":  "unprotected"
@@ -54962,7 +54962,7 @@
                         "fp":  "927746fafa8870ba",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  452,
                         "length":  29,
                         "status":  "unprotected"
@@ -54972,7 +54972,7 @@
                         "fp":  "11ecec83c7b98070",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  453,
                         "length":  16,
                         "status":  "unprotected"
@@ -54982,7 +54982,7 @@
                         "fp":  "cd853ea5c1d47fb7",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  460,
                         "length":  14,
                         "status":  "protected"
@@ -54992,7 +54992,7 @@
                         "fp":  "6b8aaefda6dfdffa",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  464,
                         "length":  4,
                         "status":  "protected"
@@ -55002,7 +55002,7 @@
                         "fp":  "8efc5637b6a59e3a",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  465,
                         "length":  20,
                         "status":  "unprotected"
@@ -55012,7 +55012,7 @@
                         "fp":  "47fdbbb9ae4bd12b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  466,
                         "length":  15,
                         "status":  "unprotected"
@@ -55022,7 +55022,7 @@
                         "fp":  "ef13f16754949dc1",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  467,
                         "length":  24,
                         "status":  "unprotected"
@@ -55032,7 +55032,7 @@
                         "fp":  "879cbc89f7bbcf97",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  468,
                         "length":  18,
                         "status":  "unprotected"
@@ -55042,7 +55042,7 @@
                         "fp":  "d3314444131260cb",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  469,
                         "length":  21,
                         "status":  "unprotected"
@@ -55052,7 +55052,7 @@
                         "fp":  "6b8aaefda6dfdffa",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  479,
                         "length":  4,
                         "status":  "protected"
@@ -55062,7 +55062,7 @@
                         "fp":  "4a8d9c396b9ab834",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  480,
                         "length":  27,
                         "status":  "unprotected"
@@ -55072,7 +55072,7 @@
                         "fp":  "05035c357fcf23d8",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  481,
                         "length":  15,
                         "status":  "unprotected"
@@ -55082,7 +55082,7 @@
                         "fp":  "f865433d514b962e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  482,
                         "length":  21,
                         "status":  "unprotected"
@@ -55092,7 +55092,7 @@
                         "fp":  "2261925dabb007b2",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  489,
                         "length":  41,
                         "status":  "protected"
@@ -55102,7 +55102,7 @@
                         "fp":  "6b8aaefda6dfdffa",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  492,
                         "length":  4,
                         "status":  "protected"
@@ -55112,7 +55112,7 @@
                         "fp":  "0712fc8584f76ef0",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  493,
                         "length":  25,
                         "status":  "unprotected"
@@ -55122,7 +55122,7 @@
                         "fp":  "2f46091b5209e268",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  494,
                         "length":  42,
                         "status":  "unprotected"
@@ -55132,7 +55132,7 @@
                         "fp":  "6b8aaefda6dfdffa",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  501,
                         "length":  4,
                         "status":  "protected"
@@ -55142,7 +55142,7 @@
                         "fp":  "73eb68a8608fa363",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  502,
                         "length":  29,
                         "status":  "unprotected"
@@ -55152,7 +55152,7 @@
                         "fp":  "299232c708b91b7e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  509,
                         "length":  27,
                         "status":  "protected"
@@ -55162,7 +55162,7 @@
                         "fp":  "6b8aaefda6dfdffa",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  511,
                         "length":  4,
                         "status":  "protected"
@@ -55172,7 +55172,7 @@
                         "fp":  "cf9f4d1aac9ad8d3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  512,
                         "length":  29,
                         "status":  "unprotected"
@@ -55182,7 +55182,7 @@
                         "fp":  "e68e0604a5cc9d6c",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  519,
                         "length":  19,
                         "status":  "unprotected"
@@ -55192,7 +55192,7 @@
                         "fp":  "299232c708b91b7e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  526,
                         "length":  27,
                         "status":  "protected"
@@ -55202,7 +55202,7 @@
                         "fp":  "6b8aaefda6dfdffa",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  528,
                         "length":  4,
                         "status":  "protected"
@@ -55212,7 +55212,7 @@
                         "fp":  "22965568d22a14ee",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  529,
                         "length":  9,
                         "status":  "unprotected"
@@ -55222,7 +55222,7 @@
                         "fp":  "15a0bf92b415afff",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  534,
                         "length":  29,
                         "status":  "unprotected"
@@ -55232,7 +55232,7 @@
                         "fp":  "16e05a4e7d41163c",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  535,
                         "length":  29,
                         "status":  "unprotected"
@@ -55242,7 +55242,7 @@
                         "fp":  "7b9db2de0a6ad449",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  536,
                         "length":  30,
                         "status":  "unprotected"
@@ -55252,7 +55252,7 @@
                         "fp":  "4cf7da5ab829c8f1",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  551,
                         "length":  51,
                         "status":  "unprotected"
@@ -55262,7 +55262,7 @@
                         "fp":  "3966db4becae301b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  560,
                         "length":  35,
                         "status":  "unprotected"
@@ -55272,7 +55272,7 @@
                         "fp":  "7b0bf7d2984dbee5",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  561,
                         "length":  28,
                         "status":  "unprotected"
@@ -55282,7 +55282,7 @@
                         "fp":  "55feba5381ba4382",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  562,
                         "length":  28,
                         "status":  "unprotected"
@@ -55292,7 +55292,7 @@
                         "fp":  "1bcf0a2012f8f38f",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  616,
                         "length":  10,
                         "status":  "protected"
@@ -55302,7 +55302,7 @@
                         "fp":  "3c67aef4c04e5689",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  616,
                         "length":  9,
                         "status":  "protected"
@@ -55312,7 +55312,7 @@
                         "fp":  "5c9b7f09fd3a9bff",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  616,
                         "length":  14,
                         "status":  "protected"
@@ -55322,7 +55322,7 @@
                         "fp":  "4159cbf025920e3d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  618,
                         "length":  21,
                         "status":  "protected"
@@ -55332,7 +55332,7 @@
                         "fp":  "de010afaa3dc34e8",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_tests.cpp",
+                        "file":  "src/hardware/makcu/makcu_tests.cpp",
                         "line":  621,
                         "length":  25,
                         "status":  "protected"
@@ -55342,7 +55342,7 @@
                         "fp":  "47229c4873f1d2d5",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  134,
                         "length":  25,
                         "status":  "unprotected"
@@ -55352,7 +55352,7 @@
                         "fp":  "3fa57ebfa21c1a23",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  157,
                         "length":  23,
                         "status":  "unprotected"
@@ -55362,7 +55362,7 @@
                         "fp":  "d34a569ab7aaa54d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  158,
                         "length":  6,
                         "status":  "unprotected"
@@ -55372,7 +55372,7 @@
                         "fp":  "5ca4f3850ccc331a",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  159,
                         "length":  7,
                         "status":  "unprotected"
@@ -55382,7 +55382,7 @@
                         "fp":  "080c514288d10cca",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  160,
                         "length":  4,
                         "status":  "unprotected"
@@ -55392,7 +55392,7 @@
                         "fp":  "ded46fdd09d5d64d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  161,
                         "length":  21,
                         "status":  "unprotected"
@@ -55402,7 +55402,7 @@
                         "fp":  "8116a3ea59671a26",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  162,
                         "length":  18,
                         "status":  "unprotected"
@@ -55412,7 +55412,7 @@
                         "fp":  "a1613be9e3df6e9a",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  163,
                         "length":  10,
                         "status":  "unprotected"
@@ -55422,7 +55422,7 @@
                         "fp":  "b0037aad3e7d8fb4",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  174,
                         "length":  20,
                         "status":  "unprotected"
@@ -55432,7 +55432,7 @@
                         "fp":  "e9fd72e17e694670",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  174,
                         "length":  37,
                         "status":  "unprotected"
@@ -55442,7 +55442,7 @@
                         "fp":  "002519adc58ae930",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  175,
                         "length":  12,
                         "status":  "unprotected"
@@ -55452,7 +55452,7 @@
                         "fp":  "f7e266c69facf1f6",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  175,
                         "length":  29,
                         "status":  "unprotected"
@@ -55462,7 +55462,7 @@
                         "fp":  "84dc6e57af7db371",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  226,
                         "length":  30,
                         "status":  "unsafe"
@@ -55472,7 +55472,7 @@
                         "fp":  "80b77bf8eb05e7c3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  227,
                         "length":  31,
                         "status":  "unsafe"
@@ -55482,7 +55482,7 @@
                         "fp":  "075ef5cb562868de",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  341,
                         "length":  32,
                         "status":  "unprotected"
@@ -55492,7 +55492,7 @@
                         "fp":  "93f72d99301badb9",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  341,
                         "length":  15,
                         "status":  "unprotected"
@@ -55502,7 +55502,7 @@
                         "fp":  "a84a344c60250dc5",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  343,
                         "length":  19,
                         "status":  "unprotected"
@@ -55512,7 +55512,7 @@
                         "fp":  "f3a7cfbab1c02387",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  343,
                         "length":  36,
                         "status":  "unprotected"
@@ -55522,7 +55522,7 @@
                         "fp":  "a8e132d804932432",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  382,
                         "length":  40,
                         "status":  "unprotected"
@@ -55532,7 +55532,7 @@
                         "fp":  "ff753dfc957d9980",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  382,
                         "length":  23,
                         "status":  "unprotected"
@@ -55542,7 +55542,7 @@
                         "fp":  "669ef1835a4a22ee",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  420,
                         "length":  5,
                         "status":  "unprotected"
@@ -55552,7 +55552,7 @@
                         "fp":  "b9b7c6ed7dc0d9be",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  421,
                         "length":  13,
                         "status":  "unprotected"
@@ -55562,7 +55562,7 @@
                         "fp":  "c0e976ba517d476f",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  422,
                         "length":  7,
                         "status":  "unprotected"
@@ -55572,7 +55572,7 @@
                         "fp":  "74a7af46a9350d16",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  431,
                         "length":  23,
                         "status":  "unprotected"
@@ -55582,7 +55582,7 @@
                         "fp":  "8eed1329dac147b3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  433,
                         "length":  15,
                         "status":  "unprotected"
@@ -55592,7 +55592,7 @@
                         "fp":  "51d6226495974182",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  438,
                         "length":  68,
                         "status":  "unprotected"
@@ -55602,7 +55602,7 @@
                         "fp":  "88e0eda7dcd5541b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  443,
                         "length":  37,
                         "status":  "unprotected"
@@ -55612,7 +55612,7 @@
                         "fp":  "684b0ab5bcf93d62",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  449,
                         "length":  12,
                         "status":  "unprotected"
@@ -55622,7 +55622,7 @@
                         "fp":  "d886cf229a706bc0",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  449,
                         "length":  10,
                         "status":  "unprotected"
@@ -55632,7 +55632,7 @@
                         "fp":  "dcbcbd3d0815a3fe",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  449,
                         "length":  7,
                         "status":  "unprotected"
@@ -55642,7 +55642,7 @@
                         "fp":  "ee11f200f462693e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  449,
                         "length":  11,
                         "status":  "unprotected"
@@ -55652,7 +55652,7 @@
                         "fp":  "f93c64833d37e49b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  449,
                         "length":  7,
                         "status":  "unprotected"
@@ -55662,7 +55662,7 @@
                         "fp":  "d886cf229a706bc0",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  453,
                         "length":  10,
                         "status":  "unprotected"
@@ -55672,7 +55672,7 @@
                         "fp":  "ee11f200f462693e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  454,
                         "length":  11,
                         "status":  "unprotected"
@@ -55682,7 +55682,7 @@
                         "fp":  "684b0ab5bcf93d62",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  455,
                         "length":  12,
                         "status":  "unprotected"
@@ -55692,7 +55692,7 @@
                         "fp":  "dcbcbd3d0815a3fe",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  456,
                         "length":  7,
                         "status":  "unprotected"
@@ -55702,7 +55702,7 @@
                         "fp":  "f93c64833d37e49b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  457,
                         "length":  7,
                         "status":  "unprotected"
@@ -55712,7 +55712,7 @@
                         "fp":  "6472f7c56993a082",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  479,
                         "length":  32,
                         "status":  "unprotected"
@@ -55722,7 +55722,7 @@
                         "fp":  "ba2e4f095b95a550",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  481,
                         "length":  6,
                         "status":  "unprotected"
@@ -55732,7 +55732,7 @@
                         "fp":  "62bf319a64bc8d20",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  482,
                         "length":  10,
                         "status":  "unprotected"
@@ -55742,7 +55742,7 @@
                         "fp":  "20324fbd274a1b47",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  483,
                         "length":  9,
                         "status":  "unprotected"
@@ -55752,7 +55752,7 @@
                         "fp":  "d96da3f2d54804c5",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  484,
                         "length":  15,
                         "status":  "unprotected"
@@ -55762,7 +55762,7 @@
                         "fp":  "f08f3414e973f2a6",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  485,
                         "length":  12,
                         "status":  "unprotected"
@@ -55772,7 +55772,7 @@
                         "fp":  "485590315b83ed39",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  53,
                         "length":  40,
                         "status":  "unprotected"
@@ -55782,7 +55782,7 @@
                         "fp":  "9bf5a24e4aa77998",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  54,
                         "length":  9,
                         "status":  "unprotected"
@@ -55792,7 +55792,7 @@
                         "fp":  "b23a6a8439c0dde5",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/makcu_wrapper.cpp",
+                        "file":  "src/hardware/makcu/makcu_wrapper.cpp",
                         "line":  54,
                         "length":  7,
                         "status":  "unprotected"
@@ -55802,7 +55802,7 @@
                         "fp":  "fdb770cf60c26017",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  144,
                         "length":  17,
                         "status":  "protected"
@@ -55812,7 +55812,7 @@
                         "fp":  "49a9c8f4506e96bd",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  147,
                         "length":  36,
                         "status":  "protected"
@@ -55822,7 +55822,7 @@
                         "fp":  "07a2cbcdc24842e6",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  150,
                         "length":  58,
                         "status":  "protected"
@@ -55832,7 +55832,7 @@
                         "fp":  "6af8161359691804",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  253,
                         "length":  13,
                         "status":  "protected"
@@ -55842,7 +55842,7 @@
                         "fp":  "51fcfc25a02048d4",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  264,
                         "length":  40,
                         "status":  "protected"
@@ -55852,7 +55852,7 @@
                         "fp":  "b168a49ecffc23cc",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  279,
                         "length":  12,
                         "status":  "protected"
@@ -55862,7 +55862,7 @@
                         "fp":  "ca714f193e2efa39",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  282,
                         "length":  46,
                         "status":  "protected"
@@ -55872,7 +55872,7 @@
                         "fp":  "502dde2befd5998e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  285,
                         "length":  68,
                         "status":  "protected"
@@ -55882,7 +55882,7 @@
                         "fp":  "313be53e0d1dae54",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  504,
                         "length":  28,
                         "status":  "protected"
@@ -55892,7 +55892,7 @@
                         "fp":  "b94ca59f28ddab07",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  508,
                         "length":  35,
                         "status":  "protected"
@@ -55902,7 +55902,7 @@
                         "fp":  "152a553f3e8c7065",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  532,
                         "length":  36,
                         "status":  "protected"
@@ -55912,7 +55912,7 @@
                         "fp":  "b017ac2eac748e0e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  535,
                         "length":  69,
                         "status":  "protected"
@@ -55922,7 +55922,7 @@
                         "fp":  "623fe075cbd11591",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  547,
                         "length":  34,
                         "status":  "protected"
@@ -55932,7 +55932,7 @@
                         "fp":  "a8442e98caebcfdb",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  549,
                         "length":  67,
                         "status":  "protected"
@@ -55942,7 +55942,7 @@
                         "fp":  "708592908155a182",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  589,
                         "length":  49,
                         "status":  "protected"
@@ -55952,7 +55952,7 @@
                         "fp":  "752028c968f85ab9",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  597,
                         "length":  44,
                         "status":  "protected"
@@ -55962,7 +55962,7 @@
                         "fp":  "58389db7ea34f8c0",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  618,
                         "length":  35,
                         "status":  "protected"
@@ -55972,7 +55972,7 @@
                         "fp":  "931eb6a232223dd2",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  666,
                         "length":  7,
                         "status":  "protected"
@@ -55982,7 +55982,7 @@
                         "fp":  "48bf9b4f142ab45c",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  670,
                         "length":  4,
                         "status":  "protected"
@@ -55992,7 +55992,7 @@
                         "fp":  "23bef9217bc5f829",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  688,
                         "length":  54,
                         "status":  "protected"
@@ -56002,7 +56002,7 @@
                         "fp":  "0c24836475937cf2",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  691,
                         "length":  76,
                         "status":  "protected"
@@ -56012,7 +56012,7 @@
                         "fp":  "4f541f537f6780b8",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  709,
                         "length":  15,
                         "status":  "protected"
@@ -56022,7 +56022,7 @@
                         "fp":  "7595521d640922dd",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  712,
                         "length":  43,
                         "status":  "protected"
@@ -56032,7 +56032,7 @@
                         "fp":  "1df9a035eee75fbb",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  715,
                         "length":  24,
                         "status":  "protected"
@@ -56042,7 +56042,7 @@
                         "fp":  "7595521d640922dd",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  715,
                         "length":  43,
                         "status":  "protected"
@@ -56052,7 +56052,7 @@
                         "fp":  "1a0a49e23820e342",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  899,
                         "length":  29,
                         "status":  "unprotected"
@@ -56062,7 +56062,7 @@
                         "fp":  "dab078d071111c3d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  968,
                         "length":  17,
                         "status":  "protected"
@@ -56072,7 +56072,7 @@
                         "fp":  "20702b741dfd1ecb",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  972,
                         "length":  16,
                         "status":  "protected"
@@ -56082,7 +56082,7 @@
                         "fp":  "a5fb7ef2f8a8ae5f",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  973,
                         "length":  19,
                         "status":  "protected"
@@ -56092,7 +56092,7 @@
                         "fp":  "e493c00f73221ffe",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/makcu/serialport.cpp",
+                        "file":  "src/hardware/makcu/serialport.cpp",
                         "line":  983,
                         "length":  8,
                         "status":  "unprotected"

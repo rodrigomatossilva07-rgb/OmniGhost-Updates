@@ -1,9 +1,9 @@
-#include "hardware_manager.h"
+﻿#include "hardware_manager.h"
 #include "ihardware_manager.h"
 #include "logging.h"
 
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
-#include "../makcu/makcu_wrapper.h"
+#include "../hardware/makcu/makcu_wrapper.h"
 #include "src/games/Fivem/aimbot/aim_type.h"
 
 #include <atomic>
@@ -309,3 +309,4 @@ bool Manager::Complete() const noexcept {
 }
 
 }
+

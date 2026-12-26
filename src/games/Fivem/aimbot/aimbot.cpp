@@ -29,7 +29,7 @@ namespace aimbot {
 #else
 
 #include "aim_type.h"
-#include "makcu/makcu_wrapper.h"
+#include "hardware/makcu/makcu_wrapper.h"
 #include "../esp/esp.h"
 #include "../playerInfo/PedData.h"
 #include "../friends/friends.h"
@@ -1155,6 +1155,7 @@ static bool g_trigger_initialized = false;
 }
 
 #endif
+
 
 
 

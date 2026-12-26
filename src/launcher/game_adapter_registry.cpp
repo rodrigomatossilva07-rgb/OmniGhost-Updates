@@ -2,7 +2,7 @@
 #include "game_launch_service.h"
 
 #include "../config/globals.h"
-#include "../makcu/makcu_wrapper.h"
+#include "../hardware/makcu/makcu_wrapper.h"
 #include "../platform/offset_auto.h"
 #include "../config/core/config_manager.h"
 #include "src/games/Cs2/cs2_game.h"
@@ -510,6 +510,7 @@ AdapterStartResult StartGameAdapter(::Launcher::GameId game) {
     return { true, {} };
 }
 }
+
 
 
 

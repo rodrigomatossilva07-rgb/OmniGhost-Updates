@@ -40,8 +40,8 @@
 #include "src/games/Fortnite/fortnite_game.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include "src/games/Fivem/aimbot/aim_type.h"
-#include "../makcu/makcu_wrapper.h"
-#include "../kmbox/kmbox_net.h"
+#include "../hardware/makcu/makcu_wrapper.h"
+#include "../hardware/kmbox/kmbox_net.h"
 #include "../hardware/ferrum/ferrum_device.h"
 #include "window/ui/fonts.h"
 #include "imgui.h"
@@ -496,6 +496,7 @@ bool ConsumeLogoutRequest() {
 }
 
 }
+
 
 
 

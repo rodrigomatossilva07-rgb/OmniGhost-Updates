@@ -61,7 +61,7 @@
 #include "window/diagnostics/hardware_monitor.h"
 #include "gameplay/dma_telemetry_log.h"
 #include "src/project/third_party/ImGui/imgui.h"
-#include "makcu/makcu_wrapper.h"
+#include "hardware/makcu/makcu_wrapper.h"
 #include "gameplay/process_monitor.h"
 #include "launcher/memory_map_launcher_integration.h"
 #include "platform/site_integration.h"
@@ -1563,6 +1563,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         LocalFree(argv);
     return result;
 }
+
 
 
 

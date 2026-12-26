@@ -1,4 +1,4 @@
-{
+﻿{
   "schemaVersion": 1,
   "minEligibleLength": 4,
   "wrappers": [
@@ -21,8 +21,8 @@
     "^src/launcher/epic_game",
     "^src/platform/radar_access",
     "^src/games/[^/]+/radar/",
-    "^src/makcu/",
-    "^src/kmbox/",
+    "^src/hardware/makcu/",
+    "^src/hardware/kmbox/",
     "^src/ferrum/"
   ],
   "exemptFiles": [
@@ -75,22 +75,22 @@
     },
     {
       "reason": "OGPS-ALLOW-005: nome de dispositivo USB CH343 (constante de protocolo, constexpr).",
-      "file": "src/makcu/makcu\\.cpp",
+      "file": "src/hardware/makcu/makcu\\.cpp",
       "length": 25
     },
     {
       "reason": "OGPS-ALLOW-005: nome de dispositivo USB CH340 (constante de protocolo, constexpr).",
-      "file": "src/makcu/makcu\\.cpp",
+      "file": "src/hardware/makcu/makcu\\.cpp",
       "length": 16
     },
     {
       "reason": "OGPS-ALLOW-006: nomes de botoes em tabela constexpr (protocolo do dispositivo).",
-      "file": "src/makcu/makcu_protocol\\.cpp",
+      "file": "src/hardware/makcu/makcu_protocol\\.cpp",
       "length": 4
     },
     {
       "reason": "OGPS-ALLOW-006: nomes de botoes em tabela constexpr (protocolo do dispositivo).",
-      "file": "src/makcu/makcu_protocol\\.cpp",
+      "file": "src/hardware/makcu/makcu_protocol\\.cpp",
       "length": 5
     },
     {
@@ -120,12 +120,12 @@
     },
     {
       "reason": "OGPS-ALLOW-006: nome de botao em tabela constexpr (protocolo do dispositivo).",
-      "file": "src/makcu/makcu_protocol\\.cpp",
+      "file": "src/hardware/makcu/makcu_protocol\\.cpp",
       "length": 6
     },
     {
       "reason": "OGPS-ALLOW-006: nome de botao em tabela constexpr (protocolo do dispositivo).",
-      "file": "src/makcu/makcu_protocol\\.cpp",
+      "file": "src/hardware/makcu/makcu_protocol\\.cpp",
       "length": 3
     }
   ],

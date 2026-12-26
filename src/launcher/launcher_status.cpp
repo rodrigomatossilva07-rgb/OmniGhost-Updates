@@ -1,8 +1,8 @@
 ﻿#include "launcher_status.h"
 #include "../window/localization/localization.h"
 #include "src/games/Fivem/aimbot/aim_type.h"
-#include "../makcu/makcu_wrapper.h"
-#include "../kmbox/kmbox_net.h"
+#include "../hardware/makcu/makcu_wrapper.h"
+#include "../hardware/kmbox/kmbox_net.h"
 #include "../hardware/ferrum/ferrum_device.h"
 
 #include <string>
@@ -53,5 +53,6 @@ const char* LocalizedChannelLabel(std::string_view channel) {
 }
 
 }
+
 
 

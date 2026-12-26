@@ -5,8 +5,8 @@
 
 #include "aim_type.h"
 #include "hardware/ferrum/ferrum_device.h"
-#include "kmbox/kmbox_net.h"
-#include "makcu/makcu_wrapper.h"
+#include "hardware/kmbox/kmbox_net.h"
+#include "hardware/makcu/makcu_wrapper.h"
 
 #include <chrono>
 #include <cstdlib>
@@ -292,4 +292,5 @@ std::string LastError(DeviceType type) {
 }
 
 }
+
 
