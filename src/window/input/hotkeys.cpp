@@ -12,7 +12,7 @@
 #include "src/games/Fivem/aimbot/aimbot.h"
 #include "src/games/Fivem/esp/esp.h"
 #include "src/games/Fivem/esp/vehicle_esp.h"
-#include "src/games/Cs2/cs2_game.h"
+#include "src/games/Cs2/core/cs2_game.h"
 #include <array>
 #include <algorithm>
 #include <cstdio>
@@ -729,6 +729,7 @@ namespace Hotkeys {
     }
 
 }
+
 
 
 

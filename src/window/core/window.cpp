@@ -26,9 +26,9 @@
 #include "../platform/hardware/monitor_utils.h"
 #include "../platform/core/text_encoding.h"
 #include "game/esp_manager.h"
-#include "src/games/Cs2/cs2_game.h"
-#include "src/games/Rust/rust_game.h"
-#include "src/games/RobRun/rob_run_game.h"
+#include "src/games/Cs2/core/cs2_game.h"
+#include "src/games/Rust/core/rust_game.h"
+#include "src/games/RobRun/core/rob_run_game.h"
 #include "src/games/RobRun/esp/rob_run_esp.h"
 #include "src/games/RobRun/aimbot/rob_run_aimbot.h"
 #include "src/games/RobRun/config/rob_run_config.h"
@@ -863,6 +863,7 @@ void Overlay::WaitForEvents(std::chrono::milliseconds timeout) {
         QS_ALLINPUT, MWMO_ALERTABLE);
     (void)result;
 }
+
 
 
 

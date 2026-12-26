@@ -1,6 +1,6 @@
-#pragma once
+﻿#pragma once
 
-#include "../cs2_game.h"
+#include "../core/cs2_game.h"
 
 #include <atomic>
 #include <cstdint>
@@ -22,3 +22,4 @@ void SetPending(bool pending) noexcept;
 [[nodiscard]] bool Pending() noexcept;
 
 }
+

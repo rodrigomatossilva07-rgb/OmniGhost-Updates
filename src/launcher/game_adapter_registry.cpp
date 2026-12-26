@@ -5,7 +5,7 @@
 #include "../hardware/makcu/makcu_wrapper.h"
 #include "../platform/offsets/offset_auto.h"
 #include "../config/core/config_manager.h"
-#include "src/games/Cs2/cs2_game.h"
+#include "src/games/Cs2/core/cs2_game.h"
 #include "src/games/Cs2/aimbot/cs2_aim.h"
 #include "src/games/Cs2/esp/cs2_esp.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
@@ -13,11 +13,11 @@
 #include "src/games/Fivem/game/game.h"
 #include "src/games/Fivem/game/offset_auto.h"
 #include "src/games/Fivem/game/offsets.h"
-#include "src/games/Fortnite/fortnite_game.h"
-#include "src/games/Rust/rust_game.h"
-#include "src/games/Warzone/warzone_game.h"
-#include "src/games/Apex/apex_game.h"
-#include "src/games/RobRun/rob_run_game.h"
+#include "src/games/Fortnite/core/fortnite_game.h"
+#include "src/games/Rust/core/rust_game.h"
+#include "src/games/Warzone/core/warzone_game.h"
+#include "src/games/Apex/core/apex_game.h"
+#include "src/games/RobRun/core/rob_run_game.h"
 #include "src/games/RobRun/esp/rob_run_esp.h"
 #include "src/games/RobRun/aimbot/rob_run_aimbot.h"
 #include "imgui.h"
@@ -510,6 +510,7 @@ AdapterStartResult StartGameAdapter(::Launcher::GameId game) {
     return { true, {} };
 }
 }
+
 
 
 

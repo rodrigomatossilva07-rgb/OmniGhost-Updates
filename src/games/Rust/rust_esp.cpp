@@ -1,6 +1,6 @@
-#include "rust_esp.h"
+﻿#include "rust_esp.h"
 #include "rust_game.h"
-#include "src/games/Cs2/cs2_game.h"
+#include "src/games/Cs2/core/cs2_game.h"
 
 #include "imgui.h"
 
@@ -61,4 +61,5 @@ void Draw(const Runtime& snapshot, const Config& settings) {
 }
 
 }
+
 

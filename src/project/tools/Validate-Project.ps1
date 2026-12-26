@@ -331,10 +331,10 @@ Forbid-Text $configCore $patternInstallDir 'Config core no longer depends on ver
 
 
 $offsetAdapterFiles = @(
-    'src\games\Cs2\cs2_game.h',
+    'src\games\Cs2\core\cs2_game.h',
     'src\games\Fivem\game\offsets.cpp',
     'src\games\Fivem\game\offsets.h',
-    'src\games\Fortnite\fortnite_game.h'
+    'src\games\Fortnite\core\fortnite_game.h'
 )
 foreach ($relative in $offsetAdapterFiles) {
     $offsetAdapter = Read-Utf8Text (Join-Path $ProjectDir $relative)

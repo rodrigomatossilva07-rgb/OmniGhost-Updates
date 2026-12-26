@@ -1,9 +1,9 @@
 ﻿#include "offset_auto.h"
 
-#include "src/games/Cs2/cs2_game.h"
+#include "src/games/Cs2/core/cs2_game.h"
 #include "src/games/Fivem/game/offsets.h"
-#include "src/games/Rust/rust_game.h"
-#include "src/games/RobRun/rob_run_game.h"
+#include "src/games/Rust/core/rust_game.h"
+#include "src/games/RobRun/core/rob_run_game.h"
 
 #include <array>
 #include <mutex>
@@ -225,4 +225,5 @@ int RefreshAllSupported(bool force) {
 }
 
 }
+
 

@@ -1,6 +1,6 @@
-#pragma once
+﻿#pragma once
 
-#include "../cs2_game.h"
+#include "../core/cs2_game.h"
 #include "rcs_controller.h"
 
 namespace CS2::RCS {
@@ -22,3 +22,4 @@ public:
 [[nodiscard]] const char* ToString(ReadStatus status) noexcept;
 
 }
+

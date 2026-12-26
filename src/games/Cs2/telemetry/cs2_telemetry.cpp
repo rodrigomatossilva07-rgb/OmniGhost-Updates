@@ -1,6 +1,6 @@
-#include "cs2_telemetry.h"
+﻿#include "cs2_telemetry.h"
 
-#include "../cs2_game.h"
+#include "../core/cs2_game.h"
 
 #include <Windows.h>
 
@@ -58,3 +58,4 @@ void ResetSession() noexcept {
 }
 
 }
+

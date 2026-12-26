@@ -1,7 +1,7 @@
 ﻿#include "../../ui/widgets.h"
 #include "../../theme/theme.h"
 #include "../../../launcher/launcher_assets.h"
-#include "src/games/Fortnite/fortnite_game.h"
+#include "src/games/Fortnite/core/fortnite_game.h"
 #include "../common/EspPreview.h"
 #include "imgui.h"
 
@@ -199,5 +199,6 @@ void DrawFortniteVisuals() {
     CyberWidgets::EndCard();
     ImGui::EndChild();
 }
+
 
 

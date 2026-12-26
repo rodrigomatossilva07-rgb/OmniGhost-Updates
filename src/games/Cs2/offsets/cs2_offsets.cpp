@@ -1,4 +1,4 @@
-#include "../cs2_game.h"
+﻿#include "../core/cs2_game.h"
 
 namespace CS2 {
 
@@ -41,3 +41,4 @@ bool Offsets::Validate(std::string* reason) const noexcept {
 }
 
 }
+

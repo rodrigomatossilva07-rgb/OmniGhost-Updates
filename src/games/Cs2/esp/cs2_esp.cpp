@@ -1,6 +1,6 @@
 ﻿#include "cs2_esp.h"
 
-#include "../cs2_game.h"
+#include "../core/cs2_game.h"
 #include "../config/cs2_config.h"
 #include "../weapons/cs2_weapon_icons.h"
 #include "gameplay/dma_telemetry_log.h"
@@ -1173,4 +1173,5 @@ void DrawPlayers(const Runtime& snapshot, const Config& settings) {
 }
 
 }
+
 

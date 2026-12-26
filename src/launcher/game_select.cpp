@@ -36,8 +36,8 @@
 #include "../auth/providers/local_auth_service.h"
 #include "../auth/licensing/license_service.h"
 #include "../platform/offsets/offset_auto.h"
-#include "src/games/Cs2/cs2_game.h"
-#include "src/games/Fortnite/fortnite_game.h"
+#include "src/games/Cs2/core/cs2_game.h"
+#include "src/games/Fortnite/core/fortnite_game.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include "src/games/Fivem/aimbot/aim_type.h"
 #include "../hardware/makcu/makcu_wrapper.h"
@@ -496,6 +496,7 @@ bool ConsumeLogoutRequest() {
 }
 
 }
+
 
 
 

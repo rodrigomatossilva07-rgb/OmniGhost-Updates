@@ -3,8 +3,8 @@
 #include "ui/fonts.h"
 #include "localization/localization.h"
 #include "config/globals.h"
-#include "src/games/Cs2/cs2_game.h"
-#include "src/games/Rust/rust_game.h"
+#include "src/games/Cs2/core/cs2_game.h"
+#include "src/games/Rust/core/rust_game.h"
 #include "../config/ui/app_settings.h"
 #include "game/offsets.h"
 #include "../platform/core/session_log.h"
@@ -159,6 +159,7 @@ namespace CyberWidgets {
     }
 
 }
+
 
 
 

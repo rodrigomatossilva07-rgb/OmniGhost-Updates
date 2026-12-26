@@ -1,6 +1,6 @@
-#pragma once
+﻿#pragma once
 
-#include "../cs2_game.h"
+#include "../core/cs2_game.h"
 
 #include <cstdint>
 
@@ -28,3 +28,4 @@ void ResetProducerThreadForShutdown() noexcept;
 [[nodiscard]] bool PublishedInMatch() noexcept;
 
 }
+

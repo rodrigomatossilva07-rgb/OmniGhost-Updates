@@ -1,11 +1,11 @@
-#include "igame_module.h"
-#include "Cs2/cs2_game_module.h"
-#include "Fivem/fivem_game_module.h"
-#include "Fortnite/fortnite_game_module.h"
-#include "Rust/rust_game_module.h"
-#include "Warzone/warzone_game_module.h"
-#include "Apex/apex_game_module.h"
-#include "RobRun/rob_run_game_module.h"
+﻿#include "igame_module.h"
+#include "Cs2/core/cs2_game_module.h"
+#include "Fivem/core/fivem_game_module.h"
+#include "Fortnite/core/fortnite_game_module.h"
+#include "Rust/core/rust_game_module.h"
+#include "Warzone/core/warzone_game_module.h"
+#include "Apex/core/apex_game_module.h"
+#include "RobRun/core/rob_run_game_module.h"
 
 namespace OmniGhost::Games {
 
@@ -42,3 +42,4 @@ namespace {
 }
 
 }
+

@@ -1,8 +1,8 @@
 #pragma once
 
 #include "../core/config_manager.h"
-#include "../src/games/Cs2/cs2_game.h"
-#include "../src/games/Fortnite/fortnite_game.h"
+#include "../src/games/Cs2/core/cs2_game.h"
+#include "../src/games/Fortnite/core/fortnite_game.h"
 #include <string>
 #include <array>
 

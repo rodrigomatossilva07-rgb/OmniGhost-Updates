@@ -1,4 +1,4 @@
-#include "../cs2_game.h"
+﻿#include "../core/cs2_game.h"
 
 namespace CS2 {
 
@@ -15,3 +15,4 @@ bool BoneMapping::ResolveFromModel(uintptr_t client_base, uintptr_t model_base) 
 }
 
 }
+

@@ -26,10 +26,10 @@
 #include "src/games/Fivem/aimbot/aim_type.h"
 #include "src/games/Fivem/aimbot/aimbot.h"
 #include "src/games/Fivem/friends/friends.h"
-#include "src/games/Cs2/cs2_game.h"
+#include "src/games/Cs2/core/cs2_game.h"
 #include "src/games/Cs2/aimbot/cs2_aim.h"
-#include "src/games/Rust/rust_game.h"
-#include "src/games/Fortnite/fortnite_game.h"
+#include "src/games/Rust/core/rust_game.h"
+#include "src/games/Fortnite/core/fortnite_game.h"
 #include "platform/offsets/offset_auto.h"
 #include "src/games/Fivem/game/offsets.h"
 #include "platform/core/app_paths.h"
@@ -1563,6 +1563,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         LocalFree(argv);
     return result;
 }
+
 
 
 

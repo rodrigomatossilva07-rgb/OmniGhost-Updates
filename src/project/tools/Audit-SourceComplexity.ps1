@@ -15,7 +15,7 @@ $ceilings = [ordered]@{
     'src/games/Fivem/esp/esp.cpp' = 2962
 
 
-    'src/games/Cs2/cs2_game.cpp' = 750
+    'src/games/Cs2/core/cs2_game.cpp' = 750
 }
 $rows = @()
 foreach ($relative in $ceilings.Keys) {
