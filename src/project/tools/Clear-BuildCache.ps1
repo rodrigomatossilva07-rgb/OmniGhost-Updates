@@ -102,7 +102,3 @@ if (-not $removedAny) {
 }
 
 exit 0
-} catch {
-    Write-Error "Clear-BuildCache falhou: $($_.Exception.Message)"
-    exit 1
-}

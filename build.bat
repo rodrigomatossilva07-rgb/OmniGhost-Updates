@@ -1,15 +1,81 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
 
+rem ============================================================================
 rem OmniGhost - CMake launcher build
-rem Usage: build.bat [Debug^|Release^|Development^|Publish] [compile-only]
+rem Usage: build.bat [Debug|Release|Development|Publish] [compile-only] [sync-version]
+rem ============================================================================
 
 set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
-set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 
 set "PS_EXE=powershell"
 
+rem ============================================================================
+rem Configurar ambiente Visual Studio x64
+rem ============================================================================
+set "VCVARS_ALL=C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat"
+if exist "%VCVARS_ALL%" (
+    call "%VCVARS_ALL%" x64 >nul 2>&1
+    if errorlevel 1 (
+        echo [ERRO] Nao foi possivel inicializar o ambiente Visual Studio x64.
+        pause
+        exit /b 5
+    )
+) else (
+    echo [ERRO] vcvarsall.bat nao encontrado em: !VCVARS_ALL!
+    echo Instale o Visual Studio Build Tools 2022 com "Desktop development with C++".
+    pause
+    exit /b 4
+)
+
+set "CMAKE_EXE="
+set "MSBUILD_EXE="
+
+rem ProgramFiles(x86) e expandido em tempo de parse e o ")" dentro do
+rem valor fecharia a lista do for. Guarda-se o caminho e usa-se
+rem delayed expansion para evitar isso.
+set "PF86=%ProgramFiles(x86)%"
+
+rem Localizar CMake
+for %%P in (
+    "%ProgramFiles%\CMake\bin\cmake.exe"
+    "!PF86!\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
+    "%ProgramFiles%\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
+    "%ProgramFiles%\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
+    "%LOCALAPPDATA%\Programs\CMake\bin\cmake.exe"
+    "%LOCALAPPDATA%\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-*-windows-x86_64\bin\cmake.exe"
+) do if not defined CMAKE_EXE if exist "%%~P" set "CMAKE_EXE=%%~P"
+
+if not defined CMAKE_EXE (
+    for /f "delims=" %%C in ('where cmake.exe 2^>nul') do if not defined CMAKE_EXE set "CMAKE_EXE=%%~C"
+)
+if not defined CMAKE_EXE (
+    echo [ERRO] CMake nao encontrado.
+    pause
+    exit /b 3
+)
+
+rem Localizar MSBuild
+for %%P in (
+    "!PF86!\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe"
+    "!PF86!\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\amd64\MSBuild.exe"
+    "%ProgramFiles%\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe"
+    "%ProgramFiles%\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe"
+) do if not defined MSBUILD_EXE if exist "%%~P" set "MSBUILD_EXE=%%~P"
+
+if not defined MSBUILD_EXE (
+    echo [ERRO] MSBuild nao encontrado.
+    pause
+    exit /b 4
+)
+
+echo [OmniGhost] CMake: %CMAKE_EXE%
+echo [OmniGhost] MSBuild: %MSBUILD_EXE%
+
+rem ============================================================================
+rem Selecionar configuracao
+rem ============================================================================
 if /I "%~1"=="clean" goto :clean
 if not "%~1"=="" goto :arguments
 
@@ -26,26 +92,10 @@ echo   [5] Sair
 echo.
 choice /C 12345 /N /M "Escolhe a configuracao:"
 if errorlevel 5 exit /b 0
-if errorlevel 4 (
-    set "CONFIG=Publish"
-    set "ACTION="
-    goto :build
-)
-if errorlevel 3 (
-    set "CONFIG=Development"
-    set "ACTION="
-    goto :build
-)
-if errorlevel 2 (
-    set "CONFIG=Debug"
-    set "ACTION="
-    goto :build
-)
-if errorlevel 1 (
-    set "CONFIG=Release"
-    set "ACTION="
-    goto :build
-)
+if errorlevel 4 set "CONFIG=Publish" & set "ACTION=" & goto :build
+if errorlevel 3 set "CONFIG=Development" & set "ACTION=" & goto :build
+if errorlevel 2 set "CONFIG=Debug" & set "ACTION=" & goto :build
+if errorlevel 1 set "CONFIG=Release" & set "ACTION=" & goto :build
 
 :arguments
 set "CONFIG=%~1"
@@ -62,64 +112,6 @@ if not defined VALID_CONFIG (
     exit /b 2
 )
 
-set "CMAKE_EXE="
-if exist "!VSWHERE!" for /f "usebackq delims=" %%P in (`"!VSWHERE!" -latest -products * -property installationPath`) do if exist "%%P\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" set "CMAKE_EXE=%%P\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"for %%P in (
-    "%ProgramFiles%\CMake\bin\cmake.exe"
-    "%ProgramFiles%\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
-    "%ProgramFiles%\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
-    "%ProgramFiles%\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
-    "%ProgramFiles%\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
-) do if not defined CMAKE_EXE if exist "%%~P" set "CMAKE_EXE=%%~P"
-if not defined CMAKE_EXE (
-    echo [OmniGhost] CMake nao encontrado. Tentando instalacao automatica...
-    rem Tenta instalar via winget
-    where winget >nul 2>&1
-    if not errorlevel 1 (
-        echo [OmniGhost] Instalando CMake via winget...
-        winget install Kitware.CMake --accept-package-agreements --accept-source-agreements >nul 2>&1
-        for %%P in (
-            "%ProgramFiles%\CMake\bin\cmake.exe"
-            "%LOCALAPPDATA%\Programs\CMake\bin\cmake.exe"
-        ) do if not defined CMAKE_EXE if exist "%%~P" set "CMAKE_EXE=%%~P"
-    )
-    if not defined CMAKE_EXE (
-        echo [ERRO] CMake nao foi encontrado e nao foi possivel instalar automaticamente.
-        echo Instale manualmente o CMake ou o componente CMake tools do Visual Studio Build Tools.
-        echo https://cmake.org/download/
-        pause
-        exit /b 3
-    )
-    echo [OmniGhost] CMake localizado em: !CMAKE_EXE!
-)
-
-set "VCVARS="
-if exist "!VSWHERE!" for /f "usebackq delims=" %%P in (`"!VSWHERE!" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do if exist "%%P\VC\Auxiliary\Build\vcvarsall.bat" set "VCVARS=%%P\VC\Auxiliary\Build\vcvarsall.bat"
-if not defined VCVARS for %%P in (
-    "%ProgramFiles%\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat"
-    "%ProgramFiles%\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat"
-) do if not defined VCVARS if exist "%%~P" set "VCVARS=%%~P"
-if not defined VCVARS (
-    echo [ERRO] Nao foi encontrado o compilador C++ x64.
-    echo Instala Desktop development with C++ / Visual Studio Build Tools.
-    pause
-    exit /b 4
-)
-
-call "%VCVARS%" x64 >nul 2>&1
-if errorlevel 1 (
-    echo [ERRO] Nao foi possivel preparar o compilador C++ x64.
-    pause
-    exit /b 5
-)
-
-where cl.exe >nul 2>&1
-if errorlevel 1 (
-    echo [ERRO] cl.exe nao encontrado no PATH apos vcvarsall.bat.
-    echo Verifique a instalacao do Visual C++ Build Tools.
-    pause
-    exit /b 9
-)
-
 set "BUILD_DIR=%ROOT%\.cache\cmake\%CONFIG%"
 set "LOG_DIR=%ROOT%\.cache\logs"
 set "LOG_FILE=%LOG_DIR%\cmake-%CONFIG%.log"
@@ -131,7 +123,7 @@ rem ============================================================================
 if /I "%~3"=="sync-version" (
     set "SYNC_BUMP=%~4"
     if not defined SYNC_BUMP set "SYNC_BUMP=patch"
-    echo [OmniGhost] Sincronizando versao com o GitHub (bump: !SYNC_BUMP!)...
+    echo [OmniGhost] Sincronizando versao com o GitHub, bump: !SYNC_BUMP!...
     set "BUILD_PHASE=sync-version"
     "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Sync-Version.ps1" -ProjectDir "%ROOT%" -Bump !SYNC_BUMP! -Force > "%LOG_DIR%\sync-version.log" 2>&1
     if errorlevel 1 (
@@ -148,8 +140,7 @@ if /I "%CONFIG%"=="Release" set "OUTPUT_CONFIG=release"
 if /I "%CONFIG%"=="Debug" set "OUTPUT_CONFIG=debug"
 if /I "%CONFIG%"=="Development" set "OUTPUT_CONFIG=development"
 set "VS_MAJOR=17"
-if defined VSWHERE for /f "usebackq delims=" %%V in (`"!VSWHERE!" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationVersion`) do for /f "tokens=1 delims=." %%M in ("%%V") do set "VS_MAJOR=%%M"
-if "%VS_MAJOR%"=="18" (set "VS_GENERATOR=Visual Studio 18 2026") else (set "VS_GENERATOR=Visual Studio 17 2022")
+set "VS_GENERATOR=Visual Studio 17 2022"
 set "LOCK_DIR=%ROOT%\.omnighost-build.lock"
 
 rem Encerra compilacoes anteriores automaticamente antes de travar.
@@ -158,7 +149,7 @@ taskkill /F /IM cmake.exe >nul 2>&1
 taskkill /F /IM MSBuild.exe >nul 2>&1
 rmdir /S /Q "%LOCK_DIR%" >nul 2>&1
 
-rem Every build clears the shared cache, so serialize all configurations.
+rem Serializa todas as configuracoes.
 mkdir "%LOCK_DIR%" >nul 2>&1
 if errorlevel 1 (
     echo [ERRO] Ja existe uma compilacao OmniGhost em execucao.
@@ -178,12 +169,13 @@ if errorlevel 1 (
 )
 
 if not exist "%LOG_DIR%" mkdir "%LOG_DIR%" >nul 2>&1
-if not exist "%LOG_DIR%\" (
+if errorlevel 1 (
     echo [ERRO] Nao foi possivel criar o diretorio de logs: "%LOG_DIR%"
     rmdir "%LOCK_DIR%" >nul 2>&1
     pause
     exit /b 1
 )
+
 if /I "%CONFIG%"=="Publish" (
     if /I not "%ACTION%"=="compile-only" (
         echo [OmniGhost] A preparar a release...
@@ -193,11 +185,13 @@ if /I "%CONFIG%"=="Publish" (
         echo [OK] Fonte da release preparada.
     )
 )
+
 echo [OmniGhost] A verificar dependencias DMA (MemProcFS, LeechCore, PCILeech)...
 set "BUILD_PHASE=deps-check"
 "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Update-DmaDependencies.ps1" -EnsureLatest > "%LOG_DIR%\dma-deps-%CONFIG%.log" 2>&1
 if errorlevel 1 goto :failure
 echo [OK] Dependencias DMA verificadas.
+
 echo [OmniGhost] A verificar cloudflared...
 set "BUILD_PHASE=cloudflared-check"
 "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Update-Cloudflared.ps1" -EnsureLatest -ProjectDir "%ROOT%" > "%LOG_DIR%\cloudflared-deps-%CONFIG%.log" 2>&1
@@ -216,7 +210,8 @@ set "BUILD_PHASE=compile"
 if errorlevel 1 goto :failure
 
 echo [OK] Compilacao concluida.
-echo Executavel: build\%OUTPUT_CONFIG%\OmniGhost.exe
+echo Executavel: %BUILD_DIR%\OmniGhost.exe
+
 if /I "%CONFIG%"=="Publish" if /I not "%ACTION%"=="compile-only" (
     echo [OmniGhost] A validar e publicar a release stable...
     set "BUILD_PHASE=publish"
@@ -231,6 +226,7 @@ if /I "%CONFIG%"=="Publish" if /I not "%ACTION%"=="compile-only" (
     echo ============================================================
     pause >nul
 )
+
 if /I "%CONFIG%"=="Development" if /I not "%ACTION%"=="compile-only" (
     echo [OmniGhost] A preparar a release privada Development...
     set "BUILD_PHASE=development-publish"
@@ -245,7 +241,7 @@ if /I "%CONFIG%"=="Development" if /I not "%ACTION%"=="compile-only" (
     pause >nul
 )
 
-rem Limpar locks temporários, preservando o cache entre builds.
+rem Limpar locks temporarios, preservando o cache entre builds.
 rmdir "%LOCK_DIR%" >nul 2>&1
 exit /b 0
 
@@ -288,8 +284,11 @@ if not exist "%OG_DIAGNOSTIC_LOG%" (
     echo [ERRO] O ficheiro de log nao foi criado.
     exit /b 1
 )
-rem Read UTF-8 logs when valid; otherwise use the Windows ANSI code page.
-"%PS_EXE%" -NoProfile -Command "$bytes = [IO.File]::ReadAllBytes($env:OG_DIAGNOSTIC_LOG); try { $utf8 = New-Object System.Text.UTF8Encoding($false, $true); $log = $utf8.GetString($bytes) } catch { $log = [Text.Encoding]::Default.GetString($bytes) }; $lines = $log -split '\r?\n'; if ($env:OG_DIAGNOSTIC_MODE -eq 'diagnostics') { $matches = $lines | Select-String -Pattern 'error\s|warning\s|fatal\s'; if ($matches) { $matches | ForEach-Object { Write-Host ('{0}: {1}' -f $_.LineNumber, $_.Line) } } else { $lines | Select-Object -Last 40 | ForEach-Object { Write-Host $_ } } } else { Write-Host $log }"
+"%PS_EXE%" -NoProfile -Command "$bytes = [IO.File]::ReadAllBytes('$OG_DIAGNOSTIC_LOG'); try { $utf8 = New-Object System.Text.UTF8Encoding($false, $true); $log = $utf8.GetString($bytes) } catch { $log = [Text.Encoding]::Default.GetString($bytes) }; $lines = $log -split ''\r?\n''; if ($env:OG_DIAGNOSTIC_MODE -eq 'diagnostics') { $matches = $lines | Select-String -Pattern 'error\s|warning\s|fatal\s'; if ($matches) { $matches | ForEach-Object { Write-Host ('{0}: {1}' -f $_.LineNumber, $_.Line) } } else { $lines | Select-Object -Last 40 | ForEach-Object { Write-Host $_ } } } else { Write-Host $log }"
+exit /b %errorlevel%
+
+:clear_cache
+"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Clear-BuildCache.ps1" -ProjectDir "%ROOT%" -Scope All -RemoveArtifacts -Force
 exit /b %errorlevel%
 
 :clean
@@ -319,8 +318,3 @@ if errorlevel 1 (
 rmdir "%LOCK_DIR%" >nul 2>&1
 echo [OK] Cache e artifacts limpos.
 exit /b 0
-
-:clear_cache
-echo [OmniGhost] A limpar cache e artifacts do projeto...
-"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Clear-BuildCache.ps1" -ProjectDir "%ROOT%" -Scope All -RemoveArtifacts -Force
-exit /b %errorlevel%
