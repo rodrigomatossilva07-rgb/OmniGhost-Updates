@@ -137,6 +137,8 @@ function Get-LocalLatestTag {
 function Compute-NextVersion {
     param([object]$Latest, [string]$Bump, [string]$NextVersion)
 
+    # O OmniGhost utiliza sempre versionamento sequencial de patch:
+    # 1.5.6 -> 1.5.7 -> 1.5.8 -> ... independentemente do parametro -Bump.
     if (-not [string]::IsNullOrWhiteSpace($NextVersion)) {
         $parsed = Parse-SemVer -Version $NextVersion
         if (-not $parsed) {
@@ -150,31 +152,12 @@ function Compute-NextVersion {
         return [pscustomobject]@{ Major = 1; Minor = 0; Patch = 0; Original = "1.0.0" }
     }
 
-    switch ($Bump) {
-        "major" {
-            return [pscustomobject]@{
-                Major = $Latest.Major + 1
-                Minor = 0
-                Patch = 0
-                Original = $Latest.Original
-            }
-        }
-        "minor" {
-            return [pscustomobject]@{
-                Major = $Latest.Major
-                Minor = $Latest.Minor + 1
-                Patch = 0
-                Original = $Latest.Original
-            }
-        }
-        "patch" {
-            return [pscustomobject]@{
-                Major = $Latest.Major
-                Minor = $Latest.Minor
-                Patch = $Latest.Patch + 1
-                Original = $Latest.Original
-            }
-        }
+    # Sempre incrementa o patch, ignorando major/minor
+    return [pscustomobject]@{
+        Major = $Latest.Major
+        Minor = $Latest.Minor
+        Patch = $Latest.Patch + 1
+        Original = $Latest.Original
     }
 }
 
