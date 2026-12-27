@@ -18,7 +18,7 @@ if ($Version -notmatch '^(0|[1-9]\d*)\.[0-9]\.[0-9]$') {
 }
 
 $required = @(
-    'OmniGhost.exe', 'update.json', 'install-manifest.sha256',
+    'OmniGhost.exe', 'OmniGhost.zip', 'update.json', 'install-manifest.sha256',
     'SBOM.cdx.json', 'changelog.json', 'release-notes.md', 'release-meta.json', 'SHA256SUMS.txt'
 )
 foreach ($name in $required) {
@@ -29,7 +29,7 @@ foreach ($name in $required) {
 }
 
 $sumsPath = Join-Path $ReleaseDirectory 'SHA256SUMS.txt'
-$expectedNames = @('OmniGhost.exe','update.json',
+$expectedNames = @('OmniGhost.exe','OmniGhost.zip','update.json',
     'install-manifest.sha256',
     'SBOM.cdx.json','changelog.json','release-notes.md','release-meta.json')
 $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
@@ -46,6 +46,7 @@ foreach ($name in $expectedNames) {
 if (-not $Quiet) { Write-Host "[HASH] SHA256SUMS.txt validado: $($seen.Count) artefactos." }
 
 $exePath = Join-Path $ReleaseDirectory 'OmniGhost.exe'
+$zipPath = Join-Path $ReleaseDirectory 'OmniGhost.zip'
 $manifest = Get-Content -LiteralPath (Join-Path $ReleaseDirectory 'update.json') -Raw | ConvertFrom-Json
 if ([string]$manifest.version -cne $Version -or [string]$manifest.channel -cne 'stable') {
     throw 'update.json não corresponde à versão/canal da release.'
@@ -54,10 +55,20 @@ $package = @($manifest.packages | Where-Object {
     [string]$_.platform -ceq 'windows' -and [string]$_.architecture -ceq 'x64'
 } | Select-Object -First 1)
 if ($package.Count -ne 1) { throw 'update.json não contém exatamente um pacote Windows x64 utilizável.' }
-$actualSize = (Get-Item -LiteralPath $exePath).Length
-$actualHash = Get-OmniGhostSha256 -LiteralPath $exePath
+$actualSize = (Get-Item -LiteralPath $zipPath).Length
+$actualHash = Get-OmniGhostSha256 -LiteralPath $zipPath
 if ([int64]$package[0].size -ne $actualSize -or [string]$package[0].sha256 -cne $actualHash) {
-    throw 'O tamanho/SHA-256 de OmniGhost.exe não corresponde ao update.json.'
+    throw 'O tamanho/SHA-256 de OmniGhost.zip não corresponde ao update.json.'
+}
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$zipArchive = [IO.Compression.ZipFile]::OpenRead($zipPath)
+try {
+    $zipEntries = @($zipArchive.Entries | ForEach-Object { $_.FullName })
+} finally {
+    $zipArchive.Dispose()
+}
+if ($zipEntries.Count -ne 1 -or $zipEntries[0] -cne 'OmniGhost.exe') {
+    throw 'OmniGhost.zip deve conter apenas OmniGhost.exe na raiz do pacote.'
 }
 
 $installLines = @([IO.File]::ReadAllLines((Join-Path $ReleaseDirectory 'install-manifest.sha256')) | Where-Object { $_.Length -gt 0 })

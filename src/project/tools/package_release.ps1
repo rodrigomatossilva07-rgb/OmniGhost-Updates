@@ -426,6 +426,19 @@ try {
     $Sha256 = Get-LowerSha256 -Path $ArtifactExecutable
     Write-ReleaseLog "Pacote final: $(Format-OmniBytes $Size); SHA-256: $Sha256"
 
+    # The updater installs from a ZIP package (it validates the .zip extension
+    # and extracts it securely), so the published package must be an archive
+    # holding OmniGhost.exe at its root.
+    $ArtifactZip = Join-Path $ArtifactOutputDir 'OmniGhost.zip'
+    if (Test-Path -LiteralPath $ArtifactZip -PathType Leaf) { Remove-Item -LiteralPath $ArtifactZip -Force }
+    Compress-Archive -LiteralPath $ArtifactExecutable -DestinationPath $ArtifactZip -CompressionLevel Optimal
+    if (-not (Test-Path -LiteralPath $ArtifactZip -PathType Leaf)) { throw 'OmniGhost.zip não foi criado.' }
+    $ZipItem = Get-Item -LiteralPath $ArtifactZip
+    $ZipSize = [int64]$ZipItem.Length
+    if ($ZipSize -le 0) { throw 'OmniGhost.zip tem tamanho zero.' }
+    $ZipSha256 = Get-LowerSha256 -Path $ArtifactZip
+    Write-ReleaseLog "Pacote ZIP: $(Format-OmniBytes $ZipSize); SHA-256: $ZipSha256"
+
 
 
 
@@ -466,10 +479,10 @@ try {
             [ordered]@{
                 platform = 'windows'
                 architecture = 'x64'
-                fileName = $ExecutableName
-                url = "$BaseUrl/download/$Tag/$ExecutableName"
-                size = $Size
-                sha256 = $Sha256
+                fileName = 'OmniGhost.zip'
+                url = "$BaseUrl/download/$Tag/OmniGhost.zip"
+                size = $ZipSize
+                sha256 = $ZipSha256
             }
         )
     }
@@ -483,10 +496,10 @@ try {
 
     $ManifestCheck = Get-Content -LiteralPath $ArtifactManifest -Raw | ConvertFrom-Json
     if ([string]$ManifestCheck.version -ne $Version -or
-        [string]$ManifestCheck.packages[0].fileName -ne $ExecutableName -or
-        [int64]$ManifestCheck.packages[0].size -ne $Size -or
-        [string]$ManifestCheck.packages[0].sha256 -ne $Sha256 -or
-        [string]$ManifestCheck.packages[0].url -notlike "*/$Tag/$ExecutableName") {
+        [string]$ManifestCheck.packages[0].fileName -ne 'OmniGhost.zip' -or
+        [int64]$ManifestCheck.packages[0].size -ne $ZipSize -or
+        [string]$ManifestCheck.packages[0].sha256 -ne $ZipSha256 -or
+        [string]$ManifestCheck.packages[0].url -notlike "*/$Tag/OmniGhost.zip") {
         throw 'A validação final de update.json falhou.'
     }
     Write-ReleaseLog 'update.json gerado e validado.'
@@ -537,7 +550,7 @@ try {
 
 
 
-    $SumNames = @('OmniGhost.exe','update.json','install-manifest.sha256',
+    $SumNames = @('OmniGhost.exe','OmniGhost.zip','update.json','install-manifest.sha256',
         'SBOM.cdx.json','changelog.json','release-notes.md','release-meta.json')
     $SumLines = foreach ($name in ($SumNames | Sort-Object)) {
         $path = Join-Path $ArtifactOutputDir $name
@@ -549,6 +562,7 @@ try {
     Write-ReleaseLog "[HASH] SHA256SUMS.txt gerado: $($SumNames.Count) artefactos."
 
     $ReleaseExecutable = Join-Path $ReleaseOutputDir $ExecutableName
+    $ReleaseZip = Join-Path $ReleaseOutputDir 'OmniGhost.zip'
     $ReleaseManifest = Join-Path $ReleaseOutputDir 'update.json'
     $ReleaseInstallManifest = Join-Path $ReleaseOutputDir 'install-manifest.sha256'
     $ReleaseChangelog = Join-Path $ReleaseOutputDir 'changelog.json'
@@ -558,6 +572,7 @@ try {
     $ReleaseSums = Join-Path $ReleaseOutputDir 'SHA256SUMS.txt'
 
     Copy-Item -LiteralPath $ArtifactExecutable -Destination $ReleaseExecutable -Force
+    Copy-Item -LiteralPath $ArtifactZip -Destination $ReleaseZip -Force
     Copy-Item -LiteralPath $ArtifactManifest -Destination $ReleaseManifest -Force
     Copy-Item -LiteralPath $ArtifactInstallManifest -Destination $ReleaseInstallManifest -Force
     Copy-Item -LiteralPath $ChangelogSource -Destination $ReleaseChangelog -Force
@@ -567,6 +582,7 @@ try {
     Copy-Item -LiteralPath $ArtifactSums -Destination $ReleaseSums -Force
 
     Assert-CopyMatches -Source $ArtifactExecutable -Destination $ReleaseExecutable
+    Assert-CopyMatches -Source $ArtifactZip -Destination $ReleaseZip
     Assert-CopyMatches -Source $ArtifactManifest -Destination $ReleaseManifest
     Assert-CopyMatches -Source $ArtifactInstallManifest -Destination $ReleaseInstallManifest
     Assert-CopyMatches -Source $ChangelogSource -Destination $ReleaseChangelog
