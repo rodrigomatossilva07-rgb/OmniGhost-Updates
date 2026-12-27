@@ -1,6 +1,6 @@
 ﻿#include "platform/strprotect/strprotect.h"
-#include "../admin_api_client.h"
-#include "game_select.h"
+#include "../core/admin_api_client.h"
+#include "../core/game_select.h"
 #include "imgui.h"
 
 #include <chrono>
@@ -16,7 +16,7 @@
 std::string BuildDiagnosticsText();
 
 // Include Diagnostics for CreatePackage
-#include "../platform/diagnostics_package.h"
+#include "platform/diagnostics/diagnostics_package.h"
 
 namespace AdminPanel {
 

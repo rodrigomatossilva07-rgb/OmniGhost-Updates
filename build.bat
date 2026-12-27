@@ -210,7 +210,7 @@ set "BUILD_PHASE=compile"
 if errorlevel 1 goto :failure
 
 echo [OK] Compilacao concluida.
-echo Executavel: %BUILD_DIR%\OmniGhost.exe
+echo Executavel: %ROOT%\build\%OUTPUT_CONFIG%\OmniGhost.exe
 
 if /I "%CONFIG%"=="Publish" if /I not "%ACTION%"=="compile-only" (
     echo [OmniGhost] A validar e publicar a release stable...

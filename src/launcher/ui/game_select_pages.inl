@@ -537,7 +537,7 @@ void DrawMarketplace(ImVec2 display) {
     EndControlPage();
 }
 
-#include "admin/admin_panel.inl"
+#include "../admin/admin_panel.inl"
 
 const char* DiagnosticsGameName(GameId id) {
     const GameDefinition* game = FindGame(id);

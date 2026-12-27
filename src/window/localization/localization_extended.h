@@ -9,6 +9,8 @@
 #include <filesystem>
 #include <optional>
 #include <mutex>
+#include <shared_mutex>
+#include <functional>
 #include <chrono>
 
 namespace OmniGhost::I18n {
