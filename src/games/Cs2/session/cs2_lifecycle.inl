@@ -21,10 +21,10 @@ static int ReinitDmaBlocking() {
         return 4;
     }
     if (!ResolveModuleBases()) {
-        std::cout << "[CS2] Reinit DMA: client.dll nao encontrado" << std::endl;
+        std::cout << "[CS2] Reinit DMA: client.dll nao encontrado" << "\n";
         return 5;
     }
-    std::cout << "[CS2] Reinit DMA OK" << std::endl;
+    std::cout << "[CS2] Reinit DMA OK" << "\n";
     if (restart_acquisition)
         EnsureAcquisitionStarted();
     return 2;

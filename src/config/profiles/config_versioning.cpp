@@ -13,7 +13,7 @@ MigrationLogCallback g_log_callback = nullptr;
 void LogMigration(uint32_t from, uint32_t to, const std::string& desc) {
     if (g_log_callback) g_log_callback(from, to, desc);
     // Debug output
-    std::cout << "[Config Migration] v" << from << " -> v" << to << ": " << desc << std::endl;
+    std::cout << "[Config Migration] v" << from << " -> v" << to << ": " << desc << "\n";
 }
 
 } // anonymous namespace
@@ -34,7 +34,7 @@ bool MigrateToCurrent(nlohmann::json& config_json) {
     if (current > CURRENT_SCHEMA_VERSION) {
         // Config do futuro - não sabemos migrar para baixo
         std::cerr << "[Config Migration] Warning: config version " << current
-                  << " > current schema " << CURRENT_SCHEMA_VERSION << std::endl;
+                  << " > current schema " << CURRENT_SCHEMA_VERSION << "\n";
         return false;
     }
 
@@ -43,7 +43,7 @@ bool MigrateToCurrent(nlohmann::json& config_json) {
         auto it = std::find_if(g_migrations.begin(), g_migrations.end(),
                                [v](const Migration& m) { return m.from_version == v; });
         if (it == g_migrations.end()) {
-            std::cerr << "[Config Migration] Error: no migration from v" << v << " to v" << (v + 1) << std::endl;
+            std::cerr << "[Config Migration] Error: no migration from v" << v << " to v" << (v + 1) << "\n";
             return false;
         }
 
@@ -52,7 +52,7 @@ bool MigrateToCurrent(nlohmann::json& config_json) {
             LogMigration(v, v + 1, it->description);
         } catch (const std::exception& e) {
             std::cerr << "[Config Migration] Exception migrating v" << v << " -> v" << (v + 1)
-                      << ": " << e.what() << std::endl;
+                      << ": " << e.what() << "\n";
             return false;
         }
     }

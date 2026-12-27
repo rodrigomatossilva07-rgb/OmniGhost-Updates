@@ -28,14 +28,14 @@ bool SoftProbeLobbyOffsets() {
               << " VM=" << (matrix_shape ? "OK" : "bad")
               << " LPP_slot=" << (lpp_slot ? "OK" : "FAIL")
               << " LPP=0x" << std::hex << lpp << std::dec
-              << " => " << (ok ? "PASS" : "FAIL") << std::endl;
+              << " => " << (ok ? "PASS" : "FAIL") << "\n";
     return ok;
 }
 
 bool SelfTestOffsets() {
     runtime.offsets_self_test_ok = false;
     if (!ready || !offsets.loaded) {
-        std::cout << "[CS2] SelfTest: not ready" << std::endl;
+        std::cout << "[CS2] SelfTest: not ready" << "\n";
         return false;
     }
 
@@ -57,7 +57,7 @@ bool SelfTestOffsets() {
             runtime.offsets_self_test_ok = full;
             std::cout << "[CS2] SelfTest local HP=" << hp << " team=" << team
                       << " scene=" << (ok_scene && scene ? "OK" : "fail")
-                      << " full=" << (full ? "PASS" : "skip") << std::endl;
+                      << " full=" << (full ? "PASS" : "skip") << "\n";
             return true;
         }
         runtime.offsets_self_test_ok = true;

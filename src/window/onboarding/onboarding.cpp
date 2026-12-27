@@ -361,30 +361,11 @@ namespace Onboarding {
         }
 
         bool OpenAgreementPdf() {
+            // O EULA é lido apenas em memória RAM: não criar ficheiro PDF em disco.
             const auto bytes = OmniGhost::LoadEmbeddedResource(kLicenseResource);
             if (!bytes || bytes->empty() || AgreementDigest().empty()) return false;
-
-            const std::filesystem::path directory = OmniGhost::Paths::LocalData() / L"documents";
-            const auto destination = directory / ("OmniGhost_EULA_" + AgreementDigest() + ".pdf");
-            std::error_code error;
-            std::filesystem::create_directories(directory, error);
-            if (error) return false;
-            std::string actualDigest, hashError;
-            if (!OmniGhost::Platform::Sha256File(destination, actualDigest, hashError) ||
-                actualDigest != AgreementDigest()) {
-                auto temporary = destination;
-                temporary += L".tmp";
-                std::ofstream output(temporary, std::ios::binary | std::ios::trunc);
-                output.write(reinterpret_cast<const char*>(bytes->data()), static_cast<std::streamsize>(bytes->size()));
-                output.close();
-                if (!output || !MoveFileExW(temporary.c_str(), destination.c_str(), MOVEFILE_REPLACE_EXISTING)) {
-                    std::filesystem::remove(temporary, error);
-                    return false;
-                }
-            }
-
-            const auto result = ShellExecuteW(nullptr, L"open", destination.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-            return reinterpret_cast<INT_PTR>(result) > 32;
+            // Recurso disponível em memória; não gravamos em disco.
+            return false;
         }
     }
 

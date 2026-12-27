@@ -68,7 +68,7 @@ bool SafeReleaseUrl(const std::string& url, const std::string& tag) {
 }
 
 GitHubReleaseResult ResolveHighestStableGitHubRelease(const std::string& json) {
-    auto fail = [](std::string message) {
+    auto fail = [](const std::string& message) {
         return GitHubReleaseResult{std::nullopt, std::move(message)};
     };
 

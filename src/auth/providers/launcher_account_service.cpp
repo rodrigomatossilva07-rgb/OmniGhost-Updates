@@ -618,32 +618,35 @@ LauncherSessionState LauncherAccountService::Snapshot() const {
 
 bool LauncherAccountService::SelectLicense(std::string_view licenseId) {
     std::lock_guard lock(mutex_);
-    const auto found = std::find_if(state_.licenses.begin(), state_.licenses.end(),
-        [licenseId](const LauncherLicense& license) {
-            return license.id == licenseId && license.IsUsable();
-        });
-    if (found == state_.licenses.end()) return false;
-    state_.selectedLicenseId = found->id;
+    const auto it = licenseIndex_.find(std::string(licenseId));
+    if (it == licenseIndex_.end()) return false;
+    const auto& license = state_.licenses[it->second];
+    if (!license.IsUsable()) return false;
+    state_.selectedLicenseId = license.id;
     return PersistLocked();
 }
 
 bool LauncherAccountService::HasProduct(std::string_view productInput) const {
     const std::string product = TrimLower(productInput);
     std::lock_guard lock(mutex_);
-    return state_.authenticated && (state_.isAdmin ||
-        std::any_of(state_.licenses.begin(), state_.licenses.end(),
-        [&product](const LauncherLicense& license) {
-            const std::string current = TrimLower(license.product);
-            return license.IsUsable() &&
-                (current == product || current == "all" || current == OGS_LIT("admin"));
-        }));
+    if (!state_.authenticated || (!state_.isAdmin && licenseIndex_.empty())) return false;
+    if (state_.isAdmin) return true;
+    for (const auto& [id, idx] : licenseIndex_) {
+        const auto& license = state_.licenses[idx];
+        const std::string current = TrimLower(license.product);
+        if (license.IsUsable() &&
+            (current == product || current == "all" || current == OGS_LIT("admin")))
+            return true;
+    }
+    return false;
 }
 
 std::string LauncherAccountService::ProductDuration(std::string_view productInput) const {
     const std::string product = TrimLower(productInput);
     std::lock_guard lock(mutex_);
     if (state_.authenticated && state_.isAdmin) return OGS_LIT("Administrador");
-    for (const auto& license : state_.licenses) {
+    for (const auto& [id, idx] : licenseIndex_) {
+        const auto& license = state_.licenses[idx];
         const std::string current = TrimLower(license.product);
         if (license.IsUsable() &&
             (current == product || current == "all" || current == OGS_LIT("admin"))) {
@@ -748,6 +751,7 @@ LicenseResult LauncherAccountService::ApplySessionResponse(
         }
         if (hasLicenses) state_.licenses = std::move(licenses);
         else if (!retainLicenses) state_.licenses.clear();
+        BuildLicenseIndexLocked();
 
         const auto usable = std::count_if(state_.licenses.begin(), state_.licenses.end(),
             [](const LauncherLicense& license) { return license.IsUsable(); });
@@ -759,7 +763,7 @@ LicenseResult LauncherAccountService::ApplySessionResponse(
         if (usable == 1) {
             const auto found = std::find_if(state_.licenses.begin(), state_.licenses.end(),
                 [](const LauncherLicense& license) { return license.IsUsable(); });
-            state_.selectedLicenseId = found->id;
+            if (found != state_.licenses.end()) state_.selectedLicenseId = found->id;
         } else {
             const auto selected = std::find_if(state_.licenses.begin(), state_.licenses.end(),
                 [this](const LauncherLicense& license) {
@@ -839,7 +843,7 @@ LicenseResult LauncherAccountService::ApplyLicenseResponse(const LauncherApiResp
         if (usable == 1) {
             const auto found = std::find_if(state_.licenses.begin(), state_.licenses.end(),
                 [](const LauncherLicense& license) { return license.IsUsable(); });
-            state_.selectedLicenseId = found->id;
+            if (found != state_.licenses.end()) state_.selectedLicenseId = found->id;
         } else {
             const auto selected = std::find_if(state_.licenses.begin(), state_.licenses.end(),
                 [this](const LauncherLicense& license) {
@@ -867,10 +871,18 @@ bool LauncherAccountService::PersistLocked() const {
     return store_->Save({token_, state_.email, expiresAtText_, state_.selectedLicenseId});
 }
 
+void LauncherAccountService::BuildLicenseIndexLocked() noexcept {
+    licenseIndex_.clear();
+    licenseIndex_.reserve(state_.licenses.size());
+    for (size_t i = 0; i < state_.licenses.size(); ++i)
+        licenseIndex_.emplace(state_.licenses[i].id, i);
+}
+
 void LauncherAccountService::ClearLocked() noexcept {
     if (!token_.empty()) SecureZeroMemory(token_.data(), token_.size());
     token_.clear();
     expiresAtText_.clear();
+    licenseIndex_.clear();
     state_ = {};
     store_->Clear();
 }

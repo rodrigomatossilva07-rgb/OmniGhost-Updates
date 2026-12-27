@@ -250,7 +250,7 @@ static bool LoadFromEmbeddedSnapshot() {
         g_buildOffsets.clear();
         return false;
     }
-    std::cout << "[FiveM] Offsets embedded: builds=" << g_buildOffsets.size() << std::endl;
+    std::cout << "[FiveM] Offsets embedded: builds=" << g_buildOffsets.size() << "\n";
     return true;
 }
 
@@ -310,9 +310,9 @@ int GetBuildVersion()
     EnsureOffsetsLoaded();
     const int build = BuildFromProcessName();
     if (build > 0)
-        std::cout << "[FiveM] Build detetada no processo: b" << build << std::endl;
+        std::cout << "[FiveM] Build detetada no processo: b" << build << "\n";
     else
-        std::cerr << "[FiveM] Não foi possível determinar uma build validada pelo nome do processo." << std::endl;
+        std::cerr << "[FiveM] Não foi possível determinar uma build validada pelo nome do processo." << "\n";
     return build;
 }
 
@@ -355,7 +355,7 @@ bool SoftProbeLobbyOffsets() {
     const bool ok = readable;
     std::cout << "[FiveM] SoftProbe world=0x" << std::hex << world << std::dec
               << " read=" << (readable ? "OK" : "FAIL")
-              << " => " << (ok ? "PASS" : "FAIL") << std::endl;
+              << " => " << (ok ? "PASS" : "FAIL") << "\n";
     return ok;
 }
 

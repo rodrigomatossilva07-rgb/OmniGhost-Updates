@@ -163,7 +163,7 @@ namespace makcu {
                     callback(mouseBtn, pressed);
                 }
                 catch (...) {
-                    std::cerr << OGS_LIT("[MAKCU] Exceção no callback de botão; evento ignorado.") << std::endl;
+                    std::cerr << OGS_LIT("[MAKCU] Exceção no callback de botão; evento ignorado.") << "\n";
                 }
             }
         }
@@ -179,7 +179,7 @@ namespace makcu {
                     callback(isConnected);
                 }
                 catch (...) {
-                    std::cerr << OGS_LIT("[MAKCU] Exceção no callback de ligação; estado preservado.") << std::endl;
+                    std::cerr << OGS_LIT("[MAKCU] Exceção no callback de ligação; estado preservado.") << "\n";
                 }
             }
         }

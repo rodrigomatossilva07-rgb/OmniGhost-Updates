@@ -129,7 +129,7 @@ void QuerySteam(const std::stop_token& stop) {
         SharedState& shared = Shared();
         { std::scoped_lock lock(shared.mutex); shared.status = std::move(results); }
     } catch (...) {
-        std::cerr << OGS_LIT("[OmniGhost][SteamUpdate] Falha ao verificar atualizações.") << std::endl;
+        std::cerr << OGS_LIT("[OmniGhost][SteamUpdate] Falha ao verificar atualizações.") << "\n";
     }
     SharedState& shared = Shared();
     shared.checking.store(false, std::memory_order_release);

@@ -10,6 +10,7 @@
 #include <array>
 #include <filesystem>
 #include <iostream>
+#include <unordered_map>
 #include <vector>
 
 #pragma comment(lib, "windowscodecs.lib")
@@ -28,7 +29,7 @@ struct LoadedTexture {
     int height = 0;
 };
 
-std::vector<LoadedTexture> g_textures;
+std::unordered_map<std::pair<Launcher::GameId, bool>, LoadedTexture> g_textures;
 LoadedTexture g_fivem_preview;
 LoadedTexture g_profile_avatar;
 IWICImagingFactory* g_factory = nullptr;
@@ -213,11 +214,10 @@ bool LoadAsset(ID3D11Device* device, const char* logicalName, LoadedTexture& out
 }
 
 Texture Find(Launcher::GameId game, bool banner) {
-    for (const LoadedTexture& texture : g_textures) {
-        if (texture.game == game && texture.banner == banner && texture.view)
-            return { reinterpret_cast<ImTextureID>(texture.view),
-                     texture.width, texture.height };
-    }
+    const auto it = g_textures.find({ game, banner });
+    if (it != g_textures.end() && it->second.view)
+        return { reinterpret_cast<ImTextureID>(it->second.view),
+                 it->second.width, it->second.height };
     return {};
 }
 
@@ -243,7 +243,7 @@ void Initialize(ID3D11Device* device) {
         texture.game = games[i].launch_id;
         texture.banner = true;
         if (LoadAsset(device, games[i].banner_path, texture))
-            g_textures.push_back(texture);
+            g_textures.emplace(std::make_pair(games[i].launch_id, true), std::move(texture));
     }
 
     g_fivem_preview = {};
@@ -256,7 +256,7 @@ void Initialize(ID3D11Device* device) {
 }
 
 void Shutdown() {
-    for (LoadedTexture& texture : g_textures) {
+    for (auto& [key, texture] : g_textures) {
         if (texture.view) texture.view->Release();
     }
     g_textures.clear();
@@ -304,15 +304,13 @@ bool Reload(Launcher::GameId game) {
     if (!LoadAsset(g_device, definition->banner_path, replacement))
         return false;
 
-    auto existing = std::find_if(g_textures.begin(), g_textures.end(),
-        [&](const LoadedTexture& texture) {
-            return texture.game == game && texture.banner == replacement.banner;
-        });
-    if (existing != g_textures.end()) {
-        if (existing->view) existing->view->Release();
-        *existing = replacement;
+    auto key = std::make_pair(game, true);
+    auto it = g_textures.find(key);
+    if (it != g_textures.end()) {
+        if (it->second.view) it->second.view->Release();
+        it->second = replacement;
     } else {
-        g_textures.push_back(replacement);
+        g_textures.emplace(key, replacement);
     }
     return true;
 }

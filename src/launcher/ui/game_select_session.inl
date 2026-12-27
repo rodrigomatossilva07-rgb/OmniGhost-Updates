@@ -462,7 +462,7 @@ ImU32 UpdateStatusColor(const OmniGhost::Update::Snapshot& snapshot) {
     }
 }
 
-std::string MaskEmail(std::string email) {
+std::string MaskEmail(const std::string& email) {
     if (email.empty()) return Loc::Tr("launcher.local_account");
     const std::size_t at = email.find('@');
     if (at == std::string::npos || at < 2)

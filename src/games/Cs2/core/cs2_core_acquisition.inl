@@ -17,7 +17,7 @@ static void CalibratePawnStride(uintptr_t local_controller, uintptr_t local_pawn
         calibrated = true;
         last_local_pawn = local_pawn;
         std::cout << "[CS2] Pawn stride calibrated: 0x70 (handle=0x"
-                  << std::hex << handle << std::dec << ")" << std::endl;
+                  << std::hex << handle << std::dec << ")" << "\n";
         return;
     }
     const uintptr_t with78 = ResolveEntityByHandle(handle, kEntityStridePrimary);
@@ -26,7 +26,7 @@ static void CalibratePawnStride(uintptr_t local_controller, uintptr_t local_pawn
         calibrated = true;
         last_local_pawn = local_pawn;
         std::cout << "[CS2] Pawn stride calibrated: 0x78 (handle=0x"
-                  << std::hex << handle << std::dec << ")" << std::endl;
+                  << std::hex << handle << std::dec << ")" << "\n";
         return;
     }
 
@@ -41,7 +41,7 @@ static void CalibratePawnStride(uintptr_t local_controller, uintptr_t local_pawn
                   << " got70=0x" << with70
                   << " got78=0x" << with78
                   << " m_hPlayerPawn=0x" << offsets.m_hPlayerPawn
-                  << std::dec << std::endl;
+                  << std::dec << "\n";
     }
 }
 

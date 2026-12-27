@@ -5,6 +5,7 @@
 #include <cctype>
 #include <limits>
 #include <sstream>
+#include <string_view>
 #include "platform/strprotect/strprotect.h"
 
 namespace makcu {
@@ -47,12 +48,12 @@ void PutI16(std::vector<uint8_t>& target, int32_t value) {
     target.push_back(static_cast<uint8_t>((static_cast<uint16_t>(narrowed) >> 8) & 0xFF));
 }
 
-std::vector<uint8_t> Text(std::string value) {
+std::vector<uint8_t> Text(std::string_view value) {
     return std::vector<uint8_t>(value.begin(), value.end());
 }
 
 WireCommand TextCommand(std::string value) {
-    return {WireEncoding::Text, Text(std::move(value)), false};
+    return {WireEncoding::Text, Text(std::string_view(value)), false};
 }
 
 WireCommand V4Command(uint8_t command, std::vector<uint8_t> payload) {

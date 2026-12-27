@@ -790,10 +790,7 @@ void DrawPlayers(const Runtime& snapshot, const Config& settings) {
             const auto& dead = liveness->players[i];
             if (dead.alive || !dead.pawn || dead.generation != measuredGeneration)
                 continue;
-            const auto newer = std::find_if(snapshot.players.begin(), snapshot.players.end(),
-                [&](const Player& p) { return p.pawn == dead.pawn && p.position_sample_ms > dead.sample_ms; });
-            if (newer != snapshot.players.end())
-                continue;
+            if (presentPawns.contains(dead.pawn)) continue;
             const auto drawn = lastDrawnMs.find(dead.pawn);
             if (drawn == lastDrawnMs.end() || !measuredDeathMs.emplace(dead.pawn, dead.sample_ms).second)
                 continue;
@@ -811,6 +808,11 @@ void DrawPlayers(const Runtime& snapshot, const Config& settings) {
 
     if (!worldSampleMs || nowMs < worldSampleMs || nowMs - worldSampleMs > 1000u)
         return;
+
+    std::unordered_set<uintptr_t> presentPawns;
+    presentPawns.reserve(snapshot.players.size());
+    for (const Player& p : snapshot.players)
+        if (p.pawn) presentPawns.insert(p.pawn);
 
 
     const float* frameViewMatrix = nullptr;
@@ -881,8 +883,7 @@ void DrawPlayers(const Runtime& snapshot, const Config& settings) {
         presentationPlayers.push_back(stable);
     }
     for (auto it = heldPlayers.begin(); it != heldPlayers.end();) {
-        const bool present = std::find_if(snapshot.players.begin(), snapshot.players.end(),
-            [&](const Player& player) { return player.pawn == it->first; }) != snapshot.players.end();
+        const bool present = presentPawns.contains(it->first);
         const bool expired = nowMs < it->second.lastSeenMs ||
             nowMs - it->second.lastSeenMs > 450u;
         if (expired || diedSinceSnapshot(it->second.player)) {

@@ -233,11 +233,11 @@ bool StartCs2() {
         return true;
     } catch (const std::exception& ex) {
         s_cs2StartException = true;
-        std::cerr << "[CS2] CRASH em StartCs2: " << ex.what() << std::endl;
+        std::cerr << "[CS2] CRASH em StartCs2: " << ex.what() << "\n";
         return false;
     } catch (...) {
         s_cs2StartException = true;
-        std::cerr << "[CS2] CRASH desconhecido em StartCs2" << std::endl;
+        std::cerr << "[CS2] CRASH desconhecido em StartCs2" << "\n";
         return false;
     }
 }
@@ -305,11 +305,11 @@ bool StartFiveM() {
         return true;
     } catch (const std::exception& ex) {
         s_fiveMStartFailure = AdapterErrorCode::UnexpectedException;
-        std::cerr << "[FiveM] CRASH em StartFiveM: " << ex.what() << std::endl;
+        std::cerr << "[FiveM] CRASH em StartFiveM: " << ex.what() << "\n";
         return false;
     } catch (...) {
         s_fiveMStartFailure = AdapterErrorCode::UnexpectedException;
-        std::cerr << "[FiveM] CRASH desconhecido em StartFiveM" << std::endl;
+        std::cerr << "[FiveM] CRASH desconhecido em StartFiveM" << "\n";
         return false;
     }
 }
@@ -412,9 +412,9 @@ IGameAdapter* FindGameAdapter(::Launcher::GameId game) noexcept {
                     FiveM::ESP::RunESP();
                 }
             } catch (const std::exception& ex) {
-                std::cerr << "[FiveM] CRASH em Tick: " << ex.what() << std::endl;
+                std::cerr << "[FiveM] CRASH em Tick: " << ex.what() << "\n";
             } catch (...) {
-                std::cerr << "[FiveM] CRASH desconhecido em Tick" << std::endl;
+                std::cerr << "[FiveM] CRASH desconhecido em Tick" << "\n";
             }
         },
         FivemIsAlive, FivemValidateOffsets, FivemTerminationReason, FivemGameId,
@@ -436,9 +436,9 @@ IGameAdapter* FindGameAdapter(::Launcher::GameId game) noexcept {
                     }
                 }
             } catch (const std::exception& ex) {
-                std::cerr << "[CS2] CRASH em Tick: " << ex.what() << std::endl;
+                std::cerr << "[CS2] CRASH em Tick: " << ex.what() << "\n";
             } catch (...) {
-                std::cerr << "[CS2] CRASH desconhecido em Tick" << std::endl;
+                std::cerr << "[CS2] CRASH desconhecido em Tick" << "\n";
             }
         },
         Cs2IsAlive, Cs2ValidateOffsets, Cs2TerminationReason, Cs2GameId,
@@ -459,9 +459,9 @@ IGameAdapter* FindGameAdapter(::Launcher::GameId game) noexcept {
                 Fortnite::DrawESP();
                 Fortnite::RunAim();
             } catch (const std::exception& ex) {
-                std::cerr << "[Fortnite] CRASH em Tick: " << ex.what() << std::endl;
+                std::cerr << "[Fortnite] CRASH em Tick: " << ex.what() << "\n";
             } catch (...) {
-                std::cerr << "[Fortnite] CRASH desconhecido em Tick" << std::endl;
+                std::cerr << "[Fortnite] CRASH desconhecido em Tick" << "\n";
             }
         },
         FortniteIsAlive, FortniteValidateOffsets, FortniteTerminationReason, FortniteGameId,

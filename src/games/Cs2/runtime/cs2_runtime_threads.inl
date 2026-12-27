@@ -269,9 +269,9 @@ void EnsureAcquisitionStarted() {
 
 
             } catch (const std::exception& ex) {
-                std::cerr << "[CS2] acquisition exception: " << ex.what() << std::endl;
+                std::cerr << "[CS2] acquisition exception: " << ex.what() << "\n";
             } catch (...) {
-                std::cerr << "[CS2] acquisition unknown exception" << std::endl;
+                std::cerr << "[CS2] acquisition unknown exception" << "\n";
             }
 
 
@@ -292,7 +292,7 @@ void EnsureAcquisitionStarted() {
                 }
 
             } catch (...) {
-                std::cerr << "[CS2] acquisition config snapshot failed with unknown exception" << std::endl;
+                std::cerr << "[CS2] acquisition config snapshot failed with unknown exception" << "\n";
             }
             {
                 const float work = runtime.acquisition_ms;

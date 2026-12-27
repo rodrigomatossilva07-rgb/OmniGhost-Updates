@@ -84,7 +84,7 @@ namespace {
 
         if (!CreateSrv(device, BrandLogoData::kPixels,
                        BrandLogoData::kWidth, BrandLogoData::kHeight)) {
-            std::cerr << "[BrandAssets] Failed to create logo texture." << std::endl;
+            std::cerr << "[BrandAssets] Failed to create logo texture." << "\n";
             return false;
         }
 

@@ -14,13 +14,13 @@ bool ResolveDataPath(std::string& out_dir) {
             fs::path p = base / rel;
             if (fs::exists(p / "cs2_offsets.json")) {
                 out_dir = p.string();
-                std::cout << "[CS2] Usando offsets de: " << out_dir << std::endl;
+                std::cout << "[CS2] Usando offsets de: " << out_dir << "\n";
                 return true;
             }
         }
     }
     out_dir = (fs::path(exe) / "data").string();
-    std::cout << "[CS2] data/cs2_offsets.json nao encontrado: " << out_dir << std::endl;
+    std::cout << "[CS2] data/cs2_offsets.json nao encontrado: " << out_dir << "\n";
     return false;
 }
 
@@ -46,7 +46,7 @@ static void LogOptionalOffsetWarnings(const Offsets& loaded) {
     for (const auto& field : optional)
         if (!field.value)
             std::cout << "[CS2][OFFSETS] AVISO: campo opcional ausente — "
-                      << field.name << std::endl;
+                      << field.name << "\n";
 }
 
 bool LoadOffsetsFromJson(const char* path) {
@@ -168,7 +168,7 @@ bool LoadEmbeddedOffsets() {
     if (offsets.loaded) {
         offsets_source = "offsets embedded";
         std::cout << "[RESOURCE] game=CS2 source=embedded id=IDR_OFFSETS_CS2 load=PASS build="
-                  << snapshot.metadata.build << std::endl;
+                  << snapshot.metadata.build << "\n";
     } else if (!validation_error.empty()) {
 SetStatus(validation_error);
         offsets_source = "offsets embedded inválidos";
@@ -199,26 +199,26 @@ static bool ResolveModuleBases() {
         const std::string lower = LowerString(module);
         if (!runtime.client_base && EndsWith(lower, "client.dll")) {
             runtime.client_base = mem.GetBaseDaddy(module);
-            std::cout << "[CS2] Found client module as " << module << "" << std::endl;
+            std::cout << "[CS2] Found client module as " << module << "" << "\n";
         }
         if (!runtime.engine_base && EndsWith(lower, "engine2.dll")) {
             runtime.engine_base = mem.GetBaseDaddy(module);
-            std::cout << "[CS2] Found engine module as " << module << "" << std::endl;
+            std::cout << "[CS2] Found engine module as " << module << "" << "\n";
         }
         if (runtime.client_base && runtime.engine_base)
             break;
     }
 
     if (!runtime.client_base) {
-        std::cout << "[CS2] Falha ao encontrar client.dll via GetBaseDaddy; modulos atuais:" << std::endl;
+        std::cout << "[CS2] Falha ao encontrar client.dll via GetBaseDaddy; modulos atuais:" << "\n";
         for (const auto& module : module_names)
-            std::cout << "    " << module << std::endl;
+            std::cout << "    " << module << "\n";
     }
     return runtime.client_base != 0;
 }
 
 bool WaitForProcess(int timeout_sec) {
-    std::cout << "[CS2] Aguardando cs2.exe..." << std::endl;
+    std::cout << "[CS2] Aguardando cs2.exe..." << "\n";
 SetStatus("Aguardando cs2.exe");
     const int steps = (std::max)(1, timeout_sec);
     for (int i = 0; i < steps; ++i) {
@@ -231,15 +231,15 @@ SetStatus("Aguardando cs2.exe");
 
         if (pid) {
 SetStatus("cs2.exe encontrado");
-            std::cout << "[CS2] " << GetStatus() << " (pid " << pid << ")" << std::endl;
+            std::cout << "[CS2] " << GetStatus() << " (pid " << pid << ")" << "\n";
             return true;
         }
         if (i % 5 == 0)
-            std::cout << "[CS2] ... ainda a aguardar (" << i << "s)" << std::endl;
+            std::cout << "[CS2] ... ainda a aguardar (" << i << "s)" << "\n";
         Sleep(1000);
     }
 SetStatus("Timeout - cs2.exe nao encontrado");
-    std::cout << "[CS2] " << GetStatus() << std::endl;
+    std::cout << "[CS2] " << GetStatus() << "\n";
     return false;
 }
 
@@ -254,7 +254,7 @@ SetStatus("A anexar cs2.exe");
 
     if (!mem.vHandle) {
 SetStatus("Inicializando DMA");
-        std::cout << "[CS2] " << GetStatus() << std::endl;
+        std::cout << "[CS2] " << GetStatus() << "\n";
         OmniGhost::SessionLog::Write(
             OmniGhost::SessionLog::Severity::Info,
             OmniGhost::SessionLog::Subsystem::DMA,
@@ -262,7 +262,7 @@ SetStatus("Inicializando DMA");
         try {
             if (!mem.Init("", true, false)) {
 SetStatus("DMA offline (FPGA nao abriu sessao funcional)");
-                std::cout << "[CS2] " << GetStatus() << std::endl;
+                std::cout << "[CS2] " << GetStatus() << "\n";
                 OmniGhost::SessionLog::Write(
                     OmniGhost::SessionLog::Severity::Error,
                     OmniGhost::SessionLog::Subsystem::DMA,
@@ -277,7 +277,7 @@ SetStatus("DMA offline (FPGA nao abriu sessao funcional)");
                 {{"vHandle", mem.vHandle ? "yes" : "no"}});
         } catch (const std::exception& ex) {
 SetStatus("Excecao ao inicializar DMA: " + std::string(ex.what()));
-            std::cerr << "[CS2] CRASH em mem.Init: " << ex.what() << std::endl;
+            std::cerr << "[CS2] CRASH em mem.Init: " << ex.what() << "\n";
             OmniGhost::SessionLog::Write(
                 OmniGhost::SessionLog::Severity::Error,
                 OmniGhost::SessionLog::Subsystem::DMA,
@@ -286,7 +286,7 @@ SetStatus("Excecao ao inicializar DMA: " + std::string(ex.what()));
             return false;
         } catch (...) {
 SetStatus("Erro desconhecido ao inicializar DMA");
-            std::cerr << "[CS2] CRASH desconhecido em mem.Init" << std::endl;
+            std::cerr << "[CS2] CRASH desconhecido em mem.Init" << "\n";
             OmniGhost::SessionLog::Write(
                 OmniGhost::SessionLog::Severity::Error,
                 OmniGhost::SessionLog::Subsystem::DMA,
@@ -298,7 +298,7 @@ SetStatus("Erro desconhecido ao inicializar DMA");
 
     if (mem.GetPidFromName("cs2.exe") || mem.GetPidFromName("CS2.exe")) {
 SetStatus("cs2.exe encontrado");
-        std::cout << "[CS2] " << GetStatus() << " (DMA)" << std::endl;
+        std::cout << "[CS2] " << GetStatus() << " (DMA)" << "\n";
         OmniGhost::SessionLog::Write(
             OmniGhost::SessionLog::Severity::Info,
             OmniGhost::SessionLog::Subsystem::Process,
@@ -321,18 +321,18 @@ SetStatus("cs2.exe encontrado");
                 break;
             }
         } catch (const std::exception& ex) {
-            std::cerr << "[CS2] Attach retry " << a << " exception: " << ex.what() << std::endl;
+            std::cerr << "[CS2] Attach retry " << a << " exception: " << ex.what() << "\n";
             OmniGhost::SessionLog::Write(
                 OmniGhost::SessionLog::Severity::Warning,
                 OmniGhost::SessionLog::Subsystem::Process,
                 "CS2 process bind retry exception",
                 {{"attempt", std::to_string(a)}, {"what", ex.what()}});
         } catch (...) {
-            std::cerr << "[CS2] Attach retry " << a << " unknown exception caught and logged" << std::endl;
+            std::cerr << "[CS2] Attach retry " << a << " unknown exception caught and logged" << "\n";
         }
 SetStatus("A anexar cs2.exe...");
         if ((a % 5) == 0) {
-            std::cout << "[CS2] Attach retry " << a << std::endl;
+            std::cout << "[CS2] Attach retry " << a << "\n";
             OmniGhost::SessionLog::Write(
                 OmniGhost::SessionLog::Severity::Info,
                 OmniGhost::SessionLog::Subsystem::Process,
@@ -343,7 +343,7 @@ SetStatus("A anexar cs2.exe...");
     }
     if (!attached) {
 SetStatus("Falha ao anexar cs2.exe (DMA aberto mas processo nao ligado)");
-        std::cout << "[CS2] " << GetStatus() << std::endl;
+        std::cout << "[CS2] " << GetStatus() << "\n";
         OmniGhost::SessionLog::Write(
             OmniGhost::SessionLog::Severity::Error,
             OmniGhost::SessionLog::Subsystem::Process,
@@ -362,12 +362,12 @@ SetStatus("Falha ao anexar cs2.exe (DMA aberto mas processo nao ligado)");
             if (ResolveModuleBases())
                 break;
         } catch (const std::exception& ex) {
-            std::cerr << "[CS2] ResolveModuleBases attempt " << attempt << " exception: " << ex.what() << std::endl;
+            std::cerr << "[CS2] ResolveModuleBases attempt " << attempt << " exception: " << ex.what() << "\n";
         } catch (...) {
-            std::cerr << "[CS2] ResolveModuleBases attempt " << attempt << " unknown exception caught and logged" << std::endl;
+            std::cerr << "[CS2] ResolveModuleBases attempt " << attempt << " unknown exception caught and logged" << "\n";
         }
         if (attempt % 5 == 0)
-            std::cout << "[CS2] client.dll ainda nao resolvido (" << attempt << ")" << std::endl;
+            std::cout << "[CS2] client.dll ainda nao resolvido (" << attempt << ")" << "\n";
 SetStatus("A aguardar client.dll...");
         Sleep(500);
 
@@ -375,15 +375,15 @@ SetStatus("A aguardar client.dll...");
             try {
                 mem.Init("cs2.exe", false, false) || mem.Init("CS2.exe", false, false);
             } catch (const std::exception& ex) {
-                std::cerr << "[CS2] Re-bind attempt " << attempt << " exception: " << ex.what() << std::endl;
+                std::cerr << "[CS2] Re-bind attempt " << attempt << " exception: " << ex.what() << "\n";
             } catch (...) {
-                std::cerr << "[CS2] Re-bind attempt " << attempt << " unknown exception caught and logged" << std::endl;
+                std::cerr << "[CS2] Re-bind attempt " << attempt << " unknown exception caught and logged" << "\n";
             }
         }
     }
     if (!runtime.client_base) {
 SetStatus("client.dll nao encontrado (abre o CS2 e espera o menu principal)");
-        std::cout << "[CS2] " << GetStatus() << std::endl;
+        std::cout << "[CS2] " << GetStatus() << "\n";
         OmniGhost::SessionLog::Write(
             OmniGhost::SessionLog::Severity::Error,
             OmniGhost::SessionLog::Subsystem::Process,
@@ -411,13 +411,13 @@ SetStatus("Sem offsets validos");
               << "  EL=0x" << std::hex << offsets.dwEntityList
               << "  LPC=0x" << offsets.dwLocalPlayerController
               << "  LPP=0x" << offsets.dwLocalPlayerPawn
-              << std::dec << std::endl;
+              << std::dec << "\n";
 
 
     if (!OmniGhost::Gameplay::WeaponNameRegistry::Instance().LoadFromJson("data/weapons.json")) {
-        std::cout << "[CS2] Warning: Failed to load data/weapons.json, trying embedded resource..." << std::endl;
+        std::cout << "[CS2] Warning: Failed to load data/weapons.json, trying embedded resource..." << "\n";
         if (!OmniGhost::Gameplay::WeaponNameRegistry::Instance().LoadFromEmbedded()) {
-            std::cout << "[CS2] Warning: Weapon name registry not loaded, using fallback maps" << std::endl;
+            std::cout << "[CS2] Warning: Weapon name registry not loaded, using fallback maps" << "\n";
         }
     }
 
@@ -426,10 +426,10 @@ SetStatus("Sem offsets validos");
 
 
     if (!ProbeViewMatrix()) {
-        std::cout << "[CS2] ViewMatrix ilegível; offsets podem estar desatualizados" << std::endl;
+        std::cout << "[CS2] ViewMatrix ilegível; offsets podem estar desatualizados" << "\n";
 SetStatus("Offsets incompatíveis com o build atual; atualiza data/cs2_offsets.json");
         OmniGhost::OffsetAuto::MarkOutdated(OmniGhost::ActiveGame::CS2, GetStatus());
-        std::cout << "[CS2] " << GetStatus() << std::endl;
+        std::cout << "[CS2] " << GetStatus() << "\n";
         return false;
     }
 
@@ -444,18 +444,18 @@ SetStatus("Offsets incompatíveis com o build atual; atualiza data/cs2_offsets.j
     std::snprintf(buf, sizeof(buf), "CS2 OK  client=0x%llX  build=%u",
         (unsigned long long)runtime.client_base, runtime.build_number);
 SetStatus(buf);
-    std::cout << "[CS2] " << GetStatus() << std::endl;
+    std::cout << "[CS2] " << GetStatus() << "\n";
 
 
     if (!aim_type::IsConnected()) {
-        std::cout << "[CS2] A procurar Makcu em todas as portas COM..." << std::endl;
+        std::cout << "[CS2] A procurar Makcu em todas as portas COM..." << "\n";
         makcu_wrapper::MakcuInitialize("");
         if (makcu_wrapper::IsConnected()) {
             aim_type::config.active = aim_type::DeviceType::Makcu;
             aim_type::config.makcu_connected = true;
-            std::cout << "[CS2] Makcu ligado automaticamente." << std::endl;
+            std::cout << "[CS2] Makcu ligado automaticamente." << "\n";
         } else {
-            std::cout << "[CS2] Makcu nao encontrado (aimbot usa fallback software)." << std::endl;
+            std::cout << "[CS2] Makcu nao encontrado (aimbot usa fallback software)." << "\n";
         }
     } else if (makcu_wrapper::IsConnected() &&
                aim_type::config.active == aim_type::DeviceType::Makcu) {

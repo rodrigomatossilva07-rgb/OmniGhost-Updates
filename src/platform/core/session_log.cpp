@@ -490,46 +490,25 @@ bool RotateOpenLog(std::ofstream& stream, const fs::path& path, const char* suff
 }
 
 bool RotateHumanLogIfNeeded(std::uintmax_t incomingBytes) {
+    // Nunca rotacionar: manter apenas um único logs.txt ativo, sem arquivos com data nem .enc.
     if (!g_file.is_open()) return false;
-    const std::string today = CurrentLocalDay();
-    if ((g_logDay.empty() || g_logDay == today) &&
-        incomingBytes <= kMaximumLogBytes - (std::min)(g_fileBytes, kMaximumLogBytes))
-        return true;
-    return RotateOpenLog(g_file, g_logPath, ".logs.txt", g_fileBytes, g_logDay);
+    return true;
 }
 
 bool RotateStructuredLogIfNeeded(std::uintmax_t incomingBytes) {
+    // Log estruturado desativado: não criar ficheiros secundários.
     if (!g_structuredFile.is_open()) return false;
-    const std::string today = CurrentLocalDay();
-    if ((g_structuredLogDay.empty() || g_structuredLogDay == today) &&
-        incomingBytes <= kMaximumStructuredLogBytes - (std::min)(g_structuredFileBytes, kMaximumStructuredLogBytes))
-        return true;
-    return RotateOpenLog(g_structuredFile, g_structuredLogPath, ".events.jsonl",
-                         g_structuredFileBytes, g_structuredLogDay);
+    return true;
 }
 
 void ArchiveExistingLog(const fs::path& path, const char* ) {
-
+    // Arquivamento desativado: não criar ficheiros .enc na pasta archive.
     std::error_code error;
-    if (!fs::is_regular_file(path, error))
-        return;
-
-    const std::uintmax_t size = fs::file_size(path, error);
-    if (error || size == 0) {
-        error.clear();
-        fs::remove(path, error);
-        return;
+    if (fs::is_regular_file(path, error)) {
+        // Apenas truncar o ficheiro existente em vez de arquivar.
+        std::ofstream out(path, std::ios::out | std::ios::trunc);
+        out.close();
     }
-
-    const fs::path archive = Paths::Logs() / L"archive";
-    fs::create_directories(archive, error);
-    error.clear();
-    const fs::path encrypted = archive /
-        (L"session-" + Platform::Utf8ToWide(TimestampForFilename()) + L"-pid" +
-         std::to_wstring(GetCurrentProcessId()) + L".logs.enc");
-    if (!EncryptLogFile(path, encrypted))
-        fs::remove(path, error);
-    PruneArchives();
 }
 
 fs::path PreferredLogPath() {
@@ -729,18 +708,12 @@ bool Initialize() {
     g_sessionStart = std::chrono::steady_clock::now();
     WriteSessionHeader();
     std::clog << "[LOG] path=" << Platform::WideToUtf8(g_logPath.wstring()) << " max_bytes="
-              << kMaximumLogBytes << " archive_limit=" << kMaximumArchivedLogs
-              << " archive_max_bytes=" << kMaximumArchiveBytes << "\n";
+              << kMaximumLogBytes << " archive_limit=0 archive_max_bytes=0\n";
     Write(Severity::Info, Subsystem::Platform, "runtime dependency manifest", {
         {"storage", "embedded", false}
     });
 
-    if (!g_structuredFile.is_open())
-        std::clog << "[LOG] unified_sink=READY file=logs.txt structured_sidecar=DISABLED\n";
-    else
-        std::clog << "[LOG] structured_events=READY path="
-                  << Platform::WideToUtf8(g_structuredLogPath.wstring())
-                  << " max_bytes=" << kMaximumStructuredLogBytes << "\n";
+    std::clog << "[LOG] unified_sink=READY file=logs.txt structured_sidecar=DISABLED\n";
 
     Write(Severity::Info, Subsystem::Core, "session initialized", {
         {"version", OmniGhost::Version, false},

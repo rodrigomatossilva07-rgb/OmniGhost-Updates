@@ -435,9 +435,9 @@ void Tick() {
             RobRun::RunAim(RobRun::AcquireRuntimeSnapshot(), RobRun::config);
         }
     } catch (const std::exception& ex) {
-        std::cerr << "[RobRun] CRASH em Tick: " << ex.what() << std::endl;
+        std::cerr << "[RobRun] CRASH em Tick: " << ex.what() << "\n";
     } catch (...) {
-        std::cerr << "[RobRun] CRASH desconhecido em Tick" << std::endl;
+        std::cerr << "[RobRun] CRASH desconhecido em Tick" << "\n";
     }
 }
 

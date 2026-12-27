@@ -263,9 +263,9 @@ std::vector<std::filesystem::path> IconSearchDirs() {
         dirs.push_back(fs::current_path() / "data" / "weapons");
     } catch (const std::exception& exception) {
         std::cerr << "[CS2][WeaponIcons] Falha ao enumerar pastas: "
-                  << exception.what() << std::endl;
+                  << exception.what() << "\n";
     } catch (...) {
-        std::cerr << "[CS2][WeaponIcons] Falha não identificada ao enumerar pastas." << std::endl;
+        std::cerr << "[CS2][WeaponIcons] Falha não identificada ao enumerar pastas." << "\n";
     }
     return dirs;
 }

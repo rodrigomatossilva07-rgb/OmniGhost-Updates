@@ -209,9 +209,9 @@ void Begin(::Launcher::GameId game) {
         try {
             Run(stop, game);
         } catch (const std::exception& ex) {
-            std::cerr << OGS_LIT("[RemoteUsage] Worker terminou com exceção: ") << ex.what() << std::endl;
+            std::cerr << OGS_LIT("[RemoteUsage] Worker terminou com exceção: ") << ex.what() << "\n";
         } catch (...) {
-            std::cerr << OGS_LIT("[RemoteUsage] Worker terminou com exceção não identificada.") << std::endl;
+            std::cerr << OGS_LIT("[RemoteUsage] Worker terminou com exceção não identificada.") << "\n";
         }
     });
 }

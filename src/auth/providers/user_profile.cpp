@@ -158,7 +158,7 @@ bool ProfileManager::Save() {
         file << j.dump(4);
         return true;
     } catch (const std::exception& e) {
-        std::cerr << "[ProfileManager] Save error: " << e.what() << std::endl;
+        std::cerr << "[ProfileManager] Save error: " << e.what() << "\n";
         return false;
     }
 }
@@ -206,7 +206,7 @@ bool ProfileManager::LoadFromDisk() {
 
         return true;
     } catch (const std::exception& e) {
-        std::cerr << "[ProfileManager] Load error: " << e.what() << std::endl;
+        std::cerr << "[ProfileManager] Load error: " << e.what() << "\n";
         return false;
     }
 }

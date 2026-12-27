@@ -48,7 +48,7 @@ std::string OptionalText(const Json::Object& object, const char* name) {
 
 ManifestResult ParseAndValidateManifest(const std::string& json, const Configuration& config,
                                         const std::string& architecture) {
-    auto fail = [](std::string message) {
+    auto fail = [](const std::string& message) {
         return ManifestResult{std::nullopt, std::move(message)};
     };
 

@@ -379,7 +379,7 @@ static void RunFrameWithConfig(const Config& frame_config) {
         makcu_wrapper::ForceClearButtons();
         if (runtime.map_name[0])
             std::cout << "[CS2] Mapa: " << runtime.map_name
-                      << " (ESP auto-recover, config intact)" << std::endl;
+                      << " (ESP auto-recover, config intact)" << "\n";
     }
 
 
@@ -457,7 +457,7 @@ static void RunFrameWithConfig(const Config& frame_config) {
         const char* match_source = map_reports_match ? "mapa" : "probe de entidades";
         std::cout << "[CS2] Entrada em partida (" << match_source
                   << ", controllers=" << entity_probe_controller_count
-                  << ") — a revalidar entity list" << std::endl;
+                  << ") — a revalidar entity list" << "\n";
     }
 
     if (was_in_match && !runtime.in_match) {
@@ -551,7 +551,7 @@ static void RunFrameWithConfig(const Config& frame_config) {
             std::memcpy(runtime.view_matrix, s_lastViewMatrix, sizeof(runtime.view_matrix));
         } else {
             if ((runtime.frames % 180) == 1)
-                std::cout << "[CS2] ViewMatrix fail (fails=" << runtime.read_fails << ")" << std::endl;
+                std::cout << "[CS2] ViewMatrix fail (fails=" << runtime.read_fails << ")" << "\n";
             runtime.players.clear();
             PublishRuntimeSnapshot();
             g_publish_runtime_this_scan = false;

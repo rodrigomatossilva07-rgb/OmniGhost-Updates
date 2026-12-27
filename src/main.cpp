@@ -1430,7 +1430,7 @@ while (application.shouldRun && !authenticated) {
                                   g_activeGame == ActiveGame::Fortnite ? "Fortnite" :
                                   g_activeGame == ActiveGame::Rust ? "Rust" :
                                   "FiveM")
-                      << "] " << terminationReason << " — a voltar ao launcher." << std::endl;
+                      << "] " << terminationReason << " — a voltar ao launcher." << "\n";
             return_to_launcher = true;
         }
     }

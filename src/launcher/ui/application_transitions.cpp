@@ -155,10 +155,10 @@ void EndGameSessionWithTransition(Overlay& application,
         (void)teardown.get();
     } catch (const std::exception& ex) {
         std::cerr << "[SESSION] EndSession falhou durante o teardown (ignorado): "
-                  << ex.what() << std::endl;
+                  << ex.what() << "\n";
     } catch (...) {
         std::cerr << "[SESSION] EndSession falhou durante o teardown (ignorado): "
-                     "exceção desconhecida." << std::endl;
+                     "exceção desconhecida." << "\n";
     }
 }
 

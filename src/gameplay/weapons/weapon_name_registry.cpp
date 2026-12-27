@@ -10,7 +10,7 @@ namespace OmniGhost::Gameplay {
 bool WeaponNameRegistry::LoadFromJson(const std::string& path) {
     std::ifstream file(path);
     if (!file) {
-        std::cerr << "[WeaponRegistry] Failed to open: " << path << std::endl;
+        std::cerr << "[WeaponRegistry] Failed to open: " << path << "\n";
         return false;
     }
 
@@ -22,14 +22,14 @@ bool WeaponNameRegistry::LoadFromJson(const std::string& path) {
 
     size_t weaponsPos = content.find("\"weapons\"");
     if (weaponsPos == std::string::npos) {
-        std::cerr << "[WeaponRegistry] No 'weapons' array found" << std::endl;
+        std::cerr << "[WeaponRegistry] No 'weapons' array found" << "\n";
         return false;
     }
 
     size_t arrayStart = content.find('[', weaponsPos);
     size_t arrayEnd = content.rfind(']');
     if (arrayStart == std::string::npos || arrayEnd == std::string::npos || arrayEnd <= arrayStart) {
-        std::cerr << "[WeaponRegistry] Invalid weapons array" << std::endl;
+        std::cerr << "[WeaponRegistry] Invalid weapons array" << "\n";
         return false;
     }
 
@@ -58,7 +58,7 @@ bool WeaponNameRegistry::LoadFromJson(const std::string& path) {
                     hash = static_cast<uint32_t>(std::stoul(hashStr, nullptr, 0));
                 } catch (const std::exception& ex) {
                     std::cerr << "[WeaponRegistry] Invalid weapon hash '" << hashStr
-                              << "': " << ex.what() << std::endl;
+                              << "': " << ex.what() << "\n";
                 }
             }
         }
@@ -98,7 +98,7 @@ bool WeaponNameRegistry::LoadFromJson(const std::string& path) {
     }
 
     loaded_ = (count > 0);
-    std::cout << "[WeaponRegistry] Loaded " << count << " weapons from " << path << std::endl;
+    std::cout << "[WeaponRegistry] Loaded " << count << " weapons from " << path << "\n";
     return loaded_;
 }
 

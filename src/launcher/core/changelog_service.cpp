@@ -152,7 +152,7 @@ struct ParseResult {
 };
 
 ParseResult ParseChangelog(const std::string& json) {
-    auto fail = [](std::string message) {
+    auto fail = [](const std::string& message) {
         return ParseResult{std::nullopt, std::move(message)};
     };
     if (json.empty() || json.size() > 1024 * 1024)

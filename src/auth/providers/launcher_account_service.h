@@ -7,6 +7,7 @@
 #include <mutex>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 namespace OmniGhost::Auth {
@@ -101,12 +102,14 @@ private:
     [[nodiscard]] LicenseResult RefreshLicensesUnlocked();
     [[nodiscard]] bool PersistLocked() const;
     void ClearLocked() noexcept;
+    void BuildLicenseIndexLocked() noexcept;
 
     std::shared_ptr<ILauncherApiTransport> transport_;
     std::shared_ptr<ILauncherSessionStore> store_;
     mutable std::mutex mutex_;
     std::mutex operationMutex_;
     LauncherSessionState state_;
+    std::unordered_map<std::string, size_t> licenseIndex_;
     bool rememberSession_ = true;
     std::string token_;
     std::string expiresAtText_;

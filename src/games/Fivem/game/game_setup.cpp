@@ -77,7 +77,7 @@ void Setup() {
 
     auto game_base = mem.GetBaseDaddy(OmniGhost::GameContext::Instance().GetValidExecutable());
     if (!game_base) {
-        std::cout << "[FiveM] Error: game base is null" << std::endl;
+        std::cout << "[FiveM] Error: game base is null" << "\n";
         return;
     }
 
@@ -86,11 +86,11 @@ void Setup() {
     if (!IsBuildSupported()) {
         std::cerr << "[FiveM] Build b" << buildVersion
                   << " não suportada: offsets provisórios e offsets de outras builds foram recusados."
-                  << std::endl;
+                  << "\n";
         WriteStatusLog("unsupported_build");
         return;
     }
-    std::cout << "[FiveM] Offsets validados para a build b" << buildVersion << std::endl;
+    std::cout << "[FiveM] Offsets validados para a build b" << buildVersion << "\n";
 
     const BuildOffsets* build_offset = GetOffsetsForBuild(buildVersion);
 
@@ -114,26 +114,26 @@ void Setup() {
     }
 
     if (!LooksPtr(world) || !LooksPtr(viewport)) {
-        std::cout << "[FiveM] Error: Failed to read valid pointers." << std::endl;
-        std::cout << "  World: 0x" << std::hex << world << std::endl;
-        std::cout << "  Viewport: 0x" << std::hex << viewport << std::endl;
-        std::cout << "  Base: 0x" << std::hex << game_base << std::dec << std::endl;
-        std::cout << "[FiveM] ESP will not work until offsets match this game build." << std::endl;
-        std::cout << "[FiveM] Atualiza a tabela de offsets suportada e tenta novamente." << std::endl;
+        std::cout << "[FiveM] Error: Failed to read valid pointers." << "\n";
+        std::cout << "  World: 0x" << std::hex << world << "\n";
+        std::cout << "  Viewport: 0x" << std::hex << viewport << "\n";
+        std::cout << "  Base: 0x" << std::hex << game_base << std::dec << "\n";
+        std::cout << "[FiveM] ESP will not work until offsets match this game build." << "\n";
+        std::cout << "[FiveM] Atualiza a tabela de offsets suportada e tenta novamente." << "\n";
         WriteStatusLog("invalid_pointers");
     } else {
         if (!LooksPtr(localplayer) && world_localPlayer)
             localplayer = mem.Read<uintptr_t>(world + world_localPlayer);
         std::cout << "[FiveM] Pointers OK — World/Viewport/LocalPlayer valid (b"
-                  << buildVersion << ")" << std::endl;
+                  << buildVersion << ")" << "\n";
         if (LocalPlayerLooksAlive())
-            std::cout << "[FiveM] LocalPlayer health probe OK" << std::endl;
+            std::cout << "[FiveM] LocalPlayer health probe OK" << "\n";
         else
-            std::cout << "[FiveM] LocalPlayer health probe soft-fail (lobby / loading?)" << std::endl;
+            std::cout << "[FiveM] LocalPlayer health probe soft-fail (lobby / loading?)" << "\n";
 
 
         if (!OmniGhost::Gameplay::WeaponNameRegistry::Instance().LoadFromJson("data/weapons.json")) {
-            std::cout << "[FiveM] Warning: Failed to load data/weapons.json, using fallback map" << std::endl;
+            std::cout << "[FiveM] Warning: Failed to load data/weapons.json, using fallback map" << "\n";
         }
 
         WriteStatusLog("ok");
@@ -150,7 +150,7 @@ void InitializePedCache() {
 
 
 bool ReinitDma() {
-    std::cout << "[FiveM] Reinit DMA (process + world pointers)" << std::endl;
+    std::cout << "[FiveM] Reinit DMA (process + world pointers)" << "\n";
 
 
     ESP::StopAcquisition();
@@ -165,18 +165,18 @@ bool ReinitDma() {
     if (!ok) {
         mem.ResetDevice();
         if (!mem.Init(std::string(), true, false)) {
-            std::cout << "[FiveM] Reinit DMA: FPGA falhou" << std::endl;
+            std::cout << "[FiveM] Reinit DMA: FPGA falhou" << "\n";
             return false;
         }
         ok = mem.Init(exe, true, false) || mem.Init("GTAProcess.exe", true, false);
     }
     if (!ok) {
-        std::cout << "[FiveM] Reinit DMA: attach falhou" << std::endl;
+        std::cout << "[FiveM] Reinit DMA: attach falhou" << "\n";
         return false;
     }
     Setup();
     g_pedCacheManager.manualCache();
-    std::cout << "[FiveM] Reinit DMA OK" << std::endl;
+    std::cout << "[FiveM] Reinit DMA OK" << "\n";
     return true;
 }
 

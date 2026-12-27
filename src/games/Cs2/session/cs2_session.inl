@@ -33,7 +33,7 @@ void ResetSessionState(const char* reason) {
     g_entity_list_force_refresh = true;
     g_cached_entity_root = 0;
     if (reason) std::cout << "[CS2] Reset de sessao: " << reason
-                          << " gen=" << newGeneration << std::endl;
+                          << " gen=" << newGeneration << "\n";
 }
 
 

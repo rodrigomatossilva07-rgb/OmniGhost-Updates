@@ -11,8 +11,8 @@
 
 #include "../secrets/keyauth_secrets.h"
 #if defined(OMNIGHOST_PUBLISH_BUILD) || defined(OMNIGHOST_PRIVATE_DEV_BUILD)
-#if !defined(OMNIGHOST_KEYAUTH_APP) || !defined(OMNIGHOST_KEYAUTH_OWNERID)
-#error Publish and private Development builds require OMNIGHOST_KEYAUTH_APP/OMNIGHOST_KEYAUTH_OWNERID defined via src/auth/keyauth_secrets.h (see keyauth_secrets.h.example).
+#if !defined(OMNIGHOST_KEYAUTH_APP) || !defined(OMNIGHOST_KEYAUTH_OWNERID) || !defined(OMNIGHOST_KEYAUTH_SECRET)
+#error Publish and private Development builds require OMNIGHOST_KEYAUTH_APP/OMNIGHOST_KEYAUTH_OWNERID/OMNIGHOST_KEYAUTH_SECRET defined via src/auth/secrets/keyauth_secrets.h (see keyauth_secrets.h.example).
 #endif
 #endif
 #endif
@@ -156,7 +156,7 @@ struct KeyAuthRemoteLicenseProvider::Impl {
               OGS_ONE(OMNIGHOST_KEYAUTH_OWNERID).c_str(),
               OGS_ONE("1.0").c_str(),
               OGS_ONE("https://keyauth.win/api/1.3/").c_str(),
-              OGS_ONE("").c_str()) {
+              OGS_ONE(OMNIGHOST_KEYAUTH_SECRET).c_str()) {
 
 
 
