@@ -4,4 +4,4 @@
 #define IDR_KNOWN_OFFSETS 102
 
 IDR_SIGNATURES RCDATA "signatures.json"
-IDR_KNOWN_OFFSETS RCDATA "..\\..\\..\\project\\data\\fivem_offsets.json"
+IDR_KNOWN_OFFSETS RCDATA "fivem_known_tables.json"

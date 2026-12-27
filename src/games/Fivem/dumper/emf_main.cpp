@@ -1003,9 +1003,23 @@ int RunSelfTest()
 		const emf::BuildDb* db = emf::FindBuildDb(g.sigDbs, 2372);
 		check(db && db->signatures.size() == 28, "signature db b2372 has 28 entries");
 		check(emf::LoadKnownOffsets(g.knownTables, g.knownCurrentBuild, error), "LoadKnownOffsets embedded");
-		check(g.knownTables.size() == 4, "known tables count == 4");
+		check(g.knownTables.size() == 6, "known tables count == 6");
+		auto findField = [](const emf::KnownBuildTable* table, const char* name) -> uint64_t
+		{
+			if (!table) return 0;
+			for (const emf::KnownOffsetEntry& field : table->fields)
+			{
+				if (field.field == name) return field.rva;
+			}
+			return 0;
+		};
 		const emf::KnownBuildTable* table2802 = emf::FindKnownTable(g.knownTables, 2802);
 		check(table2802 && table2802->fields.size() == 17, "known table b2802 has 17 fields");
+		check(findField(emf::FindKnownTable(g.knownTables, 3751), "engine.World") == 0x2603908, "b3751 engine.World");
+		check(findField(emf::FindKnownTable(g.knownTables, 3788), "funcs.get_bone_pos") == 0x35EA84, "b3788 funcs.get_bone_pos");
+		check(findField(emf::FindKnownTable(g.knownTables, 3258), "world") != 0
+			&& findField(emf::FindKnownTable(g.knownTables, 3258), "engine.World") == 0x25B14B0,
+			"b3258 merged flat+ext");
 		if (table2802)
 		{
 			for (const emf::KnownOffsetEntry& field : table2802->fields)
@@ -1080,7 +1094,11 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR commandLine, i
 	int result = 0;
 	if (cli)
 	{
-		::AttachConsole(ATTACH_PARENT_PROCESS);
+		if (!::AttachConsole(ATTACH_PARENT_PROCESS))
+			::AllocConsole();
+		FILE* consoleStream = nullptr;
+		::freopen_s(&consoleStream, "CONOUT$", "w", stdout);
+		::freopen_s(&consoleStream, "CONOUT$", "w", stderr);
 		std::vector<char*> narrow;
 		narrow.reserve(static_cast<size_t>(argc));
 		std::vector<std::string> storage;

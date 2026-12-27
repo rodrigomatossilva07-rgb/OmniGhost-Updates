@@ -98,7 +98,7 @@ if ($Scope -in @("ArtifactsOnly", "All") -or $RemoveArtifacts) {
 if (-not $removedAny) {
     Write-Host "[OK] Nada para limpar em '$ProjectDir' (escopo: $Scope)."
 } else {
-    Write-Host "[OK] Cache e artifacts limpos em '$ProjectDir' (escopo: $Scope)."
+    Write-Host "[OK] Cache e artifacts limpos."
 }
 
 exit 0
