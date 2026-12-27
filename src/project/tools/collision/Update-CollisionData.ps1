@@ -18,6 +18,8 @@ $scriptRoot = $PSScriptRoot
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $scriptRoot '..\..\..\..'))
 $workRoot = Join-Path $repoRoot '.cache\collision-build'
 
+. (Join-Path $scriptRoot 'Ensure-DotNetSdk.ps1')
+
 function Write-Section([string]$Text) {
     Write-Host "`n  $Text" -ForegroundColor Yellow
 }
@@ -48,6 +50,10 @@ function Test-TriFile([IO.FileInfo]$File) {
 function Update-CS2Collision {
     Write-Section 'CS2 — extração e validação de mapas'
     $project = Resolve-CS2Extractor
+    $csprojText = Get-Content -LiteralPath $project -Raw
+    $tfmMatch = [regex]::Match($csprojText, '<TargetFramework>\s*net(\d+)')
+    $requiredMajor = if ($tfmMatch.Success) { [int]$tfmMatch.Groups[1].Value } else { 10 }
+    $script:DotNet = Resolve-OmniGhostDotNetSdk -RequiredMajor $requiredMajor
     $appRoot = Join-Path $workRoot 'cs2\app'
     $triRoot = Join-Path $appRoot 'tri'
     $destination = Join-Path $repoRoot 'src\games\Cs2\collision'
@@ -61,24 +67,33 @@ function Update-CS2Collision {
     }
     New-Item -ItemType Directory -Force -Path $appRoot, $destination | Out-Null
 
-    & dotnet build $project -c Release -o $appRoot --nologo
+    & $script:DotNet build $project -c Release -o $appRoot --nologo
     if ($LASTEXITCODE -ne 0) { throw 'A compilação do extrator CS2 falhou.' }
 
     $assembly = Join-Path $appRoot 'PhysExtractor.dll'
     if (-not (Test-Path -LiteralPath $assembly)) { throw "Executável do extrator em falta: $assembly" }
 
     $scopeChoice = switch ($Cs2Scope) { 'All' { '1' } 'Official' { '2' } 'Workshop' { '3' } }
+    Write-Host ("  [stdin] extractor choices: scope={0} format=2" -f $scopeChoice) -ForegroundColor DarkGray
     $start = [Diagnostics.ProcessStartInfo]::new()
-    $start.FileName = 'dotnet'
+    $start.FileName = $script:DotNet
 
     $start.Arguments = '"' + $assembly.Replace('"', '\"') + '"'
     $start.WorkingDirectory = $appRoot
     $start.UseShellExecute = $false
     $start.RedirectStandardInput = $true
     $process = [Diagnostics.Process]::Start($start)
-    $process.StandardInput.WriteLine($scopeChoice)
-    $process.StandardInput.WriteLine('2')
-    $process.StandardInput.WriteLine('')
+    # Raw ASCII bytes: the StandardInput writer can prepend encoding artifacts
+    # (BOM) that make the extractor reject the first choice line.
+    $payload = New-Object System.Text.StringBuilder
+    foreach ($line in @($scopeChoice, '2', '')) {
+        [void]$payload.Append($line)
+        [void]$payload.Append("`r`n")
+    }
+    $bytes = [System.Text.Encoding]::ASCII.GetBytes($payload.ToString())
+    $stdin = $process.StandardInput.BaseStream
+    $stdin.Write($bytes, 0, $bytes.Length)
+    $stdin.Flush()
     $process.StandardInput.Close()
     $process.WaitForExit()
 

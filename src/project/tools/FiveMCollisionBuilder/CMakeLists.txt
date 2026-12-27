@@ -29,7 +29,7 @@ target_link_libraries(FiveMCollisionBuilder PRIVATE ragekit::ragekit)
 add_executable(FiveMCollisionReaderTest
     reader_test.cpp
     ../../../games/Fivem/collision/fivem_collision_world.cpp
-    ../../../platform/app_paths.cpp)
+    ../../../platform/core/app_paths.cpp)
 target_include_directories(FiveMCollisionReaderTest PRIVATE ../../../games/Fivem/collision)
 target_link_libraries(FiveMCollisionReaderTest PRIVATE shell32 ole32)
 

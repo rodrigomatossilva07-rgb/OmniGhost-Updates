@@ -213,10 +213,10 @@ echo [OK] Compilacao concluida.
 echo Executavel: %ROOT%\build\%OUTPUT_CONFIG%\OmniGhost.exe
 
 if /I "%CONFIG%"=="Publish" if /I not "%ACTION%"=="compile-only" (
-    echo [OmniGhost] A renovar estado de publicação: commit residual + metadata...
+    echo [OmniGhost] A renovar estado de publicacao: commit residual + metadata...
     "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Refresh-PublishState.ps1" -ProjectDir "%ROOT%"
     if errorlevel 1 (
-        echo [ERRO] Falha a renovar o estado de publicação.
+        echo [ERRO] Falha a renovar o estado de publicacao.
         goto :failure
     )
     echo [OmniGhost] A validar e publicar a release stable...

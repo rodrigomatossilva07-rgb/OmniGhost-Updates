@@ -21,7 +21,7 @@ namespace PhysExtractor.src
     public class KV3Parser
     {
         private readonly string _data;
-        private readonly Dictionary<string, object> _parsedData;
+        private readonly Dictionary<string, object?> _parsedData;
 
         public KV3Parser(string data)
         {
@@ -34,15 +34,15 @@ namespace PhysExtractor.src
             try
             {
                 var parts = ParsePath(path);
-                object current = _parsedData;
+                object? current = _parsedData;
 
                 foreach (var part in parts)
                 {
                     if (part.IsArray)
                     {
-                        if (current is Dictionary<string, object> dict && dict.TryGetValue(part.Key, out object arrayValue))
+                        if (current is Dictionary<string, object?> dict && dict.TryGetValue(part.Key, out object? arrayValue))
                         {
-                            if (arrayValue is List<object> list && part.Index < list.Count)
+                            if (arrayValue is List<object?> list && part.Index < list.Count)
                             {
                                 current = list[part.Index];
                             }
@@ -58,7 +58,7 @@ namespace PhysExtractor.src
                     }
                     else
                     {
-                        if (current is Dictionary<string, object> dict && dict.TryGetValue(part.Key, out object value))
+                        if (current is Dictionary<string, object?> dict && dict.TryGetValue(part.Key, out object? value))
                         {
                             current = value;
                         }
@@ -88,7 +88,7 @@ namespace PhysExtractor.src
 
         private class PathPart
         {
-            public string Key { get; set; }
+            public string Key { get; set; } = string.Empty;
             public bool IsArray { get; set; }
             public int Index { get; set; }
         }
@@ -123,7 +123,7 @@ namespace PhysExtractor.src
             return parts;
         }
 
-        private Dictionary<string, object> ParseKV3(string content)
+        private Dictionary<string, object?> ParseKV3(string content)
         {
             // Remove comments and metadata header
             var cleanContent = RemoveCommentsAndMetadata(content);
@@ -131,7 +131,7 @@ namespace PhysExtractor.src
             // Find the main object
             var mainObjectStart = cleanContent.IndexOf('{');
             if (mainObjectStart == -1)
-                return new Dictionary<string, object>();
+                return new Dictionary<string, object?>();
 
             var tokens = Tokenize(cleanContent.Substring(mainObjectStart));
             return ParseObject(tokens, 0).Item1;
@@ -289,9 +289,9 @@ namespace PhysExtractor.src
             return tokens.Where(t => !string.IsNullOrEmpty(t)).ToList();
         }
 
-        private (Dictionary<string, object>, int) ParseObject(List<string> tokens, int index)
+        private (Dictionary<string, object?>, int) ParseObject(List<string> tokens, int index)
         {
-            var obj = new Dictionary<string, object>();
+            var obj = new Dictionary<string, object?>();
 
             if (index >= tokens.Count || tokens[index] != "{")
                 return (obj, index);
@@ -326,9 +326,9 @@ namespace PhysExtractor.src
             return (obj, index);
         }
 
-        private (List<object>, int) ParseArray(List<string> tokens, int index)
+        private (List<object?>, int) ParseArray(List<string> tokens, int index)
         {
-            var array = new List<object>();
+            var array = new List<object?>();
 
             if (index >= tokens.Count || tokens[index] != "[")
                 return (array, index);
@@ -354,7 +354,7 @@ namespace PhysExtractor.src
             return (array, index);
         }
 
-        private (object, int) ParseValue(List<string> tokens, int index)
+        private (object?, int) ParseValue(List<string> tokens, int index)
         {
             if (index >= tokens.Count)
                 return (null, index);

@@ -113,6 +113,8 @@ namespace PhysExtractor.src
             while (true)
             {
                 string? input = Console.ReadLine();
+                if (input == null)
+                    throw new InvalidOperationException("stdin ended before a valid choice was provided.");
                 if (int.TryParse(input, out int choice) && choice >= min && choice <= max)
                     return choice;
                 Console.Write($"Please enter a valid choice ({min}-{max}): ");
@@ -262,7 +264,12 @@ namespace PhysExtractor.src
             }
 
             // Workshop maps are typically in the Steam library where CS2 is installed
-            string steamLibraryPath = Path.GetDirectoryName(Path.GetDirectoryName(cs2InstallPath)); // Go up two levels from CS2 install
+            string? steamLibraryPath = Path.GetDirectoryName(Path.GetDirectoryName(cs2InstallPath)); // Go up two levels from CS2 install
+            if (steamLibraryPath is null or { Length: 0 })
+            {
+                Console.WriteLine("Steam library path could not be resolved, skipping workshop maps...");
+                return;
+            }
             string workshopPath = Path.Combine(steamLibraryPath, @"workshop\content\730");
 
             if (!Directory.Exists(workshopPath))
@@ -541,7 +548,7 @@ namespace PhysExtractor.src
                 if (int.TryParse(collisionIndexStr, out int collisionIndex) && collisionIndices.Contains(collisionIndex))
                 {
                     // Try multiple vertex data paths (like the C++ parser)
-                    string vertexData = null;
+                    string vertexData = string.Empty;
 
                     // First try m_VertexPositions
                     string vertexPath = $"m_parts[0].m_rnShape.m_hulls[{index}].m_Hull.m_VertexPositions";
