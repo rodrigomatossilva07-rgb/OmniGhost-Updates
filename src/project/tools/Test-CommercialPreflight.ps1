@@ -14,6 +14,24 @@ $metadataPath = Join-Path $ProjectDir '.cache\generated\Publish\x64\build-metada
 $configPath = Join-Path $ProjectDir 'src\project\config\release\release-publish.json'
 $version = if (Test-Path -LiteralPath $versionPath -PathType Leaf) { [IO.File]::ReadAllText($versionPath).Trim() } else { '' }
 $commit = ''
+
+function Get-GitHubReleaseTagState {
+    param([string]$Repo, [string]$TagName)
+    $gh = Get-Command gh -ErrorAction SilentlyContinue
+    if ($null -eq $gh -or [string]::IsNullOrWhiteSpace($Repo)) { return 'unknown' }
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $output = @(& $gh.Source 'api' "repos/$Repo/releases/tags/$TagName" 2>&1)
+        $exitCode = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $previous
+    }
+    $text = (@($output | ForEach-Object { [string]$_ }) -join ' ')
+    if ($exitCode -eq 0) { return 'associated' }
+    if ($text -match 'Not Found' -or $text -match '404') { return 'orphan' }
+    return 'unknown'
+}
 if ($version -match '^(0|[1-9]\d*)\.[0-9]\.[0-9]$') { $checks.Add("[OK] Release version: $version") }
 else { $errors.Add("[ERROR] Missing/invalid version.txt: $versionPath") }
 
@@ -40,7 +58,28 @@ if ($null -eq $git -or -not (Test-Path -LiteralPath $marker)) {
         elseif ($AllowMissingTag) {
             $existingTag = @(& $git.Source -C $ProjectDir tag --list $tag)
             if ($LASTEXITCODE -ne 0) { $errors.Add("[ERROR] Could not inspect tag $tag.") }
-            elseif ($existingTag.Count -gt 0) { $errors.Add("[ERROR] Tag $tag already exists on another commit. Increment version.txt; do not move a published tag.") }
+            elseif ($existingTag.Count -gt 0) {
+                $repoForTags = ''
+                if (Test-Path -LiteralPath $configPath -PathType Leaf) {
+                    try { $repoForTags = [string]((Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json).repository) } catch { $repoForTags = '' }
+                }
+                $releaseState = Get-GitHubReleaseTagState -Repo $repoForTags -TagName $tag
+                if ($releaseState -eq 'associated') {
+                    $errors.Add("[ERROR] Tag $tag already exists on another commit. Increment version.txt; do not move a published tag.")
+                } elseif ($releaseState -eq 'orphan') {
+                    $previousEap = $ErrorActionPreference
+                    $ErrorActionPreference = 'Continue'
+                    try {
+                        & $git.Source -C $ProjectDir tag -d $tag 2>$null | Out-Null
+                        & $git.Source -C $ProjectDir push origin ":refs/tags/$tag" 2>$null | Out-Null
+                    } finally {
+                        $ErrorActionPreference = $previousEap
+                    }
+                    $checks.Add("[OK] Tag $tag had no GitHub release associated; removed local and remote copies")
+                } else {
+                    $errors.Add("[ERROR] Tag $tag already exists on another commit and its GitHub release state could not be verified (gh CLI unavailable or not authenticated). Remove the tag manually or increment version.txt.")
+                }
+            }
             else { $checks.Add("[OK] Tag $tag will be created after local package validation") }
         } else { $errors.Add("[ERROR] Missing tag $tag on HEAD. Run: git tag -a $tag -m 'OmniGhost $version'") }
     }
