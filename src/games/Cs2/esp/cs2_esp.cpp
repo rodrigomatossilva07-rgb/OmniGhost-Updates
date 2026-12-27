@@ -795,7 +795,7 @@ void DrawPlayers(const Runtime& snapshot, const Config& settings) {
             const auto& dead = liveness->players[i];
             if (dead.alive || !dead.pawn || dead.generation != measuredGeneration)
                 continue;
-            if (presentPawns.contains(dead.pawn)) continue;
+            if (presentPawns.find(dead.pawn) != presentPawns.end()) continue;
             const auto drawn = lastDrawnMs.find(dead.pawn);
             if (drawn == lastDrawnMs.end() || !measuredDeathMs.emplace(dead.pawn, dead.sample_ms).second)
                 continue;
@@ -881,7 +881,7 @@ void DrawPlayers(const Runtime& snapshot, const Config& settings) {
         presentationPlayers.push_back(stable);
     }
     for (auto it = heldPlayers.begin(); it != heldPlayers.end();) {
-        const bool present = presentPawns.contains(it->first);
+        const bool present = presentPawns.find(it->first) != presentPawns.end();
         const bool expired = nowMs < it->second.lastSeenMs ||
             nowMs - it->second.lastSeenMs > 450u;
         if (expired || diedSinceSnapshot(it->second.player)) {
