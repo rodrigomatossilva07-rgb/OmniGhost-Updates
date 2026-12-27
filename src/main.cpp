@@ -682,8 +682,26 @@ while (application.shouldRun && !authenticated) {
     std::string hwid = hwSnapshot.dmaFinished ? "dma-" + std::to_string(hwSnapshot.dmaAvailable) : "unknown";
     license_request.hwid = hwid;
 
-    // Se não houver licença selecionada, pular validação/HWID (não fecha a app).
-    const bool have_license = !license_request.license_key.empty();
+    // Verificar se a licença selecionada existe na lista de licenças do usuário.
+    // Evita enviar para o site uma licença inválida (que retornaria HTTP 404).
+    bool license_is_known = false;
+    for (const auto& lic : snap.websiteLicenses) {
+        if (lic.id == license_request.license_key && lic.IsUsable()) {
+            license_is_known = true;
+            break;
+        }
+    }
+
+    // Se não houver licença selecionada válida, pular validação/HWID (não fecha a app).
+    const bool have_license = !license_request.license_key.empty() && license_is_known;
+
+    if (!have_license) {
+        if (!license_request.license_key.empty()) {
+            OGS_LOG_WARN("[SITE] Licença selecionada não encontrada na lista de licenças do usuário; validação ignorada.");
+        } else {
+            OGS_LOG_WARN("[SITE] Nenhuma licença selecionada; validação de licença/HWID ignorada.");
+        }
+    }
 
     // A validação de licença e a vinculação de HWID são melhores-esforço e nunca
     // devem bloquear o encadeamento principal: correm em segundo plano para que

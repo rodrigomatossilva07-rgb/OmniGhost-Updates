@@ -4,6 +4,7 @@
 #include <nlohmann/json.hpp>
 #include "platform/core/app_paths.h"
 #include "platform/core/text_encoding.h"
+#include "../licensing/license_service.h"
 #include <iostream>
 
 namespace OmniGhost::Auth {
@@ -102,6 +103,15 @@ bool ProfileManager::ApplyLicense(std::string_view license_key) {
     profile_.role = UserRole::Premium;
     Save();
     NotifyChange();
+
+    // Registrar a chave no sistema de licensing (KeyAuth) e defini-la como selecionada
+    // para que o snapshot do website contenha a licença ativa.
+    const auto act_result = OmniGhost::Licensing::ActivateKey(std::string(license_key));
+    (void)act_result;
+    OmniGhost::Licensing::Refresh();
+    const bool selected = OmniGhost::Licensing::SelectWebsiteLicense(std::string(license_key));
+    (void)selected;
+
     return true;
 }
 

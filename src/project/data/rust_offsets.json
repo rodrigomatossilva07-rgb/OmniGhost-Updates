@@ -111,6 +111,16 @@
           "offset": "0xF197690",
           "resolved": true,
           "comment": "PlayerEyes static pointer"
+        },
+        "client_entities": {
+          "offset": "0x0",
+          "resolved": false,
+          "comment": "BaseNetworkable client entities list - pending verification"
+        },
+        "matrix": {
+          "offset": "0x0",
+          "resolved": false,
+          "comment": "BaseCamera view matrix - pending verification"
         }
       }
     },
@@ -504,6 +514,20 @@
           "offset": "0x54",
           "resolved": true,
           "comment": "Prefab ID (encrypted)"
+        },
+        "client_entities": {
+          "offset": "0x0",
+          "resolved": false,
+          "comment": "Client entities list - pending verification"
+        }
+      }
+    },
+    "BaseCamera": {
+      "fields": {
+        "matrix": {
+          "offset": "0x0",
+          "resolved": false,
+          "comment": "View matrix - pending verification"
         }
       }
     },
