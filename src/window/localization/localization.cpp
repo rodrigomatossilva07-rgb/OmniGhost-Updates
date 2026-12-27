@@ -82,7 +82,7 @@ namespace {
         {"launcher.action.open_logs", {"Abrir logs", "Open logs", "Open logs", "Open logs", "Open logs", "Open logs"}},
         {"launcher.action.continue", {"Continuar", "Continue", "Continue", "Continue", "Continue", "Continue"}},
         {"launcher.action.retry", {"Tentar novamente", "Try again", "Try again", "Try again", "Try again", "Try again"}},
-        {"launcher.action.add_license", {"Adicionar licença", "Add license", "Add license", "Añadir licencia", "Ajouter une licence", "Aggiungi licenza"}},
+        {"launcher.action.add_license", {"Adicionar licença", "Add license", "Add license", "Agregar licencia", "Ajouter une licence", "Aggiungi licenza"}},
         {"launcher.action.pin", {"Fixar", "Pin", "Pin", "Pin", "Pin", "Pin"}},
         {"launcher.action.unpin", {"Desafixar", "Unpin", "Unpin", "Unpin", "Unpin", "Unpin"}},
         {"launcher.toast.offsets_updated", {"Offsets atualizados.", "Offsets updated.", "Offsets updated.", "Offsets updated.", "Offsets updated.", "Offsets updated."}},

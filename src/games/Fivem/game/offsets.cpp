@@ -123,65 +123,11 @@ static void ResetLoadedFieldOffsets() noexcept {
     replayVehicleInterface = replayVehicleInterfaceAlt = 0;
     waypointBlipPosition = waypointBlipSprite = 0;
     b3258_networkPlayerMgr = b3258_objectPool = b3258_pickupMgr = 0;
-    b3258_waypoint = b3258_globalPtr = b3258_skySettings = 0;
-}
-
-static uintptr_t ParseHexU64(const std::string& s) {
-    if (s.empty()) return 0;
-    try {
-        size_t idx = 0;
-        if (s.size() > 2 && s[0] == '0' && (s[1] == 'x' || s[1] == 'X'))
-            return static_cast<uintptr_t>(std::stoull(s, &idx, 16));
-        return static_cast<uintptr_t>(std::stoull(s, &idx, 0));
-    } catch (...) {
-        return 0;
-    }
-}
-
-static bool ExtractJsonStringValue(const std::string& obj, const char* key, std::string& out) {
-    out.clear();
-    const std::string pat = std::string("\"") + key + "\"";
-    size_t p = obj.find(pat);
-    if (p == std::string::npos) return false;
-    p = obj.find(':', p + pat.size());
-    if (p == std::string::npos) return false;
-    ++p;
-    while (p < obj.size() && std::isspace(static_cast<unsigned char>(obj[p]))) ++p;
-    if (p >= obj.size()) return false;
-    if (obj[p] == '"') {
-        size_t e = obj.find('"', p + 1);
-        if (e == std::string::npos) return false;
-        out = obj.substr(p + 1, e - p - 1);
-        return true;
-    }
-
-    size_t e = p;
-    while (e < obj.size() && (std::isxdigit(static_cast<unsigned char>(obj[e])) || obj[e]=='x'||obj[e]=='X'||obj[e]=='+'||obj[e]=='-'))
-        ++e;
-    out = obj.substr(p, e - p);
-    return !out.empty();
-}
-
-static uintptr_t JsonHexField(const std::string& obj, const char* key) {
-    std::string v;
-    if (!ExtractJsonStringValue(obj, key, v)) return 0;
-    return ParseHexU64(v);
-}
-
-static bool ReadEntireFile(const std::string& path, std::string& out) {
-    std::ifstream in(path, std::ios::binary);
-    if (!in) return false;
-    in.seekg(0, std::ios::end);
-    const auto n = in.tellg();
-    if (n <= 0) return false;
-    in.seekg(0, std::ios::beg);
-    out.assign(static_cast<size_t>(n), '\0');
-    in.read(out.data(), n);
-    return static_cast<bool>(in) || in.eof();
+b3258_waypoint = b3258_globalPtr = b3258_skySettings = 0;
 }
 
 static uintptr_t SnapshotValue(const OmniGhost::EmbeddedOffsets::Snapshot& snapshot,
-                               int build, const char* field) {
+                                int build, const char* field) {
     std::uint64_t value = 0;
     const std::string path = "builds." + std::to_string(build) + "." + field;
     return snapshot.TryGet(path, value) ? static_cast<uintptr_t>(value) : 0;
