@@ -1,5 +1,5 @@
 #pragma once
-#include "launcher_data.h"
+#include "../core/launcher_data.h"
 #include <string>
 namespace Launcher::EpicGameUpdateCheck {
 struct Status { bool checking{}; bool updatePending{}; bool installed{}; std::string detail; };

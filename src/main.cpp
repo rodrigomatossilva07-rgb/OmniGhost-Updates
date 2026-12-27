@@ -49,7 +49,7 @@
 #include "games/igame_module.h"
 #include "platform/offsets/ioffset_manager.h"
 #include "platform/offsets/offset_manager_factory.h"
-#include "config/iconfig_manager.h"
+#include "config/core/iconfig_manager.h"
 #include "config/core/config_manager_factory.h"
 #include "platform/hardware/ihardware_manager.h"
 #include "platform/hardware/hardware_manager_factory.h"

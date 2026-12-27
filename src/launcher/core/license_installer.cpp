@@ -1,8 +1,8 @@
 ﻿#include "license_installer.h"
 
 #include "game_package.h"
-#include "package_store.h"
-#include "download_manager.h"
+#include "../ui/package_store.h"
+#include "../update/download_manager.h"
 #include "../platform/core/app_paths.h"
 #include "../platform/offsets/offset_source.h"
 #include "../platform/io/embedded_resources.h"

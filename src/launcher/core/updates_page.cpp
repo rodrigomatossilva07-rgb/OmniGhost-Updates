@@ -1,9 +1,9 @@
 ﻿#include "updates_page.h"
 
 #include "changelog_service.h"
-#include "launcher_assets.h"
+#include "../ui/launcher_assets.h"
 #include "launcher_data.h"
-#include "update_time_utils.h"
+#include "../update/update_time_utils.h"
 #include "../ui/update_change_icons.h"
 #include "window/ui/fonts.h"
 #include "../window/theme/theme.h"

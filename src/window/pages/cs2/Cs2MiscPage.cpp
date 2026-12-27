@@ -1,6 +1,6 @@
 ﻿#include "../../ui/widgets.h"
 #include "../../platform/strprotect/strprotect.h"
-#include "cs2_game.h"
+#include "games/Cs2/core/cs2_game.h"
 #include "config/cs2_config.h"
 #include "config/ui/app_settings.h"
 #include "../../localization/localization.h"

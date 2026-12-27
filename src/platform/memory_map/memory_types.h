@@ -13,7 +13,7 @@
 #include <atomic>
 #include <mutex>
 
-#include "../expected.h"
+#include "../core/expected.h"
 
 namespace OmniGhost::MemoryMap {
 

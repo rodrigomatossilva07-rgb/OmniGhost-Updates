@@ -6,7 +6,7 @@
 #include "gameplay/telemetry/dma_telemetry_log.h"
 #include "src/project/third_party/ImGui/imgui.h"
 #include "../../src/config/ui/app_settings.h"
-#include "../../src/window/window.hpp"
+#include "window/core/window.hpp"
 
 #include <Windows.h>
 

@@ -2,7 +2,7 @@
 #include "../../theme/theme.h"
 #include "../../platform/strprotect/strprotect.h"
 #include "config/cs2_config.h"
-#include "cs2_game.h"
+#include "games/Cs2/core/cs2_game.h"
 #include "platform/offsets/offset_auto.h"
 #include "Memory/Memory.h"
 #include "config/globals.h"

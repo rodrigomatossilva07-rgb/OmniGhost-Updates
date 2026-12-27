@@ -7,7 +7,7 @@
 #include "kmbox_net.h"
 #include "../platform/core/thread_utils.h"
 #include "../platform/core/unique_socket.h"
-#include "../config/constants.h"
+#include "platform/core/constants.h"
 
 #include <algorithm>
 #include <array>

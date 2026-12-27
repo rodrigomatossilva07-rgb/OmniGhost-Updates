@@ -1,5 +1,5 @@
 ﻿#include "rust_esp.h"
-#include "rust_game.h"
+#include "core/rust_game.h"
 #include "src/games/Cs2/core/cs2_game.h"
 
 #include "imgui.h"

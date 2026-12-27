@@ -1,6 +1,6 @@
 #include "screenshot.h"
-#include "app_paths.h"
-#include "scope_exit.h"
+#include "../core/app_paths.h"
+#include "../core/scope_exit.h"
 #include <Windows.h>
 #include <wincodec.h>
 #include <shellapi.h>

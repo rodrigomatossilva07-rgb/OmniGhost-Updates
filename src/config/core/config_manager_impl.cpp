@@ -1,7 +1,7 @@
 ﻿#include "iconfig_manager.h"
 #include "config_manager.h"
 #include "config_manager_factory.h"
-#include "ui/app_settings.h"
+#include "../ui/app_settings.h"
 #include "platform/core/expected.h"
 #include "platform/core/logging.h"
 

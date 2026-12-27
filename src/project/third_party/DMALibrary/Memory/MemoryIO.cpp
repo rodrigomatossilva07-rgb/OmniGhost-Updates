@@ -1,7 +1,7 @@
 #include "../pch.h"
 #include "Memory.h"
 #include "MemoryInternal.h"
-#include "../../src/platform/session_log.h"
+#include "platform/core/session_log.h"
 #include <cassert>
 #include <chrono>
 #include <thread>

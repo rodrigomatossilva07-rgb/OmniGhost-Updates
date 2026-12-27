@@ -1,6 +1,6 @@
 ﻿#include "hardware_manager.h"
 #include "ihardware_manager.h"
-#include "logging.h"
+#include "../core/logging.h"
 
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include "../hardware/makcu/makcu_wrapper.h"

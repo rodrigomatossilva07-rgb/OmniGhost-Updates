@@ -1,6 +1,6 @@
 ﻿#include "cs2_weapon_icons.h"
-#include "../src/platform/app_paths.h"
-#include "../src/platform/embedded_resources.h"
+#include "platform/core/app_paths.h"
+#include "platform/io/embedded_resources.h"
 
 #include <Windows.h>
 #include <wincodec.h>

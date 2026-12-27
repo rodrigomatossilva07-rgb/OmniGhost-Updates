@@ -1,8 +1,8 @@
 #pragma once
 
 #include "game_package.h"
-#include "package_store.h"
-#include "download_manager.h"
+#include "../ui/package_store.h"
+#include "../update/download_manager.h"
 
 #include <string>
 #include <string_view>

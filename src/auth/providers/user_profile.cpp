@@ -2,8 +2,8 @@
 #include <fstream>
 #include <filesystem>
 #include <nlohmann/json.hpp>
-#include "src/platform/app_paths.h"
-#include "src/platform/text_encoding.h"
+#include "platform/core/app_paths.h"
+#include "platform/core/text_encoding.h"
 #include <iostream>
 
 namespace OmniGhost::Auth {

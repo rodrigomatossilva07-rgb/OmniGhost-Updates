@@ -1,6 +1,6 @@
 // This file isolates nlohmann/json from the rest of the codebase to avoid STL macro conflicts
 #include <nlohmann/json.hpp>
-#include "../admin_api_client.h"
+#include "../core/admin_api_client.h"
 
 using json = nlohmann::json;
 

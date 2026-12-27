@@ -5,7 +5,7 @@
 #include "platform/core/app_paths.h"
 #include "platform/offsets/offset_source.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
-#include "src/launcher/game_launch_service.h"
+#include "launcher/core/game_launch_service.h"
 #include "src/games/RobRun/esp/rob_run_esp.h"
 #include "src/games/RobRun/aimbot/rob_run_aimbot.h"
 #include <Windows.h>

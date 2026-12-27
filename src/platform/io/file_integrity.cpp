@@ -1,5 +1,5 @@
 ﻿#include "file_integrity.h"
-#include "scope_exit.h"
+#include "../core/scope_exit.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN

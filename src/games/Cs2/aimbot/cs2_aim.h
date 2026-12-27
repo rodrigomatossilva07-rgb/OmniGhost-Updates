@@ -1,5 +1,5 @@
 #pragma once
-#include "cs2_game.h"
+#include "../core/cs2_game.h"
 
 namespace CS2_Aim {
 struct RCSTelemetry {

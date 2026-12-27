@@ -15,7 +15,7 @@
 #include <future>
 #include <unordered_map>
 
-#include "game_package.h"
+#include "../core/game_package.h"
 
 namespace OmniGhost::Launcher::Packages {
 

@@ -355,6 +355,8 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/Utils
     ${CMAKE_CURRENT_SOURCE_DIR}/src/project/resources
     ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/memory_map
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/window
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/window/ui
 )
 
 include_directories(

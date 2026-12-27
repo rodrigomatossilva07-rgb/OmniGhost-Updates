@@ -9,7 +9,7 @@
 #include "ui/brand_assets.h"
 #include "animation/digital_rain.h"
 #include "diagnostics/performance_mode.h"
-#include "performance_manager.h"
+#include "diagnostics/performance_manager.h"
 #include "diagnostics/hardware_monitor.h"
 #include "config/config_history.h"
 #include "input/hotkeys.h"

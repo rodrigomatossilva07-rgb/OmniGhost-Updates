@@ -1,7 +1,7 @@
 ﻿#include "diagnostics_package.h"
 
-#include "app_paths.h"
-#include "session_log.h"
+#include "../core/app_paths.h"
+#include "../core/session_log.h"
 
 #include <algorithm>
 #include <array>

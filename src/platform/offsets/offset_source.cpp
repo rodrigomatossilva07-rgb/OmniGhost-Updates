@@ -1,6 +1,6 @@
 #include "offset_source.h"
 
-#include "app_paths.h"
+#include "../core/app_paths.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN

@@ -3,9 +3,9 @@
 #include "pch.h"
 #include "Memory.h"
 #include "MemoryInternal.h"
-#include "../../src/platform/app_paths.h"
-#include "../../src/platform/runtime_bootstrap.h"
-#include "../../src/platform/session_log.h"
+#include "platform/core/app_paths.h"
+#include "platform/hardware/runtime_bootstrap.h"
+#include "platform/core/session_log.h"
 
 #include <leechcore.h>
 

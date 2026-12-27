@@ -1,6 +1,6 @@
 #pragma once
 
-#include "changelog_service.h"
+#include "../core/changelog_service.h"
 
 namespace LauncherUpdates {
 

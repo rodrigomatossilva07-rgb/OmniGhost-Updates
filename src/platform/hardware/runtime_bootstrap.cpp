@@ -1,13 +1,13 @@
 ﻿#include "runtime_bootstrap.h"
-#include "text_encoding.h"
-#include "session_log.h"
-#include "app_paths.h"
-#include "file_integrity.h"
+#include "../core/text_encoding.h"
+#include "../core/session_log.h"
+#include "../core/app_paths.h"
+#include "../io/file_integrity.h"
 
 
 
 #include <embedded_runtime_manifest.h>
-#include "embedded_resources.h"
+#include "../io/embedded_resources.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN

@@ -1,5 +1,5 @@
 ﻿#include "package_store.h"
-#include "game_package.h"
+#include "../core/game_package.h"
 
 #include "../platform/core/app_paths.h"
 #include "../platform/strprotect/strprotect.h"

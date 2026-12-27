@@ -1,6 +1,6 @@
 ﻿#include "config_core.h"
 #include "config_manager.h"
-#include "ui/app_settings.h"
+#include "../ui/app_settings.h"
 #include "../globals.h"
 
 #include <nlohmann/json.hpp>

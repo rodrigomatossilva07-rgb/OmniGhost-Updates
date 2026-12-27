@@ -1,5 +1,5 @@
 #include "embedded_offsets.h"
-#include "embedded_resources.h"
+#include "../io/embedded_resources.h"
 #include "resource.h"
 
 #ifndef WIN32_LEAN_AND_MEAN

@@ -1,5 +1,5 @@
 #include "resource_tracker.h"
-#include "session_log.h"
+#include "../core/session_log.h"
 #include <Windows.h>
 #include <Psapi.h>
 #include <TlHelp32.h>

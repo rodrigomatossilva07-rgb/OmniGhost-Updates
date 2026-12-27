@@ -9,7 +9,7 @@
 #include "../platform/core/thread_utils.h"
 #include "../platform/core/text_encoding.h"
 #include "../platform/core/unique_handle.h"
-#include "../config/constants.h"
+#include "platform/core/constants.h"
 
 #include <algorithm>
 #include <atomic>

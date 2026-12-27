@@ -2,7 +2,7 @@
 #include "build_info.h"
 
 #include "app_paths.h"
-#include "process_metrics.h"
+#include "../diagnostics/process_metrics.h"
 #include "system_info.h"
 #include "text_encoding.h"
 #include "../config/app_version.h"

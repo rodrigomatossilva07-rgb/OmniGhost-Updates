@@ -1,7 +1,7 @@
 #include "rust_game.h"
 #include "rust_esp.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
-#include "src/platform/offset_source.h"
+#include "platform/offsets/offset_source.h"
 #include <Windows.h>
 #include <algorithm>
 #include <array>

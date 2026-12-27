@@ -12,7 +12,7 @@
 #include <fstream>
 #include <fmt/format.h>
 
-#include "../logging.h"
+#include "../core/logging.h"
 
 namespace OmniGhost::MemoryMap {
 
