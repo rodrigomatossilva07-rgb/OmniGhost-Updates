@@ -239,17 +239,11 @@ void Initialize(ID3D11Device* device) {
     const Launcher::GameDefinition* games = Launcher::Games(count);
     g_textures.reserve(count * 2);
     for (std::size_t i = 0; i < count; ++i) {
-        const struct Source { const char* path; bool banner; } sources[] = {
-            { games[i].logo_path, false },
-            { games[i].banner_path, true }
-        };
-        for (const Source& source : sources) {
-            LoadedTexture texture{};
-            texture.game = games[i].launch_id;
-            texture.banner = source.banner;
-            if (LoadAsset(device, source.path, texture))
-                g_textures.push_back(texture);
-        }
+        LoadedTexture texture{};
+        texture.game = games[i].launch_id;
+        texture.banner = true;
+        if (LoadAsset(device, games[i].banner_path, texture))
+            g_textures.push_back(texture);
     }
 
     g_fivem_preview = {};
@@ -304,29 +298,21 @@ bool Reload(Launcher::GameId game) {
     const Launcher::GameDefinition* definition = Launcher::FindGame(game);
     if (!definition) return false;
 
-    LoadedTexture replacements[2]{};
-    replacements[0].game = game;
-    replacements[0].banner = false;
-    replacements[1].game = game;
-    replacements[1].banner = true;
-    if (!LoadAsset(g_device, definition->logo_path, replacements[0]) ||
-        !LoadAsset(g_device, definition->banner_path, replacements[1])) {
-        for (auto& texture : replacements)
-            if (texture.view) texture.view->Release();
+    LoadedTexture replacement{};
+    replacement.game = game;
+    replacement.banner = true;
+    if (!LoadAsset(g_device, definition->banner_path, replacement))
         return false;
-    }
 
-    for (LoadedTexture& replacement : replacements) {
-        auto existing = std::find_if(g_textures.begin(), g_textures.end(),
-            [&](const LoadedTexture& texture) {
-                return texture.game == game && texture.banner == replacement.banner;
-            });
-        if (existing != g_textures.end()) {
-            if (existing->view) existing->view->Release();
-            *existing = replacement;
-        } else {
-            g_textures.push_back(replacement);
-        }
+    auto existing = std::find_if(g_textures.begin(), g_textures.end(),
+        [&](const LoadedTexture& texture) {
+            return texture.game == game && texture.banner == replacement.banner;
+        });
+    if (existing != g_textures.end()) {
+        if (existing->view) existing->view->Release();
+        *existing = replacement;
+    } else {
+        g_textures.push_back(replacement);
     }
     return true;
 }

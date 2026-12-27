@@ -517,23 +517,6 @@ bool IsVisible(const GameRuntime& runtime) {
     return true;
 }
 
-void DrawFallbackIdentity(ImDrawList* draw, const GameDefinition& game,
-                          ImVec2 min, ImVec2 max, float scale, int alpha) {
-    const ImU32 accent = GameColor(game.accent, alpha);
-    const ImVec2 center((min.x + max.x) * .5f, (min.y + max.y) * .5f);
-    const float radius = 28.f * scale;
-    draw->AddCircle(center, radius, WithAlpha(accent, 180), 28, 1.8f);
-    draw->AddLine(ImVec2(center.x - radius * .55f, center.y + radius * .45f),
-                  ImVec2(center.x + radius * .55f, center.y - radius * .45f),
-                  WithAlpha(accent, 160), 2.f);
-    ImFont* title = CyberFonts::GetTitleFont();
-    if (title) ImGui::PushFont(title);
-    const ImVec2 mark = ImGui::CalcTextSize(game.fallback_mark);
-    draw->AddText(ImVec2(center.x - mark.x * .5f, center.y - mark.y * .5f),
-                  WithAlpha(C_TEXT(), alpha), game.fallback_mark);
-    if (title) ImGui::PopFont();
-}
-
 void DrawThemeArtwork(ImDrawList* draw, const GameDefinition& game,
                       ImVec2 min, ImVec2 max, float hover, int alpha) {
     const ImU32 top = IM_COL32(
@@ -582,37 +565,6 @@ void DrawTextureCover(ImDrawList* draw, const LauncherAssets::Texture& texture,
         uv1.y = 1.0f - uv0.y;
     }
     draw->AddImage(texture.id, min, max, uv0, uv1, tint);
-}
-
-void DrawTextureContained(ImDrawList* draw, const LauncherAssets::Texture& texture,
-                          ImVec2 min, ImVec2 max, float scale, ImU32 tint,
-                          ImVec2 uv0 = ImVec2(0, 0), ImVec2 uv1 = ImVec2(1, 1)) {
-    if (!texture || texture.width <= 0 || texture.height <= 0) return;
-    const float box_width = max.x - min.x;
-    const float box_height = max.y - min.y;
-    const float ratio = (static_cast<float>(texture.width) * (uv1.x - uv0.x)) /
-                        (static_cast<float>(texture.height) * (uv1.y - uv0.y));
-    float width = box_width;
-    float height = width / ratio;
-    if (height > box_height) { height = box_height; width = height * ratio; }
-    width *= scale;
-    height *= scale;
-    const ImVec2 image_min((min.x + max.x - width) * .5f,
-                           (min.y + max.y - height) * .5f);
-    draw->AddImage(texture.id, image_min,
-        ImVec2(image_min.x + width, image_min.y + height), uv0, uv1, tint);
-}
-
-float OpticalLogoScale(GameId id) {
-    switch (id) {
-    case GameId::FiveM: return 0.72f;
-    case GameId::CS2: return 0.88f;
-    case GameId::Warzone: return 0.72f;
-    case GameId::Apex: return 0.66f;
-    case GameId::Fortnite: return 0.84f;
-    case GameId::Rust: return 0.88f;
-    default: return 0.72f;
-    }
 }
 
 GameRuntime* FindRuntime(GameId id) {
@@ -778,26 +730,12 @@ bool DrawGameCard(ImDrawList* draw, ImVec2 min, ImVec2 max,
     const LauncherAssets::Texture banner = LauncherAssets::Banner(game.launch_id);
     if (banner) {
         DrawTextureCover(draw, banner, card_min, art_max,
-                         IM_COL32(255, 255, 255, static_cast<int>(72 * entry)));
-        draw->AddRectFilled(card_min, art_max, C_BG(static_cast<int>(122 * entry)));
+                         IM_COL32(255, 255, 255, static_cast<int>(235 * entry)));
+        draw->AddRectFilled(card_min, art_max, C_BG(static_cast<int>(48 * entry)));
     }
     CyberTheme::DrawRadialAccent(draw,
         ImVec2(card_max.x - S(42.f), card_min.y + artHeight * 0.42f),
         S(86.f), 0.028f + 0.018f * runtime.hover);
-
-    const float logo_scale = OpticalLogoScale(game.launch_id) * (1.f + runtime.hover * .025f);
-    const ImVec2 logo_min(card_min.x + S(24.f), card_min.y + S(15.f));
-    const ImVec2 logo_max(card_max.x - S(24.f), art_max.y - S(18.f));
-    const LauncherAssets::Texture logo = LauncherAssets::Logo(game.launch_id);
-    if (logo) {
-        if (game.launch_id == GameId::Rust)
-            DrawTextureContained(draw, logo, logo_min, logo_max, logo_scale,
-                IM_COL32(255, 255, 255, alpha), ImVec2(0.34f, 0.08f), ImVec2(0.67f, 0.92f));
-        else
-            DrawTextureContained(draw, logo, logo_min, logo_max, logo_scale,
-                IM_COL32(255, 255, 255, alpha));
-    }
-    else DrawFallbackIdentity(draw, game, logo_min, logo_max, logo_scale, alpha);
 
     if (game.tagline && game.tagline[0])
         draw->AddText(ImVec2(card_min.x + S(15.f), art_max.y - S(22.f)),
@@ -821,15 +759,50 @@ bool DrawGameCard(ImDrawList* draw, ImVec2 min, ImVec2 max,
             WithAlpha(C_GOLD(), static_cast<int>(220 * entry)), S(1.f));
     }
 
-    ImFont* title = CyberFonts::GetTitleFont();
     ImFont* body = CyberFonts::GetBodyFont();
-    if (title) ImGui::PushFont(title);
-    draw->AddText(ImVec2(card_min.x + S(20.f), art_max.y + S(7.f)), WithAlpha(C_TEXT(), alpha), game.name);
-    if (title) ImGui::PopFont();
     if (body) ImGui::PushFont(body);
-    draw->AddText(ImVec2(card_min.x + S(20.f), art_max.y + S(38.f)), WithAlpha(C_MUTED(), alpha), Loc::Tr(game.description));
 
     const GameHistory history = GetGameHistory(game.launch_id);
+    {
+        const float metaY = art_max.y + S(20.f);
+        const bool hasHistory = history.sessionCount > 0 || history.lastUsedUnix != 0;
+        ImU32 resultColor = C_MUTED2();
+        switch (history.lastResult) {
+        case SessionResult::Completed: resultColor = CyberTheme::WithAlpha(CyberTheme::Colors.Success, 1.0f); break;
+        case SessionResult::LaunchFailed:
+        case SessionResult::OffsetsFailed: resultColor = C_RED(); break;
+        case SessionResult::DeviceMissing:
+        case SessionResult::ProcessEnded:
+        case SessionResult::GameNotFound: resultColor = C_GOLD(); break;
+        case SessionResult::None: break;
+        }
+        std::string metaText = hasHistory ? SessionResultDisplay(history.lastResult)
+                                          : "Sem sessões registadas";
+        if (hasHistory)
+            metaText += std::string(" · ") + FormatLastUsed(history.lastUsedUnix);
+        draw->AddCircleFilled(ImVec2(card_min.x + S(24.f), metaY + S(7.f)), S(3.2f),
+                              WithAlpha(resultColor, alpha), 10);
+        draw->AddText(ImVec2(card_min.x + S(32.f), metaY),
+                      WithAlpha(hasHistory ? resultColor : C_MUTED2(), alpha), metaText.c_str());
+
+        float dotX = card_max.x - S(20.f);
+        const std::size_t shown =
+            (std::min)(history.recentSessions.size(), static_cast<std::size_t>(4));
+        for (std::size_t i = 0; i < shown; ++i) {
+            ImU32 dotColor = C_MUTED2();
+            switch (history.recentSessions[i].result) {
+            case SessionResult::Completed: dotColor = CyberTheme::WithAlpha(CyberTheme::Colors.Success, 1.0f); break;
+            case SessionResult::LaunchFailed:
+            case SessionResult::OffsetsFailed: dotColor = C_RED(); break;
+            case SessionResult::DeviceMissing:
+            case SessionResult::ProcessEnded:
+            case SessionResult::GameNotFound: dotColor = C_GOLD(); break;
+            case SessionResult::None: break;
+            }
+            draw->AddCircleFilled(ImVec2(dotX, metaY + S(7.f)), S(3.f), WithAlpha(dotColor, alpha), 10);
+            dotX -= S(13.f);
+        }
+    }
     char historyLine[180]{};
     if (history.sessionCount) {
         std::snprintf(historyLine, sizeof(historyLine), "%u %s  ·  %s de menu ativo",

@@ -1,0 +1,7 @@
+#include <winres.h>
+
+#define IDR_SIGNATURES    101
+#define IDR_KNOWN_OFFSETS 102
+
+IDR_SIGNATURES RCDATA "signatures.json"
+IDR_KNOWN_OFFSETS RCDATA "..\\..\\..\\project\\data\\fivem_offsets.json"

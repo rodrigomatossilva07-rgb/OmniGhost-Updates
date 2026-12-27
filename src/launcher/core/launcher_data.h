@@ -72,7 +72,6 @@ struct GameDefinition {
     const char* id;
     const char* name;
     const char* description;
-    const char* logo_path;
     const char* banner_path;
     const char* version;
     bool coming_soon;

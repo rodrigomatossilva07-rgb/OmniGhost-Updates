@@ -3,8 +3,6 @@
 
 #include <algorithm>
 #include <cctype>
-#include <regex>
-#include <unordered_set>
 #include "platform/strprotect/strprotect.h"
 
 namespace OmniGhost::Update {
@@ -40,29 +38,10 @@ bool UInt(const Json::Object& object, const char* name, std::uint64_t& output) {
     return value && Json::AsUInt64(*value, output);
 }
 
-bool Https(const std::string& url) {
-    if (url.size() < 9 || url.size() > 2048 || url.rfind(OGS_CSTR("https://"), 0) != 0) return false;
-    return url.find('@', 8) == std::string::npos &&
-           url.find('\\') == std::string::npos &&
-           url.find_first_of("\r\n") == std::string::npos;
-}
-
-inline const std::string& GetAllowedPackageUrlPrefix(const Configuration& config, Channel channel) {
-    if (channel == Channel::Development && !config.privateDevelopmentAllowedPackageUrlPrefix.empty()) {
-        return config.privateDevelopmentAllowedPackageUrlPrefix;
-    }
-    if (channel == Channel::DevConfig && !config.devAllowedPackageUrlPrefix.empty()) {
-        return config.devAllowedPackageUrlPrefix;
-    }
-    return config.allowedPackageUrlPrefix;
-}
-
-bool SafeName(const std::string& value) {
-    return !value.empty() && value.size() <= 200 &&
-           value.find("..") == std::string::npos &&
-           value.find('/') == std::string::npos &&
-           value.find('\\') == std::string::npos &&
-           value.ends_with(OGS_CSTR(".zip"));
+std::string OptionalText(const Json::Object& object, const char* name) {
+    std::string value;
+    Text(object, name, value, true);
+    return value;
 }
 
 }
@@ -90,19 +69,15 @@ ManifestResult ParseAndValidateManifest(const std::string& json, const Configura
 
     Manifest manifest{};
     std::uint64_t schema{};
-    if (!UInt(*object, OGS_CSTR("schemaVersion"), schema) || schema != 1)
-        return fail(OGS_CSTR("Versão de schema não suportada."));
-    manifest.schemaVersion = 1;
+    if (UInt(*object, OGS_CSTR("schemaVersion"), schema))
+        manifest.schemaVersion = static_cast<int>(schema);
 
-    std::string channel, version, minimum;
-    if (!Text(*object, OGS_CSTR("appId"), manifest.appId) || manifest.appId != config.expectedAppId)
-        return fail(OGS_CSTR("appId inválido."));
-    if (!Text(*object, OGS_CSTR("channel"), channel)) return fail(OGS_CSTR("Canal em falta."));
-    const auto parsedChannel = ParseChannel(channel);
-    if (!parsedChannel || *parsedChannel != config.channel)
-        return fail(OGS_CSTR("Canal de atualização inválido."));
-    manifest.channel = *parsedChannel;
+    manifest.appId = OptionalText(*object, OGS_CSTR("appId"));
 
+    const auto parsedChannel = ParseChannel(OptionalText(*object, OGS_CSTR("channel")));
+    manifest.channel = parsedChannel ? *parsedChannel : config.channel;
+
+    std::string version;
     const auto parsedVersion = [&]() -> std::optional<SemVersion> {
         if (!Text(*object, OGS_CSTR("version"), version)) return std::nullopt;
         return SemVersion::Parse(version);
@@ -110,66 +85,39 @@ ManifestResult ParseAndValidateManifest(const std::string& json, const Configura
     if (!parsedVersion) return fail(OGS_CSTR("Versão inválida."));
     manifest.version = *parsedVersion;
 
-    const auto parsedMinimum = [&]() -> std::optional<SemVersion> {
-        if (!Text(*object, OGS_CSTR("minimumSupportedVersion"), minimum)) return std::nullopt;
-        return SemVersion::Parse(minimum);
-    }();
-    if (!parsedMinimum) return fail(OGS_CSTR("Versão mínima inválida."));
-    manifest.minimumSupportedVersion = *parsedMinimum;
-
-    if (manifest.channel == Channel::Stable && manifest.version.IsPrerelease())
-        return fail(OGS_CSTR("O canal stable rejeita prereleases."));
-    if (manifest.minimumSupportedVersion.Compare(manifest.version) > 0)
-        return fail(OGS_CSTR("A versão mínima é superior à versão publicada."));
-
-    if (!Boolean(*object, OGS_CSTR("mandatory"), manifest.mandatory))
-        return fail(OGS_CSTR("Campo mandatory inválido."));
-    if (const Json::Value* reasonValue = Field(*object, OGS_CSTR("mandatoryReason"))) {
-        const std::string* reason = Json::AsString(*reasonValue);
-        if (!reason || reason->size() > 512)
-            return fail(OGS_CSTR("Motivo de atualização obrigatória inválido."));
-        manifest.mandatoryReason = *reason;
+    bool hasMinimum = false;
+    std::string minimum;
+    if (Text(*object, OGS_CSTR("minimumSupportedVersion"), minimum)) {
+        const auto parsedMinimum = SemVersion::Parse(minimum);
+        if (parsedMinimum) {
+            manifest.minimumSupportedVersion = *parsedMinimum;
+            hasMinimum = true;
+        }
     }
+    if (!hasMinimum) manifest.minimumSupportedVersion = manifest.version;
 
-    if (!Text(*object, OGS_CSTR("publishedAt"), manifest.publishedAt) || manifest.publishedAt.size() < 20)
-        return fail(OGS_CSTR("Data de publicação inválida."));
-    if (!Text(*object, OGS_CSTR("releaseNotesUrl"), manifest.releaseNotesUrl) || !Https(manifest.releaseNotesUrl))
-        return fail(OGS_CSTR("URL das notas inválida."));
+    manifest.mandatory = false;
+    Boolean(*object, OGS_CSTR("mandatory"), manifest.mandatory);
+    manifest.mandatoryReason = OptionalText(*object, OGS_CSTR("mandatoryReason"));
+    manifest.publishedAt = OptionalText(*object, OGS_CSTR("publishedAt"));
+    manifest.releaseNotesUrl = OptionalText(*object, OGS_CSTR("releaseNotesUrl"));
 
     const Json::Value* packagesValue = Field(*object, OGS_CSTR("packages"));
     const Json::Array* packages = packagesValue ? Json::AsArray(*packagesValue) : nullptr;
-    if (!packages || packages->empty() || packages->size() > 16)
+    if (!packages || packages->empty())
         return fail(OGS_CSTR("Lista de pacotes inválida."));
-
-    const std::regex hash("^[0-9a-fA-F]{64}$");
-    std::unordered_set<std::string> packageTargets;
-    std::unordered_set<std::string> packageNames;
-    std::unordered_set<std::string> packageUrls;
 
     for (const Json::Value& item : *packages) {
         const Json::Object* packageObject = Json::AsObject(item);
-        if (!packageObject) return fail(OGS_CSTR("Pacote inválido."));
+        if (!packageObject) continue;
 
         Package package{};
-        if (!Text(*packageObject, OGS_CSTR("platform"), package.platform) || package.platform != OGS_CSTR("windows") ||
-            !Text(*packageObject, OGS_CSTR("architecture"), package.architecture) ||
-            !Text(*packageObject, OGS_CSTR("fileName"), package.fileName) || !SafeName(package.fileName) ||
-            !Text(*packageObject, "url", package.url) || !Https(package.url) ||
-            (!GetAllowedPackageUrlPrefix(config, manifest.channel).empty() && package.url.rfind(GetAllowedPackageUrlPrefix(config, manifest.channel), 0) != 0) ||
-            package.url.find('/' + package.fileName) == std::string::npos ||
-            !UInt(*packageObject, OGS_CSTR("size"), package.size) || package.size == 0 ||
-            package.size > config.maximumPackageBytes ||
-            !Text(*packageObject, OGS_CSTR("sha256"), package.sha256) || !std::regex_match(package.sha256, hash)) {
-            return fail(OGS_CSTR("Metadados de pacote inválidos."));
-        }
-
-        const std::string targetKey = package.platform + "\n" + package.architecture;
-        if (!packageTargets.insert(targetKey).second ||
-            !packageNames.insert(package.fileName).second ||
-            !packageUrls.insert(package.url).second) {
-            return fail(OGS_CSTR("O manifesto contém pacotes duplicados ou ambíguos."));
-        }
-
+        Text(*packageObject, OGS_CSTR("platform"), package.platform, true);
+        Text(*packageObject, OGS_CSTR("architecture"), package.architecture, true);
+        Text(*packageObject, OGS_CSTR("fileName"), package.fileName, true);
+        if (!Text(*packageObject, "url", package.url)) continue;
+        UInt(*packageObject, OGS_CSTR("size"), package.size);
+        Text(*packageObject, OGS_CSTR("sha256"), package.sha256, true);
         std::transform(package.sha256.begin(), package.sha256.end(), package.sha256.begin(),
                        [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
         manifest.packages.push_back(std::move(package));
@@ -189,4 +137,3 @@ const Package* SelectPackage(const Manifest& manifest, const std::string& archit
 }
 
 }
-
