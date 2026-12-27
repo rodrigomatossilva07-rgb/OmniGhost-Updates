@@ -1027,7 +1027,7 @@ void DrawLibrary(ImDrawList* draw, ImVec2 display, float delta) {
 
 
     const float gap = display.x < S(760.f) ? S(14.f) : S(20.f);
-    const float start_y = top + S(79.f);
+    const float start_y = top + S(95.f);
     const float footer = S(36.f);
     const float grid_height = (std::max)(S(130.0f), display.y - start_y - footer - S(10.f));
     const float scrollbar_reserve = S(14.0f);
