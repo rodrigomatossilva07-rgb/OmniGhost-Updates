@@ -1,4 +1,4 @@
-﻿#include "updates_page.h"
+#include "updates_page.h"
 
 #include "changelog_service.h"
 #include "../ui/launcher_assets.h"
@@ -1139,8 +1139,8 @@ namespace LauncherUpdates {
                     cardMinimum.y + 31.0f),
                 C_MUTED,
                 expanded
-                ? "âŒƒ"
-                : "âŒ„");
+                ? "⌃"
+                : "⌄");
 
             if (isNew) {
                 draw->AddRectFilled(

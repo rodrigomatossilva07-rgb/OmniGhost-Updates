@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include "src/project/third_party/ImGui/imgui.h"
 #include "math/math.h"
 #include "window/ui/ui_models.h"
@@ -21,7 +21,7 @@ namespace vehicle_esp {
         float engine_health = 0.f;
         float speed_kmh = 0.f;
         float heading_degrees = 0.f;
-        std::string display_name{"VeÃ­culo"};
+        std::string display_name{"Veículo"};
         bool valid = false;
         uint64_t sample_ms = 0;
     };

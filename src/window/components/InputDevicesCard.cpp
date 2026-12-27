@@ -1,4 +1,4 @@
-﻿#pragma warning(disable: 4189 4100)
+#pragma warning(disable: 4189 4100)
 #include "components/InputDevicesCard.h"
 #include "diagnostics/hardware_monitor.h"
 
@@ -168,7 +168,7 @@ void DrawMakcu() {
         !aim_type::config.makcu_enabled)
         aim_type::Disconnect(aim_type::DeviceType::Makcu);
     CyberWidgets::TextInput("COM###makcu", aim_type::config.makcu_com,
-        sizeof(aim_type::config.makcu_com), "AutomÃ¡tico / COM4");
+        sizeof(aim_type::config.makcu_com), "Automático / COM4");
     CyberWidgets::InputInt("Baud###makcu", &aim_type::config.makcu_baud);
 
     if (CyberWidgets::GoldButton(Loc::TrID("common.connect"), ImVec2(120, 34)))
@@ -177,7 +177,7 @@ void DrawMakcu() {
     if (CyberWidgets::CyberButton(Loc::TrID("common.test"), ImVec2(105, 34)))
         NotifyResult(aim_type::Test(aim_type::DeviceType::Makcu), aim_type::DeviceType::Makcu);
     ImGui::SameLine();
-    if (CyberWidgets::CyberButton("AutomÃ¡tico###makcu", ImVec2(120, 34))) {
+    if (CyberWidgets::CyberButton("Automático###makcu", ImVec2(120, 34))) {
         StartConnect(aim_type::DeviceType::Makcu, true);
     }
     if (status.connected && CyberWidgets::CyberButton("Desligar###makcu", ImVec2(120, 32)))
@@ -217,7 +217,7 @@ void DrawFerrum() {
         !aim_type::config.ferrum_enabled)
         aim_type::Disconnect(aim_type::DeviceType::Ferrum);
     CyberWidgets::TextInput("COM###ferrum", aim_type::config.ferrum_com,
-        sizeof(aim_type::config.ferrum_com), "AutomÃ¡tico / COM3");
+        sizeof(aim_type::config.ferrum_com), "Automático / COM3");
     CyberWidgets::InputInt("Baud###ferrum", &aim_type::config.ferrum_baud);
 
     if (CyberWidgets::GoldButton(Loc::TrID("common.connect"), ImVec2(120, 34)))
@@ -238,7 +238,7 @@ void Draw() {
 
     CyberWidgets::BeginCard(Loc::Tr("aim.devices"));
     ImGui::Text("%s", aim_type::StatusText());
-    ImGui::TextDisabled("O Ãºltimo dispositivo ligado fica ativo em todos os jogos.");
+    ImGui::TextDisabled("O último dispositivo ligado fica ativo em todos os jogos.");
     CyberWidgets::CardGap(8.0f);
 
 

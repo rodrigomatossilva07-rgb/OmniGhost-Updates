@@ -1,4 +1,4 @@
-﻿#include "localization/localization_extended.h"
+#include "localization/localization_extended.h"
 #include "platform/core/app_paths.h"
 #include "platform/core/logging.h"
 
@@ -945,9 +945,9 @@ std::string FormatCurrency(Language lang, double value, std::string_view currenc
         case Language::French:
         case Language::Italian:
         case Language::Spanish:
-            return formatted + " â‚¬";
+            return formatted + " �¬";
         case Language::Russian:
-            return formatted + " â‚½";
+            return formatted + " �½";
         default:
             return currencyCode.data() + std::string(" ") + formatted;
     }
@@ -1007,7 +1007,7 @@ std::string FormatRelativeTime(Language lang, std::chrono::seconds duration) {
             case Language::English: return "just now";
             case Language::German: return "gerade eben";
             case Language::Spanish: return "ahora mismo";
-            case Language::French: return "Ã  l'instant";
+            case Language::French: return "à l'instant";
             case Language::Italian: return "proprio ora";
             case Language::Russian: return "Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ñ‡Ñ‚Ð¾";
             default: return "now";
@@ -1017,7 +1017,7 @@ std::string FormatRelativeTime(Language lang, std::chrono::seconds duration) {
     if (seconds < 3600) {
         int64_t minutes = seconds / 60;
         switch (lang) {
-            case Language::Portuguese: return std::to_string(minutes) + (minutes == 1 ? " minuto atrÃ¡s" : " minutos atrÃ¡s");
+            case Language::Portuguese: return std::to_string(minutes) + (minutes == 1 ? " minuto atrás" : " minutos atrás");
             case Language::English: return std::to_string(minutes) + (minutes == 1 ? " minute ago" : " minutes ago");
             case Language::German: return "vor " + std::to_string(minutes) + (minutes == 1 ? " Minute" : " Minuten");
             case Language::Spanish: return "hace " + std::to_string(minutes) + (minutes == 1 ? " minuto" : " minutos");
@@ -1031,7 +1031,7 @@ std::string FormatRelativeTime(Language lang, std::chrono::seconds duration) {
     if (seconds < 86400) {
         int64_t hours = seconds / 3600;
         switch (lang) {
-            case Language::Portuguese: return std::to_string(hours) + (hours == 1 ? " hora atrÃ¡s" : " horas atrÃ¡s");
+            case Language::Portuguese: return std::to_string(hours) + (hours == 1 ? " hora atrás" : " horas atrás");
             case Language::English: return std::to_string(hours) + (hours == 1 ? " hour ago" : " hours ago");
             case Language::German: return "vor " + std::to_string(hours) + (hours == 1 ? " Stunde" : " Stunden");
             case Language::Spanish: return "hace " + std::to_string(hours) + (hours == 1 ? " hora" : " horas");
@@ -1044,10 +1044,10 @@ std::string FormatRelativeTime(Language lang, std::chrono::seconds duration) {
 
     int64_t days = seconds / 86400;
     switch (lang) {
-        case Language::Portuguese: return std::to_string(days) + (days == 1 ? " dia atrÃ¡s" : " dias atrÃ¡s");
+        case Language::Portuguese: return std::to_string(days) + (days == 1 ? " dia atrás" : " dias atrás");
         case Language::English: return std::to_string(days) + (days == 1 ? " day ago" : " days ago");
         case Language::German: return "vor " + std::to_string(days) + (days == 1 ? " Tag" : " Tagen");
-        case Language::Spanish: return "hace " + std::to_string(days) + (days == 1 ? " dÃ­a" : " dÃ­as");
+        case Language::Spanish: return "hace " + std::to_string(days) + (days == 1 ? " día" : " días");
         case Language::French: return "il y a " + std::to_string(days) + (days == 1 ? " jour" : " jours");
         case Language::Italian: return std::to_string(days) + (days == 1 ? " giorno fa" : " giorni fa");
         case Language::Russian: return std::to_string(days) + " Ð´Ð½ÐµÐ¹ Ð½Ð°Ð·Ð°Ð´";
@@ -1057,11 +1057,11 @@ std::string FormatRelativeTime(Language lang, std::chrono::seconds duration) {
 
 std::vector<LanguageInfo> GetSupportedLanguages() {
     return {
-        {Language::Portuguese, "Portuguese", "PortuguÃªs", "BR", false, true},
+        {Language::Portuguese, "Portuguese", "Português", "BR", false, true},
         {Language::English, "English", "English", "US", false, true},
         {Language::German, "German", "Deutsch", "DE", false, true},
-        {Language::Spanish, "Spanish", "EspaÃ±ol", "ES", false, true},
-        {Language::French, "French", "FranÃ§ais", "FR", false, true},
+        {Language::Spanish, "Spanish", "Español", "ES", false, true},
+        {Language::French, "French", "Français", "FR", false, true},
         {Language::Italian, "Italian", "Italiano", "IT", false, true},
         {Language::Russian, "Russian", "Ð ÑƒÑÑÐºÐ¸Ð¹", "RU", false, true}
     };

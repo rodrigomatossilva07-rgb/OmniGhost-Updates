@@ -1,4 +1,4 @@
-﻿#include "fivem_game.h"
+#include "fivem_game.h"
 #include "platform/offsets/offset_source.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include <Windows.h>
@@ -128,7 +128,7 @@ bool LoadRuntimeOffsets() {
 
     if (!g_offsets.world || !g_offsets.player_health || !g_offsets.player_position ||
         !g_offsets.bone_list || !g_offsets.bone_matrix) {
-        runtime.status = "Offsets crÃ­ticos ausentes no JSON";
+        runtime.status = "Offsets críticos ausentes no JSON";
         return false;
     }
 

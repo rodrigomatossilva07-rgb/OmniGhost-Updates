@@ -1,4 +1,4 @@
-﻿#include "config/changelog.h"
+#include "config/changelog.h"
 #include "widgets.h"
 #include "theme/theme.h"
 #include "ui/fonts.h"
@@ -385,7 +385,7 @@ namespace Changelog {
 
 
             if (entry.highlight) {
-                dl->AddText(ImVec2(pos.x + type_size.x + 24.0f, pos.y + 1.0f), IM_COL32(255, 215, 0, 255), "â˜…");
+                dl->AddText(ImVec2(pos.x + type_size.x + 24.0f, pos.y + 1.0f), IM_COL32(255, 215, 0, 255), "★");
             }
 
 
@@ -424,7 +424,7 @@ namespace Changelog {
             }
 
             out << "- **[" << GetTypeLabel(entry.type) << "]** " << entry.title;
-            if (entry.highlight) out << " â­";
+            if (entry.highlight) out << " ⭐";
             out << "\n";
             out << "  " << entry.description << "\n";
             for (const auto& detail : entry.details) {
@@ -458,7 +458,7 @@ namespace Changelog {
             out << "<div class='entry " << (entry.highlight ? "highlight" : "") << "'>";
             out << "<span class='type " << GetTypeLabel(entry.type) << "'>" << GetTypeLabel(entry.type) << "</span> ";
             out << "<strong>" << entry.title << "</strong>";
-            if (entry.highlight) out << " â­";
+            if (entry.highlight) out << " ⭐";
             out << "<br>" << entry.description << "<ul>";
             for (const auto& detail : entry.details) {
                 out << "<li>" << detail << "</li>";

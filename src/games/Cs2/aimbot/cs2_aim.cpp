@@ -1,4 +1,4 @@
-﻿#pragma warning(disable: 4100 4244)
+#pragma warning(disable: 4100 4244)
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
@@ -638,7 +638,7 @@ bool HandlePanic() {
         CS2::config.bomb_timer = false;
         CS2::SubmitAcquisitionConfig(CS2::config);
         MessageBeep(MB_OK);
-        std::snprintf(g_debug, sizeof(g_debug), "PANIC â€” tudo OFF");
+        std::snprintf(g_debug, sizeof(g_debug), "PANIC — tudo OFF");
         was_down = down;
         return true;
     }

@@ -1,4 +1,4 @@
-﻿#include "onboarding/onboarding.h"
+#include "onboarding/onboarding.h"
 #include "widgets.h"
 #include "theme/theme.h"
 #include "ui/fonts.h"
@@ -111,7 +111,7 @@ namespace Onboarding {
                 Step::Complete,
                 "Setup Complete!",
                 "You're all set! OmniGhost is ready to use. Press Insert to open the menu anytime.",
-                "âœ¨",
+                "�¨",
                 false,
                 []() { return true; },
                 []() { Complete(); },
@@ -391,7 +391,7 @@ namespace Onboarding {
     bool OpenLicenseAgreement() {
         if (OpenAgreementPdf()) return true;
         const char* message = Tr("Could not open the agreement. Check that a PDF viewer is installed and try again.",
-                                 "NÃ£o foi possÃ­vel abrir o acordo. Verifica se tens um leitor de PDF e tenta novamente.");
+                                 "Não foi possível abrir o acordo. Verifica se tens um leitor de PDF e tenta novamente.");
         if (g_active) g_notice = message;
         else CyberWidgets::Notify(message, CyberWidgets::ToastType::Error);
         return false;
@@ -418,7 +418,7 @@ namespace Onboarding {
         DrawFeatureGlyph(dl, ImVec2(pos.x + 28.0f, pos.y + 29.0f), optional ? 1 : 3, CyberTheme::U32(CyberTheme::Colors.Gold));
         dl->AddText(ImVec2(pos.x + 52.0f, pos.y + 16.0f), CyberTheme::U32(CyberTheme::Colors.Text), label);
         dl->AddText(ImVec2(pos.x + 52.0f, pos.y + 39.0f), CyberTheme::U32(CyberTheme::Colors.TextDisabled), role);
-        const char* badge = optional ? Tr("OPTIONAL", "OPCIONAL") : Tr("REQUIRED IN GAME", "NECESSÃRIO EM JOGO");
+        const char* badge = optional ? Tr("OPTIONAL", "OPCIONAL") : Tr("REQUIRED IN GAME", "NECESSÁRIO EM JOGO");
         const ImVec4 badgeColor = optional ? CyberTheme::Colors.TextDisabled : CyberTheme::Colors.Gold;
         DrawStatusBadge(dl, ImVec2(pos.x + width - 14.0f, pos.y + 14.0f), state, stateColor);
         if (!finished && app_settings::MotionEnabled()) {
@@ -447,13 +447,13 @@ namespace Onboarding {
                 settings.license_accepted = previousAccepted;
                 settings.license_agreement_digest = previousDigest;
                 settings.license_accepted_at = previousDate;
-                g_notice = Tr("Could not save setup. Try again.", "NÃ£o foi possÃ­vel guardar a configuraÃ§Ã£o. Tenta novamente.");
+                g_notice = Tr("Could not save setup. Try again.", "Não foi possível guardar a configuração. Tenta novamente.");
                 g_finish_pending = false;
                 return;
             }
             g_active = false;
             g_finish_pending = false;
-            CyberWidgets::Notify(Tr("Setup complete", "ConfiguraÃ§Ã£o concluÃ­da"), CyberWidgets::ToastType::Success);
+            CyberWidgets::Notify(Tr("Setup complete", "Configuração concluída"), CyberWidgets::ToastType::Success);
         }
 
         void DrawNavigationIcon(bool back, bool check, bool enabled) {
@@ -530,14 +530,14 @@ namespace Onboarding {
             }
 
             ImGui::SetCursorPos(ImVec2(kContentInset + logo_space, 88.0f));
-            ImGui::TextColored(CyberTheme::Colors.Gold, "%s", Tr("OMNIGHOST  /  SETUP", "OMNIGHOST  /  CONFIGURAÃ‡ÃƒO"));
+            ImGui::TextColored(CyberTheme::Colors.Gold, "%s", Tr("OMNIGHOST  /  SETUP", "OMNIGHOST  /  CONFIGURAÇÃO"));
             ImGui::SetCursorPos(ImVec2(kContentInset + logo_space, 108.0f));
             ImFont* title_font = CyberFonts::GetTitleFont();
             if (title_font) {
                 ImGui::PushFont(title_font);
             }
             const char* localizedTitle = g_current_step == Step::Welcome ? "Bem-vindo ao OmniGhost" :
-                isLast ? "DeteÃ§Ã£o de hardware" : "Acordo de licenÃ§a";
+                isLast ? "Deteção de hardware" : "Acordo de licença";
             ImGui::TextUnformatted(Tr(step.title.c_str(), localizedTitle));
             if (title_font) {
                 ImGui::PopFont();
@@ -546,7 +546,7 @@ namespace Onboarding {
             ImGui::PushTextWrapPos(win_size.x - kContentInset);
             const char* localizedDescription = g_current_step == Step::Welcome ? "Configura o teu ambiente em poucos passos." :
                 isLast ? "A verificar o hardware ligado e os dispositivos de entrada." :
-                         "LÃª e aceita o acordo de licenÃ§a para continuar.";
+                         "Lê e aceita o acordo de licença para continuar.";
             ImGui::TextColored(CyberTheme::Colors.TextDisabled, "%s", Tr(step.description.c_str(), localizedDescription));
             ImGui::PopTextWrapPos();
 
@@ -627,14 +627,14 @@ namespace Onboarding {
     void DrawStepContent(const WizardStep& step) {
         switch (step.id) {
             case Step::Welcome: {
-                DrawFeatureCard(Tr("Real-time workspace", "Ãrea de trabalho em tempo real"),
-                    Tr("Clear controls and live system feedback", "Controlos claros e informaÃ§Ã£o atualizada"), 0);
-                DrawFeatureCard(Tr("Precision input", "Controlos de precisÃ£o"),
-                    Tr("Compatible with supported external devices", "CompatÃ­vel com dispositivos externos suportados"), 1);
+                DrawFeatureCard(Tr("Real-time workspace", "Área de trabalho em tempo real"),
+                    Tr("Clear controls and live system feedback", "Controlos claros e informação atualizada"), 0);
+                DrawFeatureCard(Tr("Precision input", "Controlos de precisão"),
+                    Tr("Compatible with supported external devices", "Compatível com dispositivos externos suportados"), 1);
                 DrawFeatureCard(Tr("Multi-game library", "Biblioteca de jogos"),
-                    Tr("Game-specific settings in one place", "DefiniÃ§Ãµes de cada jogo reunidas num sÃ³ local"), 2);
-                DrawFeatureCard(Tr("Profiles & preferences", "Perfis e preferÃªncias"),
-                    Tr("Keep your configuration organised", "MantÃ©m as tuas configuraÃ§Ãµes organizadas"), 3);
+                    Tr("Game-specific settings in one place", "Definições de cada jogo reunidas num só local"), 2);
+                DrawFeatureCard(Tr("Profiles & preferences", "Perfis e preferências"),
+                    Tr("Keep your configuration organised", "Mantém as tuas configurações organizadas"), 3);
                 break;
             }
             case Step::LicenseAgreement: {
@@ -649,15 +649,15 @@ namespace Onboarding {
                 DrawFeatureGlyph(dl, ImVec2(card_pos.x + 28.0f, card_pos.y + 29.0f), 1,
                     CyberTheme::U32(CyberTheme::Colors.Gold));
                 dl->AddText(ImVec2(card_pos.x + 52.0f, card_pos.y + 17.0f),
-                    CyberTheme::U32(CyberTheme::Colors.Text), Tr("OmniGhost License Agreement", "Acordo de licenÃ§a do OmniGhost"));
+                    CyberTheme::U32(CyberTheme::Colors.Text), Tr("OmniGhost License Agreement", "Acordo de licença do OmniGhost"));
                 dl->AddText(ImVec2(card_pos.x + 52.0f, card_pos.y + 42.0f),
-                    CyberTheme::U32(CyberTheme::Colors.TextDisabled), Tr("Terms of use, limitations and conditions.", "Termos de utilizaÃ§Ã£o, limites e condiÃ§Ãµes."));
+                    CyberTheme::U32(CyberTheme::Colors.TextDisabled), Tr("Terms of use, limitations and conditions.", "Termos de utilização, limites e condições."));
                 dl->AddText(ImVec2(card_pos.x + 52.0f, card_pos.y + 62.0f),
                     CyberTheme::U32(CyberTheme::Colors.TextDisabled), Tr("Opens in your default PDF viewer.", "Abre no teu leitor de PDF predefinido."));
 
                 ImGui::SetCursorPos(ImVec2(14.0f, 96.0f));
                 const bool available = !AgreementDigest().empty();
-                if (CyberWidgets::Button(Tr("Open License Agreement", "Abrir acordo de licenÃ§a"), CyberWidgets::ButtonStyle::Secondary,
+                if (CyberWidgets::Button(Tr("Open License Agreement", "Abrir acordo de licença"), CyberWidgets::ButtonStyle::Secondary,
                     ImVec2(202.0f, 34.0f), available)) {
                     g_notice = nullptr;
                     OpenLicenseAgreement();
@@ -665,12 +665,12 @@ namespace Onboarding {
                 ImGui::SetCursorPosY(card_height + 8.f);
                 if (!available) {
                     ImGui::TextWrapped("%s", Tr("The license agreement is unavailable in this build.",
-                                               "O acordo de licenÃ§a estÃ¡ indisponÃ­vel nesta versÃ£o."));
+                                               "O acordo de licença está indisponível nesta versão."));
                     break;
                 }
 
                 const ImVec2 accept_pos = ImGui::GetCursorScreenPos();
-                const char* label = Tr("I have read and accept the License Agreement", "Li e aceito o acordo de licenÃ§a");
+                const char* label = Tr("I have read and accept the License Agreement", "Li e aceito o acordo de licença");
                 const float wrapWidth = (std::max)(1.f, width - 54.f);
                 const float labelHeight = ImGui::CalcTextSize(label, nullptr, false, wrapWidth).y;
                 const float accept_height = (std::max)(46.f, labelHeight + 22.f);
@@ -693,7 +693,7 @@ namespace Onboarding {
                 break;
             }
             case Step::HardwareDetection: {
-                DrawHardwareRow("DMA / FPGA", Tr("Windows device detection", "DeteÃ§Ã£o de dispositivo no Windows"),
+                DrawHardwareRow("DMA / FPGA", Tr("Windows device detection", "Deteção de dispositivo no Windows"),
                     g_hardware.dmaAvailable, g_hardware.dmaFinished, g_hardware.dmaTimedOut, false);
                 DrawHardwareRow("MAKCU", Tr("External input controller", "Controlador externo"),
                     g_hardware.makcuAvailable, g_hardware.makcuFinished, g_hardware.makcuTimedOut, true);
@@ -703,22 +703,22 @@ namespace Onboarding {
                     count == 1 ? Tr("%d device detected", "%d dispositivo detetado") :
                                  Tr("%d devices detected", "%d dispositivos detetados"), count);
                 if (g_hardware.dmaFinished && g_last_result > 0.0)
-                    ImGui::TextDisabled(Tr("Last DMA check: %.0f s ago", "Ãšltima verificaÃ§Ã£o de DMA: hÃ¡ %.0f s"),
+                    ImGui::TextDisabled(Tr("Last DMA check: %.0f s ago", "Última verificação de DMA: há %.0f s"),
                                         (std::max)(0.0, ImGui::GetTime() - g_last_result));
                 ImGui::PushTextWrapPos();
                 if (!g_hardware.dmaFinished)
-                    ImGui::TextWrapped("%s", Tr("Detection runs in the background.", "A deteÃ§Ã£o decorre em segundo plano."));
+                    ImGui::TextWrapped("%s", Tr("Detection runs in the background.", "A deteção decorre em segundo plano."));
                 else if (!g_hardware.dmaAvailable)
                     ImGui::TextWrapped("%s", Tr("Connect the DMA device and refresh. You can finish setup and connect it before playing.",
-                                               "Liga o dispositivo DMA e volta a verificar. Podes terminar a configuraÃ§Ã£o e ligÃ¡-lo antes de jogar."));
+                                               "Liga o dispositivo DMA e volta a verificar. Podes terminar a configuração e ligá-lo antes de jogar."));
                 else
                     ImGui::TextWrapped("%s", Tr("Windows detected the DMA device. Its connection is checked when a game starts.",
-                                               "O Windows detetou o dispositivo DMA. A ligaÃ§Ã£o Ã© verificada ao iniciar um jogo."));
+                                               "O Windows detetou o dispositivo DMA. A ligação é verificada ao iniciar um jogo."));
                 if (g_hardware.dmaTimedOut || g_hardware.makcuTimedOut)
                     ImGui::TextWrapped("%s", Tr("A device check timed out. Check the connection and refresh detection.",
-                                               "Uma verificaÃ§Ã£o excedeu o tempo limite. Confirma a ligaÃ§Ã£o e repete a deteÃ§Ã£o."));
+                                               "Uma verificação excedeu o tempo limite. Confirma a ligação e repete a deteção."));
                 ImGui::PopTextWrapPos();
-                if (CyberWidgets::Button(Tr("Refresh Detection", "Repetir deteÃ§Ã£o"), CyberWidgets::ButtonStyle::Secondary,
+                if (CyberWidgets::Button(Tr("Refresh Detection", "Repetir deteção"), CyberWidgets::ButtonStyle::Secondary,
                         ImVec2(166.f, 34.f), g_hardware.dmaFinished && !g_refresh_requested && !g_finish_pending))
                     g_refresh_requested = true;
                 break;

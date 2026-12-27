@@ -1,4 +1,4 @@
-﻿#include "triggerbot_ui.h"
+#include "triggerbot_ui.h"
 #include "../window/ui/widgets.h"
 #include "../window/theme/theme.h"
 #include <imgui.h>
@@ -53,12 +53,12 @@ bool DrawTriggerbotConfig(const char* label, TriggerIntegrationConfig& config, c
     changed |= ImGui::DragFloat("Min Time Between Shots (ms)", &config.min_time_between_shots, 1.0f, 0.0f, 1000.0f, "%.0f ms");
 
     // Hitbox / Distance
-    ImGui::SeparatorText("Hitbox / DistÃ¢ncia");
+    ImGui::SeparatorText("Hitbox / Distância");
     changed |= ImGui::DragFloat("Deadzone (px)", &config.deadzone_px, 0.5f, 0.0f, 50.0f, "%.1f px");
     changed |= ImGui::DragFloat("Max Distance (m)", &config.max_distance_m, 1.0f, 1.0f, 500.0f, "%.0f m");
 
     // Options
-    ImGui::SeparatorText("OpÃ§Ãµes");
+    ImGui::SeparatorText("Opções");
     changed |= ImGui::Checkbox("Visible Only", &config.visible_only);
     changed |= ImGui::Checkbox("Fire Without Aim Key", &config.fire_without_aim);
     changed |= ImGui::Checkbox("Require Target Lock", &config.require_target_lock);
@@ -67,8 +67,8 @@ bool DrawTriggerbotConfig(const char* label, TriggerIntegrationConfig& config, c
     changed |= ImGui::Checkbox("Ignore NPCs", &config.ignore_npcs);
 
     // Humanization
-    ImGui::SeparatorText("HumanizaÃ§Ã£o");
-    changed |= ImGui::Checkbox("Simular ReaÃ§Ã£o Humana", &config.simulate_human_reaction);
+    ImGui::SeparatorText("Humanização");
+    changed |= ImGui::Checkbox("Simular Reação Humana", &config.simulate_human_reaction);
     if (config.simulate_human_reaction) {
         changed |= ImGui::DragFloat("Reaction Variance (ms)", &config.reaction_variance_ms, 0.5f, 0.0f, 50.0f, "%.1f ms");
     }

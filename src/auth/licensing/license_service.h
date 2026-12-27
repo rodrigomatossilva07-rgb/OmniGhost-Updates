@@ -29,6 +29,7 @@ struct Snapshot {
                                                               std::string_view password,
                                                               std::string_view licenseKey, bool rememberSession = true);
 [[nodiscard]] OmniGhost::Auth::LicenseResult RestoreWebsiteSession();
+[[nodiscard]] bool AdoptSavedSessionLocally() noexcept;
 [[nodiscard]] bool SelectWebsiteLicense(std::string_view licenseId);
 [[nodiscard]] bool IsWebsiteAuthenticated() noexcept;
 [[nodiscard]] OmniGhost::Auth::LicenseResult Register(std::string_view username, std::string_view password,

@@ -1,4 +1,4 @@
-﻿#include "license_service.h"
+#include "license_service.h"
 #include "../auth/core/keyauth_remote_provider.h"
 #include "../auth/providers/launcher_account_service.h"
 #include "../launcher/core/remote_usage_service.h"
@@ -71,23 +71,23 @@ public:
 
     [[nodiscard]] std::string GetModulePath() const override { return CurrentExecutablePath(); }
     OmniGhost::Auth::LicenseResult Authenticate(std::string_view, std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÃ§o de licenÃ§as nÃ£o estÃ¡ disponÃ­vel."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviço de licenças não está disponível."), "auth.unavailable", {}};
     }
     OmniGhost::Auth::LicenseResult Login(std::string_view, std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÃ§o de autenticaÃ§Ã£o nÃ£o estÃ¡ disponÃ­vel."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviço de autenticação não está disponível."), "auth.unavailable", {}};
     }
     OmniGhost::Auth::LicenseResult Register(std::string_view, std::string_view, std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÃ§o de autenticaÃ§Ã£o nÃ£o estÃ¡ disponÃ­vel."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviço de autenticação não está disponível."), "auth.unavailable", {}};
     }
     OmniGhost::Auth::LicenseResult Activate(std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÃ§o de autenticaÃ§Ã£o nÃ£o estÃ¡ disponÃ­vel."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviço de autenticação não está disponível."), "auth.unavailable", {}};
     }
     OmniGhost::Auth::LicenseResult Upgrade(std::string_view, std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÃ§o de autenticaÃ§Ã£o nÃ£o estÃ¡ disponÃ­vel."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviço de autenticação não está disponível."), "auth.unavailable", {}};
     }
     void Logout() noexcept override {}
     OmniGhost::Auth::LicenseResult CheckSession(std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("RevalidaÃ§Ã£o indisponÃ­vel."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("Revalidação indisponível."), "auth.unavailable", {}};
     }
     [[nodiscard]] std::string CurrentUsername() const override { return {}; }
     [[nodiscard]] std::vector<OmniGhost::Auth::RemoteEntitlement> CurrentEntitlements() const override { return {}; }
@@ -227,7 +227,7 @@ void ApplyRemoteState(Snapshot& snapshot) {
             if (!license.IsUsable()) continue;
             snapshot.remoteEntitlements.push_back({license.product, license.expiresAt,
                 license.plan == OGS_LIT("lifetime") || license.expiresAt.empty()
-                    ? OGS_LIT("VitalÃ­cio") : license.expiresAt});
+                    ? OGS_LIT("Vitalício") : license.expiresAt});
         }
         return;
     }
@@ -393,6 +393,10 @@ OmniGhost::Auth::LicenseResult RestoreWebsiteSession() {
     if (result.Ok()) OmniGhost::RemoteUsage::Refresh();
     Refresh();
     return result;
+}
+
+bool AdoptSavedSessionLocally() noexcept {
+    return WebsiteService().AdoptSavedSessionLocally();
 }
 bool SelectWebsiteLicense(std::string_view licenseId) {
     const bool selected = WebsiteService().SelectLicense(licenseId);

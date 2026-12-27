@@ -73,6 +73,7 @@ public:
     [[nodiscard]] LicenseResult Register(std::string_view email, std::string_view password,
                                          std::string_view licenseKey, bool rememberSession = true);
     [[nodiscard]] LicenseResult Restore();
+    [[nodiscard]] bool AdoptSavedSessionLocally() noexcept;
     [[nodiscard]] LicenseResult Renew();
     [[nodiscard]] LicenseResult RefreshLicenses();
     void Logout() noexcept;

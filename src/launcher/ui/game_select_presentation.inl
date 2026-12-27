@@ -135,8 +135,8 @@ void DrawBackground(
 
     const float rainOpacity = rainDensity > 0.0f
         ? std::clamp(
-            app_settings::DigitalRainOpacity() * (performance_mode ? 0.48f : 0.58f),
-            0.25f, 0.52f)
+            app_settings::DigitalRainOpacity() * (performance_mode ? 0.62f : 0.78f),
+            0.45f, 0.80f)
         : 0.0f;
     DigitalRain::Draw(
         draw,
@@ -737,9 +737,6 @@ bool DrawGameCard(ImDrawList* draw, ImVec2 min, ImVec2 max,
         ImVec2(card_max.x - S(42.f), card_min.y + artHeight * 0.42f),
         S(86.f), 0.028f + 0.018f * runtime.hover);
 
-    if (game.tagline && game.tagline[0])
-        draw->AddText(ImVec2(card_min.x + S(15.f), art_max.y - S(22.f)),
-                      WithAlpha(C_MUTED(), static_cast<int>(185 * entry)), Loc::Tr(game.tagline));
     draw->PopClipRect();
     draw->AddRectFilledMultiColor(ImVec2(card_min.x, art_max.y - S(30.f)), art_max,
         C_CARD(0), C_CARD(0), C_CARD(alpha), C_CARD(alpha));
@@ -852,27 +849,6 @@ bool DrawGameCard(ImDrawList* draw, ImVec2 min, ImVec2 max,
     draw->AddCircleFilled(ImVec2(badge_min.x + S(10.f), badge_min.y + S(11.f)), S(3.2f),
                           WithAlpha(status_color, alpha), 10);
     draw->AddText(ImVec2(badge_min.x + S(19.f), badge_min.y + S(3.f)), WithAlpha(status_color, alpha), status);
-
-
-    float leftBadgeX = card_min.x + S(12.f);
-    if (history.favorite) {
-        const char* pin = "PIN";
-        const ImVec2 pinSize = ImGui::CalcTextSize(pin);
-        const ImVec2 pinMin(leftBadgeX, card_min.y + S(13.f));
-        const ImVec2 pinMax(pinMin.x + pinSize.x + S(16.f), pinMin.y + S(22.f));
-        draw->AddRectFilled(pinMin, pinMax, C_BG(218), CyberTheme::Radius::Sm);
-        draw->AddText(ImVec2(pinMin.x + S(8.f), pinMin.y + S(3.f)), WithAlpha(C_GOLD(), alpha), pin);
-        leftBadgeX = pinMax.x + S(6.f);
-    }
-    if (game.beta) {
-        const char* beta = "BETA";
-        const ImVec2 beta_size = ImGui::CalcTextSize(beta);
-        const ImVec2 beta_min(leftBadgeX, card_min.y + S(13.f));
-        const ImVec2 beta_max(beta_min.x + beta_size.x + S(16.f), beta_min.y + S(22.f));
-        draw->AddRectFilled(beta_min, beta_max, C_BG(218), CyberTheme::Radius::Sm);
-        draw->AddRect(beta_min, beta_max, WithAlpha(accent, static_cast<int>(135 * entry)), CyberTheme::Radius::Sm);
-        draw->AddText(ImVec2(beta_min.x + S(8.f), beta_min.y + S(3.f)), WithAlpha(accent, alpha), beta);
-    }
 
 
     const ImVec2 moreMin(card_max.x - S(35.f), card_min.y + S(10.f));

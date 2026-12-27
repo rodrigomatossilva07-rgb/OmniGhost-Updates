@@ -1,4 +1,4 @@
-﻿#include "../../ui/widgets.h"
+#include "../../ui/widgets.h"
 #include "../../theme/theme.h"
 #include "../../localization/localization.h"
 #include "aimbot/aim_type.h"
@@ -17,7 +17,7 @@
 namespace {
 
 const char* VkName(int vk) {
-    if (vk <= 0) return "â€”";
+    if (vk <= 0) return "—";
     switch (vk) {
     case 1:  return "Mouse Esquerdo";
     case 2:  return "Mouse Direito";
@@ -119,7 +119,7 @@ void DrawFovPreview(float previewWidth, float previewHeight) {
     }
     dl->AddText(ImVec2(p.x + 12.f, p.y + 10.f),
                 CyberTheme::U32(CyberTheme::Colors.TextDisabled),
-                aimbot::config.show_fov ? "FOV VISÃVEL" : "FOV OCULTO");
+                aimbot::config.show_fov ? "FOV VISÍVEL" : "FOV OCULTO");
     ImGui::Dummy(ImVec2(previewWidth, previewHeight));
 }
 
@@ -197,7 +197,7 @@ void DrawAim()
 
 
     if (aimbot::config.aimbot_enabled) {
-        ImGui::TextUnformatted(app_settings::T("Tecla secundÃ¡ria", "Secondary key", "SekundÃ¤re Taste", "Tecla secundaria", "Touche secondaire", "Tasto secondario", "Ð’Ñ‚Ð¾Ñ€Ð¸Ñ‡Ð½Ð°Ñ ÐºÐ»Ð°Ð²Ð¸ÑˆÐ°"));
+        ImGui::TextUnformatted(app_settings::T("Tecla secundária", "Secondary key", "Sekundäre Taste", "Tecla secundaria", "Touche secondaire", "Tasto secondario", "Ð’Ñ‚Ð¾Ñ€Ð¸Ñ‡Ð½Ð°Ñ ÐºÐ»Ð°Ð²Ð¸ÑˆÐ°"));
         ImGui::SameLine(160.f);
         HotkeyCaptureButton("aim2", &aimbot::config.aimbot_bind2);
     }
@@ -238,7 +238,7 @@ void DrawAim()
 
         // Advanced triggerbot config button
         ImGui::Separator();
-        if (ImGui::Button("[...] ConfiguraÃ§Ã£o AvanÃ§ada Triggerbot", ImVec2(-1, 0))) {
+        if (ImGui::Button("[...] Configuração Avançada Triggerbot", ImVec2(-1, 0))) {
             ImGui::OpenPopup("##triggerbot_advanced");
         }
         if (ImGui::BeginPopupModal("##triggerbot_advanced", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
@@ -259,7 +259,7 @@ void DrawAim()
                 first_open = false;
             }
             
-            if (OmniGhost::Gameplay::UI::DrawTriggerbotConfig("Triggerbot AvanÃ§ado (FiveM)", adv_config, "FiveM")) {
+            if (OmniGhost::Gameplay::UI::DrawTriggerbotConfig("Triggerbot Avançado (FiveM)", adv_config, "FiveM")) {
                 // Sync back to aimbot config
                 aimbot::config.trigger_enabled = adv_config.enabled;
                 aimbot::config.trigger_visibility_check = adv_config.visible_only;

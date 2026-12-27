@@ -78,21 +78,6 @@ constexpr GameDefinition kGames[] = {
         "launcher.game.warzone.tagline"
     },
     {
-        GameId::Apex,
-        "apex",
-        "Apex Legends",
-        "launcher.game.apex.description",
-        "resources/games/apex/banner.png",
-        "0.1.0",
-        true,
-        true,
-        { 40, 12, 14 },
-        { 14, 4, 6 },
-        { 218, 41, 42 },
-        "A",
-        "launcher.game.apex.tagline"
-    },
-    {
         GameId::Fortnite,
         "fortnite",
         "Fortnite",
@@ -119,8 +104,9 @@ constexpr GameDefinition kGames[] = {
 };
 
 
-// ID 3 is reserved to preserve existing saved game IDs.
-static_assert(std::size(kGames) == static_cast<std::size_t>(GameId::Count) - 2,
+// ID 3 is reserved to preserve existing saved game IDs; Apex stays in the
+// enum so saved history keeps its ID, but it is no longer in the catalogue.
+static_assert(std::size(kGames) == static_cast<std::size_t>(GameId::Count) - 3,
               "GameId and launcher catalogue must be updated together");
 
 constexpr std::array<UpdateDefinition, 0> kUpdates{};
@@ -160,7 +146,11 @@ void SaveLauncherState() {
     const fs::path temporary = path.wstring() + L".tmp";
     {
         std::ofstream file(temporary, std::ios::binary | std::ios::trunc);
-        if (!file) return;
+        if (!file) {
+            std::cerr << "[Launcher] Failed to write launcher state temp file: "
+                      << temporary.string() << "\n";
+            return;
+        }
         file << "# OmniGhost launcher local state\n";
         file << "schema=" << kLauncherStateSchema << '\n';
         for (const std::string& id : g_read_updates)
@@ -208,6 +198,7 @@ void SaveLauncherState() {
     }
 
 
+    std::cerr << "[Launcher] Failed to replace launcher state file atomically; restoring backup.\n";
     std::error_code restoreError;
     if (fs::exists(backup, restoreError)) {
         fs::copy_file(backup, path, fs::copy_options::overwrite_existing, restoreError);

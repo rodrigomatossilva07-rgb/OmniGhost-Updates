@@ -1,4 +1,4 @@
-﻿#include <Windows.h>
+#include <Windows.h>
 #include <TlHelp32.h>
 #include <Shellapi.h>
 
@@ -109,83 +109,83 @@ LaunchIssue DiagnoseLaunchFailure(
     using Result = Launcher::SessionResult;
     using Probe = OmniGhost::GameLaunch::ProcessProbeState;
     if (!dma.dependencyIntegrityOk)
-        return {Code::RuntimeDependenciesInvalid, "Componentes DMA invÃ¡lidos",
-            "Os componentes de leitura nÃ£o passaram na verificaÃ§Ã£o de integridade.",
+        return {Code::RuntimeDependenciesInvalid, "Componentes DMA inválidos",
+            "Os componentes de leitura não passaram na verificação de integridade.",
             "Reinstala ou repara os componentes oficiais e tenta novamente.", Result::LaunchFailed};
     if (!dma.deviceOpen)
         return dma.deviceDetected
-            ? LaunchIssue{Code::DmaOpenFailed, "DMA detetado, mas indisponÃ­vel",
-                "O dispositivo aparece no sistema, mas nÃ£o foi possÃ­vel abrir uma sessÃ£o de leitura.",
-                "Confirma a ligaÃ§Ã£o, reinicia o dispositivo e verifica a sua configuraÃ§Ã£o.", Result::DeviceMissing}
-            : LaunchIssue{Code::DmaUnavailable, "DMA nÃ£o detetado",
-                "NÃ£o foi encontrado um dispositivo DMA pronto para iniciar a sessÃ£o.",
-                "Confirma a alimentaÃ§Ã£o, a ligaÃ§Ã£o e os componentes do dispositivo.", Result::DeviceMissing};
+            ? LaunchIssue{Code::DmaOpenFailed, "DMA detetado, mas indisponível",
+                "O dispositivo aparece no sistema, mas não foi possível abrir uma sessão de leitura.",
+                "Confirma a ligação, reinicia o dispositivo e verifica a sua configuração.", Result::DeviceMissing}
+            : LaunchIssue{Code::DmaUnavailable, "DMA não detetado",
+                "Não foi encontrado um dispositivo DMA pronto para iniciar a sessão.",
+                "Confirma a alimentação, a ligação e os componentes do dispositivo.", Result::DeviceMissing};
     using Adapter = OmniGhost::Launcher::AdapterErrorCode;
     if (adapterError == Adapter::UnsupportedGame)
-        return {Code::GameAdapterUnavailable, "Jogo indisponÃ­vel",
-            "Esta versÃ£o do OmniGhost nÃ£o inclui um adapter funcional para o jogo selecionado.",
-            "Verifica se hÃ¡ uma atualizaÃ§Ã£o da aplicaÃ§Ã£o.", Result::LaunchFailed};
+        return {Code::GameAdapterUnavailable, "Jogo indisponível",
+            "Esta versão do OmniGhost não inclui um adapter funcional para o jogo selecionado.",
+            "Verifica se há uma atualização da aplicação.", Result::LaunchFailed};
     if (adapterError == Adapter::Cancelled)
         return {Code::LaunchCancelled, "Arranque interrompido",
-            "A preparaÃ§Ã£o do menu foi cancelada antes de terminar.",
+            "A preparação do menu foi cancelada antes de terminar.",
             "Volta ao launcher e tenta novamente quando estiveres pronto.", Result::LaunchFailed};
     if (adapterError == Adapter::DeviceOpenFailed)
-        return {Code::DmaOpenFailed, "SessÃ£o DMA nÃ£o iniciada",
-            "O dispositivo foi detetado, mas a sessÃ£o de leitura necessÃ¡ria nÃ£o ficou operacional.",
-            "Confirma a ligaÃ§Ã£o, o firmware e os componentes DMA; depois volta a tentar.", Result::DeviceMissing};
+        return {Code::DmaOpenFailed, "Sessão DMA não iniciada",
+            "O dispositivo foi detetado, mas a sessão de leitura necessária não ficou operacional.",
+            "Confirma a ligação, o firmware e os componentes DMA; depois volta a tentar.", Result::DeviceMissing};
     if (adapterError == Adapter::ProcessNotFound)
         return probe.state == Probe::NotFound
-            ? LaunchIssue{Code::GameNotFound, "Jogo nÃ£o encontrado",
-                "A lista de processos foi consultada e o jogo selecionado nÃ£o apareceu.",
-                "Confirma que estÃ¡ aberto no PC ligado ao DMA.", Result::GameNotFound}
-            : LaunchIssue{Code::ProcessInventoryUnavailable, "Processo nÃ£o confirmado",
-                "O adapter nÃ£o conseguiu confirmar o processo. Isto nÃ£o prova que o jogo esteja fechado.",
-                "Confirma a comunicaÃ§Ã£o DMA e tenta novamente.", Result::LaunchFailed};
+            ? LaunchIssue{Code::GameNotFound, "Jogo não encontrado",
+                "A lista de processos foi consultada e o jogo selecionado não apareceu.",
+                "Confirma que está aberto no PC ligado ao DMA.", Result::GameNotFound}
+            : LaunchIssue{Code::ProcessInventoryUnavailable, "Processo não confirmado",
+                "O adapter não conseguiu confirmar o processo. Isto não prova que o jogo esteja fechado.",
+                "Confirma a comunicação DMA e tenta novamente.", Result::LaunchFailed};
     if (adapterError == Adapter::ProcessBindFailed)
-        return {Code::MemoryReadUnavailable, "Jogo encontrado, leitura indisponÃ­vel",
-            "O processo foi encontrado, mas o DMA nÃ£o conseguiu validar a memÃ³ria necessÃ¡ria para o menu.",
-            "Confirma o firmware e o acesso Ã  memÃ³ria; depois volta a tentar.", Result::LaunchFailed};
+        return {Code::MemoryReadUnavailable, "Jogo encontrado, leitura indisponível",
+            "O processo foi encontrado, mas o DMA não conseguiu validar a memória necessária para o menu.",
+            "Confirma o firmware e o acesso à memória; depois volta a tentar.", Result::LaunchFailed};
     if (adapterError == Adapter::ModuleNotFound)
-        return {Code::GameModuleUnavailable, "MÃ³dulo do jogo indisponÃ­vel",
-            "O processo foi ligado, mas um mÃ³dulo necessÃ¡rio ainda nÃ£o apareceu ou nÃ£o pÃ´de ser lido.",
+        return {Code::GameModuleUnavailable, "Módulo do jogo indisponível",
+            "O processo foi ligado, mas um módulo necessário ainda não apareceu ou não pôde ser lido.",
             "Espera pelo menu principal do jogo e tenta novamente. Se persistir, verifica a leitura DMA.", Result::LaunchFailed};
     if (adapterError == Adapter::OffsetsMissing || adapterError == Adapter::UnsupportedBuild)
-        return {Code::OffsetsUnsupported, "VersÃ£o ou offsets nÃ£o suportados",
-            "Os offsets necessÃ¡rios faltam ou a versÃ£o detetada do jogo nÃ£o tem suporte validado.",
-            "Procura uma atualizaÃ§Ã£o dos offsets antes de tentar novamente.", Result::OffsetsFailed};
+        return {Code::OffsetsUnsupported, "Versão ou offsets não suportados",
+            "Os offsets necessários faltam ou a versão detetada do jogo não tem suporte validado.",
+            "Procura uma atualização dos offsets antes de tentar novamente.", Result::OffsetsFailed};
     if (adapterError == Adapter::GameDataUnverified)
-        return {Code::GameDataUnverified, "Dados do jogo nÃ£o confirmados",
-            "Os dados lidos nÃ£o passaram na validaÃ§Ã£o. Isto pode ser leitura DMA ou offsets; a causa ainda nÃ£o Ã© certa.",
-            "Confirma o acesso Ã  memÃ³ria e verifica se hÃ¡ offsets atualizados.", Result::LaunchFailed};
+        return {Code::GameDataUnverified, "Dados do jogo não confirmados",
+            "Os dados lidos não passaram na validação. Isto pode ser leitura DMA ou offsets; a causa ainda não é certa.",
+            "Confirma o acesso à memória e verifica se há offsets atualizados.", Result::LaunchFailed};
     if (adapterError == Adapter::UnexpectedException)
         return {Code::GameInitializationFailed, "Falha inesperada no arranque",
-            "O adapter encontrou uma exceÃ§Ã£o antes de abrir o menu.",
-            "Consulta os logs para o detalhe tÃ©cnico e volta a tentar.", Result::LaunchFailed};
+            "O adapter encontrou uma exceção antes de abrir o menu.",
+            "Consulta os logs para o detalhe técnico e volta a tentar.", Result::LaunchFailed};
     if (dma.processInitialized) {
         const auto compatibility = OmniGhost::OffsetAuto::Compatibility(game);
         if (compatibility.state == OmniGhost::OffsetAuto::CompatibilityState::Unsupported ||
             !OmniGhost::OffsetAuto::HasCriticalOffsets(game))
-            return {Code::OffsetsUnsupported, "VersÃ£o do jogo nÃ£o validada",
-                "O processo foi ligado, mas os dados necessÃ¡rios nÃ£o passaram na validaÃ§Ã£o desta versÃ£o.",
-                "Verifica se hÃ¡ offsets atualizados nos DiagnÃ³sticos antes de tentar novamente.", Result::OffsetsFailed};
+            return {Code::OffsetsUnsupported, "Versão do jogo não validada",
+                "O processo foi ligado, mas os dados necessários não passaram na validação desta versão.",
+                "Verifica se há offsets atualizados nos Diagnósticos antes de tentar novamente.", Result::OffsetsFailed};
         if (adapterError == OmniGhost::Launcher::AdapterErrorCode::InitializationFailed)
-            return {Code::GameInitializationFailed, "Menu nÃ£o inicializado",
+            return {Code::GameInitializationFailed, "Menu não inicializado",
                 "A leitura do processo foi iniciada, mas um componente do menu falhou ao arrancar.",
                 "Volta a tentar e consulta os logs se o problema continuar.", Result::LaunchFailed};
-        return {Code::GameDataUnverified, "Dados do jogo nÃ£o confirmados",
-            "O processo foi ligado, mas a verificaÃ§Ã£o dos dados do jogo falhou. Isto nÃ£o confirma offsets desatualizados.",
+        return {Code::GameDataUnverified, "Dados do jogo não confirmados",
+            "O processo foi ligado, mas a verificação dos dados do jogo falhou. Isto não confirma offsets desatualizados.",
             "Confirma a leitura DMA e o estado do jogo; se persistir, consulta os logs.", Result::LaunchFailed};
     }
     if (probe.state == Probe::NotFound)
-        return {Code::GameNotFound, "Jogo nÃ£o encontrado",
-            "A lista de processos do PC do jogo foi consultada, mas o executÃ¡vel selecionado nÃ£o apareceu.",
-            "Confirma que escolheste o jogo certo e que estÃ¡ aberto no PC ligado ao DMA.", Result::GameNotFound};
+        return {Code::GameNotFound, "Jogo não encontrado",
+            "A lista de processos do PC do jogo foi consultada, mas o executável selecionado não apareceu.",
+            "Confirma que escolheste o jogo certo e que está aberto no PC ligado ao DMA.", Result::GameNotFound};
     if (probe.state == Probe::Found)
-        return {Code::MemoryReadUnavailable, "Jogo encontrado, leitura indisponÃ­vel",
-            "O executÃ¡vel foi detetado no PC do jogo, mas o DMA nÃ£o conseguiu validar a memÃ³ria do processo.",
-            "Confirma que o firmware e o acesso Ã  memÃ³ria estÃ£o ativos. Depois volta a tentar.", Result::LaunchFailed};
-    return {Code::ProcessInventoryUnavailable, "DeteÃ§Ã£o do jogo inconclusiva",
-        "O DMA abriu, mas nÃ£o foi possÃ­vel confirmar a lista de processos. NÃ£o hÃ¡ prova de que o jogo esteja fechado.",
+        return {Code::MemoryReadUnavailable, "Jogo encontrado, leitura indisponível",
+            "O executável foi detetado no PC do jogo, mas o DMA não conseguiu validar a memória do processo.",
+            "Confirma que o firmware e o acesso à memória estão ativos. Depois volta a tentar.", Result::LaunchFailed};
+    return {Code::ProcessInventoryUnavailable, "Deteção do jogo inconclusiva",
+        "O DMA abriu, mas não foi possível confirmar a lista de processos. Não há prova de que o jogo esteja fechado.",
         "Confirma a leitura DMA e tenta novamente. Se persistir, consulta os logs.", Result::LaunchFailed};
 }
 
@@ -396,7 +396,7 @@ int RunOmniGhost(int argc, wchar_t** argv) {
 
         std::wstring legacyError;
         if (!OmniGhost::RuntimeBootstrap::RetireLegacyPrivateInstall(legacyError)) {
-            MessageBoxW(nullptr, legacyError.c_str(), L"OmniGhost â€” limpeza da instalaÃ§Ã£o antiga",
+            MessageBoxW(nullptr, legacyError.c_str(), L"OmniGhost — limpeza da instalação antiga",
                         MB_OK | MB_ICONERROR);
             return 2;
         }
@@ -608,7 +608,7 @@ int RunOmniGhost(int argc, wchar_t** argv) {
 
     application.SetCompactMode(true);
 #if defined(OMNIGHOST_PRIVATE_STATIC_VMM)
-    application.SetupOverlay("OmniGhost â€” PRIVATE DEVELOPMENT BUILD â€” NOT FOR DISTRIBUTION");
+    application.SetupOverlay("OmniGhost — PRIVATE DEVELOPMENT BUILD — NOT FOR DISTRIBUTION");
 #else
     application.SetupOverlay("OmniGhostOverlay");
 #endif
@@ -718,7 +718,7 @@ while (application.shouldRun && !authenticated) {
         OmniGhost::UI::RenderTimedTransition(
             application,
             "Acesso DEV recusado",
-            "Esta versÃ£o Ã© exclusiva para a conta de desenvolvimento.",
+            "Esta versão é exclusiva para a conta de desenvolvimento.",
             app_settings::MotionEnabled() ? 0.80f : 0.05f);
         (void)shutdownCoordinator.ShutdownAll("development-access-denied");
         return 0;
@@ -828,8 +828,8 @@ while (application.shouldRun && !authenticated) {
         const std::string version = startupUpdate.availableVersion.empty()
             ? std::string(OmniGhost::Version)
             : startupUpdate.availableVersion;
-        const std::string subtitle = "VersÃ£o " + version;
-        OmniGhost::UI::RenderTimedTransition(application, "âœ“ AtualizaÃ§Ã£o concluÃ­da",
+        const std::string subtitle = "Versão " + version;
+        OmniGhost::UI::RenderTimedTransition(application, "✓ Atualização concluída",
             subtitle.c_str(), app_settings::MotionEnabled() ? 0.48f : 0.05f, true);
         CyberWidgets::NotifyUpdate(("OmniGhost atualizado para " + version).c_str(),
             CyberWidgets::ToastType::Success);
@@ -915,7 +915,7 @@ while (application.shouldRun && !authenticated) {
 
 
     if (application.shouldRun && logout_requested) {
-        OmniGhost::UI::RenderTimedTransition(application, "A terminar sessÃ£o", "",
+        OmniGhost::UI::RenderTimedTransition(application, "A terminar sessão", "",
             app_settings::MotionEnabled() ? 0.25f : 0.0f);
         application.SetCompactMode(true);
         LauncherAuth::Reset();
@@ -1029,7 +1029,7 @@ while (application.shouldRun && !authenticated) {
 
         if (need_refresh) {
             OmniGhost::OffsetAuto::g_status =
-                "Offsets desatualizados ou em falta â€” a atualizar em fundo...";
+                "Offsets desatualizados ou em falta — a atualizar em fundo...";
             OmniGhost::OffsetAuto::g_busy = true;
 
 
@@ -1141,8 +1141,8 @@ while (application.shouldRun && !authenticated) {
         ImGui::SetCursorScreenPos(ImVec2(cardMin.x + 25.f, cardMin.y + 82.f));
         ImGui::PushTextWrapPos(cardMax.x - 25.f);
         ImGui::TextWrapped("%s", launchPhase.load(std::memory_order_acquire) == 0
-            ? "A verificar a ligaÃ§Ã£o DMA e a procurar o processo no PC do jogo..."
-            : "Jogo encontrado ou pesquisa concluÃ­da. A validar memÃ³ria, mÃ³dulos e dados do jogo...");
+            ? "A verificar a ligação DMA e a procurar o processo no PC do jogo..."
+            : "Jogo encontrado ou pesquisa concluída. A validar memória, módulos e dados do jogo...");
         ImGui::PopTextWrapPos();
         ImGui::End();
         application.EndRender();
@@ -1213,7 +1213,7 @@ while (application.shouldRun && !authenticated) {
                     CyberTheme::U32(CyberTheme::Colors.Error), 14.f);
                 const float left = cardMin.x + 34.f;
                 ImGui::SetCursorScreenPos(ImVec2(left, cardMin.y + 28.f));
-                ImGui::TextColored(CyberTheme::Colors.Error, "OMNIGHOST  /  DIAGNÃ“STICO DE ARRANQUE");
+                ImGui::TextColored(CyberTheme::Colors.Error, "OMNIGHOST  /  DIAGNÓSTICO DE ARRANQUE");
                 ImGui::SetCursorScreenPos(ImVec2(left, cardMin.y + 66.f));
                 ImGui::TextUnformatted(issue.title);
                 ImGui::SetCursorScreenPos(ImVec2(left, cardMin.y + 112.f));
@@ -1225,7 +1225,7 @@ while (application.shouldRun && !authenticated) {
                 ImGui::TextWrapped("%s", issue.action);
                 ImGui::PopTextWrapPos();
                 ImGui::SetCursorScreenPos(ImVec2(left, cardMax.y - 83.f));
-                ImGui::TextDisabled("CÃ³digo de suporte: %s",
+                ImGui::TextDisabled("Código de suporte: %s",
                     OmniGhost::Support::Code(issue.code).data());
                 ImGui::SetCursorScreenPos(ImVec2(left, cardMax.y - 53.f));
                 dismissed = ImGui::Button("Voltar ao launcher", ImVec2(180.f, 34.f)) ||
@@ -1291,7 +1291,7 @@ while (application.shouldRun && !authenticated) {
 
     if (pending_game == ActiveGame::CS2) {
         if (!OmniGhost::OffsetAuto::ValidateLive(pending_game)) {
-            OGS_LOG_INFO("[CS2] Self-test soft-fail â€” menu opens anyway; use Reload offsets se preciso.");
+            OGS_LOG_INFO("[CS2] Self-test soft-fail — menu opens anyway; use Reload offsets se preciso.");
             CS2::LoadOffsetsFromJson(nullptr);
         }
     }
@@ -1402,7 +1402,7 @@ while (application.shouldRun && !authenticated) {
                                   g_activeGame == ActiveGame::Fortnite ? "Fortnite" :
                                   g_activeGame == ActiveGame::Rust ? "Rust" :
                                   "FiveM")
-                      << "] " << terminationReason << " â€” a voltar ao launcher." << std::endl;
+                      << "] " << terminationReason << " — a voltar ao launcher." << std::endl;
             return_to_launcher = true;
         }
     }
@@ -1425,7 +1425,7 @@ while (application.shouldRun && !authenticated) {
                     OmniGhost::OffsetAuto::MarkLiveValid(g_activeGame);
                 } else if (++offset_probe_failures >= 3) {
 
-                    const std::string reason = "Os offsets falharam trÃªs validaÃ§Ãµes consecutivas no jogo em execuÃ§Ã£o.";
+                    const std::string reason = "Os offsets falharam três validações consecutivas no jogo em execução.";
                     OGS_LOG_WARN("[Offsets] {} (non-blocking; menu stays open)", reason);
                     offset_probe_failures = 0;
                 }
@@ -1486,10 +1486,10 @@ while (application.shouldRun && !authenticated) {
                 ? Launcher::SessionResult::Completed
                 : Launcher::SessionResult::ProcessEnded;
         const char* sessionDetail = !application.shouldRun
-            ? "SessÃ£o encerrada pelo utilizador."
+            ? "Sessão encerrada pelo utilizador."
             : return_requested_by_user
-                ? "SessÃ£o terminada pelo utilizador."
-                : "O processo do jogo deixou de estar disponÃ­vel.";
+                ? "Sessão terminada pelo utilizador."
+                : "O processo do jogo deixou de estar disponível.";
 
 
         Launcher::EndTimedGameSession(selected, sessionResult, sessionDetail);
@@ -1512,8 +1512,8 @@ while (application.shouldRun && !authenticated) {
         if (return_to_launcher) {
             CyberWidgets::Notify(
                 return_requested_by_user
-                    ? "SessÃ£o terminada"
-                    : "SessÃ£o terminada â€” o jogo foi fechado",
+                    ? "Sessão terminada"
+                    : "Sessão terminada — o jogo foi fechado",
                 CyberWidgets::ToastType::Info);
             nextLauncherEntry = Launcher::EntryReason::SessionEnded;
             OGS_LOG_INFO("[OmniGhost] A regressar ao launcher...");

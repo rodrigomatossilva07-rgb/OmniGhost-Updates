@@ -1,4 +1,4 @@
-﻿#include "ui/icons.h"
+#include "ui/icons.h"
 #include "theme/theme.h"
 #include <cmath>
 
@@ -204,7 +204,7 @@ namespace CyberIcons {
 
     void DrawProfileIcon(ImDrawList* dl, ImVec2 pos, float size, ImU32 color) {
         const ImVec2 c = C(pos, size);
-        // Silhueta de usuÃ¡rio
+        // Silhueta de usuário
         dl->AddCircle(ImVec2(c.x, c.y - size * 0.08f), size * 0.18f, color, 12, 1.8f);
         dl->AddBezierCubic(
             ImVec2(pos.x + size * 0.15f, pos.y + size * 0.88f),

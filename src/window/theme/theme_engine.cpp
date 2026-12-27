@@ -1,4 +1,4 @@
-﻿#include "theme_engine.h"
+#include "theme_engine.h"
 #include "theme/theme.h"
 #include "../platform/core/app_paths.h"
 #include "../platform/core/logging.h"
@@ -839,7 +839,7 @@ ThemeDefinition CreateOmniTheme() {
     ThemeDefinition t;
     t.id = "omni";
     t.name = "Omni";
-    t.description = "Tema padrÃ£o dourado/cyberpunk";
+    t.description = "Tema padrão dourado/cyberpunk";
     t.author = "OmniGhost Team";
     t.version = "1.0.0";
     t.builtIn = true;
@@ -895,7 +895,7 @@ ThemeDefinition CreateVioletTheme() {
     ThemeDefinition t = CreateOmniTheme();
     t.id = "violet";
     t.name = "Violet";
-    t.description = "Tema roxo mÃ­stico";
+    t.description = "Tema roxo místico";
     t.colors.accent = ThemeColor(0.65f, 0.30f, 0.95f);
     t.colors.accentHover = ThemeColor(0.75f, 0.40f, 1.0f);
     t.colors.accentGlow = ThemeColor(0.65f, 0.30f, 0.95f, 0.3f);

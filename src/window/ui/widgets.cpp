@@ -1,4 +1,4 @@
-﻿#pragma warning(disable: 4100 4189)
+#pragma warning(disable: 4100 4189)
 #include "widgets.h"
 #include "search/global_search.h"
 #include "theme/theme.h"
@@ -1109,7 +1109,7 @@ namespace CyberWidgets {
         dl->PushClipRect(ImVec2(pos.x + 22.f, pos.y), ImVec2(split - CyberTheme::Px(8.f), pos.y + height), true);
         dl->AddText(ImVec2(pos.x + 22.0f, pos.y + 7.0f), ToneColor(TextTone::Secondary), label ? label : "");
         dl->PopClipRect();
-        const char* safeValue = value ? value : "â€”";
+        const char* safeValue = value ? value : "—";
         const ImVec2 valueSize = ImGui::CalcTextSize(safeValue);
         dl->PushClipRect(ImVec2(split, pos.y), ImVec2(pos.x + width, pos.y + height), true);
         dl->AddText(ImVec2((std::max)(split, pos.x + width - valueSize.x), pos.y + 7.0f),
@@ -1246,7 +1246,7 @@ namespace CyberWidgets {
         const float width = WidgetWidth();
         const ImVec2 start = ImGui::GetCursorScreenPos();
         const bool hasAction = action_label && *action_label;
-        const char* heading = title ? title : "Sem conteÃºdo";
+        const char* heading = title ? title : "Sem conteúdo";
         const char* detail = description ? description : "";
         const float wrapWidth = (std::max)(CyberTheme::Px(40.f), width - CyberTheme::Px(24.f));
         const ImVec2 headingSize = ImGui::CalcTextSize(heading, nullptr, false, wrapWidth);
@@ -1935,14 +1935,14 @@ bool DrawVisualState(
             borderColor = IM_COL32(80, 80, 100, 180);
             textColor = IM_COL32(200, 200, 220, 255);
             accentColor = U32(CyberTheme::Colors.Gold);
-            icon = "â³";
+            icon = "⏳";
             break;
         case VisualState::Unavailable:
             bgColor = IM_COL32(20, 18, 18, 230);
             borderColor = IM_COL32(100, 60, 60, 180);
             textColor = IM_COL32(220, 180, 180, 255);
             accentColor = IM_COL32(220, 80, 80, 255);
-            icon = "âš ";
+            icon = "� ";
             showAction = true;
             break;
         case VisualState::Error:
@@ -1950,7 +1950,7 @@ bool DrawVisualState(
             borderColor = IM_COL32(150, 50, 50, 180);
             textColor = IM_COL32(255, 150, 150, 255);
             accentColor = IM_COL32(255, 80, 80, 255);
-            icon = "âœ•";
+            icon = "�•";
             showAction = true;
             break;
         case VisualState::Empty:
@@ -1958,7 +1958,7 @@ bool DrawVisualState(
             borderColor = IM_COL32(60, 70, 90, 180);
             textColor = IM_COL32(160, 170, 190, 255);
             accentColor = IM_COL32(100, 150, 220, 255);
-            icon = "â—‹";
+            icon = "�‹";
             showAction = actionLabel != nullptr;
             break;
         case VisualState::Retry:
@@ -1966,7 +1966,7 @@ bool DrawVisualState(
             borderColor = IM_COL32(120, 90, 50, 180);
             textColor = IM_COL32(230, 200, 140, 255);
             accentColor = IM_COL32(255, 200, 80, 255);
-            icon = "â†»";
+            icon = "�»";
             showAction = true;
             break;
         default:
@@ -2064,7 +2064,7 @@ void DrawHardwareStatusWidget() {
 
     const auto& metrics = HardwareMonitor::GetSystemMetrics();
 
-    CyberWidgets::BeginCard("Hardware Status Â· Real-time");
+    CyberWidgets::BeginCard("Hardware Status · Real-time");
 
     CyberWidgets::BeginCardRow(4);
 

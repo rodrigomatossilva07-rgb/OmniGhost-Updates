@@ -512,6 +512,30 @@ LicenseResult LauncherAccountService::Restore() {
     return result;
 }
 
+bool LauncherAccountService::AdoptSavedSessionLocally() noexcept {
+    try {
+        std::scoped_lock operation(operationMutex_);
+        StoredLauncherSession stored;
+        if (!store_->Load(stored) || stored.token.empty())
+            return false;
+        const auto expiry = ParseIso8601(stored.expiresAt);
+        if (expiry != std::chrono::system_clock::time_point{} &&
+            std::chrono::system_clock::now() >= expiry)
+            return false;
+        std::lock_guard lock(mutex_);
+        token_ = std::move(stored.token);
+        rememberSession_ = true;
+        state_.email = std::move(stored.email);
+        expiresAtText_ = std::move(stored.expiresAt);
+        state_.expiresAt = ParseIso8601(expiresAtText_);
+        state_.selectedLicenseId = std::move(stored.selectedLicenseId);
+        state_.authenticated = true;
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
 LicenseResult LauncherAccountService::Renew() {
     std::scoped_lock operation(operationMutex_);
     std::string token;

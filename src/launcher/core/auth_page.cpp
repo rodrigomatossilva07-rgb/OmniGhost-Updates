@@ -282,7 +282,14 @@ void InitializeState() {
     g_startup_preparing = true;
     g_startup_time = 0.0f;
     g_auto_login_attempt = true;
-    StartRemoteOperation(RemoteOperation::WebsiteRestore, {}, {}, {});
+    if (OmniGhost::Licensing::AdoptSavedSessionLocally()) {
+        // A locally valid saved session lets the launcher open immediately;
+        // the background revalidator keeps it fresh against the service.
+        g_startup_preparing = false;
+        g_completion = Completion::AutoLogin;
+    } else {
+        StartRemoteOperation(RemoteOperation::WebsiteRestore, {}, {}, {});
+    }
     g_initialized = true;
 }
 

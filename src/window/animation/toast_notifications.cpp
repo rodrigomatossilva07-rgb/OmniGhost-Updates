@@ -1,4 +1,4 @@
-﻿#include "ui/fonts.h"
+#include "ui/fonts.h"
 #include "animation/toast_notifications.h"
 #include "theme/theme.h"
 #include "ui/icons.h"
@@ -12,9 +12,9 @@ namespace {
 
 struct ToastInternal : Toast {
     float current_y = -1.0f;      // para stack animation
-    float target_y = -1.0f;       // posiÃ§Ã£o alvo no stack
+    float target_y = -1.0f;       // posição alvo no stack
     float visibility = 0.0f;      // 0..1 para enter/exit
-    bool exiting = false;         // em animaÃ§Ã£o de saÃ­da
+    bool exiting = false;         // em animação de saída
     bool marked_for_removal = false;
 };
 
@@ -73,9 +73,9 @@ uint64_t Push(std::string_view title, std::string_view message,
               bool pinned, bool centered, ImU32 custom_color) {
     std::lock_guard lock(g_mutex);
 
-    // Limite mÃ¡ximo
+    // Limite máximo
     if (g_toasts.size() >= g_config.max_toasts) {
-        // Remove o mais antigo nÃ£o-pinned
+        // Remove o mais antigo não-pinned
         auto it = std::find_if(g_toasts.begin(), g_toasts.end(),
                                [](const ToastInternal& t) { return !t.pinned; });
         if (it != g_toasts.end()) {
@@ -183,10 +183,10 @@ void Update(float delta_time) {
             }
         }
 
-        // Pinned toasts nÃ£o expiram (sÃ³ saem se dismissed)
+        // Pinned toasts não expiram (só saem se dismissed)
         if (toast.pinned && !toast.exiting) {
             toast.visibility = 1.0f;
-            toast.age = 0.0f; // reset age para nÃ£o trigger auto-exit
+            toast.age = 0.0f; // reset age para não trigger auto-exit
         }
     }
 
@@ -227,7 +227,7 @@ void Render() {
     // Calcula target_y para cada toast (stack)
     for (size_t i = 0; i < g_toasts.size(); ++i) {
         auto& toast = g_toasts[i];
-        if (toast.centered) continue; // centered nÃ£o faz stack
+        if (toast.centered) continue; // centered não faz stack
 
         float target = margin + static_cast<float>(i) * (h + gap);
         toast.target_y = target;
@@ -248,7 +248,7 @@ void Render() {
         float x, y;
 
         if (toast.centered) {
-            // Centralizado no ecrÃ£ (style "grande")
+            // Centralizado no ecrã (style "grande")
             x = (sw - w) * 0.5f;
             float rest_y = 48.0f * scale;
             float drop_d = rest_y + h;
@@ -266,7 +266,7 @@ void Render() {
                 y = rest_y;
             }
         } else {
-            // Stack Ã  direita
+            // Stack à direita
             x = sw - margin - w;
             y = toast.current_y;
 
@@ -306,13 +306,13 @@ void Render() {
         ImU32 color_text = IM_COL32(255, 255, 255, alpha(255));
         ImU32 color_text_dim = IM_COL32(210, 205, 225, alpha(235));
 
-        // Background com padrÃ£o de dots pulsante (estilo crisis-fortnite)
+        // Background com padrão de dots pulsante (estilo crisis-fortnite)
         const float corner_radius = 12.0f * scale;
 
         dl->AddRectFilled(ImVec2(x, y), ImVec2(x + w, y + h), color_bg, corner_radius);
         dl->AddRectFilled(ImVec2(x, y), ImVec2(x + w, y + h), color_bg2, corner_radius);
 
-        // PadrÃ£o de dots animado
+        // Padrão de dots animado
         const float dot_spacing = 20.0f * scale;
         const float outer_dot_radius = 2.5f * scale;
         const ImVec2 pattern_center{ w * 0.5f, h * 0.5f };
@@ -363,7 +363,7 @@ void Render() {
             y + 8.0f * scale + (40.0f * scale - icon_size.y) * 0.5f),
             color_accent, toast.icon.c_str());
 
-        // TÃ­tulo
+        // Título
         dl->AddText(ImVec2(x + 73.0f * scale, y + 8.0f * scale),
             color_text, toast.title.c_str());
 

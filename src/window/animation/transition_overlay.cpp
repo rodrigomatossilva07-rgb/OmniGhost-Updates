@@ -1,4 +1,4 @@
-﻿#include "animation/transition_overlay.h"
+#include "animation/transition_overlay.h"
 
 #include "ui/brand_assets.h"
 #include "animation/digital_rain.h"
@@ -63,7 +63,7 @@ void DrawTransitionOverlay(const TransitionOverlayOptions& options) {
             CyberTheme::WithAlpha(CyberTheme::Colors.Text, alpha), title.c_str());
         foreground->AddText(ImVec2(textX, center.y + 1.0f * scale),
             CyberTheme::WithAlpha(CyberTheme::Colors.TextDisabled, 0.78f * alpha),
-            "A guardar e a fechar os mÃ³dulos em seguranÃ§a");
+            "A guardar e a fechar os módulos em segurança");
 
         const float barLeft = textX;
         const float barRight = panelMax.x - 22.0f * scale;

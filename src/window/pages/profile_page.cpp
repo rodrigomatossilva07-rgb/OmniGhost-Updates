@@ -1,4 +1,4 @@
-﻿#include "../ui/widgets.h"
+#include "../ui/widgets.h"
 #include "../theme/theme.h"
 #include "../../auth/providers/user_profile.h"
 #include "../../auth/providers/discord_ipc.h"
@@ -24,15 +24,15 @@ void DrawRoleBadge(OmniGhost::Auth::UserRole role) {
 }
 
 void DrawLicenseInfo(const OmniGhost::Auth::LicenseInfo& license) {
-    CyberWidgets::BeginCard("LICENÃ‡A");
+    CyberWidgets::BeginCard("LICENÇA");
 
     if (license.license_key.empty()) {
-        CyberWidgets::InlineMessage("Nenhuma licenÃ§a aplicada", CyberWidgets::TextTone::Warning);
+        CyberWidgets::InlineMessage("Nenhuma licença aplicada", CyberWidgets::TextTone::Warning);
     } else {
         CyberWidgets::KeyValueRow("Chave", license.license_key.c_str());
 
         if (license.expires_unix == 0) {
-            CyberWidgets::KeyValueRow("ExpiraÃ§Ã£o", "VitalÃ­cia");
+            CyberWidgets::KeyValueRow("Expiração", "Vitalícia");
         } else {
             auto exp = std::chrono::system_clock::from_time_t(license.expires_unix);
             auto now = std::chrono::system_clock::now();
@@ -42,14 +42,14 @@ void DrawLicenseInfo(const OmniGhost::Auth::LicenseInfo& license) {
             if (diff.count() > 0) {
                 snprintf(buf, sizeof(buf), "%lld dias restantes", static_cast<long long>(diff.count()));
             } else {
-                snprintf(buf, sizeof(buf), "EXPIRADA (%lld dias atrÃ¡s)", static_cast<long long>(-diff.count()));
+                snprintf(buf, sizeof(buf), "EXPIRADA (%lld dias atrás)", static_cast<long long>(-diff.count()));
             }
-            CyberWidgets::KeyValueRow("ExpiraÃ§Ã£o", buf);
+            CyberWidgets::KeyValueRow("Expiração", buf);
         }
 
         if (license.hwid_locked) {
             CyberWidgets::KeyValueRow("HWID", license.hwid.c_str());
-            CyberWidgets::InlineMessage("LicenÃ§a travada a este hardware", CyberWidgets::TextTone::Info);
+            CyberWidgets::InlineMessage("Licença travada a este hardware", CyberWidgets::TextTone::Info);
         }
 
         if (!license.features.empty()) {
@@ -64,12 +64,12 @@ void DrawLicenseInfo(const OmniGhost::Auth::LicenseInfo& license) {
     static char license_input[128] = "";
     ImGui::InputText("##license_key", license_input, sizeof(license_input), ImGuiInputTextFlags_Password);
     ImGui::SameLine();
-    if (ImGui::Button("Aplicar LicenÃ§a")) {
+    if (ImGui::Button("Aplicar Licença")) {
         if (OmniGhost::Auth::ProfileManager::Instance().ApplyLicense(license_input)) {
-            (void)OmniGhost::UI::Toast::Success("LicenÃ§a", "Aplicada com sucesso!");
+            (void)OmniGhost::UI::Toast::Success("Licença", "Aplicada com sucesso!");
             license_input[0] = 0;
         } else {
-            (void)OmniGhost::UI::Toast::Error("LicenÃ§a", "Chave invÃ¡lida");
+            (void)OmniGhost::UI::Toast::Error("Licença", "Chave inválida");
         }
     }
 
@@ -83,8 +83,8 @@ void DrawDiscordSection(OmniGhost::Auth::UserProfile& profile) {
         // Avatar
         ImGui::BeginGroup();
         if (!profile.discord_profile.avatar_url.empty()) {
-            // Nota: ImGui nÃ£o carrega imagens de URL nativamente
-            // Em produÃ§Ã£o, usarÃ­amos um texture loader assÃ­ncrono
+            // Nota: ImGui não carrega imagens de URL nativamente
+            // Em produção, usaríamos um texture loader assíncrono
             ImGui::Text("%s", ICON_FA_USER_CIRCLE);
             ImGui::SameLine();
         }
@@ -105,7 +105,7 @@ void DrawDiscordSection(OmniGhost::Auth::UserProfile& profile) {
         }
         ImGui::EndGroup();
     } else {
-        CyberWidgets::InlineMessage("Discord nÃ£o detectado. Abra o Discord e clique em Atualizar.", CyberWidgets::TextTone::Warning);
+        CyberWidgets::InlineMessage("Discord não detectado. Abra o Discord e clique em Atualizar.", CyberWidgets::TextTone::Warning);
         if (ImGui::Button(ICON_FA_SYNC " Tentar Conectar")) {
             OmniGhost::Auth::ProfileManager::Instance().UpdateDiscordProfile();
         }
@@ -141,7 +141,7 @@ void DrawLocalAccount(OmniGhost::Auth::UserProfile& profile) {
 }
 
 void DrawCloudSync(OmniGhost::Auth::UserProfile& profile) {
-    CyberWidgets::BeginCard("SINCRONIZAÃ‡ÃƒO NA NUVEM");
+    CyberWidgets::BeginCard("SINCRONIZAÇÃO NA NUVEM");
 
     bool sync = profile.cloud_sync_enabled;
     if (ImGui::Checkbox("Sincronizar configs automaticamente", &sync)) {
@@ -150,10 +150,10 @@ void DrawCloudSync(OmniGhost::Auth::UserProfile& profile) {
     }
 
     if (profile.cloud_sync_enabled) {
-        CyberWidgets::InlineMessage("Configs serÃ£o sincronizadas ao fechar/abrir o menu", CyberWidgets::TextTone::Info);
+        CyberWidgets::InlineMessage("Configs serão sincronizadas ao fechar/abrir o menu", CyberWidgets::TextTone::Info);
         if (ImGui::Button(ICON_FA_CLOUD_UPLOAD " Sincronizar Agora")) {
             // TODO: Implementar sync real
-            (void)OmniGhost::UI::Toast::Info("Sync", "SincronizaÃ§Ã£o manual nÃ£o implementada ainda");
+            (void)OmniGhost::UI::Toast::Info("Sync", "Sincronização manual não implementada ainda");
         }
     }
 
@@ -186,7 +186,7 @@ void DrawProfile() {
     ImGui::Spacing();
 
     // Actions
-    CyberWidgets::BeginCard("AÃ‡Ã•ES");
+    CyberWidgets::BeginCard("AÇÕES");
     if (ImGui::Button(ICON_FA_SIGN_OUT " Logout")) {
         OmniGhost::Auth::ProfileManager::Instance().Logout();
         (void)OmniGhost::UI::Toast::Info("Logout", "Desconectado");

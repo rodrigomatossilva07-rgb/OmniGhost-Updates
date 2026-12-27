@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using SteamDatabase.ValvePak;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -115,8 +115,11 @@ namespace PhysExtractor.src
                 string? input = Console.ReadLine();
                 if (input == null)
                     throw new InvalidOperationException("stdin ended before a valid choice was provided.");
+                // The parent process may prepend a UTF-8 BOM to the redirected stdin.
+                input = input.TrimStart('\uFEFF');
                 if (int.TryParse(input, out int choice) && choice >= min && choice <= max)
                     return choice;
+                Console.WriteLine($"[debug] rejected input: '{input.Replace("\r", "\\r").Replace("\n", "\\n").Replace("\t", "\\t")}'");
                 Console.Write($"Please enter a valid choice ({min}-{max}): ");
             }
         }

@@ -1,4 +1,4 @@
-﻿#include "apex_game.h"
+#include "apex_game.h"
 #include "platform/offsets/offset_source.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
 #include <Windows.h>
@@ -261,7 +261,7 @@ bool LoadRuntimeOffsets() {
 
     if (!g_offsets.entity_list || !g_offsets.local_player || !g_offsets.view_render ||
         !g_offsets.view_matrix || !g_offsets.m_vecAbsOrigin || !g_offsets.m_iHealth) {
-        runtime.status = "Offsets crÃ­ticos ausentes no JSON";
+        runtime.status = "Offsets críticos ausentes no JSON";
         return false;
     }
 
