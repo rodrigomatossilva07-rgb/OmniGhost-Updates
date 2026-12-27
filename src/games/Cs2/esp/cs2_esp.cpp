@@ -18,6 +18,7 @@
 #include <cstdio>
 #include <charconv>
 #include <cfloat>
+#include <unordered_set>
 #include <functional>
 #include <unordered_map>
 #include <utility>
@@ -785,6 +786,10 @@ void DrawPlayers(const Runtime& snapshot, const Config& settings) {
             }
         }
     }
+    std::unordered_set<uintptr_t> presentPawns;
+    presentPawns.reserve(snapshot.players.size());
+    for (const Player& p : snapshot.players)
+        if (p.pawn) presentPawns.insert(p.pawn);
     if (liveness) {
         for (uint32_t i = 0; i < liveness->count; ++i) {
             const auto& dead = liveness->players[i];
@@ -805,15 +810,8 @@ void DrawPlayers(const Runtime& snapshot, const Config& settings) {
         ? snapshot.world_sample_ms : snapshot.snapshot_timestamp_ms;
 
 
-
     if (!worldSampleMs || nowMs < worldSampleMs || nowMs - worldSampleMs > 1000u)
         return;
-
-    std::unordered_set<uintptr_t> presentPawns;
-    presentPawns.reserve(snapshot.players.size());
-    for (const Player& p : snapshot.players)
-        if (p.pawn) presentPawns.insert(p.pawn);
-
 
     const float* frameViewMatrix = nullptr;
     uint64_t presentationSampleMs = 0;
