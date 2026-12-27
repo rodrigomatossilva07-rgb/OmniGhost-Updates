@@ -82,7 +82,7 @@ if ($offsetText -match '(?i)placeholder|provisional|unverified') {
     throw 'Os offsets FiveM de release ainda contêm marcadores não validados.'
 }
 
-$gameCatalog = Get-Content -LiteralPath (Join-Path $ProjectDir 'src\launcher\launcher_data.cpp') -Raw
+$gameCatalog = Get-Content -LiteralPath (Join-Path $ProjectDir 'src\launcher\core\launcher_data.cpp') -Raw
 foreach ($game in @('Warzone')) {
     $pattern = "GameId::$game,[\s\S]{0,700}?false,\s*true,"
     if ($gameCatalog -notmatch $pattern) {

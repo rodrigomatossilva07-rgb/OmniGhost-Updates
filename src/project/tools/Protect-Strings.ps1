@@ -840,7 +840,7 @@ function Invoke-ApplyWrapping {
 }
 
 function Invoke-ApplyLocalization {
-    $path = Join-UnderProject 'src\window\localization.cpp'
+    $path = Join-UnderProject 'src\window\localization\localization.cpp'
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         Write-Fail "localization.cpp nao encontrado: $path"
         return @{ Modified = $false }
