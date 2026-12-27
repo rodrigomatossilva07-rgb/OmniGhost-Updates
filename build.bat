@@ -5,6 +5,19 @@ rem ============================================================================
 rem OmniGhost - CMake launcher build
 rem Usage: build.bat [Debug|Release|Development|Publish] [compile-only] [sync-version]
 rem ============================================================================
+rem
+rem CAMINHOS DAS FERRAMENTAS DE COMPILACAO (para IA):
+rem   - cl.exe / cl64:
+rem       C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe
+rem       C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x86\cl.exe
+rem   - vcvarsall.bat (ambiente x64):
+rem       C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat
+rem   - cmake.exe:
+rem       C:\Users\Rodrigo Silva\AppData\Local\Microsoft\WinGet\Packages\...\cmake.exe (via PATH)
+rem   - msbuild.exe:
+rem       C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe
+rem
+rem ============================================================================
 
 set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
