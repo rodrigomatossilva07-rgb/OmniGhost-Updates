@@ -658,19 +658,23 @@ while (application.shouldRun && !authenticated) {
 
     (void)OmniGhost::Site::SiteIntegration::Instance().Initialize("https://omnighost.store");
 
-    // Self-integrity check: verify executable CRC
-    auto exe_crc = OmniGhost::Security::SelfCRC::ComputeExecutableCRC();
-    if (exe_crc == 0) {
-        OGS_LOG_ERROR("[SEC] Self CRC check failed: cannot read executable");
-    } else {
-        OGS_LOG_INFO("[SEC] Executable CRC32: 0x{:08X}", exe_crc);
-    }
+    // Self-integrity check: verify executable CRC in background so the UI
+    // never blocks while the launcher transition is playing.
+    std::uint32_t exe_crc = 0;
+    std::atomic<bool> crc_ready{false};
+    std::thread([&exe_crc, &crc_ready] {
+        exe_crc = OmniGhost::Security::SelfCRC::ComputeExecutableCRC();
+        crc_ready.store(true, std::memory_order_release);
+    }).detach();
 
     OmniGhost::Site::LicenseValidationRequest license_request;
-    license_request.license_key = ""; // Will be filled from auth session
     license_request.product_id = "omnighost";
     license_request.machine_name = OmniGhost::Platform::WideToUtf8(
         OmniGhost::Paths::Executable().filename().wstring());
+
+    // Preencher license_key da sessão de autenticação do website.
+    const auto& snap = OmniGhost::Licensing::GetSnapshot();
+    license_request.license_key = snap.selectedLicenseId;
 
     // Get HWID from hardware manager
     OmniGhost::Hardware::Manager hwManager;
@@ -678,42 +682,58 @@ while (application.shouldRun && !authenticated) {
     std::string hwid = hwSnapshot.dmaFinished ? "dma-" + std::to_string(hwSnapshot.dmaAvailable) : "unknown";
     license_request.hwid = hwid;
 
+    // Se não houver licença selecionada, pular validação/HWID (não fecha a app).
+    const bool have_license = !license_request.license_key.empty();
+
     // A validação de licença e a vinculação de HWID são melhores-esforço e nunca
     // devem bloquear o encadeamento principal: correm em segundo plano para que
     // o launcher abra imediatamente, mesmo que o site demore ou esteja offline.
-    std::thread([license_request, hwid] {
-        try {
-            auto& site = OmniGhost::Site::SiteIntegration::Instance();
-            auto license_result = site.ValidateLicense(license_request);
-            if (license_result) {
-                const auto& lr = license_result.value();
-                if (!lr.valid) {
-                    OGS_LOG_WARN("[SITE] License validation failed: {} ({})",
-                        lr.error_message, lr.error_code);
+    if (have_license) {
+        std::thread([license_request, hwid] {
+            try {
+                auto& site = OmniGhost::Site::SiteIntegration::Instance();
+                auto license_result = site.ValidateLicense(license_request);
+                if (license_result) {
+                    const auto& lr = license_result.value();
+                    if (!lr.valid) {
+                        OGS_LOG_WARN("[SITE] License validation failed: {} ({})",
+                            lr.error_message, lr.error_code);
+                    } else {
+                        OGS_LOG_INFO("[SITE] License validated: user={} status={}",
+                            lr.username, lr.status);
+                    }
                 } else {
-                    OGS_LOG_INFO("[SITE] License validated: user={} status={}",
-                        lr.username, lr.status);
+                    OGS_LOG_WARN("[SITE] License validation error: {}",
+                        license_result.error().message);
                 }
-            } else {
-                OGS_LOG_WARN("[SITE] License validation error: {}",
-                    license_result.error().message);
-            }
-            auto hwid_result = site.BindHWID(license_request.license_key, hwid);
-            if (hwid_result) {
-                if (!hwid_result.value().bound) {
-                    OGS_LOG_WARN("[SITE] HWID binding failed: {}",
-                        hwid_result.value().error_message);
+                auto hwid_result = site.BindHWID(license_request.license_key, hwid);
+                if (hwid_result) {
+                    if (!hwid_result.value().bound) {
+                        OGS_LOG_WARN("[SITE] HWID binding failed: {}",
+                            hwid_result.value().error_message);
+                    } else {
+                        OGS_LOG_INFO("[SITE] HWID bound successfully: {}", hwid);
+                    }
                 } else {
-                    OGS_LOG_INFO("[SITE] HWID bound successfully: {}", hwid);
+                    OGS_LOG_WARN("[SITE] HWID binding error: {}",
+                        hwid_result.error().message);
                 }
-            } else {
-                OGS_LOG_WARN("[SITE] HWID binding error: {}",
-                    hwid_result.error().message);
+            } catch (...) {
+                OGS_LOG_WARN("[SITE] License/HWID background validation raised an exception.");
             }
-        } catch (...) {
-            OGS_LOG_WARN("[SITE] License/HWID background validation raised an exception.");
+        }).detach();
+    } else {
+        OGS_LOG_WARN("[SITE] Nenhuma licença selecionada; validação de licença/HWID ignorada.");
+    }
+
+    // Log CRC result once ready (non-blocking; UI already moved past this point).
+    if (crc_ready.load(std::memory_order_acquire)) {
+        if (exe_crc == 0) {
+            OGS_LOG_ERROR("[SEC] Self CRC check failed: cannot read executable");
+        } else {
+            OGS_LOG_INFO("[SEC] Executable CRC32: 0x{:08X}", exe_crc);
         }
-    }).detach();
+    }
 
 #if defined(OMNIGHOST_PRIVATE_DEV_BUILD)
 
