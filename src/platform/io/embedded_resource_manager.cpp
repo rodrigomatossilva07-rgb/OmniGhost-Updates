@@ -26,7 +26,7 @@ std::optional<std::span<const std::uint8_t>> EmbeddedResourceManager::LockResour
     HRSRC resource) const noexcept {
     const DWORD size = SizeofResource(nullptr, resource);
     if (size == 0) return std::nullopt;
-    const HGLOBAL loaded = LoadResource(nullptr, resource);
+    const HGLOBAL loaded = ::LoadResource(nullptr, resource);
     if (!loaded) return std::nullopt;
     const auto* bytes = static_cast<const std::uint8_t*>(LockResource(loaded));
     if (!bytes) return std::nullopt;

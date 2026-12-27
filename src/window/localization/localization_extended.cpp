@@ -945,9 +945,9 @@ std::string FormatCurrency(Language lang, double value, std::string_view currenc
         case Language::French:
         case Language::Italian:
         case Language::Spanish:
-            return formatted + " �¬";
+            return formatted + " €";
         case Language::Russian:
-            return formatted + " �½";
+            return formatted + " ₽";
         default:
             return currencyCode.data() + std::string(" ") + formatted;
     }

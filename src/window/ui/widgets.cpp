@@ -1942,7 +1942,7 @@ bool DrawVisualState(
             borderColor = IM_COL32(100, 60, 60, 180);
             textColor = IM_COL32(220, 180, 180, 255);
             accentColor = IM_COL32(220, 80, 80, 255);
-            icon = "� ";
+            icon = "!";
             showAction = true;
             break;
         case VisualState::Error:
@@ -1950,7 +1950,7 @@ bool DrawVisualState(
             borderColor = IM_COL32(150, 50, 50, 180);
             textColor = IM_COL32(255, 150, 150, 255);
             accentColor = IM_COL32(255, 80, 80, 255);
-            icon = "�•";
+            icon = "X";
             showAction = true;
             break;
         case VisualState::Empty:
@@ -1958,7 +1958,7 @@ bool DrawVisualState(
             borderColor = IM_COL32(60, 70, 90, 180);
             textColor = IM_COL32(160, 170, 190, 255);
             accentColor = IM_COL32(100, 150, 220, 255);
-            icon = "�‹";
+            icon = "-";
             showAction = actionLabel != nullptr;
             break;
         case VisualState::Retry:
@@ -1966,7 +1966,7 @@ bool DrawVisualState(
             borderColor = IM_COL32(120, 90, 50, 180);
             textColor = IM_COL32(230, 200, 140, 255);
             accentColor = IM_COL32(255, 200, 80, 255);
-            icon = "�»";
+            icon = ">>";
             showAction = true;
             break;
         default:

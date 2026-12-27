@@ -219,13 +219,13 @@ void DrawMarketplace(ImVec2 display) {
     DrawPageHeading(Loc::Tr("launcher.marketplace"), Loc::Tr("launcher.marketplace.subtitle"));
 
     static int marketplaceTab = 0;
-    const char* tabLabels[] = { "Config Hub", LauncherText("Temas", "Themes"),
+    const char* tabLabels[] = { LauncherText("Temas", "Themes"),
         LauncherText("Os meus itens", "My items"), LauncherText("Criadores", "Creators") };
     const float tabsAvailable = ImGui::GetContentRegionAvail().x;
     const bool inlineTabs = tabsAvailable >= S(650.f);
     const float tabWidth = inlineTabs ? (std::min)(S(165.f), (tabsAvailable - S(24.f)) / 4.f)
                                       : (tabsAvailable - S(8.f)) / 2.f;
-    for (int index = 0; index < 4; ++index) {
+    for (int index = 0; index < 3; ++index) {
         if (index && (inlineTabs || index % 2 != 0)) ImGui::SameLine(0.f, S(8.f));
         ImGui::PushID(index);
         if (CyberWidgets::Button(tabLabels[index], marketplaceTab == index
@@ -241,121 +241,6 @@ void DrawMarketplace(ImVec2 display) {
     const float cardWidth = (available - gap * static_cast<float>(columns - 1)) / static_cast<float>(columns);
 
     if (marketplaceTab == 0) {
-    static int configGame = 0;
-    static int configCategory = 0;
-    static int configSort = 0;
-    static char configSearch[81]{};
-    static char configStyle[25]{};
-    static bool compatibleOnly = true;
-    static bool configLoaded = false;
-    static bool configAttempted = false;
-    static int loadedGame = -1;
-    const char* configGames[] = { "FiveM", "CS2", "Fortnite", "Warzone" };
-    const char* configGameIds[] = { "fivem", "cs2", "fortnite", "warzone" };
-    const char* configCategories[] = { LauncherText("Destaques", "Featured"), LauncherText("Oficiais", "Official"), LauncherText("Verificadas", "Verified"), LauncherText("Populares", "Popular") };
-    const char* configSorts[] = { LauncherText("Populares", "Popular"), LauncherText("Recentes", "Recent"), LauncherText("Avaliação", "Rating") };
-    const char* configSortValue = configSort == 1 ? "recent" : configSort == 2 ? "rating" : "popular";
-
-    CyberWidgets::BeginCard(LauncherText("Configurações verificadas", "Verified configurations"), 0.f);
-    CyberWidgets::Badge("CONFIG HUB", CyberWidgets::TextTone::Accent);
-    ImGui::Dummy(ImVec2(0.f, S(6.f)));
-    CyberWidgets::TextLine(LauncherText("Presets oficiais e da comunidade que passaram pela validação técnica e moderação.", "Official and community presets that passed technical checks and moderation."), CyberWidgets::TextTone::Primary);
-    CyberWidgets::TextLine(LauncherText("Guardar cria uma cópia independente na tua biblioteca; atualizações do autor nunca alteram a tua cópia.", "Saving creates an independent library copy; author updates do not change it."), CyberWidgets::TextTone::Secondary);
-    const float filterAvailable = (std::min)(ImGui::GetContentRegionAvail().x, S(960.f));
-    const bool inlineFilters = filterAvailable >= S(720.f);
-    const float filterWidth = inlineFilters
-        ? (filterAvailable - S(20.f)) / 3.f
-        : filterAvailable;
-    const auto drawMarketplaceFilter = [filterWidth](const char* id, const char* label,
-                                                      int* value, const char* const* items,
-                                                      int count) {
-        ImGui::BeginChild(id, ImVec2(filterWidth, S(40.f)), false,
-                          ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoSavedSettings);
-        CyberWidgets::Combo(label, value, items, count);
-        ImGui::EndChild();
-    };
-    drawMarketplaceFilter("##market_game_filter", LauncherText("Jogo", "Game"), &configGame, configGames, 4);
-    if (inlineFilters) ImGui::SameLine(0.f, S(10.f));
-    drawMarketplaceFilter("##market_category_filter", LauncherText("Categoria", "Category"), &configCategory,
-                          configCategories, 4);
-    if (inlineFilters) ImGui::SameLine(0.f, S(10.f));
-    drawMarketplaceFilter("##market_sort_filter", LauncherText("Ordenar", "Sort"), &configSort, configSorts, 3);
-    if (loadedGame >= 0 && loadedGame != configGame) {
-        configLoaded = false;
-        configAttempted = false;
-        loadedGame = -1;
-    }
-    CyberWidgets::InputField("##marketplace_config_search", configSearch, sizeof(configSearch), LauncherText("Pesquisar configuração ou autor", "Search configuration or author"), 0, filterAvailable);
-    CyberWidgets::InputField("##marketplace_config_style", configStyle, sizeof(configStyle), LauncherText("Etiqueta/estilo", "Tag/style"), 0, filterAvailable);
-    CyberWidgets::ToggleSwitch(LauncherText("Apenas compatíveis", "Compatible only"), &compatibleOnly);
-    if (CyberWidgets::GoldButton(LauncherText("ATUALIZAR CONFIG HUB", "REFRESH CONFIG HUB"), ImVec2(S(195.f), S(34.f)))) {
-        configAttempted = true;
-        configLoaded = config_manager::RefreshCommunityConfigsForGame(configGameIds[configGame],
-            config_manager::CommunityScope::Marketplace, configSearch, configSortValue);
-        loadedGame = configGame;
-        CyberWidgets::Notify(config_manager::last_status.c_str(), configLoaded ? CyberWidgets::ToastType::Success : CyberWidgets::ToastType::Error);
-    }
-    CyberWidgets::EndCard();
-
-    if (!configLoaded) {
-        ImGui::Dummy(ImVec2(0.f, gap));
-        CyberWidgets::BeginCard(LauncherText("Configurações", "Configurations"), 0.f);
-        CyberWidgets::EmptyState(configAttempted ? LauncherText("SERVIÇO INDISPONÍVEL", "SERVICE UNAVAILABLE")
-                                                   : LauncherText("EXPLORAR CONFIGURAÇÕES", "EXPLORE CONFIGURATIONS"),
-            configAttempted ? LauncherText("Não foi possível carregar as configurações. Verifica o serviço e tenta novamente.", "Configurations could not be loaded. Check the service and try again.")
-                            : LauncherText("Escolhe os filtros e carrega em Atualizar Config Hub.", "Choose filters and select Refresh Config Hub."));
-        if (configAttempted && !config_manager::last_status.empty())
-            CyberWidgets::TextLine(config_manager::last_status.c_str(), CyberWidgets::TextTone::Secondary);
-        CyberWidgets::EndCard();
-    }
-    if (configLoaded) {
-        ImGui::Dummy(ImVec2(0.f, gap));
-        int shownConfigs = 0;
-        const auto& configs = config_manager::CommunityConfigs();
-        for (std::size_t i = 0; i < configs.size(); ++i) {
-            const auto& item = configs[i];
-            bool styleMatches = configStyle[0] == 0;
-            for (const auto& tag : item.tags) if (tag.find(configStyle) != std::string::npos) styleMatches = true;
-            const bool categoryMatch = configCategory == 0 ? (item.official || item.downloads >= 25 || (item.rating_count >= 3 && item.rating >= 4.f)) :
-                configCategory == 1 ? item.official : configCategory == 2 ? (item.verified && !item.official) : true;
-            if (!categoryMatch || !styleMatches || (compatibleOnly && !item.compatible)) continue;
-            ImGui::PushID(static_cast<int>(i) + 5000);
-            CyberWidgets::BeginCard(item.title.c_str(), cardWidth);
-            CyberWidgets::Badge(item.official ? LauncherText("OFICIAL OMNIGHOST", "OFFICIAL OMNIGHOST") : LauncherText("VERIFICADA", "VERIFIED"),
-                item.official ? CyberWidgets::TextTone::Accent : CyberWidgets::TextTone::Success);
-            CyberWidgets::TextLineF(CyberWidgets::TextTone::Secondary, "%s · %s · v%d", item.author.c_str(), item.game.c_str(), item.version);
-            CyberWidgets::TextLineF(item.compatible ? CyberWidgets::TextTone::Success : CyberWidgets::TextTone::Warning,
-                LauncherText("Schema %d · Launcher mínimo %s", "Schema %d · Minimum launcher %s"), item.schema_version, item.min_launcher_version.c_str());
-            CyberWidgets::TextLine(item.description.empty() ? LauncherText("Sem descrição.", "No description.") : item.description.c_str(), CyberWidgets::TextTone::Secondary);
-            CyberWidgets::TextLineF(CyberWidgets::TextTone::Accent, LauncherText("%d downloads · %.1f/5 · %d favoritos", "%d downloads · %.1f/5 · %d favourites"),
-                item.downloads, item.rating, item.favorites);
-            if (CyberWidgets::GoldButton(LauncherText("GUARDAR", "SAVE"), ImVec2(S(100.f), S(31.f)))) {
-                const bool ok = config_manager::DownloadCommunityToLibrary(item.id);
-                CyberWidgets::Notify(config_manager::last_status.c_str(), ok ? CyberWidgets::ToastType::Success : CyberWidgets::ToastType::Error);
-            }
-            ImGui::SameLine();
-            if (CyberWidgets::CyberButton(item.favorite ? LauncherText("FAVORITA", "FAVOURITED") : LauncherText("FAVORITO", "FAVOURITE"), ImVec2(S(125.f), S(31.f)))) {
-                const bool ok = config_manager::ToggleCommunityFavorite(item.id, !item.favorite);
-                if (ok) configLoaded = config_manager::RefreshCommunityConfigsForGame(configGameIds[configGame],
-                    config_manager::CommunityScope::Marketplace, configSearch, configSortValue);
-                CyberWidgets::Notify(config_manager::last_status.c_str(), ok ? CyberWidgets::ToastType::Success : CyberWidgets::ToastType::Error);
-            }
-            CyberWidgets::EndCard();
-            ImGui::PopID();
-            ++shownConfigs;
-            if ((shownConfigs % columns) != 0) ImGui::SameLine(0.f, gap);
-            else ImGui::Dummy(ImVec2(0.f, gap));
-        }
-        if (shownConfigs && (shownConfigs % columns) != 0) ImGui::NewLine();
-        if (!shownConfigs) {
-            CyberWidgets::BeginCard(LauncherText("Sem resultados", "No results"), 0.f);
-            CyberWidgets::EmptyState(LauncherText("SEM CONFIGURAÇÕES", "NO CONFIGURATIONS"), LauncherText("Ainda não existem configurações verificadas nesta categoria.", "There are no verified configurations in this category yet."));
-            CyberWidgets::EndCard();
-        }
-    }
-    }
-
-    if (marketplaceTab == 1) {
     ImGui::Dummy(ImVec2(0.f, gap));
 
     CyberWidgets::BeginCard(LauncherText("Temas e visuais", "Themes and visuals"), 0.f);
@@ -469,7 +354,7 @@ void DrawMarketplace(ImVec2 display) {
     }
     }
 
-    if (marketplaceTab == 2) {
+    if (marketplaceTab == 1) {
     ImGui::Dummy(ImVec2(0.f, gap));
     CyberWidgets::BeginCard(LauncherText("Os meus itens", "My items"), 0.f);
     CyberWidgets::EmptyState(LauncherText("A TUA COLEÇÃO", "YOUR COLLECTION"),
@@ -480,7 +365,7 @@ void DrawMarketplace(ImVec2 display) {
         marketplaceTab = 1;
     }
 
-    if (marketplaceTab == 3) {
+    if (marketplaceTab == 2) {
     ImGui::Dummy(ImVec2(0.f, gap));
     CyberWidgets::BeginCard(LauncherText("Criadores da comunidade", "Community creators"), 0.f);
     CyberWidgets::Badge(LauncherText("REVISÃO OBRIGATÓRIA", "REVIEW REQUIRED"), CyberWidgets::TextTone::Warning);

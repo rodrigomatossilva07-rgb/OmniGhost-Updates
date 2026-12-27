@@ -111,7 +111,7 @@ namespace Onboarding {
                 Step::Complete,
                 "Setup Complete!",
                 "You're all set! OmniGhost is ready to use. Press Insert to open the menu anytime.",
-                "�¨",
+                "",
                 false,
                 []() { return true; },
                 []() { Complete(); },
