@@ -1,4 +1,0 @@
-[OmniGhost] CMake: C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe
-[OmniGhost] MSBuild: C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe
-[OK] Cache e artifacts limpos em 'C:\Users\Rodrigo Silva\Downloads\OmniGhost' (escopo: All).
-[OmniGhost] A preparar a release...
