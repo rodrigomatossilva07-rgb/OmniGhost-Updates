@@ -803,6 +803,8 @@ void RunGuiLoop()
 	::UnregisterClassW(wc.lpszClassName, wc.hInstance);
 }
 
+int RunSelfTest();
+
 int RunCli(int argc, char** argv)
 {
 	std::string exePath;
