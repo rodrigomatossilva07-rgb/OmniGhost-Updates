@@ -620,12 +620,40 @@ if (WIN32)
         set(OMNIGHOST_GENERATED_DIR
             "${CMAKE_CURRENT_SOURCE_DIR}/.cache/generated/${CMAKE_BUILD_TYPE}/x64")
 
-        add_custom_target(GenerateEmbeddedOffsets
+        set(OMNIGHOST_OFFSET_JSONS
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/project/data/fortnite_offsets.json"
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/project/data/warzone_offsets.json"
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/project/data/cs2_offsets.json"
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/project/data/rust_offsets.json"
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/project/data/fivem_offsets.json"
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/project/data/apex_offsets.json"
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/project/data/rob_run_offsets.json"
+        )
+        set(OMNIGHOST_OFFSET_BIN_OUTPUTS
+            "${OMNIGHOST_GENERATED_DIR}/offsets/fortnite_offsets.bin"
+            "${OMNIGHOST_GENERATED_DIR}/offsets/warzone_offsets.bin"
+            "${OMNIGHOST_GENERATED_DIR}/offsets/cs2_offsets.bin"
+            "${OMNIGHOST_GENERATED_DIR}/offsets/rust_offsets.bin"
+            "${OMNIGHOST_GENERATED_DIR}/offsets/fivem_offsets.bin"
+            "${OMNIGHOST_GENERATED_DIR}/offsets/apex_offsets.bin"
+            "${OMNIGHOST_GENERATED_DIR}/offsets/rob_run_offsets.bin"
+        )
+        set(OMNIGHOST_OFFSET_RC2_OUTPUT
+            "${OMNIGHOST_GENERATED_DIR}/embedded_offsets.rc2")
+
+        add_custom_command(
+            OUTPUT ${OMNIGHOST_OFFSET_BIN_OUTPUTS} ${OMNIGHOST_OFFSET_RC2_OUTPUT}
             COMMAND "${OMNIGHOST_POWERSHELL_EXECUTABLE}" -NoProfile -ExecutionPolicy Bypass
                 -File "${CMAKE_CURRENT_SOURCE_DIR}/src/project/tools/Build-EmbeddedOffsets.ps1"
                 -ProjectDir "${CMAKE_CURRENT_SOURCE_DIR}" -Configuration "${CMAKE_BUILD_TYPE}" -Platform x64
+            DEPENDS ${OMNIGHOST_OFFSET_JSONS}
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-            COMMENT "Generating embedded offset payload"
+            COMMENT "Regenerating embedded offset resources from JSON (if changed)"
+            VERBATIM
+        )
+        add_custom_target(GenerateEmbeddedOffsets DEPENDS
+            ${OMNIGHOST_OFFSET_BIN_OUTPUTS}
+            ${OMNIGHOST_OFFSET_RC2_OUTPUT}
         )
         add_custom_target(GenerateEmbeddedRuntime
             COMMAND "${OMNIGHOST_POWERSHELL_EXECUTABLE}" -NoProfile -ExecutionPolicy Bypass

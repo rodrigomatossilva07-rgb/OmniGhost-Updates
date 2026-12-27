@@ -320,43 +320,9 @@ int LoadOffsetsFromJsonImpl(const char* explicit_path) {
         return static_cast<int>(g_buildOffsets.size());
     }
 
-
-    if (explicit_path && explicit_path[0]) {
-        std::string data;
-        if (ReadEntireFile(explicit_path, data) && !data.empty()) {
-            OGS_LOG_INFO("[FiveM] Offsets carregados de JSON externo: {}", explicit_path);
-
-        }
-    }
-
-
-    std::vector<std::string> candidates = {"data/fivem_offsets.json"};
-    try {
-        char mod[MAX_PATH]{};
-        if (GetModuleFileNameA(nullptr, mod, MAX_PATH)) {
-            std::string dir(mod);
-            const auto slash = dir.find_last_of("\\/");
-            if (slash != std::string::npos) dir.resize(slash);
-            candidates.push_back(dir + "\\data\\fivem_offsets.json");
-        }
-    } catch (...) {
-        OGS_LOG_WARN("[FiveM] Não foi possível determinar a pasta do executável para procurar offsets externos.");
-    }
-
-    std::string data;
-    for (const auto& c : candidates) {
-        if (ReadEntireFile(c, data) && !data.empty()) {
-            OGS_LOG_WARN("[FiveM] Usando JSON externo (dev mode): {}", c);
-
-            break;
-        }
-    }
-
-    if (data.empty()) {
-        std::cerr << "[FiveM] Nenhum offset disponível (embedded + JSON falharam); ativação bloqueada.\n";
-        g_offsetsLoaded = true;
-        return 0;
-    }
+    std::cerr << "[FiveM] Nenhum offset disponível (embedded falhou); ativação bloqueada.\n";
+    g_offsetsLoaded = true;
+    return 0;
 
 
     const size_t buildsKey = data.find("\"builds\"");

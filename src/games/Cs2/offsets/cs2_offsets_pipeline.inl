@@ -402,10 +402,6 @@ SetStatus("client.dll nao encontrado (abre o CS2 e espera o menu principal)");
         LoadOffsetsFromJson(nullptr);
     }
 
-
-    if (!offsets.loaded) {
-        LoadEmbeddedOffsets();
-    }
     if (!offsets.loaded) {
 SetStatus("Sem offsets validos");
         return false;

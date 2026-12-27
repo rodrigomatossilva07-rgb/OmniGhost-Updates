@@ -1,5 +1,6 @@
 #include "embedded_offsets.h"
 #include "../io/embedded_resources.h"
+#include "../io/embedded_resource_manager.h"
 #include "resource.h"
 
 #ifndef WIN32_LEAN_AND_MEAN
@@ -338,13 +339,16 @@ bool Load(Game game, Snapshot& snapshot, Diagnostics& diagnostics) {
         diagnostics.error = "unknown game/resource id";
         return false;
     }
-    const auto resource = OmniGhost::GetPeResourceView(resourceId);
+
+    EmbeddedResourceManager manager;
+    const auto resource = manager.LoadResource(resourceId);
     if (!resource) {
         diagnostics.error = "resource not found";
         return false;
     }
     diagnostics.resourceFound = true;
-    return ParseEmbeddedOffsetBlob(ByteView(resource->data(), resource->size()), game, snapshot, diagnostics);
+    diagnostics.resourceSize = resource->size();
+    return ParseEmbeddedOffsetBlob(*resource, game, snapshot, diagnostics);
 }
 
 }
