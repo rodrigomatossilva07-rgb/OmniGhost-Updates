@@ -29,7 +29,13 @@ struct LoadedTexture {
     int height = 0;
 };
 
-std::unordered_map<std::pair<Launcher::GameId, bool>, LoadedTexture> g_textures;
+struct TextureKeyHash {
+    std::size_t operator()(const std::pair<Launcher::GameId, bool>& k) const noexcept {
+        return static_cast<std::size_t>(k.first) * 31u + static_cast<std::size_t>(k.second ? 1u : 0u);
+    }
+};
+
+std::unordered_map<std::pair<Launcher::GameId, bool>, LoadedTexture, TextureKeyHash> g_textures;
 LoadedTexture g_fivem_preview;
 LoadedTexture g_profile_avatar;
 IWICImagingFactory* g_factory = nullptr;
