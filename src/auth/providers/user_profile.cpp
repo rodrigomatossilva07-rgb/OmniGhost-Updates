@@ -6,6 +6,7 @@
 #include "platform/core/text_encoding.h"
 #include "../licensing/license_service.h"
 #include <iostream>
+#include <cstring>
 
 namespace OmniGhost::Auth {
 
@@ -13,6 +14,9 @@ namespace {
 
 constexpr char PROFILE_FILE[] = "user_profile.json";
 constexpr char LICENSE_FILE[] = "license.dat";
+constexpr char SESSION_FILE[] = "session.enc";
+constexpr std::uint8_t SESSION_KEY[] = {0x5A, 0x3C, 0x7F, 0x21, 0x9E, 0x44, 0xB1, 0x6D,
+                                         0xE8, 0x0F, 0x4A, 0x93, 0x17, 0xC2, 0x8B, 0x56};
 
 std::filesystem::path GetProfilePath() {
     return OmniGhost::Paths::LocalData() / PROFILE_FILE;
@@ -22,7 +26,97 @@ std::filesystem::path GetLicensePath() {
     return OmniGhost::Paths::LocalData() / LICENSE_FILE;
 }
 
-} // anonymous namespace
+std::string XorCrypt(std::string data, std::string_view hwid) {
+    std::size_t ki = 0;
+    for (auto& b : data) {
+        b ^= static_cast<char>(SESSION_KEY[ki % std::size(SESSION_KEY)]);
+        if (ki < hwid.size()) b ^= static_cast<char>(hwid[ki]);
+        ++ki;
+    }
+    return data;
+}
+
+std::filesystem::path GetSessionPath() {
+    return OmniGhost::Paths::LocalData() / SESSION_FILE;
+}
+
+struct SessionPayload {
+    std::string license_key;
+    std::string email;
+    std::string token;
+    std::string expires_at;
+    std::string hwid;
+};
+
+bool SaveEncryptedSession(const SessionPayload& payload) {
+    try {
+        nlohmann::json j;
+        j["license_key"] = payload.license_key;
+        j["email"] = payload.email;
+        j["token"] = payload.token;
+        j["expires_at"] = payload.expires_at;
+        j["hwid"] = payload.hwid;
+        std::string raw = j.dump();
+
+        std::string hwid_key = payload.hwid;
+        std::string crypted = XorCrypt(raw, hwid_key);
+
+        std::error_code ec;
+        std::filesystem::create_directories(GetSessionPath().parent_path(), ec);
+        std::ofstream out(GetSessionPath(), std::ios::binary | std::ios::trunc);
+        out.write(crypted.data(), static_cast<std::streamsize>(crypted.size()));
+        out.close();
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+std::optional<SessionPayload> LoadEncryptedSession() {
+    try {
+        auto path = GetSessionPath();
+        if (!std::filesystem::exists(path)) return std::nullopt;
+
+        std::ifstream file(path, std::ios::binary);
+        if (!file) return std::nullopt;
+        std::string crypted((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+        file.close();
+
+        // Primeira passagem com chave fixa para tentar extrair o HWID
+        std::string hwid_key;
+        std::string partial = crypted;
+        for (std::size_t ki = 0; ki < partial.size(); ++ki) {
+            partial[ki] ^= static_cast<char>(SESSION_KEY[ki % std::size(SESSION_KEY)]);
+        }
+
+        try {
+            auto partial_j = nlohmann::json::parse(partial);
+            if (partial_j.contains("hwid")) hwid_key = partial_j["hwid"].get<std::string>();
+        } catch (...) {}
+
+        // Descriptografia completa com HWID
+        std::string decrypted = crypted;
+        std::size_t ki = 0;
+        for (auto& b : decrypted) {
+            b ^= static_cast<char>(SESSION_KEY[ki % std::size(SESSION_KEY)]);
+            if (ki < hwid_key.size()) b ^= static_cast<char>(hwid_key[ki]);
+            ++ki;
+        }
+
+        auto j = nlohmann::json::parse(decrypted);
+        SessionPayload payload;
+        payload.license_key = j.value("license_key", "");
+        payload.email = j.value("email", "");
+        payload.token = j.value("token", "");
+        payload.expires_at = j.value("expires_at", "");
+        payload.hwid = j.value("hwid", "");
+        return payload;
+    } catch (...) {
+        return std::nullopt;
+    }
+}
+
+} // namespace
 
 bool ProfileManager::Initialize() {
     std::lock_guard lock(mutex_);
@@ -38,6 +132,24 @@ bool ProfileManager::Initialize() {
         profile_.created_unix = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
         profile_.username = "User";
         profile_.role = UserRole::Guest;
+    }
+
+    // Tenta restaurar sessão encriptada se não houver licença ativa
+    if (profile_.license.license_key.empty()) {
+        if (auto sess = LoadEncryptedSession(); sess) {
+            profile_.license.license_key = sess->license_key;
+            profile_.email = sess->email;
+            profile_.hwid = sess->hwid;
+            profile_.role = UserRole::Premium;
+            profile_.created_unix = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
+
+    // Notifica o sistema de licensing para ativar esta licença
+    const auto act_result = OmniGhost::Licensing::ActivateKey(sess->license_key);
+    (void)act_result;
+    OmniGhost::Licensing::Refresh();
+    const bool selected = OmniGhost::Licensing::SelectWebsiteLicense(sess->license_key);
+    (void)selected;
+        }
     }
 
     // Tenta obter perfil do Discord
@@ -90,6 +202,10 @@ void ProfileManager::Logout() {
     profile_.discord_profile = DiscordIPC::Profile{};
     Save();
     NotifyChange();
+
+    // Remove sessão encriptada ao fazer logout
+    std::error_code ec;
+    std::filesystem::remove(GetSessionPath(), ec);
 }
 
 bool ProfileManager::ApplyLicense(std::string_view license_key) {
@@ -111,6 +227,20 @@ bool ProfileManager::ApplyLicense(std::string_view license_key) {
     OmniGhost::Licensing::Refresh();
     const bool selected = OmniGhost::Licensing::SelectWebsiteLicense(std::string(license_key));
     (void)selected;
+
+    // Salvar sessão encriptada local para persistir entre arranques
+    {
+        const auto snap = OmniGhost::Licensing::GetSnapshot();
+        if (!snap.websiteLicenses.empty()) {
+            SessionPayload payload;
+            payload.license_key = std::string(license_key);
+            payload.email = snap.remoteUsername;
+            payload.token = profile_.email; // Usar email local como fallback de token
+            payload.expires_at = "";
+            payload.hwid = profile_.hwid;
+            SaveEncryptedSession(payload);
+        }
+    }
 
     return true;
 }
