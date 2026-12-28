@@ -282,9 +282,13 @@ void InitializeState() {
     g_startup_preparing = true;
     g_startup_time = 0.0f;
     g_auto_login_attempt = true;
-    if (OmniGhost::Licensing::AdoptSavedSessionLocally()) {
-        // A locally valid saved session lets the launcher open immediately;
-        // the background revalidator keeps it fresh against the service.
+    // O servidor é a fonte de verdade: tenta restaurar a sessão E validar
+    // as licenças contra o serviço antes de aceitar uma sessão local.
+    if (OmniGhost::Licensing::RestoreWebsiteSession().Ok()) {
+        g_startup_preparing = false;
+        g_completion = Completion::AutoLogin;
+    } else if (OmniGhost::Licensing::AdoptSavedSessionLocally()) {
+        // Fallback: sessão local válida mas servidor indisponível.
         g_startup_preparing = false;
         g_completion = Completion::AutoLogin;
     } else {

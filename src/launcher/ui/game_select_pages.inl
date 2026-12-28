@@ -997,6 +997,57 @@ void DrawSettings(ImVec2 display) {
     case app_settings::SettingsPage::Licenses: {
         const auto license = OmniGhost::Licensing::GetSnapshot();
         const bool accessActive = license.remoteAuthenticated;
+        // Presentation only: an ambiguous expiry must not be labelled as valid.
+        const auto now = std::chrono::system_clock::now();
+        const auto hasFutureUtcExpiry = [now](std::string_view value) {
+            using namespace std::chrono;
+            if (value.size() < 20 || value.size() > 64 || value[4] != '-' ||
+                value[7] != '-' || value[10] != 'T' || value[13] != ':' || value[16] != ':') {
+                return false;
+            }
+            const auto digits = [](std::string_view part) {
+                int result = 0;
+                for (const char ch : part) {
+                    if (ch < '0' || ch > '9') return -1;
+                    result = result * 10 + (ch - '0');
+                }
+                return result;
+            };
+            const int y = digits(value.substr(0, 4));
+            const int m = digits(value.substr(5, 2));
+            const int d = digits(value.substr(8, 2));
+            const int h = digits(value.substr(11, 2));
+            const int min = digits(value.substr(14, 2));
+            const int sec = digits(value.substr(17, 2));
+            if (y < 1970 || m < 1 || m > 12 || d < 1 || d > 31 ||
+                h < 0 || h > 23 || min < 0 || min > 59 || sec < 0 || sec > 59) return false;
+            const year_month_day date{year{y}, month{static_cast<unsigned>(m)}, day{static_cast<unsigned>(d)}};
+            if (!date.ok()) return false;
+            std::size_t suffix = 19;
+            if (value[suffix] == '.') {
+                ++suffix;
+                const std::size_t fractionStart = suffix;
+                while (suffix < value.size() && value[suffix] >= '0' && value[suffix] <= '9') ++suffix;
+                if (suffix == fractionStart) return false;
+            }
+            const std::string_view zone = value.substr(suffix);
+            if (zone != "Z" && zone != "+00:00") return false;
+            const auto expiry = sys_days{date} + hours{h} + minutes{min} + seconds{sec};
+            return expiry > floor<seconds>(now);
+        };
+        std::vector<std::string> displayedPlans;
+        if (accessActive && license.websiteAccount) {
+            for (const auto& record : license.websiteLicenses) {
+                if (record.keyauthState != "active" || record.id.empty() || record.plan.empty()) continue;
+                const bool hasExpiry = !record.expiresAt.empty() || !record.realExpiresAt.empty();
+                if (!hasExpiry ||
+                    (!record.expiresAt.empty() && !hasFutureUtcExpiry(record.expiresAt)) ||
+                    (!record.realExpiresAt.empty() && !hasFutureUtcExpiry(record.realExpiresAt))) continue;
+                if (std::find(displayedPlans.begin(), displayedPlans.end(), record.plan) == displayedPlans.end()) {
+                    displayedPlans.push_back(record.plan);
+                }
+            }
+        }
         std::size_t gameCount = 0;
         const GameDefinition* gameList = Games(gameCount);
         std::size_t integratedGames = 0;
@@ -1013,16 +1064,23 @@ void DrawSettings(ImVec2 display) {
             accessActive ? LauncherText("SESSÃO ATIVA", "SESSION ACTIVE") : LauncherText("AÇÃO NECESSÁRIA", "ACTION REQUIRED"),
             accessActive ? CyberWidgets::TextTone::Success : CyberWidgets::TextTone::Warning);
         ImGui::Dummy(ImVec2(0, S(6.f)));
-        CyberWidgets::KeyValueRow(LauncherText("Modo", "Mode"), license.websiteAccount ? "OmniGhost" : "KeyAuth");
+        CyberWidgets::KeyValueRow(LauncherText("Modo", "Mode"), accessActive ? (license.websiteAccount ? "OmniGhost" : "KeyAuth") : "-");
         CyberWidgets::KeyValueRow(Loc::Tr("launcher.state"), license.remoteAuthenticated ? Loc::Tr("launcher.authenticated") : Loc::Tr("launcher.no_session"));
-        CyberWidgets::KeyValueRow(Loc::Tr("launcher.storage"), Loc::Tr("launcher.remote_session"));
+        CyberWidgets::KeyValueRow(LauncherText("Origem dos dados", "Data source"), accessActive ? Loc::Tr("launcher.remote_session") : "-");
         std::size_t grantedGames = 0;
         for (std::size_t index = 0; index < gameCount; ++index) {
-            if (!gameList[index].coming_soon && OmniGhost::Licensing::HasGameAccess(gameList[index].id))
+            if (accessActive && !gameList[index].coming_soon && OmniGhost::Licensing::HasGameAccess(gameList[index].id))
                 ++grantedGames;
         }
-        const std::string coverage = std::to_string(grantedGames) + " / " + std::to_string(integratedGames);
-        CyberWidgets::KeyValueRow(Loc::Tr("launcher.coverage"), coverage.c_str());
+        const std::string coverage = accessActive ? std::to_string(grantedGames) + " / " + std::to_string(integratedGames) : "-";
+        CyberWidgets::KeyValueRow(LauncherText("Acessos nesta sess\u00e3o", "Access in this session"), coverage.c_str());
+        if (accessActive && license.websiteAccount) {
+            const std::string licenseCount = std::to_string(license.websiteLicenses.size());
+            CyberWidgets::KeyValueRow(LauncherText("Licen\u00e7as na conta (registos)", "Account licenses (records)"), licenseCount.c_str());
+            if (license.websiteAdmin) {
+                CyberWidgets::TextLine(LauncherText("Sess\u00e3o administrativa: os acessos n\u00e3o comprovam licen\u00e7as adquiridas.", "Administrative session: access does not prove purchased licenses."), CyberWidgets::TextTone::Secondary);
+            }
+        }
         CyberWidgets::TextLine(LauncherText("A sessão atual controla o acesso aos jogos desta instalação.", "The current session controls access to games on this installation."),
             CyberWidgets::TextTone::Secondary);
         CyberWidgets::EndCard();
@@ -1032,11 +1090,11 @@ void DrawSettings(ImVec2 display) {
         for (std::size_t index = 0; index < gameCount; ++index) {
             const GameDefinition& game = gameList[index];
             if (game.coming_soon) continue;
-            const bool granted = OmniGhost::Licensing::HasGameAccess(game.id);
+            const bool granted = accessActive && OmniGhost::Licensing::HasGameAccess(game.id);
             const std::string duration = granted ? OmniGhost::Licensing::GameAccessDuration(game.id) : std::string{};
             const std::string status = granted
                 ? (duration.empty() ? LauncherText("Acesso ativo", "Access active") : std::string(LauncherText("Ativo · ", "Active · ")) + duration)
-                : LauncherText("Sem acesso", "No access");
+                : (accessActive ? LauncherText("Sem acesso", "No access") : LauncherText("N\u00e3o verificado", "Not verified"));
             CyberWidgets::HealthRow(game.name,
                 status.c_str(),
                 granted ? CyberWidgets::HealthStatus::Ok : CyberWidgets::HealthStatus::Warning);
@@ -1047,19 +1105,20 @@ void DrawSettings(ImVec2 display) {
         CyberWidgets::BeginCard(LauncherText("Licenciamento", "Licensing"), 0.f);
         {
             CyberWidgets::InlineMessage(license.remoteAuthenticated
-                ? LauncherText("A sessão está ativa. Cada subscrição desbloqueia os produtos respetivos.", "The session is active. Each subscription unlocks its products.")
-                : LauncherText("Inicia sessão ou cria uma conta para desbloquear os jogos.", "Sign in or create an account to unlock games."),
+                ? LauncherText("Sess\u00e3o autenticada. A sess\u00e3o e as licen\u00e7as s\u00e3o estados distintos.", "Authenticated session. Session and license states are distinct.")
+                : LauncherText("Sem sess\u00e3o autenticada. N\u00e3o foi poss\u00edvel confirmar as licen\u00e7as.", "No authenticated session. Licenses could not be verified."),
                 license.remoteAuthenticated ? CyberWidgets::TextTone::Success : CyberWidgets::TextTone::Warning);
-            if (license.remoteAuthenticated && !license.remoteEntitlements.empty()) {
-                std::string plans;
-                std::vector<std::string> shownPlans;
-                for (const auto& entitlement : license.remoteEntitlements) {
-                    if (std::find(shownPlans.begin(), shownPlans.end(), entitlement.name) != shownPlans.end()) continue;
-                    shownPlans.push_back(entitlement.name);
-                    if (!plans.empty()) plans += ", ";
-                    plans += entitlement.name;
+            if (accessActive && license.websiteAccount) {
+                if (displayedPlans.empty()) {
+                    CyberWidgets::TextLine(LauncherText("Nenhum plano com validade confirmada nos registos recebidos.", "No plan with confirmed validity in the received records."), CyberWidgets::TextTone::Warning);
+                } else {
+                    std::string plans;
+                    for (const auto& plan : displayedPlans) {
+                        if (!plans.empty()) plans += ", ";
+                        plans += plan;
+                    }
+                    CyberWidgets::KeyValueRow(LauncherText("Planos com prazo futuro", "Plans with future expiry"), plans.c_str());
                 }
-                CyberWidgets::KeyValueRow(LauncherText("Planos ativos", "Active plans"), plans.c_str());
             }
             if (license.remoteAuthenticated) {
                 ImGui::Dummy(ImVec2(0, S(8.f)));
@@ -1264,7 +1323,7 @@ void DrawAccount(ImVec2 display) {
 
     if (wideAccount) CyberWidgets::NextCardColumn();
     CyberWidgets::BeginCard(Loc::Tr("launcher.license"), columnWidth);
-    CyberWidgets::Badge(accessActive ? LauncherText("ACESSO ATIVO", "ACCESS ACTIVE") : LauncherText("AÇÃO NECESSÁRIA", "ACTION REQUIRED"),
+    CyberWidgets::Badge(accessActive ? LauncherText("SESS\u00c3O ATIVA", "SESSION ACTIVE") : LauncherText("SEM SESS\u00c3O", "NO SESSION"),
         accessActive ? CyberWidgets::TextTone::Success : CyberWidgets::TextTone::Warning);
     ImGui::Dummy(ImVec2(0, S(7.f)));
     CyberWidgets::KeyValueRow(Loc::Tr("launcher.state"), license.remoteAuthenticated ? LauncherText("Sessão autenticada", "Authenticated session") : LauncherText("Sem sessão ativa", "No active session"));
