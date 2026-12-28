@@ -9,7 +9,7 @@
 
 
 namespace OmniGhost {
-inline constexpr char Version[] = "1.6.9";
+inline constexpr char Version[] = "1.7.0";
 inline constexpr char BuildChannel[] = OMNIGHOST_BUILD_CHANNEL;
 inline constexpr wchar_t MainExecutable[] = L"OmniGhost.exe";
 }
