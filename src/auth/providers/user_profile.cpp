@@ -92,7 +92,9 @@ std::optional<SessionPayload> LoadEncryptedSession() {
         try {
             auto partial_j = nlohmann::json::parse(partial);
             if (partial_j.contains("hwid")) hwid_key = partial_j["hwid"].get<std::string>();
-        } catch (...) {}
+        } catch (...) {
+            // Falha ao extrair HWID do JSON parcial; segue com chave fixa apenas.
+        }
 
         // Descriptografia completa com HWID
         std::string decrypted = crypted;
