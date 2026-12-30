@@ -205,7 +205,7 @@ bool ParseLicenses(const OmniGhost::Update::Json::Value& root,
         LauncherLicense license;
         if (!Text(*object, "id", license.id) || !Text(*object, OGS_LIT("product"), license.product) ||
             !Text(*object, OGS_LIT("plan"), license.plan, false) ||
-            !Text(*object, OGS_LIT("keyauth_state"), license.keyauthState, false) ||
+            !Text(*object, OGS_LIT("license_state"), license.licenseState, false) ||
             !Text(*object, OGS_LIT("expires_at"), license.expiresAt, false) ||
             !Text(*object, OGS_LIT("real_expires_at"), license.realExpiresAt, false) ||
             license.id.empty() || license.id.size() > 128 || license.product.size() > 64)
@@ -426,7 +426,7 @@ std::string GetOrCreateInstallationDeviceId() {
 }
 
 bool LauncherLicense::IsUsable() const noexcept {
-    const std::string state = TrimLower(keyauthState);
+    const std::string state = TrimLower(licenseState);
     return state.empty() || state == OGS_LIT("ready") || state == OGS_LIT("active");
 }
 

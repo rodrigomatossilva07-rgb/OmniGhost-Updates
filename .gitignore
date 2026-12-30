@@ -47,7 +47,7 @@ secrets/
 secrets.*
 
 
-src/auth/keyauth_secrets.h
+src/auth/license_secrets.h
 
 
 logs/

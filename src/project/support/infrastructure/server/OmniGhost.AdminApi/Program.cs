@@ -12,8 +12,8 @@ builder.WebHost.ConfigureKestrel(options => {
 
 var adminOptions = AdminOptions.Load(builder.Configuration, builder.Environment);
 builder.Services.AddSingleton(adminOptions);
-builder.Services.AddSingleton<ApiKeyAuthenticator>();
-builder.Services.AddSingleton<KeyAuthSellerClient>();
+builder.Services.AddSingleton<ApiSecretValidator>();
+builder.Services.AddSingleton<LicenseSellerClient>();
 builder.Services.AddSingleton<AdminEntitlementAuthorizer>();
 builder.Services.AddSingleton<AuditLog>();
 builder.Services.AddRateLimiter(configuration => {

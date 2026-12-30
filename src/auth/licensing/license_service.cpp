@@ -1,5 +1,5 @@
 #include "license_service.h"
-#include "../auth/core/keyauth_remote_provider.h"
+#include "../auth/core/supabase_auth_provider.h"
 #include "../auth/providers/launcher_account_service.h"
 #include "../launcher/core/remote_usage_service.h"
 #include "../platform/core/app_paths.h"
@@ -109,17 +109,13 @@ OmniGhost::Auth::LicenseGateway& RemoteGatewayAccessor::Get() {
     std::call_once(initFlag, [] {
         try {
             gateway = std::make_unique<OmniGhost::Auth::LicenseGateway>(
-                std::make_shared<OmniGhost::Auth::KeyAuthRemoteLicenseProvider>());
+                std::make_shared<OmniGhost::Auth::SupabaseAuthProvider>());
         } catch (const std::exception& ex) {
             LogLicenseFailure(ex.what());
         } catch (...) {
             LogLicenseFailure(OGS_CSTR("unknown exception"));
         }
         if (!gateway) {
-
-
-
-
 
             try {
                 gateway = std::make_unique<OmniGhost::Auth::LicenseGateway>(
@@ -262,7 +258,7 @@ bool RemoteEntitlementGrants(std::string_view productId) {
     const std::string dma = product + OGS_LIT("_dma");
     const std::string canonicalDma = canonical + OGS_LIT("_dma");
 
-    // RobRun subscription in KeyAuth can be "RobRun" (? robrun) or "Rob Run" (? rob_run)
+    // RobRun subscription in the legacy provider can be "RobRun" (? robrun) or "Rob Run" (? rob_run)
     const std::string robRunEntitlement1 = product == "robrun" ? "robrun" : "";
     const std::string robRunEntitlement2 = product == "robrun" ? "rob_run" : "";
 
@@ -370,18 +366,18 @@ OmniGhost::Auth::LicenseResult RegisterWebsite(std::string_view email,
 
 
 
-        const auto keyAuthActivation = RemoteGatewayAccessor::Get().Activate(licenseKey);
+        const auto licenseActivation = RemoteGatewayAccessor::Get().Activate(licenseKey);
         OmniGhost::SessionLog::Write(
-            keyAuthActivation.Ok()
+            licenseActivation.Ok()
                 ? OmniGhost::SessionLog::Severity::Info
                 : OmniGhost::SessionLog::Severity::Warning,
             OmniGhost::SessionLog::Subsystem::Auth,
-            keyAuthActivation.Ok()
-                ? OGS_LIT("KeyAuth license first-use activation completed")
-                : OGS_LIT("Website registration succeeded but KeyAuth first-use activation did not complete"),
-            {{OGS_LIT("result"), keyAuthActivation.Ok() ? OGS_LIT("success") : OGS_LIT("deferred"), false},
-             {OGS_LIT("code"), keyAuthActivation.diagnosticCode, false}});
-        if (keyAuthActivation.Ok())
+            licenseActivation.Ok()
+                ? OGS_LIT("License first-use activation completed")
+                : OGS_LIT("Website registration succeeded but license first-use activation did not complete"),
+            {{OGS_LIT("result"), licenseActivation.Ok() ? OGS_LIT("success") : OGS_LIT("deferred"), false},
+             {OGS_LIT("code"), licenseActivation.diagnosticCode, false}});
+        if (licenseActivation.Ok())
             (void)WebsiteService().RefreshLicenses();
         OmniGhost::RemoteUsage::Refresh();
     }
@@ -513,7 +509,7 @@ bool HasAnyGameAccess() {
 }
 namespace {
 std::filesystem::path RememberedRemotePath() {
-    return OmniGhost::Paths::Configs() / L"keyauth_remember.bin";
+    return OmniGhost::Paths::Configs() / L"license_remember.bin";
 }
 }
 

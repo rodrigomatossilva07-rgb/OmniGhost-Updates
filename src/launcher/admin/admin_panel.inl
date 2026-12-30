@@ -201,7 +201,7 @@ void DrawSectionNavigation() {
     }
 }
 
-void DrawRemoteBoundary(const char* title, const char* description, bool keyAuth = true) {
+void DrawRemoteBoundary(const char* title, const char* description, bool useLicense = true) {
     CyberWidgets::BeginCard(title, 0.f);
     CyberWidgets::Badge(OGS_CSTR("SERVIÇO REMOTO NECESSÁRIO"), CyberWidgets::TextTone::Warning);
     ImGui::Dummy(ImVec2(0.f, S(7.f)));
@@ -210,8 +210,8 @@ void DrawRemoteBoundary(const char* title, const char* description, bool keyAuth
         OGS_CSTR("O cliente não guarda Seller API keys, tokens de CI ou credenciais administrativas."),
         CyberWidgets::TextTone::Secondary);
     ImGui::Dummy(ImVec2(0.f, S(9.f)));
-    if (keyAuth && CyberWidgets::GoldButton(OGS_CSTR("ABRIR KEYAUTH"), ImVec2(S(160.f), S(34.f))))
-        OpenExternal(OGS_WCSTR("https://keyauth.cc/app/"), OGS_CSTR("Não foi possível abrir o painel KeyAuth."));
+    if (useLicense && CyberWidgets::GoldButton(OGS_CSTR("ABRIR LICENÇA"), ImVec2(S(160.f), S(34.f))))
+        OpenExternal(OGS_WCSTR("https://license.omnighost.app/"), OGS_CSTR("Não foi possível abrir o painel de licenças."));
     CyberWidgets::EndCard();
 }
 
@@ -301,7 +301,7 @@ void DrawAdminOverview() {
     CyberWidgets::Badge(OGS_CSTR("AUTORIZADA"), CyberWidgets::TextTone::Success);
     ImGui::Dummy(ImVec2(0.f, S(7.f)));
     CyberWidgets::KeyValueRow(OGS_CSTR("Operador"), license.remoteUsername.empty() ? "—" : license.remoteUsername.c_str());
-    CyberWidgets::KeyValueRow(OGS_CSTR("Autenticação"), license.websiteAccount ? "OmniGhost" : "KeyAuth");
+    CyberWidgets::KeyValueRow(OGS_CSTR("Autenticação"), license.websiteAccount ? "OmniGhost" : "Licença");
     CyberWidgets::HealthRow(OGS_CSTR("Sessão da conta"), license.remoteAuthenticated ? OGS_CSTR("Autenticada") : OGS_CSTR("Inválida"),
         license.remoteAuthenticated ? CyberWidgets::HealthStatus::Ok : CyberWidgets::HealthStatus::Error);
     CyberWidgets::EndCard();
@@ -331,8 +331,8 @@ void DrawAdminOverview() {
 
     ImGui::Dummy(ImVec2(0.f, gap));
     CyberWidgets::BeginCard(OGS_CSTR("AÇÕES RÁPIDAS"), 0.f);
-    if (CyberWidgets::Button(OGS_CSTR("KEYAUTH"), CyberWidgets::ButtonStyle::Primary, ImVec2(S(130.f), S(34.f))))
-        OpenExternal(OGS_WCSTR("https://keyauth.cc/app/"), OGS_CSTR("Não foi possível abrir o painel KeyAuth."));
+    if (CyberWidgets::Button(OGS_CSTR("LICENÇA"), CyberWidgets::ButtonStyle::Primary, ImVec2(S(130.f), S(34.f))))
+        OpenExternal(OGS_WCSTR("https://license.omnighost.app/"), OGS_CSTR("Não foi possível abrir o painel de licenças."));
     ImGui::SameLine();
     if (CyberWidgets::Button(OGS_CSTR("GITHUB ACTIONS"), CyberWidgets::ButtonStyle::Secondary, ImVec2(S(175.f), S(34.f))))
         OpenExternal(OGS_WCSTR("https://github.com/rodrigomatossilva07-rgb/OmniGhost-Updates/actions"), OGS_CSTR("Não foi possível abrir o GitHub Actions."));
@@ -825,7 +825,7 @@ void DrawAdminAnalytics() {
     // Remote analytics
     auto* api = GetApiClient();
     ImGui::Dummy(ImVec2(0.f, S(12.f)));
-    CyberWidgets::BeginCard(OGS_CSTR("ANALYTICS GLOBAL (KEYAUTH)"), 0.f);
+    CyberWidgets::BeginCard(OGS_CSTR("ANALYTICS GLOBAL (LICENÇA)"), 0.f);
     static std::future<LauncherAdmin::AdminResponse> analyticsRequest;
     static bool analyticsPending = false;
     static std::string analyticsBody;
@@ -1008,7 +1008,7 @@ void DrawAdminSecurity() {
 
     ImGui::Dummy(ImVec2(0.f, S(12.f)));
     // IP Bans
-    CyberWidgets::BeginCard(OGS_CSTR("IP BANS (KEYAUTH)"), 0.f);
+    CyberWidgets::BeginCard(OGS_CSTR("IP BANS (LICENÇA)"), 0.f);
     auto ipBansResp = api->ListIpBans();
     if (ipBansResp.success()) {
         auto respJson = ParseAdminResponse(ipBansResp);
@@ -1062,7 +1062,7 @@ void DrawAdminSecurity() {
 
     ImGui::Dummy(ImVec2(0.f, S(12.f)));
     // Login attempts
-    CyberWidgets::BeginCard(OGS_CSTR("TENTATIVAS DE LOGIN (KEYAUTH)"), 0.f);
+    CyberWidgets::BeginCard(OGS_CSTR("TENTATIVAS DE LOGIN (LICENÇA)"), 0.f);
     ImGui::SetNextItemWidth(S(300.f));
     ImGui::InputTextWithHint("##login_filter", "Filtrar por username, IP...", state.userFilter, sizeof(state.userFilter));
     ImGui::SameLine(); ImGui::SetNextItemWidth(S(80.f)); ImGui::InputInt("##login_page", &state.loginAttemptPage); state.loginAttemptPage = std::max(1, state.loginAttemptPage);

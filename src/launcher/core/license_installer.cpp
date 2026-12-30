@@ -7,7 +7,7 @@
 #include "../platform/offsets/offset_source.h"
 #include "../platform/io/embedded_resources.h"
 #include "../auth/licensing/license_service.h"
-#include "../auth/core/keyauth_gateway.h"
+#include "../auth/core/license_provider.h"
 #include "../auth/providers/launcher_account_service.h"
 #include "../window/ui/ui_feedback.h"
 #include "game_select.h"

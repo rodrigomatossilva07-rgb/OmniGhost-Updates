@@ -109,11 +109,11 @@ void ProfileManager::Logout() {
 }
 
 bool ProfileManager::ApplyLicense(std::string_view license_key) {
-    // O servidor é a fonte de verdade: activa a chave no KeyAuth/website
+    // O servidor é a fonte de verdade: activa a chave no fornecedor de licenças/website
     // e guarda a sessão no Windows Credential Manager.
     if (license_key.empty()) return false;
 
-    // Activa a chave no sistema de licensing (KeyAuth)
+    // Activa a chave no sistema de licensing
     const auto act_result = OmniGhost::Licensing::ActivateKey(std::string(license_key));
     if (!act_result.Ok()) {
         // Falha ao activar no servidor: não guarda localmente

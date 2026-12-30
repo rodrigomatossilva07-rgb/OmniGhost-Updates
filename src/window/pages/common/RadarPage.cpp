@@ -3,7 +3,7 @@
 #include "../../localization/localization.h"
 #include "../../platform/strprotect/strprotect.h"
 #include "config/ui/app_settings.h"
-#include "../../../project/third_party/keyauth/x64/lib/QRCode/qrcode.hpp"
+#include "../../../project/third_party/license/x64/lib/QRCode/qrcode.hpp"
 #include <cmath>
 #include <memory>
 #include <string>

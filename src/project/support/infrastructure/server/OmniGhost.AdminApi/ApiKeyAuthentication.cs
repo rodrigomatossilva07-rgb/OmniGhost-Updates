@@ -3,7 +3,7 @@ using System.Text;
 
 namespace OmniGhost.AdminApi;
 
-public sealed class ApiKeyAuthenticator(AdminOptions options)
+public sealed class ApiSecretValidator(AdminOptions options)
 {
     public string? Authenticate(string? authorization)
     {
@@ -32,7 +32,7 @@ public sealed class AdminAuthenticationMiddleware(RequestDelegate next)
     public async Task InvokeAsync(
         HttpContext context,
         AdminOptions options,
-        ApiKeyAuthenticator apiKeys,
+        ApiSecretValidator apiKeys,
         AdminEntitlementAuthorizer entitlements,
         AuditLog audit)
     {

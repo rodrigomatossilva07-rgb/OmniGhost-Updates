@@ -7,7 +7,7 @@
 #include "Memory/Memory.h"
 #include "config/globals.h"
 #include "games/Cs2/radar/cs2_web_radar.h"
-#include "../../../project/third_party/keyauth/x64/lib/QRCode/qrcode.hpp"
+#include "../../../project/third_party/license/x64/lib/QRCode/qrcode.hpp"
 #include "imgui.h"
 #include <Windows.h>
 #include <shellapi.h>

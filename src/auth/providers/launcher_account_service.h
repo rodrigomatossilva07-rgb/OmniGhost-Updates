@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../core/keyauth_gateway.h"
+#include "../core/license_provider.h"
 
 #include <chrono>
 #include <memory>
@@ -16,7 +16,7 @@ struct LauncherLicense {
     std::string id;
     std::string product;
     std::string plan;
-    std::string keyauthState;
+    std::string licenseState;
     std::string expiresAt;
     std::string realExpiresAt;
 

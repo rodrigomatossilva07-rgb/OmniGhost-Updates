@@ -64,7 +64,7 @@ void DrawHome(ImVec2 display) {
         : (available - gap) * .5f;
     CyberWidgets::BeginCard(Loc::Tr("launcher.account"), overviewWidth);
     ImGui::Dummy(ImVec2(0.f, overviewExpansion * 0.5f));
-    CyberWidgets::Badge(account.websiteAccount ? "OMNIGHOST" : "KEYAUTH",
+    CyberWidgets::Badge(account.websiteAccount ? "OMNIGHOST" : "LICENÇA",
         account.remoteAuthenticated ? CyberWidgets::TextTone::Success : CyberWidgets::TextTone::Warning);
     CyberWidgets::TextLine(account.remoteUsername.empty() ? LauncherText("Sessão local", "Local session") : account.remoteUsername.c_str(),
         CyberWidgets::TextTone::Secondary);
@@ -89,7 +89,7 @@ void DrawHome(ImVec2 display) {
     ImGui::Dummy(ImVec2(0.f, overviewExpansion * 0.5f));
     CyberWidgets::Badge(account.remoteAuthenticated ? LauncherText("SESSÃO ATIVA", "SESSION ACTIVE") : LauncherText("SESSÃO INATIVA", "SESSION INACTIVE"),
         account.remoteAuthenticated ? CyberWidgets::TextTone::Success : CyberWidgets::TextTone::Warning);
-    CyberWidgets::TextLine(account.websiteAccount ? LauncherText("Conta OmniGhost", "OmniGhost account") : LauncherText("Conta KeyAuth", "KeyAuth account"), CyberWidgets::TextTone::Secondary);
+    CyberWidgets::TextLine(account.websiteAccount ? LauncherText("Conta OmniGhost", "OmniGhost account") : LauncherText("Conta de Licença", "License account"), CyberWidgets::TextTone::Secondary);
     ImGui::Dummy(ImVec2(0.f, overviewExpansion * 0.5f));
     CyberWidgets::EndCard();
     ImGui::Dummy(ImVec2(0.f, gap));
@@ -1038,7 +1038,7 @@ void DrawSettings(ImVec2 display) {
         std::vector<std::string> displayedPlans;
         if (accessActive && license.websiteAccount) {
             for (const auto& record : license.websiteLicenses) {
-                if (record.keyauthState != "active" || record.id.empty() || record.plan.empty()) continue;
+                if (record.licenseState != "active" || record.id.empty() || record.plan.empty()) continue;
                 const bool hasExpiry = !record.expiresAt.empty() || !record.realExpiresAt.empty();
                 if (!hasExpiry ||
                     (!record.expiresAt.empty() && !hasFutureUtcExpiry(record.expiresAt)) ||
@@ -1064,7 +1064,7 @@ void DrawSettings(ImVec2 display) {
             accessActive ? LauncherText("SESSÃO ATIVA", "SESSION ACTIVE") : LauncherText("AÇÃO NECESSÁRIA", "ACTION REQUIRED"),
             accessActive ? CyberWidgets::TextTone::Success : CyberWidgets::TextTone::Warning);
         ImGui::Dummy(ImVec2(0, S(6.f)));
-        CyberWidgets::KeyValueRow(LauncherText("Modo", "Mode"), accessActive ? (license.websiteAccount ? "OmniGhost" : "KeyAuth") : "-");
+        CyberWidgets::KeyValueRow(LauncherText("Modo", "Mode"), accessActive ? (license.websiteAccount ? "OmniGhost" : "Licença") : "-");
         CyberWidgets::KeyValueRow(Loc::Tr("launcher.state"), license.remoteAuthenticated ? Loc::Tr("launcher.authenticated") : Loc::Tr("launcher.no_session"));
         CyberWidgets::KeyValueRow(LauncherText("Origem dos dados", "Data source"), accessActive ? Loc::Tr("launcher.remote_session") : "-");
         std::size_t grantedGames = 0;
@@ -1317,7 +1317,7 @@ void DrawAccount(ImVec2 display) {
         accessActive ? CyberWidgets::TextTone::Success : CyberWidgets::TextTone::Warning);
     ImGui::Dummy(ImVec2(0, S(7.f)));
     CyberWidgets::KeyValueRow(LauncherText("Utilizador", "User"), identity.empty() ? "—" : identity.c_str());
-    CyberWidgets::KeyValueRow(Loc::Tr("launcher.authentication"), license.websiteAccount ? "OmniGhost" : "KeyAuth");
+    CyberWidgets::KeyValueRow(Loc::Tr("launcher.authentication"), license.websiteAccount ? "OmniGhost" : "Licença");
     CyberWidgets::TextLine(LauncherText("O acesso aos jogos depende da sessão atual.", "Game access depends on the current session."), CyberWidgets::TextTone::Secondary);
     CyberWidgets::EndCard();
 
@@ -1327,7 +1327,7 @@ void DrawAccount(ImVec2 display) {
         accessActive ? CyberWidgets::TextTone::Success : CyberWidgets::TextTone::Warning);
     ImGui::Dummy(ImVec2(0, S(7.f)));
     CyberWidgets::KeyValueRow(Loc::Tr("launcher.state"), license.remoteAuthenticated ? LauncherText("Sessão autenticada", "Authenticated session") : LauncherText("Sem sessão ativa", "No active session"));
-    CyberWidgets::KeyValueRow(Loc::Tr("launcher.authentication"), license.websiteAccount ? "OmniGhost" : "KeyAuth");
+    CyberWidgets::KeyValueRow(Loc::Tr("launcher.authentication"), license.websiteAccount ? "OmniGhost" : "Licença");
     CyberWidgets::TextLine(LauncherText("Consulta as licenças associadas a esta conta nas definições.", "View the licenses linked to this account in settings."), CyberWidgets::TextTone::Secondary);
     CyberWidgets::EndCard();
     CyberWidgets::EndCardRow();

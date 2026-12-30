@@ -621,7 +621,7 @@ std::string RedactForSupport(std::string_view input) {
     static const std::regex reSerial(R"((serial[_\-]?number\s*[:=]\s*)[A-Za-z0-9\-]{8,})", std::regex::icase);
     static const std::regex rePtr(R"(\b(0x[0-9A-Fa-f]{8,16})\b)");
     static const std::regex rePath(R"(([A-Za-z]:[\\/][^\\/\s,;]+))", std::regex::icase);
-    static const std::regex reKeyAuth(R"((keyauth[_\-]?(?:api|key|token)\s*[:=]\s*)[A-Za-z0-9\-_\.]{16,})", std::regex::icase);
+    static const std::regex reLicenseProvider(R"((license[_\-]?(?:api|key|token)\s*[:=]\s*)[A-Za-z0-9\-_\.]{16,})", std::regex::icase);
     try {
         text = std::regex_replace(text, reUrlCred, "$1<redacted>@");
         text = std::regex_replace(text, reAuthHdr, "$1<redacted>");
@@ -646,7 +646,7 @@ std::string RedactForSupport(std::string_view input) {
         text = std::regex_replace(text, rePath, "<redacted-path>");
 
 
-        text = std::regex_replace(text, reKeyAuth, "$1<redacted>");
+        text = std::regex_replace(text, reLicenseProvider, "$1<redacted>");
     } catch (const std::exception& ex) {
         std::cerr << "[SessionLog] Redaction regex failed: " << ex.what() << "\n";
     } catch (...) {

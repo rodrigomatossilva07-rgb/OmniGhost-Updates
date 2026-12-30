@@ -4,8 +4,8 @@ using System.Net;
 namespace OmniGhost.AdminApi;
 
 public sealed record AdminOptions(
-    Uri KeyAuthSellerEndpoint,
-    string KeyAuthSellerKey,
+    Uri LicenseSellerEndpoint,
+    string LicenseSellerKey,
     IReadOnlyDictionary<string, string> ApiKeyHashes,
     string RequiredSubscription,
     int RequiredLevel,
@@ -15,16 +15,16 @@ public sealed record AdminOptions(
     IReadOnlyList<IPAddress> TrustedForwardedProxies)
 {
     public bool IsConfigured =>
-        KeyAuthSellerKey.Length >= 16 && ApiKeyHashes.Count > 0;
+        LicenseSellerKey.Length >= 16 && ApiKeyHashes.Count > 0;
 
     public static AdminOptions Load(IConfiguration configuration, IHostEnvironment environment)
     {
-        var endpointText = Environment.GetEnvironmentVariable("OMNIGHOST_ADMIN_KEYAUTH_ENDPOINT")
-            ?? "https://keyauth.win/api/seller/";
+        var endpointText = Environment.GetEnvironmentVariable("OMNIGHOST_ADMIN_LICENSE_ENDPOINT")
+            ?? "https://license.omnighost.app/api/seller/";
         if (!Uri.TryCreate(endpointText, UriKind.Absolute, out var endpoint) ||
             endpoint.Scheme != Uri.UriSchemeHttps ||
-            !string.Equals(endpoint.Host, "keyauth.win", StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("OMNIGHOST_ADMIN_KEYAUTH_ENDPOINT must be https://keyauth.win/.");
+            !string.Equals(endpoint.Host, "license.omnighost.app", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("OMNIGHOST_ADMIN_LICENSE_ENDPOINT must be https://license.omnighost.app/.");
 
         var subscription = configuration["Admin:RequiredSubscription"]?.Trim();
         if (string.IsNullOrWhiteSpace(subscription)) subscription = "Admin";
@@ -39,7 +39,6 @@ public sealed record AdminOptions(
                           "true", StringComparison.OrdinalIgnoreCase);
 
 
-
         var trustedProxies = ParseTrustedProxies(
             Environment.GetEnvironmentVariable("OMNIGHOST_ADMIN_TRUSTED_FORWARD_PROXIES"));
         if (trustForwarded && trustedProxies.Count == 0)
@@ -48,7 +47,7 @@ public sealed record AdminOptions(
 
         return new AdminOptions(
             endpoint,
-            Environment.GetEnvironmentVariable("OMNIGHOST_ADMIN_KEYAUTH_SELLER_KEY")?.Trim() ?? string.Empty,
+            Environment.GetEnvironmentVariable("OMNIGHOST_ADMIN_LICENSE_SELLER_KEY")?.Trim() ?? string.Empty,
             ParseApiKeyHashes(Environment.GetEnvironmentVariable("OMNIGHOST_ADMIN_API_KEY_HASHES")),
             subscription,
             level,

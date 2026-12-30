@@ -1,4 +1,4 @@
-﻿{
+{
     "schemaVersion":  1,
     "tool":  "Protect-Strings.ps1",
     "appVersion":  "1.3.6",
@@ -12,7 +12,7 @@
                         "fp":  "2370b57242ff856d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  122,
                         "length":  23,
                         "status":  "protected"
@@ -22,7 +22,7 @@
                         "fp":  "ff09f5c579aca603",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  124,
                         "length":  32,
                         "status":  "protected"
@@ -32,7 +32,7 @@
                         "fp":  "8fbe3651203a1e0e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  129,
                         "length":  50,
                         "status":  "protected"
@@ -42,7 +42,7 @@
                         "fp":  "2b803a06618b1a03",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  134,
                         "length":  49,
                         "status":  "protected"
@@ -52,7 +52,7 @@
                         "fp":  "124b6affa2af88ce",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  163,
                         "length":  24,
                         "status":  "protected"
@@ -62,7 +62,7 @@
                         "fp":  "6616b31d8333b3fd",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  166,
                         "length":  45,
                         "status":  "protected"
@@ -72,7 +72,7 @@
                         "fp":  "285ece06a10bd60b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  205,
                         "length":  22,
                         "status":  "protected"
@@ -82,7 +82,7 @@
                         "fp":  "de8a51dacf3f6569",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  209,
                         "length":  20,
                         "status":  "protected"
@@ -92,7 +92,7 @@
                         "fp":  "9467cc3e9af50331",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  212,
                         "length":  25,
                         "status":  "protected"
@@ -102,7 +102,7 @@
                         "fp":  "8fbe3651203a1e0e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  276,
                         "length":  50,
                         "status":  "protected"
@@ -112,7 +112,7 @@
                         "fp":  "2370b57242ff856d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  283,
                         "length":  23,
                         "status":  "protected"
@@ -122,7 +122,7 @@
                         "fp":  "eaa32b01e20b0311",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  285,
                         "length":  40,
                         "status":  "protected"
@@ -132,7 +132,7 @@
                         "fp":  "5869b359dc57cdae",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  288,
                         "length":  29,
                         "status":  "protected"
@@ -142,7 +142,7 @@
                         "fp":  "461f7a6d90dd9947",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  294,
                         "length":  18,
                         "status":  "protected"
@@ -152,7 +152,7 @@
                         "fp":  "95902b4f43def564",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  296,
                         "length":  54,
                         "status":  "protected"
@@ -162,7 +162,7 @@
                         "fp":  "5869b359dc57cdae",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  299,
                         "length":  29,
                         "status":  "protected"
@@ -172,7 +172,7 @@
                         "fp":  "9ec33256857c262c",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  304,
                         "length":  19,
                         "status":  "protected"
@@ -182,7 +182,7 @@
                         "fp":  "de8c997d99c573ef",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  306,
                         "length":  30,
                         "status":  "protected"
@@ -192,7 +192,7 @@
                         "fp":  "5869b359dc57cdae",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  309,
                         "length":  29,
                         "status":  "protected"
@@ -202,7 +202,7 @@
                         "fp":  "2d8accc0096b1d4d",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  315,
                         "length":  18,
                         "status":  "protected"
@@ -212,7 +212,7 @@
                         "fp":  "221f3c3aa4c9535e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  317,
                         "length":  43,
                         "status":  "protected"
@@ -222,7 +222,7 @@
                         "fp":  "5869b359dc57cdae",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  320,
                         "length":  29,
                         "status":  "protected"
@@ -232,7 +232,7 @@
                         "fp":  "83b14ab5a23a40cc",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  77,
                         "length":  39,
                         "status":  "protected"
@@ -242,7 +242,7 @@
                         "fp":  "73f567fca9418a44",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  83,
                         "length":  81,
                         "status":  "protected"
@@ -252,7 +252,7 @@
                         "fp":  "8553be414e3fd209",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.cpp",
+                        "file":  "src/auth/license_provider.cpp",
                         "line":  88,
                         "length":  61,
                         "status":  "protected"
@@ -262,7 +262,7 @@
                         "fp":  "914ead183317ac32",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.h",
+                        "file":  "src/auth/license_provider.h",
                         "line":  82,
                         "length":  47,
                         "status":  "protected"
@@ -272,7 +272,7 @@
                         "fp":  "914ead183317ac32",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.h",
+                        "file":  "src/auth/license_provider.h",
                         "line":  85,
                         "length":  47,
                         "status":  "protected"
@@ -282,7 +282,7 @@
                         "fp":  "914ead183317ac32",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.h",
+                        "file":  "src/auth/license_provider.h",
                         "line":  88,
                         "length":  47,
                         "status":  "protected"
@@ -292,7 +292,7 @@
                         "fp":  "914ead183317ac32",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.h",
+                        "file":  "src/auth/license_provider.h",
                         "line":  91,
                         "length":  47,
                         "status":  "protected"
@@ -302,7 +302,7 @@
                         "fp":  "9467cc3e9af50331",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_gateway.h",
+                        "file":  "src/auth/license_provider.h",
                         "line":  95,
                         "length":  25,
                         "status":  "protected"
@@ -312,7 +312,7 @@
                         "fp":  "42056fc80087e1bb",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_hwid_override.cpp",
+                        "file":  "src/auth/license_hwid_override.cpp",
                         "line":  30,
                         "length":  31,
                         "status":  "unprotected"
@@ -322,7 +322,7 @@
                         "fp":  "d986374cb1272e1b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_hwid_override.cpp",
+                        "file":  "src/auth/license_hwid_override.cpp",
                         "line":  30,
                         "length":  11,
                         "status":  "unprotected"
@@ -332,7 +332,7 @@
                         "fp":  "bbc5e661e106c6dc",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  126,
                         "length":  6,
                         "status":  "unprotected"
@@ -342,7 +342,7 @@
                         "fp":  "385531b64d1d1c1b",
                         "category":  "url",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  158,
                         "length":  28,
                         "status":  "protected"
@@ -352,7 +352,7 @@
                         "fp":  "cbfa595aab416c92",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  201,
                         "length":  23,
                         "status":  "protected"
@@ -362,7 +362,7 @@
                         "fp":  "3cf84acad2f5f1ee",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  203,
                         "length":  41,
                         "status":  "protected"
@@ -372,7 +372,7 @@
                         "fp":  "e6013f7b8128fc68",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  205,
                         "length":  15,
                         "status":  "protected"
@@ -382,7 +382,7 @@
                         "fp":  "acc29aed243c49a4",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  212,
                         "length":  30,
                         "status":  "protected"
@@ -392,7 +392,7 @@
                         "fp":  "9a45a78b8185183b",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  219,
                         "length":  32,
                         "status":  "protected"
@@ -402,7 +402,7 @@
                         "fp":  "aee408847d35e44e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  220,
                         "length":  7,
                         "status":  "protected"
@@ -412,7 +412,7 @@
                         "fp":  "1f83bdf8f66c1059",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  223,
                         "length":  37,
                         "status":  "protected"
@@ -422,7 +422,7 @@
                         "fp":  "e6013f7b8128fc68",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  226,
                         "length":  15,
                         "status":  "protected"
@@ -432,7 +432,7 @@
                         "fp":  "3cf84acad2f5f1ee",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  228,
                         "length":  41,
                         "status":  "protected"
@@ -442,7 +442,7 @@
                         "fp":  "8782c7c9f23247e7",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  235,
                         "length":  24,
                         "status":  "protected"
@@ -452,7 +452,7 @@
                         "fp":  "9870afd484efc5a6",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  235,
                         "length":  25,
                         "status":  "protected"
@@ -462,7 +462,7 @@
                         "fp":  "3cf84acad2f5f1ee",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  240,
                         "length":  41,
                         "status":  "protected"
@@ -472,7 +472,7 @@
                         "fp":  "f1d92d967ae1aca4",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  276,
                         "length":  29,
                         "status":  "protected"
@@ -482,7 +482,7 @@
                         "fp":  "1b8b53a3b3fa2825",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  283,
                         "length":  31,
                         "status":  "protected"
@@ -492,7 +492,7 @@
                         "fp":  "aee408847d35e44e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  284,
                         "length":  7,
                         "status":  "protected"
@@ -502,7 +502,7 @@
                         "fp":  "3cf84acad2f5f1ee",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  291,
                         "length":  41,
                         "status":  "protected"
@@ -512,7 +512,7 @@
                         "fp":  "3cf84acad2f5f1ee",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  310,
                         "length":  41,
                         "status":  "protected"
@@ -522,7 +522,7 @@
                         "fp":  "3cf84acad2f5f1ee",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  326,
                         "length":  41,
                         "status":  "protected"
@@ -532,7 +532,7 @@
                         "fp":  "3cf84acad2f5f1ee",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  343,
                         "length":  41,
                         "status":  "protected"
@@ -542,7 +542,7 @@
                         "fp":  "00270cf63f93c307",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  354,
                         "length":  6,
                         "status":  "unprotected"
@@ -552,7 +552,7 @@
                         "fp":  "00270cf63f93c307",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  356,
                         "length":  6,
                         "status":  "unprotected"
@@ -562,7 +562,7 @@
                         "fp":  "c31efeb82060498b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  364,
                         "length":  18,
                         "status":  "unprotected"
@@ -572,7 +572,7 @@
                         "fp":  "c31efeb82060498b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  366,
                         "length":  18,
                         "status":  "unprotected"
@@ -582,7 +582,7 @@
                         "fp":  "da4785f02873b796",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  373,
                         "length":  22,
                         "status":  "protected"
@@ -592,7 +592,7 @@
                         "fp":  "910f23107b79d737",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  375,
                         "length":  28,
                         "status":  "protected"
@@ -602,7 +602,7 @@
                         "fp":  "7c8b6a2304d76fd6",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  383,
                         "length":  45,
                         "status":  "protected"
@@ -612,7 +612,7 @@
                         "fp":  "3317dbc45dc5d956",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  387,
                         "length":  24,
                         "status":  "protected"
@@ -622,7 +622,7 @@
                         "fp":  "435d700b8032d779",
                         "category":  "path",
                         "sensitivity":  "medium",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  41,
                         "length":  21,
                         "status":  "unprotected"
@@ -632,7 +632,7 @@
                         "fp":  "611496f412cac947",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  42,
                         "length":  7,
                         "status":  "unprotected"
@@ -642,7 +642,7 @@
                         "fp":  "f2f92ba55da2180e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  43,
                         "length":  7,
                         "status":  "unprotected"
@@ -652,7 +652,7 @@
                         "fp":  "fa64ea1e82e1206f",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  56,
                         "length":  7,
                         "status":  "protected"
@@ -662,7 +662,7 @@
                         "fp":  "3dcd80f1b15f796e",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  57,
                         "length":  9,
                         "status":  "protected"
@@ -672,7 +672,7 @@
                         "fp":  "f77d1bb58da886e3",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  57,
                         "length":  7,
                         "status":  "protected"
@@ -682,7 +682,7 @@
                         "fp":  "3009be769fb8f956",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  59,
                         "length":  7,
                         "status":  "protected"
@@ -692,7 +692,7 @@
                         "fp":  "b38d9d168c3aedf1",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  59,
                         "length":  10,
                         "status":  "protected"
@@ -702,7 +702,7 @@
                         "fp":  "81c7a92cf0442539",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  60,
                         "length":  17,
                         "status":  "protected"
@@ -712,7 +712,7 @@
                         "fp":  "ba691ba042bcedd9",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  60,
                         "length":  11,
                         "status":  "protected"
@@ -722,7 +722,7 @@
                         "fp":  "11b34d79b407d9a8",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  61,
                         "length":  17,
                         "status":  "protected"
@@ -732,7 +732,7 @@
                         "fp":  "db7ecd42e6c91ada",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  61,
                         "length":  17,
                         "status":  "protected"
@@ -742,7 +742,7 @@
                         "fp":  "bc45e91a086497cd",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  63,
                         "length":  4,
                         "status":  "protected"
@@ -752,7 +752,7 @@
                         "fp":  "4bb47f186df233e4",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  64,
                         "length":  7,
                         "status":  "protected"
@@ -762,7 +762,7 @@
                         "fp":  "7b412527489f5ffe",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  64,
                         "length":  6,
                         "status":  "protected"
@@ -772,7 +772,7 @@
                         "fp":  "5f282d5ca7a91a1b",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  82,
                         "length":  8,
                         "status":  "protected"
@@ -782,7 +782,7 @@
                         "fp":  "ba7e199eff3aed1f",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  86,
                         "length":  5,
                         "status":  "protected"
@@ -792,7 +792,7 @@
                         "fp":  "fe0f678a47c7b542",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  86,
                         "length":  4,
                         "status":  "protected"
@@ -802,7 +802,7 @@
                         "fp":  "bf3cd93d42ef375f",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  89,
                         "length":  5,
                         "status":  "protected"
@@ -812,7 +812,7 @@
                         "fp":  "f9d3913912fc0e63",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  89,
                         "length":  6,
                         "status":  "protected"
@@ -822,7 +822,7 @@
                         "fp":  "2dcf6978f3299649",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  91,
                         "length":  7,
                         "status":  "protected"
@@ -832,7 +832,7 @@
                         "fp":  "65bdafd5f6fe8f61",
                         "category":  "auth",
                         "sensitivity":  "high",
-                        "file":  "src/auth/keyauth_remote_provider.cpp",
+                        "file":  "src/auth/license_remote_provider.cpp",
                         "line":  91,
                         "length":  8,
                         "status":  "protected"

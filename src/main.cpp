@@ -86,7 +86,7 @@
 #include <string>
 #include <thread>
 
-#if (defined(OMNIGHOST_PUBLISH_BUILD) || defined(OMNIGHOST_PRIVATE_DEV_BUILD)) && (!defined(OMNIGHOST_KEYAUTH_ENABLED) || defined(OMNIGHOST_SKIP_KEYAUTH))
+#if (defined(OMNIGHOST_PUBLISH_BUILD) || defined(OMNIGHOST_PRIVATE_DEV_BUILD)) && (!defined(OMNIGHOST_SUPABASE_ENABLED) || defined(OMNIGHOST_SKIP_SUPABASE))
 #error Publish and private Development builds must retain a configured entitlement provider.
 #endif
 

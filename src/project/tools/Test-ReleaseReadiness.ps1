@@ -16,8 +16,8 @@ if ($project -match 'src\\tests\\|src\\launcher\\license_page\.cpp|src\project\t
     throw 'O executável ainda inclui testes ou a página de licença local obsoleta.'
 }
 $main = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\main.cpp'))
-if ($main -notmatch 'OMNIGHOST_PUBLISH_BUILD.*OMNIGHOST_SKIP_KEYAUTH') {
-    throw 'Publish não bloqueia a desativação do KeyAuth.'
+if ($main -notmatch 'OMNIGHOST_PUBLISH_BUILD.*OMNIGHOST_SKIP_SUPABASE') {
+    throw 'Publish não bloqueia a desativação do fornecedor de licenças.'
 }
 
 $version = [IO.File]::ReadAllText((Join-Path $ProjectDir 'src\project\config\release\version.txt')).Trim()

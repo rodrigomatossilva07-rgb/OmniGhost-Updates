@@ -39,7 +39,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 # MSVC: Warnings
 if (MSVC)
-    # KeyAuth's API objects were built against the dynamic MSVC runtime. Keep
+    # The bundled license provider objects were built against the dynamic MSVC runtime. Keep
     # OmniGhost and every FetchContent dependency on that same runtime.
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
     if (CMAKE_BUILD_TYPE STREQUAL "Release" OR CMAKE_BUILD_TYPE STREQUAL "Publish")
@@ -54,7 +54,7 @@ endif()
 # Security hardening
 if (MSVC)
     # /DYNAMICBASE and /NXCOMPAT are linker switches, not compiler switches.
-    # The bundled KeyAuth binary predates /guard:ehcont.  Enabling it for our
+    # The bundled license provider binary predates /guard:ehcont.  Enabling it for our
     # objects makes the linker reject that trusted, prebuilt dependency.  CFG
     # remains enabled; EH continuation metadata must only be enabled when every
     # static dependency is rebuilt with the same toolchain switch.
@@ -313,9 +313,9 @@ endif()
 
 if (CMAKE_BUILD_TYPE STREQUAL "Development")
     # Development is a separately authenticated, private update channel.  It
-    # deliberately keeps the normal KeyAuth/website login instead of using a
+    # deliberately keeps the normal license/website login instead of using a
     # local bypass, and can never select the public Stable channel at runtime.
-    add_compile_definitions(OMNIGHOST_DEV_BUILD OMNIGHOST_PRIVATE_DEV_BUILD OMNIGHOST_KEYAUTH_ENABLED)
+    add_compile_definitions(OMNIGHOST_DEV_BUILD OMNIGHOST_PRIVATE_DEV_BUILD OMNIGHOST_LICENSE_ENABLED)
     set(OMNIGHOST_DEVELOPMENT_VERSION_FILE "${CMAKE_CURRENT_SOURCE_DIR}/src/project/config/release/development-version.txt")
     if (NOT EXISTS "${OMNIGHOST_DEVELOPMENT_VERSION_FILE}")
         message(FATAL_ERROR "Development version file missing: ${OMNIGHOST_DEVELOPMENT_VERSION_FILE}")
@@ -331,7 +331,7 @@ endif()
 if (CMAKE_BUILD_TYPE STREQUAL "Publish")
     # Keep the same entitlement-provider definition used by the legacy
     # Publish project configuration.
-    add_compile_definitions(OMNIGHOST_PUBLISH_BUILD OMNIGHOST_KEYAUTH_ENABLED)
+    add_compile_definitions(OMNIGHOST_PUBLISH_BUILD OMNIGHOST_LICENSE_ENABLED)
 endif()
 
 # =============================================================================
@@ -403,15 +403,15 @@ list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/games/Fivem/dumper/.*\\.cpp$
 # O dumper do RobRun tem own main() e produz um EXE de linha de comando separado.
 list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/games/RobRun/dumper/.*\\.cpp$")
 
-# Todos os mÃ³dulos de launcher, config, updater, window, security e keyauth
+# Todos os mÃ³dulos de launcher, config, updater, window, security e licenças
 # sÃ£o agora compilados dentro do OmniGhost.exe. Nenhum Ã© excluÃ­do por glob.
 
-# qrcodegen (vendored com o SDK KeyAuth) Ã© adicionado explicitamente para que
+# qrcodegen (vendored com o SDK de licenças) Ã© adicionado explicitamente para que
 # os sÃ­mbolos QrCode resolvam no tempo de link.
 set(OMNIGHOST_QRCODE_SOURCES
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/QRCode/qrcode.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/QRCode/qr.png.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/QRCode/pingout.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/QRCode/qrcode.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/QRCode/qr.png.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/QRCode/pingout.cpp"
 )
 list(APPEND OMNIGHOST_SOURCES ${OMNIGHOST_QRCODE_SOURCES})
 
@@ -426,8 +426,8 @@ set(OMNIGHOST_LEGACY_WIDGET_SOURCES
 )
 set_source_files_properties(${OMNIGHOST_LEGACY_WIDGET_SOURCES}
     PROPERTIES COMPILE_DEFINITIONS "CyberWidgets=OmniGhostLegacyWidgets")
-# OmniGhost usa o SDK binÃ¡rio do KeyAuth vinculado abaixo. A implementaÃ§Ã£o
-# prÃ³pria de identificador de hardware permanece em auth/keyauth_hwid_override.cpp.
+# OmniGhost usa o SDK binÃ¡rio de licenças vinculado abaixo. A implementaÃ§Ã£o
+# prÃ³pria de identificador de hardware permanece em auth/license_hwid_override.cpp.
 
 # =============================================================================
 # Resources
@@ -489,13 +489,13 @@ add_executable(OmniGhost WIN32 ${OMNIGHOST_SOURCES} ${RESOURCE_FILE})
 #     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
 # )
 
-# KeyAuth ships a vendored, older nlohmann/json copy.  Treat only that SDK as
-# external so MSVC's /WX policy continues to protect OmniGhost source without
-# failing the build on warnings originating inside third-party headers.
+# O fornecedor de licenças disponibiliza uma cÃ³pia mais antiga do nlohmann/json.  Tratar apenas esse SDK como
+# externo para que a política /WX do MSVC continue a proteger o cÃ³digo OmniGhost sem
+# falhar na compilação devido a avisos originados em cabeçalhos de terceiros.
 target_include_directories(OmniGhost SYSTEM PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/libsodium
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/libsodium
 )
 
 # Configuration serialization is only used for configuration I/O.
@@ -535,14 +535,14 @@ target_compile_options(OmniGhost PRIVATE
 if (MSVC)
     target_link_options(OmniGhost PRIVATE
         "/MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/src/project/resources/app.manifest"
-        # Some archived KeyAuth helper objects still request LIBCMT even though
+        # Some archived license provider objects still request LIBCMT even though
         # the API objects use the dynamic runtime.  Do not link a second CRT;
         # resolve them through the single /MD runtime selected above.
         "/NODEFAULTLIB:LIBCMT"
     )
     # Suppress the ATL default library directive embedded in the prebuilt
-    # KeyAuth library_x64.lib. ATL is not installed on this machine; the
-    # KeyAuth API calls resolve through library_x64.lib itself.
+    # license provider library_x64.lib. ATL is not installed on this machine; the
+    # license provider API calls resolve through library_x64.lib itself.
     target_link_options(OmniGhost PRIVATE "/NODEFAULTLIB:atls.lib")
 
     # Keep a local map for Release crash diagnosis. It is emitted beside the
@@ -572,19 +572,19 @@ if (WIN32)
         "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/dma_stack/lib/leechcore.lib"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/dma_stack/lib/vmm.lib"
     )
-    # KeyAuth's declarations are header-only, but the API implementation and
-    # its crypto/HTTP dependencies are supplied as bundled import libraries.
-    # Link them explicitly so Publish retains the configured entitlement
-    # provider instead of leaving unresolved KeyAuth::api symbols.
-    # KeyAuth prebuilt library plus its bundled crypto/HTTP dependencies.
+    # O fornecedor de licenças tem declarações apenas em cabeçalho, mas a sua
+    # implementação e as dependências cripto/HTTP são fornecidas como bibliotecas
+    # de importação agrupadas. Ligue-as explicitamente para que Publish retenha
+    # o fornecedor de licenças configurado em vez de deixar símbolos não
+    # resolvidos.
     target_link_libraries(OmniGhost PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/library_x64.lib"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/curl/libcurl.lib"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/libsodium/libsodium.lib"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/keyauth/x64/lib/curl/zlib.lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/library_x64.lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/curl/libcurl.lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/libsodium/libsodium.lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/curl/zlib.lib"
     )
-    target_compile_definitions(OmniGhost PRIVATE OMNIGHOST_KEYAUTH_AVAILABLE=1)
-    # ATL stub for the prebuilt KeyAuth library (ATL SDK not installed).
+    target_compile_definitions(OmniGhost PRIVATE OMNIGHOST_LICENSE_AVAILABLE=1)
+    # Stub de ATL para a biblioteca pré-compilada de licenças (SDK ATL não instalado).
     target_sources(OmniGhost PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/src/auth/stubs/atl_stub.cpp"
     )

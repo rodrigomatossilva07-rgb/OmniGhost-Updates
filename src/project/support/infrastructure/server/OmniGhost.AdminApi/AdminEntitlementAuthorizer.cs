@@ -6,7 +6,7 @@ namespace OmniGhost.AdminApi;
 
 public sealed record AuthorizationResult(bool Authorized, string Reason);
 
-public sealed class AdminEntitlementAuthorizer(AdminOptions options, KeyAuthSellerClient keyAuth)
+public sealed class AdminEntitlementAuthorizer(AdminOptions options, LicenseSellerClient license)
 {
     private sealed record CacheEntry(DateTimeOffset ValidUntil, AuthorizationResult Result);
     private readonly ConcurrentDictionary<string, CacheEntry> cache = new(StringComparer.OrdinalIgnoreCase);
@@ -20,7 +20,7 @@ public sealed class AdminEntitlementAuthorizer(AdminOptions options, KeyAuthSell
         if (!forceRefresh && cache.TryGetValue(actor, out var cached) && cached.ValidUntil > now)
             return cached.Result;
 
-        var response = await keyAuth.CallAsync("userdata", cancellationToken,
+        var response = await license.CallAsync("userdata", cancellationToken,
             new KeyValuePair<string, string?>("user", actor));
         var result = response.Success
             ? EvaluateSubscriptions(response.Payload["subscriptions"] as JsonArray, now)
@@ -31,7 +31,7 @@ public sealed class AdminEntitlementAuthorizer(AdminOptions options, KeyAuthSell
 
     public AuthorizationResult EvaluateSubscriptions(JsonArray? subscriptions, DateTimeOffset now)
     {
-        if (subscriptions is null) return new(false, "KeyAuth did not return subscriptions.");
+        if (subscriptions is null) return new(false, "License provider did not return subscriptions.");
         foreach (var entry in subscriptions.OfType<JsonObject>()) {
             var name = ReadString(entry, "subscription") ?? ReadString(entry, "name");
             if (!string.Equals(name, options.RequiredSubscription, StringComparison.OrdinalIgnoreCase)) continue;

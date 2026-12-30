@@ -19,7 +19,7 @@ LeechCore
   Upstream: https://github.com/ufrisk/LeechCore
   Declared repository license: GNU General Public License v3.0 (GPL-3.0).
 
-Tiny PNG Output in the bundled KeyAuth static library
+Tiny PNG Output in the bundled license provider static library
   Upstream: https://www.nayuki.io/page/tiny-png-output
   The local header declares LGPL-3.0-or-later. The binary contains TinyPngOut.
   Distribution obligations for static linking remain to be resolved.
@@ -38,9 +38,9 @@ Leaflet
   Leaflet is loaded at runtime from the unpkg CDN; it is not copied into the
   OmniGhost executable.
 
-KeyAuth C++ SDK
-  Upstream: https://github.com/KeyAuth/KeyAuth-CPP-Example
-  Bundled under: src/project/third_party/keyauth/x64
+License Provider SDK
+  Upstream: https://github.com/OmniGhost/License-CPP-Example
+  Bundled under: src/project/third_party/license/x64
   Preserve the upstream licence and notices included with the SDK and its
   bundled curl, libsodium, nlohmann/json and QR-code dependencies.
 

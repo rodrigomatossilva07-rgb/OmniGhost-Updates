@@ -436,7 +436,7 @@ function Get-Classification {
         $result.Category = 'credential'; $result.Sensitivity = 'high'; $result.Eligible = $true
         return $result
     }
-    if ($text -match '(?i)(\.dll\b|\.exe\b|\.json\b|SOFTWARE\\|%LOCALAPPDATA%|/api/|\.com\b|\.win\b|trycloudflare\.com|keyauth)') {
+    if ($text -match '(?i)(\.dll\b|\.exe\b|\.json\b|SOFTWARE\\|%LOCALAPPDATA%|/api/|\.com\b|\.win\b|trycloudflare\.com|license)') {
         $result.Category = 'path'; $result.Sensitivity = 'medium'; $result.Eligible = $true
         return $result
     }
@@ -1051,7 +1051,7 @@ char ch = 'x'; // 'not a string'
 const char* f = OGS_LIT("already protected");
 /* block "comment" */
 const char* g = "https://api.example.com/v1/endpoint";
-const char* h = OGS_ONE("https://keyauth.win/api/1.3/");
+const char* h = OGS_ONE("https://license.omnighost.app/api/1.3/");
 '@
         $samplePath = Join-Path $fixtureDir 'sample.cpp'
         [System.IO.File]::WriteAllText($samplePath, $sample, $Utf8NoBom)
@@ -1077,7 +1077,7 @@ const char* h = OGS_ONE("https://keyauth.win/api/1.3/");
         & $assert 'no comment content' (-not ($texts -contains 'not a string'))
 
         $protected = @($literals | Where-Object { $_.Protected } | ForEach-Object { $_.Text })
-        & $assert 'wrapper span detection' ($protected.Count -eq 2 -and $protected -contains 'already protected' -and $protected -contains 'https://keyauth.win/api/1.3/')
+        & $assert 'wrapper span detection' ($protected.Count -eq 2 -and $protected -contains 'already protected' -and $protected -contains 'https://license.omnighost.app/api/1.3/')
 
         $urlEntry = @($literals | Where-Object { $_.Text -eq 'https://api.example.com/v1/endpoint' })[0]
         $classification = Get-Classification -Literal $urlEntry -RelativePath 'src/x/y.cpp'
