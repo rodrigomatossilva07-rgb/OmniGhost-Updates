@@ -268,18 +268,18 @@ LicenseResult SupabaseAuthProvider::HttpAuthRequest(std::string_view method, std
         !WinHttpReceiveResponse(request.get(), nullptr)) {
         const DWORD error = GetLastError();
         return {error == ERROR_WINHTTP_TIMEOUT ? 408 : 0, {},
-                OGS_LIT("NÃ£o foi possÃ­vel receber uma resposta do Supabase."), "supabase.connection_failed", {}};
+                OGS_LIT("NÃ£o foi possÃ­vel receber uma resposta do Supabase."), "supabase.connection_failed", std::chrono::system_clock::time_point{}};
     }
 
     DWORD status = 0, statusSize = sizeof(status);
     if (!WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
                              WINHTTP_HEADER_NAME_BY_INDEX, &status, &statusSize, WINHTTP_NO_HEADER_INDEX))
-        return {0, {}, OGS_LIT("Resposta HTTP invÃ¡lida."), "supabase.invalid_response", {}};
+        return {0, {}, OGS_LIT("Resposta HTTP invÃ¡lida."), "supabase.invalid_response", std::chrono::system_clock::time_point{}};
 
     std::string responseBody;
     while (true) {
         if (std::chrono::steady_clock::now() > std::chrono::steady_clock::now() + std::chrono::seconds(kRequestTimeoutSeconds)) {
-            return {408, {}, OGS_LIT("O Supabase demorou demasiado a responder."), "supabase.timeout", {}};
+            return {408, {}, OGS_LIT("O Supabase demorou demasiado a responder."), "supabase.timeout", std::chrono::system_clock::time_point{}};
         }
         DWORD available = 0;
         if (!WinHttpQueryDataAvailable(request.get(), &available)) {
@@ -287,13 +287,13 @@ LicenseResult SupabaseAuthProvider::HttpAuthRequest(std::string_view method, std
         }
         if (available == 0) break;
         if (available > kMaximumResponseBytes || responseBody.size() > kMaximumResponseBytes - available) {
-            return {0, {}, OGS_LIT("A resposta do servidor excedeu o limite permitido."), "supabase.response_too_large", {}};
+            return {0, {}, OGS_LIT("A resposta do servidor excedeu o limite permitido."), "supabase.response_too_large", std::chrono::system_clock::time_point{}};
         }
         auto previous = responseBody.size();
         responseBody.resize(previous + available);
         DWORD read = 0;
         if (!WinHttpReadData(request.get(), responseBody.data() + previous, available, &read)) {
-            return {0, {}, OGS_LIT("NÃ£o foi possÃ­vel ler a resposta do servidor."), "supabase.connection_failed", {}};
+            return {0, {}, OGS_LIT("NÃ£o foi possÃ­vel ler a resposta do servidor."), "supabase.connection_failed", std::chrono::system_clock::time_point{}};
         }
         responseBody.resize(previous + read);
         if (read == 0) break;
@@ -305,11 +305,11 @@ LicenseResult SupabaseAuthProvider::HttpAuthRequest(std::string_view method, std
 LicenseResult SupabaseAuthProvider::ParseAuthResponse(int statusCode, std::string_view body,
                                                        std::string_view diagnosticPrefix) const {
     if (statusCode >= 200 && statusCode < 300) {
-        return {LicenseStatus::Valid, std::string(body), std::string(diagnosticPrefix) + ".ok", {}};
+        return {LicenseStatus::Valid, std::string(body), std::string(diagnosticPrefix) + ".ok", std::chrono::system_clock::time_point{}};
     }
     auto diagnostic = DiagnosticForHttp(statusCode);
     auto message = ErrorTextForHttp(statusCode, body, OGS_LIT("O servidor recusou o pedido."));
-    return {StatusForHttp(statusCode), std::move(message), std::move(diagnostic), {}};
+    return {StatusForHttp(statusCode), std::move(message), std::move(diagnostic), std::chrono::system_clock::time_point{}};
 }
 
 bool SupabaseAuthProvider::IsConfigured() const noexcept {
@@ -353,9 +353,9 @@ void SupabaseAuthProvider::ClearState() noexcept {
 LicenseResult SupabaseAuthProvider::Login(std::string_view email, std::string_view password,
                                           std::stop_token stopToken) {
     if (stopToken.stop_requested())
-        return {LicenseStatus::Cancelled, OGS_LIT("AutenticaÃ§Ã£o cancelada."), "supabase.cancelled", {}};
+        return {LicenseStatus::Cancelled, OGS_LIT("AutenticaÃ§Ã£o cancelada."), "supabase.cancelled", std::chrono::system_clock::time_point{}};
     if (email.empty() || password.empty())
-        return {LicenseStatus::Invalid, OGS_LIT("Introduz o email e a palavra-passe."), "supabase.invalid_input", {}};
+        return {LicenseStatus::Invalid, OGS_LIT("Introduz o email e a palavra-passe."), "supabase.invalid_input", std::chrono::system_clock::time_point{}};
 
     std::string body = OGS_LIT("{\"email\":\"") + JsonEscape(email) +
         OGS_LIT("\",\"password\":\"") + JsonEscape(password) + "\"}";
@@ -415,9 +415,9 @@ LicenseResult SupabaseAuthProvider::Login(std::string_view email, std::string_vi
 LicenseResult SupabaseAuthProvider::Register(std::string_view email, std::string_view password,
                                              std::string_view licenseKey, std::stop_token stopToken) {
     if (stopToken.stop_requested())
-        return {LicenseStatus::Cancelled, OGS_LIT("Registo cancelado."), "supabase.cancelled", {}};
+        return {LicenseStatus::Cancelled, OGS_LIT("Registo cancelado."), "supabase.cancelled", std::chrono::system_clock::time_point{}};
     if (email.empty() || password.empty() || licenseKey.empty())
-        return {LicenseStatus::Invalid, OGS_LIT("Introduz email, palavra-passe e chave de licenÃ§a."), "supabase.invalid_input", {}};
+        return {LicenseStatus::Invalid, OGS_LIT("Introduz email, palavra-passe e chave de licenÃ§a."), "supabase.invalid_input", std::chrono::system_clock::time_point{}};
 
     std::string body = OGS_LIT("{\"email\":\"") + JsonEscape(email) +
         OGS_LIT("\",\"password\":\"") + JsonEscape(password) +
@@ -433,9 +433,9 @@ LicenseResult SupabaseAuthProvider::Register(std::string_view email, std::string
 
 LicenseResult SupabaseAuthProvider::Activate(std::string_view licenseKey, std::stop_token stopToken) {
     if (stopToken.stop_requested())
-        return {LicenseStatus::Cancelled, OGS_LIT("AtivaÃ§Ã£o cancelada."), "supabase.cancelled", {}};
+        return {LicenseStatus::Cancelled, OGS_LIT("AtivaÃ§Ã£o cancelada."), "supabase.cancelled", std::chrono::system_clock::time_point{}};
     if (licenseKey.empty())
-        return {LicenseStatus::Invalid, OGS_LIT("Introduz uma chave de licenÃ§a."), "supabase.invalid_input", {}};
+        return {LicenseStatus::Invalid, OGS_LIT("Introduz uma chave de licenÃ§a."), "supabase.invalid_input", std::chrono::system_clock::time_point{}};
 
     // Activation via Supabase edge function or RPC
     std::string body = OGS_LIT("{\"license_key\":\"") + JsonEscape(licenseKey) + "\"}";
@@ -461,9 +461,9 @@ LicenseResult SupabaseAuthProvider::Activate(std::string_view licenseKey, std::s
 LicenseResult SupabaseAuthProvider::Upgrade(std::string_view username, std::string_view licenseKey,
                                             std::stop_token stopToken) {
     if (stopToken.stop_requested())
-        return {LicenseStatus::Cancelled, OGS_LIT("Upgrade cancelado."), "supabase.cancelled", {}};
+        return {LicenseStatus::Cancelled, OGS_LIT("Upgrade cancelado."), "supabase.cancelled", std::chrono::system_clock::time_point{}};
     if (username.empty() || licenseKey.empty())
-        return {LicenseStatus::Invalid, OGS_LIT("Introduz o utilizador e a chave de licenÃ§a."), "supabase.invalid_input", {}};
+        return {LicenseStatus::Invalid, OGS_LIT("Introduz o utilizador e a chave de licenÃ§a."), "supabase.invalid_input", std::chrono::system_clock::time_point{}};
 
     std::string body = OGS_LIT("{\"username\":\"") + JsonEscape(username) +
         OGS_LIT("\",\"license_key\":\"") + JsonEscape(licenseKey) + "\"}";
@@ -500,7 +500,7 @@ LicenseResult SupabaseAuthProvider::CheckSession(std::stop_token stopToken) {
     {
         std::lock_guard lock(stateMutex_);
         if (currentAccessToken_.empty())
-            return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o nÃ£o iniciada."), "supabase.session_missing", {}};
+            return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o nÃ£o iniciada."), "supabase.session_missing", std::chrono::system_clock::time_point{}};
         accessToken = currentAccessToken_;
     }
 
@@ -516,20 +516,20 @@ LicenseResult SupabaseAuthProvider::CheckSession(std::stop_token stopToken) {
     switch (result.statusCode) {
     case 401:
         ClearState();
-        return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o expirada ou revogada. Inicie sessÃ£o novamente."), "supabase.session_expired_or_revoked", {}};
+        return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o expirada ou revogada. Inicie sessÃ£o novamente."), "supabase.session_expired_or_revoked", std::chrono::system_clock::time_point{}};
     case 403:
         ClearState();
-        return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o revogada por administraÃ§Ã£o. Contacte o suporte."), "supabase.session_revoked", {}};
+        return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o revogada por administraÃ§Ã£o. Contacte o suporte."), "supabase.session_revoked", std::chrono::system_clock::time_point{}};
     case 408:
-        return {LicenseStatus::Timeout, OGS_LIT("O servidor demorou demasiado a responder. Tente novamente."), "supabase.connection_timeout", {}};
+        return {LicenseStatus::Timeout, OGS_LIT("O servidor demorou demasiado a responder. Tente novamente."), "supabase.connection_timeout", std::chrono::system_clock::time_point{}};
     case 0:
     case 502:
     case 503:
     case 504:
-        return {LicenseStatus::Unavailable, OGS_LIT("Servidor indisponÃ­vel temporariamente. Tente novamente mais tarde."), "supabase.server_unavailable", {}};
+        return {LicenseStatus::Unavailable, OGS_LIT("Servidor indisponÃ­vel temporariamente. Tente novamente mais tarde."), "supabase.server_unavailable", std::chrono::system_clock::time_point{}};
     default:
         ClearState();
-        return {LicenseStatus::Invalid, OGS_LIT("Credenciais invÃ¡lidas. Inicie sessÃ£o novamente."), "supabase.invalid_credentials", {}};
+        return {LicenseStatus::Invalid, OGS_LIT("Credenciais invÃ¡lidas. Inicie sessÃ£o novamente."), "supabase.invalid_credentials", std::chrono::system_clock::time_point{}};
     }
 }
 
@@ -540,9 +540,9 @@ LicenseResult SupabaseAuthProvider::Authenticate(std::string_view licenseKey, st
 
 LicenseResult SupabaseAuthProvider::ResetPassword(std::string_view email, std::stop_token stopToken) {
     if (stopToken.stop_requested())
-        return {LicenseStatus::Cancelled, OGS_LIT("OperaÃ§Ã£o cancelada."), "supabase.cancelled", {}};
+        return {LicenseStatus::Cancelled, OGS_LIT("OperaÃ§Ã£o cancelada."), "supabase.cancelled", std::chrono::system_clock::time_point{}};
     if (email.empty())
-        return {LicenseStatus::Invalid, OGS_LIT("Introduz o email."), "supabase.invalid_input", {}};
+        return {LicenseStatus::Invalid, OGS_LIT("Introduz o email."), "supabase.invalid_input", std::chrono::system_clock::time_point{}};
 
     std::string body = OGS_LIT("{\"email\":\"") + JsonEscape(email) +
         OGS_LIT("\",\"redirect_to\":\"https://omnighost.store/auth/callback?next=reset\"}");
@@ -555,7 +555,7 @@ LicenseResult SupabaseAuthProvider::UpdatePassword(std::string_view newPassword,
     {
         std::lock_guard lock(stateMutex_);
         if (currentAccessToken_.empty())
-            return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o nÃ£o iniciada."), "supabase.session_missing", {}};
+            return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o nÃ£o iniciada."), "supabase.session_missing", std::chrono::system_clock::time_point{}};
         accessToken = currentAccessToken_;
     }
 
@@ -568,7 +568,7 @@ LicenseResult SupabaseAuthProvider::UpdateEmail(std::string_view newEmail, std::
     {
         std::lock_guard lock(stateMutex_);
         if (currentAccessToken_.empty())
-            return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o nÃ£o iniciada."), "supabase.session_missing", {}};
+            return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o nÃ£o iniciada."), "supabase.session_missing", std::chrono::system_clock::time_point{}};
         accessToken = currentAccessToken_;
     }
 
@@ -581,7 +581,7 @@ LicenseResult SupabaseAuthProvider::UpdateUsername(std::string_view newUsername,
     {
         std::lock_guard lock(stateMutex_);
         if (currentAccessToken_.empty())
-            return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o nÃ£o iniciada."), "supabase.session_missing", {}};
+            return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o nÃ£o iniciada."), "supabase.session_missing", std::chrono::system_clock::time_point{}};
         accessToken = currentAccessToken_;
     }
 
@@ -595,7 +595,7 @@ LicenseResult SupabaseAuthProvider::LinkDiscord(std::string_view discordId, std:
     {
         std::lock_guard lock(stateMutex_);
         if (currentAccessToken_.empty())
-            return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o nÃ£o iniciada."), "supabase.session_missing", {}};
+            return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o nÃ£o iniciada."), "supabase.session_missing", std::chrono::system_clock::time_point{}};
         accessToken = currentAccessToken_;
     }
 
@@ -609,7 +609,7 @@ LicenseResult SupabaseAuthProvider::UnlinkDiscord(std::stop_token stopToken) {
     {
         std::lock_guard lock(stateMutex_);
         if (currentAccessToken_.empty())
-            return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o nÃ£o iniciada."), "supabase.session_missing", {}};
+            return {LicenseStatus::Invalid, OGS_LIT("SessÃ£o nÃ£o iniciada."), "supabase.session_missing", std::chrono::system_clock::time_point{}};
         accessToken = currentAccessToken_;
     }
 
