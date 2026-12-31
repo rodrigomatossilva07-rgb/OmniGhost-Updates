@@ -420,6 +420,31 @@ function Invoke-Validate {
     Write-Log "DMA dependency stack: VALID"
 }
 
+# Offline fallback must verify the complete recorded local inventory too, not
+# merely whether the core files exist. Never rewrite the manifest on failure.
+function Invoke-ValidateCachedStack {
+    Invoke-Validate
+    $manifest = Get-Content -LiteralPath (Join-Path $Stack "versions.json") -Raw | ConvertFrom-Json
+    foreach ($group in @(
+        @{ Section = 'dlls'; Folder = 'bin'; Extension = '.dll'; Normalize = $false },
+        @{ Section = 'libs'; Folder = 'lib'; Extension = '.lib'; Normalize = $false },
+        @{ Section = 'headers'; Folder = 'include'; Extension = '.h'; Normalize = $true }
+    )) {
+        $entries = @($manifest.pcileech.($group.Section))
+        if ($entries.Count -eq 0 -or -not $entries[0]) { throw "INVALID: cached inventory missing $($group.Section)." }
+        foreach ($entry in $entries) {
+            $name = [string]$entry.name
+            if ([string]::IsNullOrWhiteSpace($name) -or $name -ne [IO.Path]::GetFileName($name) -or
+                [IO.Path]::GetExtension($name) -ine $group.Extension) {
+                throw "INVALID: unsafe cached inventory entry in $($group.Section)."
+            }
+            $file = Join-Path (Join-Path $Stack $group.Folder) $name
+            Assert-ManifestHash $entry.sha256 $file $name -NormalizeText:($group.Normalize)
+        }
+    }
+    Write-Log "Cached dependency inventory: VALID"
+}
+
 function Invoke-Doctor {
     Invoke-Validate
     $custom = Join-Path $Root "src\project\support\infrastructure\runtime\own"
@@ -470,9 +495,25 @@ if ($Check -or $Latest -or $EnsureLatest) {
     Assert-OfficialGitHubUri $ApiPciLeech "PCILeech API"
     Write-Log "Querying official GitHub releases..."
     $headers = @{ "User-Agent" = "OmniGhost-DependencyManager/2" }
-    $mp = Invoke-RestMethod -Uri $apiMp -Headers $headers
-    $lc = Invoke-RestMethod -Uri $apiLc -Headers $headers
-    $pl = Invoke-RestMethod -Uri $ApiPciLeech -Headers $headers
+    try {
+        $mp = Invoke-RestMethod -Uri $apiMp -Headers $headers -TimeoutSec 30
+        $lc = Invoke-RestMethod -Uri $apiLc -Headers $headers -TimeoutSec 30
+        $pl = Invoke-RestMethod -Uri $ApiPciLeech -Headers $headers -TimeoutSec 30
+    } catch {
+        # -EnsureLatest is used by builds. A temporary API outage or rate limit
+        # must not prevent a build using a fully intact, pinned local stack.
+        # An explicit -Latest request remains strict; a failed check must never
+        # be reported as proof that the installed versions are the latest.
+        if (-not $EnsureLatest -or $Latest) { throw }
+        $reason = 'release API unavailable'
+        if ($_.Exception.Message -match 'rate limit|429' -or $_.ErrorDetails.Message -match 'rate limit|429') {
+            $reason = 'GitHub API rate limit reached'
+        }
+        Write-Log "WARNING: $reason; validating the currently installed dependencies."
+        Invoke-ValidateCachedStack
+        Write-Log "Dependency check: LOCAL VALID (latest online versions could not be confirmed). Keeping existing files; build may continue."
+        return
+    }
     Write-Log "Latest MemProcFS tag=$($mp.tag_name)"
     Write-Log "Latest LeechCore tag=$($lc.tag_name)"
     Write-Log "Latest PCILeech tag=$($pl.tag_name)"
