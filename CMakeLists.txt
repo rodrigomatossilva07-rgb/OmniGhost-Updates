@@ -1,8 +1,7 @@
 ﻿cmake_minimum_required(VERSION 3.25 FATAL_ERROR)
 
 # Disable manifest generation entirely to avoid conflicts with our custom manifest
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /MANIFEST:NO")
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} /MANIFEST:NO")
+# /MANIFEST:NO is a linker flag, not a compiler flag
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} /MANIFEST:NO")
 
 # =============================================================================
@@ -10,7 +9,7 @@ set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} /MANIFEST:NO")
 # =============================================================================
 project(OmniGhost
     VERSION 1.5.7
-    LANGUAGES CXX
+    LANGUAGES CXX C
     DESCRIPTION "OmniGhost DMA Overlay - Premium External Cheat Framework"
     HOMEPAGE_URL "https://omnighost.dev"
 )
@@ -48,9 +47,9 @@ if (MSVC)
     # OmniGhost and every FetchContent dependency on that same runtime.
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
     if (CMAKE_BUILD_TYPE STREQUAL "Release" OR CMAKE_BUILD_TYPE STREQUAL "Publish")
-        add_compile_options(/W4 /WX /MP8 /permissive- /Zc:__cplusplus /Zc:preprocessor /Zc:inline /Zc:externConstexpr /wd4710 /wd4711 /wd4514 /wd4820 /wd4100 /wd4201 /wd4244 /wd4267 /wd4365 /wd4625 /wd4626 /wd5026 /wd5027 /wd5039 /wd5045)
+        add_compile_options(/W4 /WX /EHsc /MP8 /permissive- /Zc:__cplusplus /Zc:preprocessor /Zc:inline /Zc:externConstexpr /wd4710 /wd4711 /wd4514 /wd4820 /wd4100 /wd4201 /wd4244 /wd4267 /wd4365 /wd4625 /wd4626 /wd5026 /wd5027 /wd5039 /wd5045)
     else()
-        add_compile_options(/W4 /MP8 /permissive- /Zc:__cplusplus /Zc:preprocessor /Zc:inline /Zc:externConstexpr /wd4710 /wd4711 /wd4514 /wd4820 /wd4100 /wd4201 /wd4244 /wd4267 /wd4365 /wd4625 /wd4626 /wd5026 /wd5027 /wd5039 /wd5045)
+        add_compile_options(/W4 /EHsc /MP8 /permissive- /Zc:__cplusplus /Zc:preprocessor /Zc:inline /Zc:externConstexpr /wd4710 /wd4711 /wd4514 /wd4820 /wd4100 /wd4201 /wd4244 /wd4267 /wd4365 /wd4625 /wd4626 /wd5026 /wd5027 /wd5039 /wd5045)
     endif()
 else()
     add_compile_options(-Wall -Wextra -Wpedantic -Werror=return-type -Werror=uninitialized)
