@@ -51,7 +51,11 @@ void TranslationManager::LoadTranslations(const std::filesystem::path& translati
                     }
                     translations_[static_cast<Language>(i)] = std::move(translations);
                 }
+            } catch (const std::exception& e) {
+                // Ignore parse errors, continue with other languages
+                (void)e;
             } catch (...) {
+                // Ignore unknown parse errors
             }
         }
     }
