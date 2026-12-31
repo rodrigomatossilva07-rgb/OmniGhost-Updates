@@ -38,9 +38,6 @@
 namespace OmniGhost::Licensing {
 namespace {
 
-
-
-
 std::string CurrentExecutablePath() {
     char buffer[MAX_PATH]{};
     const DWORD length = GetModuleFileNameA(nullptr, buffer, MAX_PATH);
@@ -63,31 +60,29 @@ void LogRemoteLogoutFailure(const char* detail) noexcept {
 }
 
 
-
-
 class FakeProviderForFallback final : public OmniGhost::Auth::IRemoteLicenseProvider {
 public:
     [[nodiscard]] bool IsConfigured() const noexcept override { return false; }
 
     [[nodiscard]] std::string GetModulePath() const override { return CurrentExecutablePath(); }
     OmniGhost::Auth::LicenseResult Authenticate(std::string_view, std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviço de licenças não está disponível."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÃ§o de licenÃ§as nÃ£o estÃ¡ disponÃ­vel."), "auth.unavailable", {}};
     }
     OmniGhost::Auth::LicenseResult Login(std::string_view, std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviço de autenticação não está disponível."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÃ§o de autenticaÃ§Ã£o nÃ£o estÃ¡ disponÃ­vel."), "auth.unavailable", {}};
     }
     OmniGhost::Auth::LicenseResult Register(std::string_view, std::string_view, std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviço de autenticação não está disponível."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÃ§o de autenticaÃ§Ã£o nÃ£o estÃ¡ disponÃ­vel."), "auth.unavailable", {}};
     }
     OmniGhost::Auth::LicenseResult Activate(std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviço de autenticação não está disponível."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÃ§o de autenticaÃ§Ã£o nÃ£o estÃ¡ disponÃ­vel."), "auth.unavailable", {}};
     }
     OmniGhost::Auth::LicenseResult Upgrade(std::string_view, std::string_view, std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviço de autenticação não está disponível."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("O serviÃ§o de autenticaÃ§Ã£o nÃ£o estÃ¡ disponÃ­vel."), "auth.unavailable", {}};
     }
     void Logout() noexcept override {}
     OmniGhost::Auth::LicenseResult CheckSession(std::stop_token) override {
-        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("Revalidação indisponível."), "auth.unavailable", {}};
+        return {OmniGhost::Auth::LicenseStatus::NotConfigured, OGS_LIT("RevalidaÃ§Ã£o indisponÃ­vel."), "auth.unavailable", {}};
     }
     [[nodiscard]] std::string CurrentUsername() const override { return {}; }
     [[nodiscard]] std::vector<OmniGhost::Auth::RemoteEntitlement> CurrentEntitlements() const override { return {}; }
@@ -127,7 +122,6 @@ OmniGhost::Auth::LicenseGateway& RemoteGatewayAccessor::Get() {
             }
         }
         if (!gateway) {
-
 
 
             LogLicenseFailure(OGS_CSTR("gateway unavailable; licensing will report NotConfigured"));
@@ -174,8 +168,8 @@ void StartRevalidator() {
             OmniGhost::Auth::LicenseResult result{
                 OmniGhost::Auth::LicenseStatus::Valid, {}, "auth.idle", {}};
             bool checked = false;
+            const auto steadyNow = std::chrono::steady_clock::now();
             if (WebsiteService().IsAuthenticated()) {
-                const auto steadyNow = std::chrono::steady_clock::now();
                 if (WebsiteService().NeedsRenewal(std::chrono::system_clock::now())) {
                     result = WebsiteService().Renew();
                     checked = true;
@@ -189,7 +183,7 @@ void StartRevalidator() {
                        std::chrono::steady_clock::now() >= nextLegacyValidation) {
                 result = gateway.Revalidate(stop);
                 checked = true;
-                nextLegacyValidation = std::chrono::steady_clock::now() + std::chrono::minutes(15);
+                nextLegacyValidation = steadyNow + std::chrono::minutes(15);
             }
             if (stop.stop_requested() || result.status == OmniGhost::Auth::LicenseStatus::Cancelled)
                 break;
@@ -223,7 +217,7 @@ void ApplyRemoteState(Snapshot& snapshot) {
             if (!license.IsUsable()) continue;
             snapshot.remoteEntitlements.push_back({license.product, license.expiresAt,
                 license.plan == OGS_LIT("lifetime") || license.expiresAt.empty()
-                    ? OGS_LIT("Vitalício") : license.expiresAt});
+                    ? OGS_LIT("VitalÃ­cio") : license.expiresAt});
         }
         return;
     }
@@ -304,7 +298,8 @@ bool SaveProtected(const std::filesystem::path& path, std::string_view payload) 
     if (!OmniGhost::Paths::EnsureUserDirectories() || payload.size() > kMaximumCredentialBytes) return false;
     std::vector<unsigned char> protectedData;
     if (!ProtectForCurrentUser(payload, protectedData)) return false;
-    const auto temporary = std::filesystem::path(path.wstring() + OGS_WIDE(".tmp.") + std::to_wstring(GetCurrentProcessId()));
+    const auto temporary = std::filesystem::path(path.wstring() + OGS_WIDE(".tmp.") + 
+std::to_wstring(GetCurrentProcessId()));
     {
         std::ofstream output(temporary, std::ios::binary | std::ios::trunc);
         if (!output) return false;
@@ -353,7 +348,10 @@ OmniGhost::Auth::LicenseResult Login(std::string_view username, std::string_view
 }
 OmniGhost::Auth::LicenseResult LoginWebsite(std::string_view email, std::string_view password, bool rememberSession) {
     const auto result = WebsiteService().Login(email, password, rememberSession);
-    if (result.Ok()) OmniGhost::RemoteUsage::Refresh();
+    if (result.Ok()) {
+        OmniGhost::RemoteUsage::Refresh();
+        OmniGhost::Logging::LoggerManager::Instance().SetAdminLoggingEnabled(OmniGhost::Licensing::IsAdmin());
+    }
     Refresh();
     return result;
 }
@@ -386,13 +384,18 @@ OmniGhost::Auth::LicenseResult RegisterWebsite(std::string_view email,
 }
 OmniGhost::Auth::LicenseResult RestoreWebsiteSession() {
     const auto result = WebsiteService().Restore();
-    if (result.Ok()) OmniGhost::RemoteUsage::Refresh();
+    if (result.Ok()) {
+        OmniGhost::RemoteUsage::Refresh();
+        OmniGhost::Logging::LoggerManager::Instance().SetAdminLoggingEnabled(OmniGhost::Licensing::IsAdmin());
+    }
     Refresh();
     return result;
 }
 
 bool AdoptSavedSessionLocally() noexcept {
-    return WebsiteService().AdoptSavedSessionLocally();
+    const bool result = WebsiteService().AdoptSavedSessionLocally();
+    if (result) OmniGhost::Logging::LoggerManager::Instance().SetAdminLoggingEnabled(OmniGhost::Licensing::IsAdmin());
+    return result;
 }
 bool SelectWebsiteLicense(std::string_view licenseId) {
     const bool selected = WebsiteService().SelectLicense(licenseId);
@@ -416,18 +419,7 @@ OmniGhost::Auth::LicenseResult Upgrade(std::string_view username, std::string_vi
 }
 void LogoutRemote() noexcept {
 
-
-
-
-
-
-
-
-
-
-
-
-
+    OmniGhost::Logging::LoggerManager::Instance().SetAdminLoggingEnabled(false);
     OmniGhost::RemoteUsage::Shutdown();
     StopRevalidator();
     WebsiteService().Logout();
@@ -557,6 +549,3 @@ void ClearRememberedRemoteCredentials() noexcept {
 }
 
 }
-
-
-

@@ -1,5 +1,10 @@
 ﻿cmake_minimum_required(VERSION 3.25 FATAL_ERROR)
 
+# Disable manifest generation entirely to avoid conflicts with our custom manifest
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /MANIFEST:NO")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} /MANIFEST:NO")
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} /MANIFEST:NO")
+
 # =============================================================================
 # OmniGhost - Modern CMake Build System (FetchContent Only - No vcpkg)
 # =============================================================================
@@ -515,6 +520,8 @@ set_target_properties(OmniGhost PROPERTIES
     # app.rc owns manifest resource ID 1; prevent MSVC/CMake from embedding a
     # second generated manifest with the same resource ID.
     VS_MANIFEST_TO_EMBED FALSE
+    # Disable default manifest generation entirely to avoid conflicts with our custom manifest
+    CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} /MANIFEST:NO"
 )
 
 target_compile_options(OmniGhost PRIVATE

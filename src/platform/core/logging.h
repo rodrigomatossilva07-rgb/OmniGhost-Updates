@@ -99,6 +99,17 @@ public:
         return GetLogger(std::string("game.") + std::string(gameName));
     }
 
+    [[nodiscard]] std::shared_ptr<spdlog::logger> AdminLogger() noexcept {
+        return GetLogger("admin");
+    }
+
+    [[nodiscard]] bool IsAdminLoggingEnabled() const noexcept {
+        return adminLoggingEnabled_;
+    }
+
+    void SetAdminLoggingEnabled(bool enabled) noexcept {
+        adminLoggingEnabled_ = enabled;
+    }
 
     void SetLevel(spdlog::level::level_enum level);
 
@@ -127,6 +138,8 @@ private:
     std::shared_ptr<spdlog::logger> uiLogger_;
     std::shared_ptr<spdlog::logger> dmaLogger_;
     std::shared_ptr<spdlog::logger> securityLogger_;
+    std::shared_ptr<spdlog::logger> adminLogger_;
+    bool adminLoggingEnabled_ = false;
 };
 
 
@@ -164,6 +177,23 @@ private:
 #define OGS_SEC_LOG_WARN(...)   OGS_LOG_IMPL(warn, "security", __VA_ARGS__)
 #define OGS_SEC_LOG_ERROR(...)  OGS_LOG_IMPL(error, "security", __VA_ARGS__)
 #define OGS_SEC_LOG_CRITICAL(...) OGS_LOG_IMPL(critical, "security", __VA_ARGS__)
+
+
+#define OGS_ADMIN_LOG_TRACE(...)  OGS_ADMIN_LOG_IMPL(trace, __VA_ARGS__)
+#define OGS_ADMIN_LOG_DEBUG(...)  OGS_ADMIN_LOG_IMPL(debug, __VA_ARGS__)
+#define OGS_ADMIN_LOG_INFO(...)   OGS_ADMIN_LOG_IMPL(info, __VA_ARGS__)
+#define OGS_ADMIN_LOG_WARN(...)   OGS_ADMIN_LOG_IMPL(warn, __VA_ARGS__)
+#define OGS_ADMIN_LOG_ERROR(...)  OGS_ADMIN_LOG_IMPL(error, __VA_ARGS__)
+#define OGS_ADMIN_LOG_CRITICAL(...) OGS_ADMIN_LOG_IMPL(critical, __VA_ARGS__)
+
+#define OGS_ADMIN_LOG_IMPL(level, ...) \
+    do { \
+        auto& mgr = OmniGhost::Logging::LoggerManager::Instance(); \
+        if (mgr.IsAdminLoggingEnabled()) { \
+            auto logger = mgr.AdminLogger(); \
+            if (logger) logger->level(__VA_ARGS__); \
+        } \
+    } while (0)
 
 
 #define OGS_GAME_LOG(game, level, ...) \

@@ -159,6 +159,28 @@ bool LoggerManager::InitializeLocked(const Config& config) {
     }
 
 
+    // Admin logger (only enabled when user is admin)
+    {
+        std::vector<spdlog::sink_ptr> sinks;
+        sinks.insert(sinks.end(), consoleSinks.begin(), consoleSinks.end());
+        sinks.insert(sinks.end(), fileSinks.begin(), fileSinks.end());
+
+        if (config_.asyncEnabled && !sinks.empty()) {
+            adminLogger_ = std::make_shared<spdlog::async_logger>(
+                "admin", sinks.begin(), sinks.end(),
+                spdlog::thread_pool(), spdlog::async_overflow_policy::block);
+        } else if (!sinks.empty()) {
+            adminLogger_ = std::make_shared<spdlog::logger>("admin", sinks.begin(), sinks.end());
+        } else {
+            adminLogger_ = std::make_shared<spdlog::logger>("admin", std::make_shared<spdlog::sinks::null_sink_mt>());
+        }
+
+        adminLogger_->set_level(spdlog::level::trace);
+        adminLogger_->flush_on(config_.flushLevel);
+        spdlog::register_logger(adminLogger_);
+    }
+
+
     if (config_.asyncEnabled) {
         spdlog::set_default_logger(coreLogger_);
         spdlog::flush_every(config_.flushInterval);
@@ -198,6 +220,7 @@ void LoggerManager::Shutdown() {
     uiLogger_.reset();
     dmaLogger_.reset();
     securityLogger_.reset();
+    adminLogger_.reset();
 
     initialized_ = false;
 }

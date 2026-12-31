@@ -13,7 +13,7 @@ $Configuration = ($Configuration -replace '[^A-Za-z0-9_.-]', '_')
 $Platform = ($Platform -replace '[^A-Za-z0-9_.-]', '_')
 $ConfigurationGeneratedDir = Join-Path $ProjectDir ".cache\generated\$Configuration\$Platform"
 $GeneratedDir = Join-Path $ConfigurationGeneratedDir 'offsets'
-$RcOutput = Join-Path $ConfigurationGeneratedDir 'embedded_offsets.rc2'
+$RcOutput = Join-Path $ProjectDir "src\project\resources\embedded_offsets.rc2"
 New-Item -ItemType Directory -Path $GeneratedDir -Force | Out-Null
 
 function Acquire-GeneratorLock([string]$Name) {
