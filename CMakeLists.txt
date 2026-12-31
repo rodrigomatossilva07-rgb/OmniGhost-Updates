@@ -436,6 +436,12 @@ endif()
 # Main Executable
 # =============================================================================
 add_executable(OmniGhost WIN32 ${OMNIGHOST_SOURCES} ${RESOURCE_FILE})
+# The native Supabase entitlement provider is part of every channel. Keep the
+# Publish/Development compile-time guard intact and require the actual source.
+if (NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/auth/core/supabase_auth_provider.cpp")
+    message(FATAL_ERROR "Native Supabase entitlement provider source is missing.")
+endif()
+target_compile_definitions(OmniGhost PRIVATE OMNIGHOST_SUPABASE_ENABLED=1)
 
 # Memory map manager tests (excluded from OmniGhost.exe by the [Tt]est filter,
 # built as a separate test target and run via CTest).

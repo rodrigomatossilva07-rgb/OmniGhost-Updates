@@ -217,40 +217,59 @@ std::string SupabaseAuthProvider::BuildAuthUrl(std::string_view path) const {
     return result;
 }
 
-LicenseResult SupabaseAuthProvider::HttpAuthRequest(std::string_view method, std::string_view path,
-                                                    std::string_view body, std::string_view accessToken,
-                                                    std::stop_token stopToken) const {
+SupabaseAuthProvider::HttpAuthResult SupabaseAuthProvider::HttpAuthRequest(
+    std::string_view method, std::string_view path, std::string_view body,
+    std::string_view accessToken, std::stop_token stopToken) const {
+    auto failure = [](LicenseStatus status, std::string message, std::string diagnostic, int httpStatus = 0) -> HttpAuthResult {
+        return {{status, std::move(message), std::move(diagnostic), {}}, httpStatus, {}};
+    };
     if (stopToken.stop_requested())
-        return {LicenseStatus::Cancelled, OGS_LIT("OperaÃ§Ã£o cancelada."), "supabase.cancelled", {}};
+        return failure(LicenseStatus::Cancelled, OGS_LIT("Operacao cancelada."), "supabase.cancelled");
+    if (!IsConfigured())
+        return failure(LicenseStatus::NotConfigured, OGS_LIT("Supabase nao configurado."), "supabase.not_configured");
 
-    std::string url = BuildAuthUrl(path);
+    const std::wstring url = OmniGhost::Platform::Utf8ToWide(BuildAuthUrl(path));
+    URL_COMPONENTS components{};
+    components.dwStructSize = sizeof(components);
+    components.dwSchemeLength = static_cast<DWORD>(-1);
+    components.dwHostNameLength = static_cast<DWORD>(-1);
+    components.dwUrlPathLength = static_cast<DWORD>(-1);
+    components.dwExtraInfoLength = static_cast<DWORD>(-1);
+    components.dwUserNameLength = static_cast<DWORD>(-1);
+    components.dwPasswordLength = static_cast<DWORD>(-1);
+    if (!WinHttpCrackUrl(url.c_str(), static_cast<DWORD>(url.size()), 0, &components) ||
+        components.nScheme != INTERNET_SCHEME_HTTPS || !components.dwHostNameLength ||
+        components.dwUserNameLength || components.dwPasswordLength) {
+        return failure(LicenseStatus::NotConfigured, OGS_LIT("Endereco HTTPS do Supabase invalido."), "supabase.invalid_url");
+    }
+    const std::wstring host(components.lpszHostName, components.dwHostNameLength);
+    std::wstring objectPath = components.dwUrlPathLength
+        ? std::wstring(components.lpszUrlPath, components.dwUrlPathLength) : L"/";
+    if (components.dwExtraInfoLength) objectPath.append(components.lpszExtraInfo, components.dwExtraInfoLength);
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(kRequestTimeoutSeconds);
     auto session = OmniGhost::Platform::MakeWinHttpHandle(WinHttpOpen(
         OGS_WCSTR("OmniGhost-Supabase/1"), WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
         WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
     if (!session)
-        return {LicenseStatus::Unavailable, OGS_LIT("NÃ£o foi possÃ­vel iniciar a ligaÃ§Ã£o segura."), "supabase.connection_failed", {}};
+        return failure(LicenseStatus::Unavailable, OGS_LIT("Nao foi possivel iniciar a ligacao segura."), "supabase.connection_failed");
     WinHttpSetTimeouts(session.get(), 10000, 10000, 15000, 15000);
-
-    auto connection = OmniGhost::Platform::MakeWinHttpHandle(
-        WinHttpConnect(session.get(), OmniGhost::Platform::Utf8ToWide(supabaseUrl_).c_str(),
-                       INTERNET_DEFAULT_HTTPS_PORT, 0));
+    auto connection = OmniGhost::Platform::MakeWinHttpHandle(WinHttpConnect(session.get(), host.c_str(), components.nPort, 0));
     if (!connection)
-        return {LicenseStatus::Unavailable, OGS_LIT("NÃ£o foi possÃ­vel contactar o Supabase."), "supabase.connection_failed", {}};
-
-    std::wstring wideMethod = WidenAscii(method);
-    std::wstring wideUrl = OmniGhost::Platform::Utf8ToWide(url);
+        return failure(LicenseStatus::Unavailable, OGS_LIT("Nao foi possivel contactar o Supabase."), "supabase.connection_failed");
+    const std::wstring wideMethod = WidenAscii(method);
     auto request = OmniGhost::Platform::MakeWinHttpHandle(WinHttpOpenRequest(
-        connection.get(), wideMethod.c_str(), wideUrl.c_str(), nullptr,
+        connection.get(), wideMethod.c_str(), objectPath.c_str(), nullptr,
         WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE));
     if (!request)
-        return {LicenseStatus::Unavailable, OGS_LIT("NÃ£o foi possÃ­vel preparar o pedido seguro."), "supabase.connection_failed", {}};
-
+        return failure(LicenseStatus::Unavailable, OGS_LIT("Nao foi possivel preparar o pedido seguro."), "supabase.connection_failed");
     DWORD protocols = WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2;
 #ifdef WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3
     protocols |= WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3;
 #endif
     WinHttpSetOption(request.get(), WINHTTP_OPTION_SECURE_PROTOCOLS, &protocols, sizeof(protocols));
-
+    DWORD redirectPolicy = WINHTTP_OPTION_REDIRECT_POLICY_NEVER;
+    if (!WinHttpSetOption(request.get(), WINHTTP_OPTION_REDIRECT_POLICY, &redirectPolicy, sizeof(redirectPolicy)))
+        return failure(LicenseStatus::Unavailable, OGS_LIT("Nao foi possivel configurar o pedido seguro."), "supabase.connection_failed");
     std::wstring headers = OGS_WIDE("Accept: application/json\r\nContent-Type: application/json; charset=utf-8\r\n");
     headers += OGS_WIDE("apikey: ");
     headers += OmniGhost::Platform::Utf8ToWide(supabaseAnonKey_);
@@ -260,56 +279,49 @@ LicenseResult SupabaseAuthProvider::HttpAuthRequest(std::string_view method, std
         headers += WidenAscii(accessToken);
         headers += L"\r\n";
     }
-
     void* bodyPointer = body.empty() ? WINHTTP_NO_REQUEST_DATA : const_cast<char*>(body.data());
     if (!WinHttpSendRequest(request.get(), headers.c_str(), static_cast<DWORD>(headers.size()),
-                            bodyPointer, static_cast<DWORD>(body.size()),
-                            static_cast<DWORD>(body.size()), 0) ||
+                            bodyPointer, static_cast<DWORD>(body.size()), static_cast<DWORD>(body.size()), 0) ||
         !WinHttpReceiveResponse(request.get(), nullptr)) {
-        const DWORD error = GetLastError();
-        return {error == ERROR_WINHTTP_TIMEOUT ? 408 : 0,
-                OGS_LIT("NÃ£o foi possÃ­vel receber uma resposta do Supabase."), "supabase.connection_failed", std::chrono::system_clock::time_point{}};
+        const bool timeout = GetLastError() == ERROR_WINHTTP_TIMEOUT;
+        return failure(timeout ? LicenseStatus::Timeout : LicenseStatus::Unavailable,
+            OGS_LIT("Nao foi possivel receber uma resposta do Supabase."), timeout ? "supabase.timeout" : "supabase.connection_failed", timeout ? 408 : 0);
     }
-
     DWORD status = 0, statusSize = sizeof(status);
     if (!WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
                              WINHTTP_HEADER_NAME_BY_INDEX, &status, &statusSize, WINHTTP_NO_HEADER_INDEX))
-        return {0, OGS_LIT("Resposta HTTP invÃ¡lida."), "supabase.invalid_response", std::chrono::system_clock::time_point{}};
-
+        return failure(LicenseStatus::Unavailable, OGS_LIT("Resposta HTTP invalida."), "supabase.invalid_response");
     std::string responseBody;
     while (true) {
-        if (std::chrono::steady_clock::now() > std::chrono::steady_clock::now() + std::chrono::seconds(kRequestTimeoutSeconds)) {
-            return {408, OGS_LIT("O Supabase demorou demasiado a responder."), "supabase.timeout", std::chrono::system_clock::time_point{}};
-        }
+        if (stopToken.stop_requested())
+            return failure(LicenseStatus::Cancelled, OGS_LIT("Operacao cancelada."), "supabase.cancelled");
+        if (std::chrono::steady_clock::now() >= deadline)
+            return failure(LicenseStatus::Timeout, OGS_LIT("O Supabase demorou demasiado a responder."), "supabase.timeout", 408);
         DWORD available = 0;
-        if (!WinHttpQueryDataAvailable(request.get(), &available)) {
-            return {0, OGS_LIT("NÃ£o foi possÃ­vel ler a resposta do servidor."), "supabase.connection_failed", std::chrono::system_clock::time_point{}};
-        }
-        if (available == 0) break;
-        if (available > kMaximumResponseBytes || responseBody.size() > kMaximumResponseBytes - available) {
-            return {0, {}, OGS_LIT("A resposta do servidor excedeu o limite permitido."), "supabase.response_too_large", std::chrono::system_clock::time_point{}};
-        }
-        auto previous = responseBody.size();
+        if (!WinHttpQueryDataAvailable(request.get(), &available))
+            return failure(LicenseStatus::Unavailable, OGS_LIT("Nao foi possivel ler a resposta do servidor."), "supabase.connection_failed");
+        if (!available) break;
+        if (available > kMaximumResponseBytes || responseBody.size() > kMaximumResponseBytes - available)
+            return failure(LicenseStatus::Unavailable, OGS_LIT("A resposta do servidor excedeu o limite permitido."), "supabase.response_too_large");
+        const auto previous = responseBody.size();
         responseBody.resize(previous + available);
         DWORD read = 0;
-        if (!WinHttpReadData(request.get(), responseBody.data() + previous, available, &read)) {
-            return {0, OGS_LIT("NÃ£o foi possÃ­vel ler a resposta do servidor."), "supabase.connection_failed", std::chrono::system_clock::time_point{}};
-        }
+        if (!WinHttpReadData(request.get(), responseBody.data() + previous, available, &read))
+            return failure(LicenseStatus::Unavailable, OGS_LIT("Nao foi possivel ler a resposta do servidor."), "supabase.connection_failed");
         responseBody.resize(previous + read);
-        if (read == 0) break;
+        if (!read) break;
     }
-
     return ParseAuthResponse(static_cast<int>(status), responseBody, "supabase");
 }
 
-LicenseResult SupabaseAuthProvider::ParseAuthResponse(int statusCode, std::string_view body,
-                                                       std::string_view diagnosticPrefix) const {
+SupabaseAuthProvider::HttpAuthResult SupabaseAuthProvider::ParseAuthResponse(
+    int statusCode, std::string_view body, std::string_view diagnosticPrefix) const {
     if (statusCode >= 200 && statusCode < 300) {
-        return {LicenseStatus::Valid, std::string(body), std::string(diagnosticPrefix) + ".ok", std::chrono::system_clock::time_point{}};
+        return {{LicenseStatus::Valid, OGS_LIT("Pedido concluido."), std::string(diagnosticPrefix) + ".ok", {}}, statusCode, std::string(body)};
     }
     auto diagnostic = DiagnosticForHttp(statusCode);
     auto message = ErrorTextForHttp(statusCode, body, OGS_LIT("O servidor recusou o pedido."));
-    return {StatusForHttp(statusCode), std::move(message), std::move(diagnostic), std::chrono::system_clock::time_point{}};
+    return {{StatusForHttp(statusCode), std::move(message), std::move(diagnostic), {}}, statusCode, {}};
 }
 
 bool SupabaseAuthProvider::IsConfigured() const noexcept {
@@ -348,68 +360,38 @@ void SupabaseAuthProvider::ClearState() noexcept {
     currentEmail_.clear();
     currentUsername_.clear();
     currentEntitlements_.clear();
+    currentAccessToken_.clear();
 }
 
 LicenseResult SupabaseAuthProvider::Login(std::string_view email, std::string_view password,
                                           std::stop_token stopToken) {
     if (stopToken.stop_requested())
-        return {LicenseStatus::Cancelled, OGS_LIT("AutenticaÃ§Ã£o cancelada."), "supabase.cancelled", std::chrono::system_clock::time_point{}};
+        return {LicenseStatus::Cancelled, OGS_LIT("Autenticacao cancelada."), "supabase.cancelled", {}};
     if (email.empty() || password.empty())
-        return {LicenseStatus::Invalid, OGS_LIT("Introduz o email e a palavra-passe."), "supabase.invalid_input", std::chrono::system_clock::time_point{}};
-
+        return {LicenseStatus::Invalid, OGS_LIT("Introduz o email e a palavra-passe."), "supabase.invalid_input", {}};
     std::string body = OGS_LIT("{\"email\":\"") + JsonEscape(email) +
         OGS_LIT("\",\"password\":\"") + JsonEscape(password) + "\"}";
-
-    auto result = HttpAuthRequest(OGS_LIT("POST"), OGS_LIT("/auth/v1/token?grant_type=password"),
-                                  body, {}, stopToken);
-    if (result.Ok()) {
-        // Extract access token from response body
-        std::string accessToken = ExtractJsonString(result.body, "access_token");
-
-        // Store the access token for subsequent authenticated calls
-        {
-            std::lock_guard lock(stateMutex_);
-            currentAccessToken_ = std::move(accessToken);
-        }
-
-        // Fetch user profile to get display name and entitlements
-        if (!currentAccessToken_.empty()) {
-            auto profileResult = HttpAuthRequest(OGS_LIT("GET"), OGS_LIT("/auth/v1/user"),
-                                                 {}, currentAccessToken_, stopToken);
-            if (profileResult.Ok()) {
-                std::string userEmailFromProfile = ExtractJsonString(profileResult.body, "email");
-                std::string displayName = ExtractJsonString(profileResult.body, "user_metadata");
-                // user_metadata is a JSON object; display_name extraction is best-effort
-                if (!displayName.empty()) currentUsername_ = displayName;
-                else currentUsername_ = userEmailFromProfile.empty() ? std::string(email) : userEmailFromProfile;
-                if (!userEmailFromProfile.empty()) currentEmail_ = userEmailFromProfile;
-            } else {
-                currentUsername_ = std::string(email);
-                currentEmail_ = std::string(email);
-            }
-
-            // Fetch entitlements from licenses table
-            auto entResult = HttpAuthRequest(OGS_LIT("GET"),
-                OGS_LIT("/rest/v1/licenses?select=id,product,plan,expires_at,license_state"),
-                {}, currentAccessToken_, stopToken);
-            if (entResult.Ok()) {
-                // Entitlements parsed from licenses table (service-side RLS filters by user)
-                currentEntitlements_.clear();
-            }
-        } else {
-            currentEmail_ = std::string(email);
-            currentUsername_ = std::string(email);
-        }
-    } else {
-        currentEmail_ = std::string(email);
-        configured_ = true;
-        OmniGhost::SessionLog::Write(
-            OmniGhost::SessionLog::Severity::Info,
-            OmniGhost::SessionLog::Subsystem::Auth,
-            OGS_LIT("Supabase login succeeded"),
-            {{OGS_LIT("email"), userEmail, false}});
+    auto result = HttpAuthRequest(OGS_LIT("POST"), OGS_LIT("/auth/v1/token?grant_type=password"), body, {}, stopToken);
+    if (!result.Ok()) return std::move(result.result);
+    const std::string accessToken = ExtractJsonString(result.body, "access_token");
+    if (accessToken.empty() || accessToken.size() > kMaximumTokenBytes)
+        return {LicenseStatus::Invalid, OGS_LIT("Resposta de autenticacao invalida."), "supabase.invalid_token", {}};
+    auto profile = HttpAuthRequest(OGS_LIT("GET"), OGS_LIT("/auth/v1/user"), {}, accessToken, stopToken);
+    if (!profile.Ok()) return std::move(profile.result);
+    const std::string verifiedEmail = ExtractJsonString(profile.body, "email");
+    if (verifiedEmail.empty() || TrimLower(verifiedEmail) != TrimLower(email))
+        return {LicenseStatus::Invalid, OGS_LIT("Nao foi possivel verificar a conta."), "supabase.invalid_profile", {}};
+    auto displayName = ExtractJsonString(profile.body, "display_name");
+    {
+        std::lock_guard lock(stateMutex_);
+        currentEmail_ = verifiedEmail;
+        currentUsername_ = displayName.empty() ? verifiedEmail : std::move(displayName);
+        currentAccessToken_ = accessToken;
+        currentEntitlements_.clear();
     }
-    return result;
+    OmniGhost::SessionLog::Write(OmniGhost::SessionLog::Severity::Info,
+        OmniGhost::SessionLog::Subsystem::Auth, OGS_LIT("Supabase login succeeded"));
+    return {LicenseStatus::Valid, OGS_LIT("Sessao iniciada."), "supabase.login_ok", {}};
 }
 
 LicenseResult SupabaseAuthProvider::Register(std::string_view email, std::string_view password,
@@ -428,7 +410,7 @@ LicenseResult SupabaseAuthProvider::Register(std::string_view email, std::string
         // Auto-login after registration
         return Login(email, password, stopToken);
     }
-    return result;
+    return std::move(result.result);
 }
 
 LicenseResult SupabaseAuthProvider::Activate(std::string_view licenseKey, std::stop_token stopToken) {
@@ -455,7 +437,7 @@ LicenseResult SupabaseAuthProvider::Activate(std::string_view licenseKey, std::s
             OmniGhost::SessionLog::Subsystem::Auth,
             OGS_LIT("Supabase license activated"));
     }
-    return result;
+    return std::move(result.result);
 }
 
 LicenseResult SupabaseAuthProvider::Upgrade(std::string_view username, std::string_view licenseKey,
@@ -475,7 +457,7 @@ LicenseResult SupabaseAuthProvider::Upgrade(std::string_view username, std::stri
     }
 
     return HttpAuthRequest(OGS_LIT("POST"), OGS_LIT("/rest/v1/rpc/upgrade_license"),
-                           body, accessToken, stopToken);
+                           body, accessToken, stopToken).result;
 }
 
 void SupabaseAuthProvider::Logout() noexcept {
@@ -483,7 +465,10 @@ void SupabaseAuthProvider::Logout() noexcept {
     {
         std::lock_guard lock(stateMutex_);
         accessToken = currentAccessToken_;
-        ClearState();
+        currentAccessToken_.clear();
+        currentEmail_.clear();
+        currentUsername_.clear();
+        currentEntitlements_.clear();
     }
 
     if (!accessToken.empty()) {
@@ -507,12 +492,15 @@ LicenseResult SupabaseAuthProvider::CheckSession(std::stop_token stopToken) {
     auto result = HttpAuthRequest(OGS_LIT("GET"), OGS_LIT("/auth/v1/user"), {}, accessToken, stopToken);
     if (result.Ok()) {
         std::string email = ExtractJsonString(result.body, "email");
-        std::string displayName = ExtractJsonString(result.body, "user_metadata", "display_name");
-        UpdateStateFromSession(email, !displayName.empty() ? displayName : email, currentEntitlements_);
+        std::string displayName = ExtractJsonString(result.body, "display_name");
+        UpdateStateFromSession(email, !displayName.empty() ? displayName : email, CurrentEntitlements());
         return {LicenseStatus::Valid, OGS_LIT("SessÃ£o validada."), "supabase.session_ok", {}};
     }
 
-    // Distinguish session states clearly
+    // Cancellation and transport failures are not credential revocations.
+    if (result.result.status == LicenseStatus::Cancelled || result.result.status == LicenseStatus::Timeout ||
+        result.result.status == LicenseStatus::Unavailable || result.result.status == LicenseStatus::NotConfigured)
+        return std::move(result.result);
     switch (result.statusCode) {
     case 401:
         ClearState();
@@ -533,7 +521,7 @@ LicenseResult SupabaseAuthProvider::CheckSession(std::stop_token stopToken) {
     }
 }
 
-LicenseResult SupabaseAuthProvider::Authenticate(std::string_view licenseKey, std::string_view hardwareId,
+LicenseResult SupabaseAuthProvider::Authenticate(std::string_view licenseKey, std::string_view /*hardwareId*/,
                                                  std::stop_token stopToken) {
     return Activate(licenseKey, stopToken);
 }
@@ -547,7 +535,7 @@ LicenseResult SupabaseAuthProvider::ResetPassword(std::string_view email, std::s
     std::string body = OGS_LIT("{\"email\":\"") + JsonEscape(email) +
         OGS_LIT("\",\"redirect_to\":\"https://omnighost.store/auth/callback?next=reset\"}");
 
-    return HttpAuthRequest(OGS_LIT("POST"), OGS_LIT("/auth/v1/recover"), body, {}, stopToken);
+    return HttpAuthRequest(OGS_LIT("POST"), OGS_LIT("/auth/v1/recover"), body, {}, stopToken).result;
 }
 
 LicenseResult SupabaseAuthProvider::UpdatePassword(std::string_view newPassword, std::stop_token stopToken) {
@@ -560,7 +548,7 @@ LicenseResult SupabaseAuthProvider::UpdatePassword(std::string_view newPassword,
     }
 
     std::string body = OGS_LIT("{\"password\":\"") + JsonEscape(newPassword) + "\"}";
-    return HttpAuthRequest(OGS_LIT("PUT"), OGS_LIT("/auth/v1/user"), body, accessToken, stopToken);
+    return HttpAuthRequest(OGS_LIT("PUT"), OGS_LIT("/auth/v1/user"), body, accessToken, stopToken).result;
 }
 
 LicenseResult SupabaseAuthProvider::UpdateEmail(std::string_view newEmail, std::stop_token stopToken) {
@@ -573,7 +561,7 @@ LicenseResult SupabaseAuthProvider::UpdateEmail(std::string_view newEmail, std::
     }
 
     std::string body = OGS_LIT("{\"email\":\"") + JsonEscape(newEmail) + "\"}";
-    return HttpAuthRequest(OGS_LIT("PUT"), OGS_LIT("/auth/v1/user"), body, accessToken, stopToken);
+    return HttpAuthRequest(OGS_LIT("PUT"), OGS_LIT("/auth/v1/user"), body, accessToken, stopToken).result;
 }
 
 LicenseResult SupabaseAuthProvider::UpdateUsername(std::string_view newUsername, std::stop_token stopToken) {
@@ -586,7 +574,7 @@ LicenseResult SupabaseAuthProvider::UpdateUsername(std::string_view newUsername,
     }
 
     std::string body = OGS_LIT("{\"data\":{\"display_name\":\"") + JsonEscape(newUsername) + "\"}}";
-    return HttpAuthRequest(OGS_LIT("PUT"), OGS_LIT("/auth/v1/user"), body, accessToken, stopToken);
+    return HttpAuthRequest(OGS_LIT("PUT"), OGS_LIT("/auth/v1/user"), body, accessToken, stopToken).result;
 }
 
 LicenseResult SupabaseAuthProvider::LinkDiscord(std::string_view discordId, std::string_view discordUsername,
@@ -601,7 +589,7 @@ LicenseResult SupabaseAuthProvider::LinkDiscord(std::string_view discordId, std:
 
     std::string body = OGS_LIT("{\"data\":{\"discord_id\":\"") + JsonEscape(discordId) +
         OGS_LIT("\",\"discord_username\":\"") + JsonEscape(discordUsername) + "\"}}";
-    return HttpAuthRequest(OGS_LIT("PUT"), OGS_LIT("/auth/v1/user"), body, accessToken, stopToken);
+    return HttpAuthRequest(OGS_LIT("PUT"), OGS_LIT("/auth/v1/user"), body, accessToken, stopToken).result;
 }
 
 LicenseResult SupabaseAuthProvider::UnlinkDiscord(std::stop_token stopToken) {
@@ -614,7 +602,7 @@ LicenseResult SupabaseAuthProvider::UnlinkDiscord(std::stop_token stopToken) {
     }
 
     std::string body = OGS_LIT("{\"data\":{\"discord_id\":null,\"discord_username\":null}}");
-    return HttpAuthRequest(OGS_LIT("PUT"), OGS_LIT("/auth/v1/user"), body, accessToken, stopToken);
+    return HttpAuthRequest(OGS_LIT("PUT"), OGS_LIT("/auth/v1/user"), body, accessToken, stopToken).result;
 }
 
 } // namespace OmniGhost::Auth

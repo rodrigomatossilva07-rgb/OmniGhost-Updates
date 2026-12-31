@@ -57,6 +57,13 @@ public:
 
 private:
     struct Impl;
+    // Transport details are private; LicenseResult never contains a JWT or HTTP body.
+    struct HttpAuthResult {
+        LicenseResult result;
+        int statusCode{};
+        std::string body;
+        [[nodiscard]] bool Ok() const noexcept { return result.Ok(); }
+    };
     std::unique_ptr<Impl> impl_;
 
     std::string supabaseUrl_;
@@ -70,10 +77,10 @@ private:
 
     bool LoadConfiguration();
     std::string BuildAuthUrl(std::string_view path) const;
-    LicenseResult HttpAuthRequest(std::string_view method, std::string_view path,
+    HttpAuthResult HttpAuthRequest(std::string_view method, std::string_view path,
                                   std::string_view body, std::string_view accessToken,
                                   std::stop_token stopToken) const;
-    LicenseResult ParseAuthResponse(int statusCode, std::string_view body,
+    HttpAuthResult ParseAuthResponse(int statusCode, std::string_view body,
                                     std::string_view diagnosticPrefix) const;
     void UpdateStateFromSession(std::string email, std::string username,
                                 std::vector<RemoteEntitlement> entitlements);
