@@ -406,14 +406,11 @@ list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/games/RobRun/dumper/.*\\.cpp
 # Todos os mÃ³dulos de launcher, config, updater, window, security e licenças
 # sÃ£o agora compilados dentro do OmniGhost.exe. Nenhum Ã© excluÃ­do por glob.
 
-# qrcodegen (vendored com o SDK de licenças) Ã© adicionado explicitamente para que
-# os sÃ­mbolos QrCode resolvam no tempo de link.
-set(OMNIGHOST_QRCODE_SOURCES
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/QRCode/qrcode.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/QRCode/qr.png.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/QRCode/pingout.cpp"
-)
-list(APPEND OMNIGHOST_SOURCES ${OMNIGHOST_QRCODE_SOURCES})
+# The standalone QR encoder no longer depends on the retired license SDK.
+# qrcode.cpp and qrcodegen.cpp contain the same implementation; compile one.
+set(OMNIGHOST_QRCODE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/QRCode")
+list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/QRCode/(qrcode|qrcodegen)\\.cpp$")
+list(APPEND OMNIGHOST_SOURCES "${OMNIGHOST_QRCODE_DIR}/qrcodegen.cpp")
 
 # Esses arquivos de widget divididos sÃ£o uma camada de compatibilidade preservada.
 # A UI ativa Ã© implementada por window/widgets.cpp, entÃ£o esta camada Ã©
@@ -426,8 +423,6 @@ set(OMNIGHOST_LEGACY_WIDGET_SOURCES
 )
 set_source_files_properties(${OMNIGHOST_LEGACY_WIDGET_SOURCES}
     PROPERTIES COMPILE_DEFINITIONS "CyberWidgets=OmniGhostLegacyWidgets")
-# OmniGhost usa o SDK binÃ¡rio de licenças vinculado abaixo. A implementaÃ§Ã£o
-# prÃ³pria de identificador de hardware permanece em auth/license_hwid_override.cpp.
 
 # =============================================================================
 # Resources
@@ -489,13 +484,9 @@ add_executable(OmniGhost WIN32 ${OMNIGHOST_SOURCES} ${RESOURCE_FILE})
 #     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
 # )
 
-# O fornecedor de licenças disponibiliza uma cÃ³pia mais antiga do nlohmann/json.  Tratar apenas esse SDK como
-# externo para que a política /WX do MSVC continue a proteger o cÃ³digo OmniGhost sem
-# falhar na compilação devido a avisos originados em cabeçalhos de terceiros.
+# Only the standalone QR encoder remains in the former SDK directory.
 target_include_directories(OmniGhost SYSTEM PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/libsodium
+    "${OMNIGHOST_QRCODE_DIR}"
 )
 
 # Configuration serialization is only used for configuration I/O.
@@ -535,15 +526,7 @@ target_compile_options(OmniGhost PRIVATE
 if (MSVC)
     target_link_options(OmniGhost PRIVATE
         "/MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/src/project/resources/app.manifest"
-        # Some archived license provider objects still request LIBCMT even though
-        # the API objects use the dynamic runtime.  Do not link a second CRT;
-        # resolve them through the single /MD runtime selected above.
-        "/NODEFAULTLIB:LIBCMT"
     )
-    # Suppress the ATL default library directive embedded in the prebuilt
-    # license provider library_x64.lib. ATL is not installed on this machine; the
-    # license provider API calls resolve through library_x64.lib itself.
-    target_link_options(OmniGhost PRIVATE "/NODEFAULTLIB:atls.lib")
 
     # Keep a local map for Release crash diagnosis. It is emitted beside the
     # executable and is not packaged into customer update archives.
@@ -571,22 +554,6 @@ if (WIN32)
     target_link_libraries(OmniGhost PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/dma_stack/lib/leechcore.lib"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/dma_stack/lib/vmm.lib"
-    )
-    # O fornecedor de licenças tem declarações apenas em cabeçalho, mas a sua
-    # implementação e as dependências cripto/HTTP são fornecidas como bibliotecas
-    # de importação agrupadas. Ligue-as explicitamente para que Publish retenha
-    # o fornecedor de licenças configurado em vez de deixar símbolos não
-    # resolvidos.
-    target_link_libraries(OmniGhost PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/library_x64.lib"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/curl/libcurl.lib"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/libsodium/libsodium.lib"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/license/x64/lib/curl/zlib.lib"
-    )
-    target_compile_definitions(OmniGhost PRIVATE OMNIGHOST_LICENSE_AVAILABLE=1)
-    # Stub de ATL para a biblioteca pré-compilada de licenças (SDK ATL não instalado).
-    target_sources(OmniGhost PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/auth/stubs/atl_stub.cpp"
     )
 endif()
 
