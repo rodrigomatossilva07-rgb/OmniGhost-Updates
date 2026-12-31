@@ -267,23 +267,23 @@ LicenseResult SupabaseAuthProvider::HttpAuthRequest(std::string_view method, std
                             static_cast<DWORD>(body.size()), 0) ||
         !WinHttpReceiveResponse(request.get(), nullptr)) {
         const DWORD error = GetLastError();
-        return {error == ERROR_WINHTTP_TIMEOUT ? 408 : 0, {},
+        return {error == ERROR_WINHTTP_TIMEOUT ? 408 : 0,
                 OGS_LIT("NÃ£o foi possÃ­vel receber uma resposta do Supabase."), "supabase.connection_failed", std::chrono::system_clock::time_point{}};
     }
 
     DWORD status = 0, statusSize = sizeof(status);
     if (!WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
                              WINHTTP_HEADER_NAME_BY_INDEX, &status, &statusSize, WINHTTP_NO_HEADER_INDEX))
-        return {0, {}, OGS_LIT("Resposta HTTP invÃ¡lida."), "supabase.invalid_response", std::chrono::system_clock::time_point{}};
+        return {0, OGS_LIT("Resposta HTTP invÃ¡lida."), "supabase.invalid_response", std::chrono::system_clock::time_point{}};
 
     std::string responseBody;
     while (true) {
         if (std::chrono::steady_clock::now() > std::chrono::steady_clock::now() + std::chrono::seconds(kRequestTimeoutSeconds)) {
-            return {408, {}, OGS_LIT("O Supabase demorou demasiado a responder."), "supabase.timeout", std::chrono::system_clock::time_point{}};
+            return {408, OGS_LIT("O Supabase demorou demasiado a responder."), "supabase.timeout", std::chrono::system_clock::time_point{}};
         }
         DWORD available = 0;
         if (!WinHttpQueryDataAvailable(request.get(), &available)) {
-            return {0, {}, OGS_LIT("NÃ£o foi possÃ­vel ler a resposta do servidor."), "supabase.connection_failed", {}};
+            return {0, OGS_LIT("NÃ£o foi possÃ­vel ler a resposta do servidor."), "supabase.connection_failed", std::chrono::system_clock::time_point{}};
         }
         if (available == 0) break;
         if (available > kMaximumResponseBytes || responseBody.size() > kMaximumResponseBytes - available) {
@@ -293,7 +293,7 @@ LicenseResult SupabaseAuthProvider::HttpAuthRequest(std::string_view method, std
         responseBody.resize(previous + available);
         DWORD read = 0;
         if (!WinHttpReadData(request.get(), responseBody.data() + previous, available, &read)) {
-            return {0, {}, OGS_LIT("NÃ£o foi possÃ­vel ler a resposta do servidor."), "supabase.connection_failed", std::chrono::system_clock::time_point{}};
+            return {0, OGS_LIT("NÃ£o foi possÃ­vel ler a resposta do servidor."), "supabase.connection_failed", std::chrono::system_clock::time_point{}};
         }
         responseBody.resize(previous + read);
         if (read == 0) break;
