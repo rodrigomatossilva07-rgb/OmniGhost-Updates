@@ -320,13 +320,9 @@ void Reset(EntryReason reason) {
 
     if (!g_startup_offset_checks_done && !g_startup_offset_checks.valid()) {
 
-        for (ActiveGame g : {
-                ActiveGame::CS2,
-                ActiveGame::Warzone, ActiveGame::FiveM}) {
-            OmniGhost::OffsetAuto::MarkChecking(g);
-        }
+        OmniGhost::OffsetAuto::MarkChecking(ActiveGame::CS2);
         g_startup_offset_checks = std::async(std::launch::async, [] {
-            OmniGhost::OffsetAuto::RefreshAllSupported(false);
+            OmniGhost::OffsetAuto::EnsureOffsets(ActiveGame::CS2, false);
         });
     }
 }

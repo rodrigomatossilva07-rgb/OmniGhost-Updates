@@ -1,9 +1,5 @@
 ﻿cmake_minimum_required(VERSION 3.25 FATAL_ERROR)
 
-# Disable manifest generation entirely to avoid conflicts with our custom manifest
-# /MANIFEST:NO is a linker flag, not a compiler flag
-set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} /MANIFEST:NO")
-
 # =============================================================================
 # OmniGhost - Modern CMake Build System (FetchContent Only - No vcpkg)
 # =============================================================================
@@ -385,6 +381,7 @@ file(GLOB_RECURSE OMNIGHOST_SOURCES
     "src/games/Rust/**/*.cpp"
     "src/games/Fortnite/**/*.cpp"
     "src/games/RobRun/**/*.cpp"
+    "src/platform/core/i18n.cpp"
     "src/project/third_party/ImGui/*.cpp"
     "src/project/third_party/DMALibrary/Memory/*.cpp"
     "src/project/third_party/Utils/*.cpp"
@@ -519,8 +516,6 @@ set_target_properties(OmniGhost PROPERTIES
     # app.rc owns manifest resource ID 1; prevent MSVC/CMake from embedding a
     # second generated manifest with the same resource ID.
     VS_MANIFEST_TO_EMBED FALSE
-    # Disable default manifest generation entirely to avoid conflicts with our custom manifest
-    CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} /MANIFEST:NO"
 )
 
 target_compile_options(OmniGhost PRIVATE
@@ -533,19 +528,15 @@ target_compile_options(OmniGhost PRIVATE
     $<$<CXX_COMPILER_ID:MSVC>:/external:I"${CMAKE_CURRENT_SOURCE_DIR}/src/project/third_party/dma_stack/include">
 )
 
-# Supply the application manifest to the linker so it is merged into the one
-# manifest CMake/MSBuild embeds. app.rc must not embed a second ID-1 manifest.
-if (MSVC)
-    target_link_options(OmniGhost PRIVATE
-        "/MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/src/project/resources/app.manifest"
-    )
+    # Supply the application manifest to the linker so it is merged into the one
+    # manifest CMake/MSBuild embeds. app.rc must not embed a second ID-1 manifest.
+    # Manifest is now embedded via CMAKE_EXE_LINKER_FLAGS at project level
 
     # Keep a local map for Release crash diagnosis. It is emitted beside the
     # executable and is not packaged into customer update archives.
     if (CMAKE_BUILD_TYPE STREQUAL "Release")
         target_link_options(OmniGhost PRIVATE "/MAP:${CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE}/OmniGhost.map")
     endif()
-endif()
 
 # Link libraries (FetchContent + Windows)
 target_link_libraries(OmniGhost PRIVATE
