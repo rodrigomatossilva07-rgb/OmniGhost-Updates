@@ -1,7 +1,7 @@
 ﻿#include "auth_page.h"
 
 #include "../config/ui/app_settings.h"
-#include "../config/core/config_manager.h"
+#include "../config/core/config_manager_compat.h"
 #include "../auth/licensing/license_service.h"
 #include "../window/animation/animations.h"
 #include "../window/ui/brand_assets.h"

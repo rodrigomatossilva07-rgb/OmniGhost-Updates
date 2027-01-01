@@ -152,7 +152,6 @@ struct Config : OmniGhost::Gameplay::EspConfigBase {
 
     int menu_bind = 0x23;
 
-    bool radar_2d = false;
     float radar_scale = 1.0f;
     float radar_range = 3000.0f;
     bool radar_follow = true;

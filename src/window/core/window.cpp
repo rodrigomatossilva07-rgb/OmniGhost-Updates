@@ -28,6 +28,19 @@
 #include "game/esp_manager.h"
 #include "src/games/Cs2/core/cs2_game.h"
 #include "src/games/Rust/core/rust_game.h"
+
+static MenuTab& GetCurrentTabRef() {
+    static MenuTab current_tab = MenuTab::TAB_VISUALS;
+    return current_tab;
+}
+
+void SetCurrentMenuTab(MenuTab tab) {
+    GetCurrentTabRef() = tab;
+}
+
+MenuTab GetCurrentMenuTab() {
+    return GetCurrentTabRef();
+}
 #include "src/games/RobRun/core/rob_run_game.h"
 #include "src/games/RobRun/esp/rob_run_esp.h"
 #include "src/games/RobRun/aimbot/rob_run_aimbot.h"
@@ -474,25 +487,13 @@ void Overlay::Render()
 {
 
 
-    config_manager::TickAutoSave();
+    OmniGhost::Config::ConfigManager::Instance().ConsumeCacheRefreshRequest();
 
     auto& ctx = OmniGhost::GameContext::Instance();
     static OmniGhost::ActiveGame tab_game = ctx.GetActiveGame();
     static MenuTab current_tab = DefaultTabForGame(ctx.GetActiveGame());
     static MenuTab transition_tab = current_tab;
     static float tab_transition = 1.0f;
-
-static MenuTab& GetCurrentTabRef() {
-    return current_tab;
-}
-
-void SetCurrentMenuTab(MenuTab tab) {
-    current_tab = tab;
-}
-
-MenuTab GetCurrentMenuTab() {
-    return current_tab;
-}
     static bool command_palette_open = false;
     static bool search_initialized = false;
     if (!search_initialized) {

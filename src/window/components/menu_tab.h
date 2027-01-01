@@ -70,6 +70,7 @@ void DrawCs2Misc();
 void DrawCs2Radar();
 void DrawCs2Status();
 void DrawCs2Grenade();
+void DrawCs2Configs();
 
 void DrawFortniteVisuals();
 void DrawFortniteAim();

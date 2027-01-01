@@ -92,6 +92,11 @@ public:
 
     GrenadeDatabase() = default;
 
+    static GrenadeDatabase& Instance() noexcept {
+        static GrenadeDatabase instance;
+        return instance;
+    }
+
     bool LoadFromDirectory(const std::filesystem::path& directory);
     bool LoadMapData(std::string_view mapName, const std::filesystem::path& file);
     bool SaveMapData(std::string_view mapName, const std::filesystem::path& file) const;

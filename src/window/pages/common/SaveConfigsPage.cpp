@@ -97,7 +97,7 @@ AimPreviewState CurrentAimState() {
     return value;
 }
 
-void DrawSaveConfigs() {
+void DrawSaveConfigsImpl() {
     using namespace CyberWidgets;
     const float gap = CyberTheme::Spacing::Md;
     const float full = CardContentWidth();
@@ -146,7 +146,7 @@ void DrawSaveConfigs() {
     }
 
     ImGui::SameLine();
-    if (Button("Excluir Ativo", ButtonStyle::Danger, ImVec2(120, 32)) && activeProfile != "Default") {
+    if (Button("Excluir Ativo", ButtonStyle::Destructive, ImVec2(120, 32)) && activeProfile != "Default") {
         configManager.DeleteProfile(activeProfile);
     }
 
@@ -184,5 +184,5 @@ void DrawSaveConfigsPage() {
     const float gap = CyberTheme::Spacing::Md;
     const float full = CardContentWidth();
 
-    DrawSaveConfigs();
+    DrawSaveConfigsImpl();
 }

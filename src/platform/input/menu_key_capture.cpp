@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <chrono>
 #include <string>
+#include <Windows.h>
 
 namespace OmniGhost::Input {
 

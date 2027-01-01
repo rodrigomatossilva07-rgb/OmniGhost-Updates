@@ -2,7 +2,7 @@
 #include "theme/theme.h"
 #include "ui/fonts.h"
 #include "ui/brand_assets.h"
-#include "../config/core/config_manager.h"
+#include "../config/core/config_manager_compat.h"
 
 #include <cmath>
 #include <string>

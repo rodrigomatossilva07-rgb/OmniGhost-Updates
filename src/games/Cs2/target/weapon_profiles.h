@@ -105,6 +105,11 @@ class WeaponProfileManager {
 public:
     WeaponProfileManager() = default;
 
+    static WeaponProfileManager& Instance() noexcept {
+        static WeaponProfileManager instance;
+        return instance;
+    }
+
     void RegisterProfile(const WeaponProfile& profile);
     void RegisterProfiles(const WeaponProfileSet& set);
 

@@ -9,6 +9,10 @@
 #include <chrono>
 #include <mutex>
 #include <shared_mutex>
+#include <nlohmann/json.hpp>
+#include <filesystem>
+#include <functional>
+#include <Windows.h>
 
 namespace CS2::RuntimeOffsets {
 
@@ -63,6 +67,19 @@ enum class OffsetWaitResult : uint8_t {
     Cancelled
 };
 
+struct ResolveInterrupted : std::exception {
+    std::string message;
+    bool cancelled_ = false;
+    bool timedOut_ = false;
+
+    ResolveInterrupted(std::string msg, bool cancelled = false, bool timedOut = false)
+        : message(std::move(msg)), cancelled_(cancelled), timedOut_(timedOut) {}
+
+    const char* what() const noexcept override { return message.c_str(); }
+    bool Cancelled() const noexcept { return cancelled_; }
+    bool TimedOut() const noexcept { return timedOut_; }
+};
+
 struct ResolveControl {
     std::chrono::steady_clock::time_point deadline;
     std::function<bool()> cancelled;
@@ -81,19 +98,6 @@ struct ResolveControl {
         Check();
         return fn();
     }
-};
-
-struct ResolveInterrupted : std::exception {
-    std::string message;
-    bool cancelled_ = false;
-    bool timedOut_ = false;
-
-    ResolveInterrupted(std::string msg, bool cancelled = false, bool timedOut = false)
-        : message(std::move(msg)), cancelled_(cancelled), timedOut_(timedOut) {}
-
-    const char* what() const noexcept override { return message.c_str(); }
-    bool Cancelled() const noexcept { return cancelled_; }
-    bool TimedOut() const noexcept { return timedOut_; }
 };
 
 struct Values {
@@ -259,7 +263,7 @@ struct StateView {
 };
 
 struct RuntimeResolveCache {
-    DWORD pid = 0;
+    uint32_t pid = 0;
     uintptr_t clientBase = 0;
     uintptr_t engineBase = 0;
     uint64_t moduleFingerprint = 0;

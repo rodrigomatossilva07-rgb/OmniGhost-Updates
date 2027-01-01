@@ -4,6 +4,7 @@
 #include "config/cs2_config.h"
 #include "imgui.h"
 #include "../../../games/Cs2/world/grenade_helper.h"
+#include "../../../platform/core/app_paths.h"
 
 namespace {
 
@@ -17,7 +18,7 @@ void DrawGrenadeDatabase() {
         auto& db = OmniGhost::World::Grenade::GrenadeDatabase::Instance();
         
         if (CyberWidgets::Button("Carregar Database", CyberWidgets::ButtonStyle::Primary, ImVec2(-1, 32))) {
-            if (db.LoadFromDirectory(OmniGhost::Paths::ConfigDirectory() / "grenades")) {
+            if (db.LoadFromDirectory(OmniGhost::Paths::Configs() / "grenades")) {
                 CS2::SetStatus("Database carregada: " + std::to_string(db.GetTotalSpots()) + " spots, " + std::to_string(db.GetTotalAimPoints()) + " aim points");
             } else {
                 CS2::SetStatus("Falha ao carregar database");
@@ -25,7 +26,7 @@ void DrawGrenadeDatabase() {
         }
         
         if (CyberWidgets::Button("Salvar Database", CyberWidgets::ButtonStyle::Secondary, ImVec2(-1, 32))) {
-            if (db.SaveAll(OmniGhost::Paths::ConfigDirectory() / "grenades")) {
+            if (db.SaveAll(OmniGhost::Paths::Configs() / "grenades")) {
                 CS2::SetStatus("Database salva com sucesso");
             } else {
                 CS2::SetStatus("Falha ao salvar database");

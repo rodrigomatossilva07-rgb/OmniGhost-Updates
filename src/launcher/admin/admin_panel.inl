@@ -1,4 +1,5 @@
-﻿#include "platform/strprotect/strprotect.h"
+﻿#include "config/core/config_manager_compat.h"
+#include "platform/strprotect/strprotect.h"
 #include "../core/admin_api_client.h"
 #include "../core/game_select.h"
 #include "imgui.h"
@@ -1120,7 +1121,7 @@ void DrawAdminDevTools() {
     ImGui::Dummy(ImVec2(0.f, S(12.f)));
     CyberWidgets::BeginCard(OGS_CSTR("FERRAMENTAS LOCAIS"), 0.f);
     if (CyberWidgets::Button(OGS_CSTR("ATUALIZAR CONFIGS"), CyberWidgets::ButtonStyle::Secondary, ImVec2(S(175.f), S(34.f)))) {
-        config_manager::RefreshList();
+        OmniGhost::Config::ConfigManager::Instance().SaveActiveProfile();
         CyberWidgets::NotifyAdmin(OGS_CSTR("Lista de configurações atualizada."), CyberWidgets::ToastType::Success);
     }
     ImGui::SameLine();

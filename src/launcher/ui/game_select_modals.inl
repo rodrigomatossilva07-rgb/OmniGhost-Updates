@@ -1,4 +1,5 @@
-﻿
+﻿#include "config/core/config_manager_compat.h"
+
 
 
 void DrawLauncherModals(ImDrawList* draw, ImVec2 display) {

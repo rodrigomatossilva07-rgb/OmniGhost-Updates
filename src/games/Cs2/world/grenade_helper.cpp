@@ -569,4 +569,9 @@ float GrenadeTrajectoryCalculator::CalculatePitchForDistance(float distance, flo
     return angle1 * 180.0f / M_PI;
 }
 
+GrenadeDatabase& GrenadeDatabase::Instance() noexcept {
+    static GrenadeDatabase instance;
+    return instance;
+}
+
 } // namespace OmniGhost::World::Grenade

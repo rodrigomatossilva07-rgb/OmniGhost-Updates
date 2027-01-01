@@ -398,9 +398,5 @@ void ApplyRuntimeOffsetsToLegacy() {
     g_offsets.global_ptr = rtValues.dwGlobalPtr;
 }
 
-bool IsGameProcessAlive() { return mem.GetPidFromName(kProcessName) != 0; }
-bool ValidateLiveOffsets() { Update(true); return runtime.modules_ok && runtime.offset_catalog_ok; }
-const char* StatusLine() { return runtime.status.c_str(); }
-
 }
 

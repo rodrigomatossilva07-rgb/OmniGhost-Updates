@@ -4,7 +4,7 @@
 #include "localization/localization.h"
 #include "imgui.h"
 #include "../config/ui/app_settings.h"
-#include "../config/core/config_manager.h"
+#include "../config/core/config_manager_compat.h"
 #include "../platform/core/app_paths.h"
 #include "../platform/ui/screenshot.h"
 #include "../config/globals.h"

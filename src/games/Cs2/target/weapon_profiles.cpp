@@ -233,4 +233,9 @@ WeaponClass WeaponProfileManager::DetermineWeaponClass(uint32_t itemDefIndex) co
     }
 }
 
+WeaponProfileManager& WeaponProfileManager::Instance() noexcept {
+    static WeaponProfileManager instance;
+    return instance;
+}
+
 } // namespace OmniGhost::Target::Profiles

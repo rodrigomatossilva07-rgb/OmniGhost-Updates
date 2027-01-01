@@ -4,7 +4,7 @@
 #include "../config/globals.h"
 #include "../hardware/makcu/makcu_wrapper.h"
 #include "../platform/offsets/offset_auto.h"
-#include "../config/core/config_manager.h"
+#include "../config/core/config_manager_compat.h"
 #include "src/games/Cs2/core/cs2_game.h"
 #include "src/games/Cs2/aimbot/cs2_aim.h"
 #include "src/games/Cs2/esp/cs2_esp.h"
