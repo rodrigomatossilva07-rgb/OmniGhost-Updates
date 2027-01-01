@@ -156,11 +156,14 @@ set "VS_MAJOR=17"
 set "VS_GENERATOR=Visual Studio 17 2022"
 set "LOCK_DIR=%ROOT%\.omnighost-build.lock"
 
-rem Encerra compilacoes anteriores automaticamente antes de travar.
-taskkill /F /IM OmniGhost.exe >nul 2>&1
-taskkill /F /IM cmake.exe >nul 2>&1
-taskkill /F /IM MSBuild.exe >nul 2>&1
-rmdir /S /Q "%LOCK_DIR%" >nul 2>&1
+rem Impede que os workers MSBuild sobrevivam a uma compilacao normal.
+set "MSBUILDDISABLENODEREUSE=1"
+
+rem O modo compile-only preserva a compilacao e a cache existentes.
+if /I not "%ACTION%"=="compile-only" (
+    call :stop_previous_builds
+    if errorlevel 1 exit /b 6
+)
 
 rem Serializa todas as configuracoes.
 mkdir "%LOCK_DIR%" >nul 2>&1
@@ -172,13 +175,15 @@ if errorlevel 1 (
 )
 set "LOCK_HELD=1"
 
-call :clear_cache
-if errorlevel 1 (
-    echo.
-    echo [ERRO] Nao foi possivel limpar a cache antes da compilacao.
-    rmdir "%LOCK_DIR%" >nul 2>&1
-    pause
-    exit /b 1
+if /I not "%ACTION%"=="compile-only" (
+    call :clear_cache
+    if errorlevel 1 (
+        echo.
+        echo [ERRO] Nao foi possivel limpar a cache antes da compilacao.
+        rmdir "%LOCK_DIR%" >nul 2>&1
+        pause
+        exit /b 1
+    )
 )
 
 if not exist "%LOG_DIR%" mkdir "%LOG_DIR%" >nul 2>&1
@@ -199,15 +204,17 @@ if /I "%CONFIG%"=="Publish" (
     )
 )
 
+set "DEPENDENCY_ACTION=-EnsureLatest"
+if /I "%ACTION%"=="compile-only" set "DEPENDENCY_ACTION=-Validate"
 echo [OmniGhost] A verificar dependencias DMA (MemProcFS, LeechCore, PCILeech)...
 set "BUILD_PHASE=deps-check"
-"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Update-DmaDependencies.ps1" -EnsureLatest > "%LOG_DIR%\dma-deps-%CONFIG%.log" 2>&1
+"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Update-DmaDependencies.ps1" %DEPENDENCY_ACTION% > "%LOG_DIR%\dma-deps-%CONFIG%.log" 2>&1
 if errorlevel 1 goto :failure
 echo [OK] Dependencias DMA verificadas.
 
 echo [OmniGhost] A verificar cloudflared...
 set "BUILD_PHASE=cloudflared-check"
-"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Update-Cloudflared.ps1" -EnsureLatest -ProjectDir "%ROOT%" > "%LOG_DIR%\cloudflared-deps-%CONFIG%.log" 2>&1
+"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Update-Cloudflared.ps1" %DEPENDENCY_ACTION% -ProjectDir "%ROOT%" > "%LOG_DIR%\cloudflared-deps-%CONFIG%.log" 2>&1
 if errorlevel 1 goto :failure
 echo [OK] cloudflared verificado.
 
@@ -270,6 +277,10 @@ if /I "%BUILD_PHASE%"=="deps-check" (
     echo [ERRO] Nao foi possivel verificar/atualizar as dependencias DMA. Detalhes:
     call :show_log "%LOG_DIR%\dma-deps-%CONFIG%.log" all
     echo Log: .cache\logs\dma-deps-%CONFIG%.log
+) else if /I "%BUILD_PHASE%"=="cloudflared-check" (
+    echo [ERRO] Nao foi possivel verificar cloudflared. Detalhes:
+    call :show_log "%LOG_DIR%\cloudflared-deps-%CONFIG%.log" all
+    echo Log: .cache\logs\cloudflared-deps-%CONFIG%.log
 ) else if /I "%BUILD_PHASE%"=="configure" (
     echo [ERRO] A configuracao CMake falhou. Detalhes:
     call :show_log "%LOG_FILE%" all
@@ -307,16 +318,31 @@ if not exist "%OG_DIAGNOSTIC_LOG%" (
 exit /b %errorlevel%
 
 :clear_cache
-"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Clear-BuildCache.ps1" -ProjectDir "%ROOT%" -Scope All -RemoveArtifacts -Force
+"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Clear-BuildCache.ps1" -ProjectDir "%ROOT%" -Scope All -RemoveArtifacts -Force -PreserveLock
 exit /b %errorlevel%
+
+:stop_previous_builds
+echo [OmniGhost] A encerrar processos de compilacoes anteriores...
+"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Stop-ProjectBuildProcesses.ps1" -ProjectDir "%ROOT%"
+if errorlevel 1 (
+    echo [ERRO] Nao foi possivel encerrar todos os processos anteriores.
+    pause
+    exit /b 1
+)
+rem O lock do build antigo e vazio; nunca remover recursivamente.
+if exist "%LOCK_DIR%" rmdir "%LOCK_DIR%" >nul 2>&1
+if exist "%LOCK_DIR%" (
+    echo [ERRO] Nao foi possivel libertar o lock anterior.
+    pause
+    exit /b 1
+)
+exit /b 0
 
 :clean
 echo [OmniGhost] A limpar cache e artifacts do projeto...
 set "LOCK_DIR=%ROOT%\.omnighost-build.lock"
-taskkill /F /IM OmniGhost.exe >nul 2>&1
-taskkill /F /IM cmake.exe >nul 2>&1
-taskkill /F /IM MSBuild.exe >nul 2>&1
-rmdir /S /Q "%LOCK_DIR%" >nul 2>&1
+call :stop_previous_builds
+if errorlevel 1 exit /b 6
 mkdir "%LOCK_DIR%" >nul 2>&1
 if errorlevel 1 (
     echo [ERRO] Ja existe uma compilacao OmniGhost em execucao.
@@ -324,11 +350,7 @@ if errorlevel 1 (
     pause
     exit /b 6
 )
-if /I "%~2"=="force" (
-    "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Clear-BuildCache.ps1" -ProjectDir "%ROOT%" -Scope All -RemoveArtifacts -Force
-) else (
-    "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Clear-BuildCache.ps1" -ProjectDir "%ROOT%" -Scope All -RemoveArtifacts -Force
-)
+call :clear_cache
 if errorlevel 1 (
     rmdir "%LOCK_DIR%" >nul 2>&1
     pause

@@ -11,6 +11,13 @@
 #include <algorithm>
 #include <cmath>
 #include "../../ui/fa_icons.h"
+#include "../../../games/Cs2/features/target/weapon_profiles.h"
+#include "../../../games/Cs2/features/target/wind_mouse.h"
+#include "../../../games/Cs2/features/target/motion_control.h"
+#include "../../../games/Cs2/features/target/recoil_control.h"
+#include "../../../games/Cs2/features/target/target_ballistics.h"
+#include "../../../games/Cs2/features/world/grenade_helper.h"
+#include "../../../games/Cs2/offsets/runtime_offsets.h"
 
 namespace {
 
@@ -285,6 +292,160 @@ void DrawCs2Aim() {
         }
     }
     CyberWidgets::EndCard();
+
+    CyberWidgets::CardGap(gap);
+    CyberWidgets::BeginCard("BALLISTICS & PHYSICS", left);
+    CyberWidgets::ToggleSwitch("Ballistics Fisica", &CS2::config.aim_ballistics_enabled);
+    if (CS2::config.aim_ballistics_enabled) {
+        CyberWidgets::TextLine("Calcula drop, penetracao, armadura, autowall em tempo real.", CyberWidgets::TextTone::Secondary);
+        CyberWidgets::Separator();
+        CyberWidgets::ToggleSwitch("BVH Broadphase", &CS2::config.aim_bvh_enabled);
+        if (CS2::config.aim_bvh_enabled) {
+            CyberWidgets::TextLine("Acelera autowall/penetration com BVH.", CyberWidgets::TextTone::Secondary);
+        }
+    }
+    CyberWidgets::EndCard();
+
+    CyberWidgets::CardGap(gap);
+    CyberWidgets::BeginCard("WIND MOUSE (Curvas Humanas)", left);
+    CyberWidgets::ToggleSwitch("Ativar Wind Mouse", &CS2::config.aim_wind_mouse_enabled);
+    if (CS2::config.aim_wind_mouse_enabled) {
+        CyberWidgets::TextLine("Curvas humanas com gravidade, flutuacao, step max.", CyberWidgets::TextTone::Secondary);
+        CyberWidgets::SliderFloat("Gravidade", &CS2::config.aim_wind_gravity, 5.0f, 20.0f, "%.2f");
+        CyberWidgets::SliderFloat("Flutuacao", &CS2::config.aim_wind_fluctuation, 0.0f, 20.0f, "%.1f");
+        CyberWidgets::SliderFloat("Max Step", &CS2::config.aim_wind_max_step, 2.0f, 50.0f, "%.1f");
+        CyberWidgets::SliderFloat("Distancia Vento", &CS2::config.aim_wind_distance, 10.0f, 200.0f, "%.0f");
+    }
+    CyberWidgets::EndCard();
+
+    CyberWidgets::CardGap(gap);
+    CyberWidgets::BeginCard("MOTION CONTROL", left);
+    CyberWidgets::ToggleSwitch("Ativar Motion Control", &CS2::config.aim_motion_control_enabled);
+    if (CS2::config.aim_motion_control_enabled) {
+        CyberWidgets::TextLine("Trajetoria, intent, smoothing, jerk, accel limits.", CyberWidgets::TextTone::Secondary);
+        CyberWidgets::SliderFloat("Max Velocity", &CS2::config.aim_max_velocity, 1000.0f, 20000.0f, "%.0f");
+        CyberWidgets::SliderFloat("Max Acceleration", &CS2::config.aim_max_acceleration, 5000.0f, 50000.0f, "%.0f");
+        CyberWidgets::SliderFloat("Max Jerk", &CS2::config.aim_max_jerk, 10000.0f, 500000.0f, "%.0f");
+        CyberWidgets::SliderFloat("Smoothing", &CS2::config.aim_smoothing_factor, 0.0f, 1.0f, "%.2f");
+        CyberWidgets::SliderFloat("Deadzone (px)", &CS2::config.aim_deadzone_px, 0.0f, 10.0f, "%.1f");
+    }
+    CyberWidgets::EndCard();
+
+    CyberWidgets::CardGap(gap);
+    CyberWidgets::BeginCard("WEAPON PROFILES (32/arma)", left);
+    CyberWidgets::ToggleSwitch("Ativar Perfis por Arma", &CS2::config.aim_weapon_profiles_enabled);
+    if (CS2::config.aim_weapon_profiles_enabled) {
+        CyberWidgets::TextLine("aimSmoothing, recoilStrength, windGravity, hitchance, minDamage, autowall por arma.", CyberWidgets::TextTone::Secondary);
+        if (CyberWidgets::Button("Abrir Editor de Perfis", CyberWidgets::ButtonStyle::Secondary, ImVec2(-1, 32))) {
+            ImGui::OpenPopup("##weapon_profiles_editor");
+        }
+        if (ImGui::BeginPopupModal("##weapon_profiles_editor", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+            if (OmniGhost::Target::Profiles::WeaponProfileManager::Instance().GetAllProfiles().empty()) {
+                ImGui::TextDisabled("Nenhum perfil registrado. Carregue profiles.json ou adicione via codigo.");
+            } else {
+                for (const auto& profile : OmniGhost::Target::Profiles::WeaponProfileManager::Instance().GetAllProfiles()) {
+                    if (ImGui::TreeNode(profile.name.c_str())) {
+                        ImGui::Text("Weapon Class: %d", static_cast<int>(profile.weaponClass));
+                        ImGui::Text("Item Def Index: %u", profile.itemDefinitionIndex);
+                        ImGui::Separator();
+                        ImGui::SliderFloat("Aim Smoothing", &const_cast<float&>(profile.aimSmoothing), 0.0f, 50.0f);
+                        ImGui::SliderFloat("Recoil Strength", &const_cast<float&>(profile.aimRecoilStrength), 0.0f, 100.0f);
+                        ImGui::SliderFloat("Wind Gravity", &const_cast<float&>(profile.aimWindGravity), 5.0f, 20.0f);
+                        ImGui::SliderFloat("Hitchance", &const_cast<float&>(profile.triggerHitchance), 0.0f, 100.0f);
+                        ImGui::SliderFloat("Min Damage", &const_cast<float&>(profile.triggerMinimumDamage), 0.0f, 150.0f);
+                        ImGui::Checkbox("Autowall", &const_cast<bool&>(profile.aimAutowall));
+                        ImGui::TreePop();
+                    }
+                }
+            }
+            ImGui::Separator();
+            if (ImGui::Button("Fechar", ImVec2(-1, 0))) {
+                ImGui::CloseCurrentPopup();
+            }
+            ImGui::EndPopup();
+        }
+    }
+    CyberWidgets::EndCard();
+
+    CyberWidgets::CardGap(gap);
+    CyberWidgets::BeginCard("RECOIL CONTROL AVANCADO", left);
+    CyberWidgets::SliderFloat("Control Strength", &CS2::config.aim_rcs_control_strength, 0.0f, 200.0f, "%.0f%%");
+    CyberWidgets::SliderFloat("Horizontal Strength", &CS2::config.aim_rcs_horizontal_strength, 0.0f, 200.0f, "%.0f%%");
+    CyberWidgets::SliderFloat("Vertical Strength", &CS2::config.aim_rcs_vertical_strength, 0.0f, 200.0f, "%.0f%%");
+    CyberWidgets::ToggleSwitch("Recovery Prediction", &CS2::config.aim_rcs_recovery_prediction);
+    CyberWidgets::EndCard();
+
+    CyberWidgets::CardGap(gap);
+    CyberWidgets::BeginCard("TRIGGERBOT AVANCADO", left);
+    CyberWidgets::SliderInt("Hitchance", &CS2::config.aim_triggerbot_hitchance, 0, 100);
+    CyberWidgets::SliderFloat("Min Damage", &CS2::config.aim_triggerbot_min_damage, 0.0f, 150.0f, "%.0f");
+    CyberWidgets::SliderInt("Reaction (ms)", &CS2::config.aim_triggerbot_reaction_ms, 0, 500);
+    CyberWidgets::SliderInt("Min Hold (ms)", &CS2::config.aim_triggerbot_min_hold_ms, 0, 200);
+    CyberWidgets::SliderInt("Max Hold (ms)", &CS2::config.aim_triggerbot_max_hold_ms, 0, 500);
+    CyberWidgets::ToggleSwitch("Autowall", &CS2::config.aim_triggerbot_autowall);
+    CyberWidgets::ToggleSwitch("Force Center", &CS2::config.aim_triggerbot_force_center);
+    CyberWidgets::ToggleSwitch("Crosshair Exit Detection", &CS2::config.aim_triggerbot_crosshair_exit);
+    CyberWidgets::ToggleSwitch("Ammo Tracking", &CS2::config.aim_triggerbot_ammo_tracking);
+    CyberWidgets::ToggleSwitch("Shot Observation", &CS2::config.aim_triggerbot_shot_observation);
+    CyberWidgets::EndCard();
+
+    CyberWidgets::CardGap(gap);
+    CyberWidgets::BeginCard("GRENADE HELPER", left);
+    CyberWidgets::ToggleSwitch("Ativar Grenade Helper", &CS2::config.aim_grenade_helper_enabled);
+    if (CS2::config.aim_grenade_helper_enabled) {
+        CyberWidgets::TextLine("Database: 128 mapas, 4096 spots, 32 aim points/spot. Captura in-game.", CyberWidgets::TextTone::Secondary);
+        CyberWidgets::ToggleSwitch("Overlay 3D", &CS2::config.aim_grenade_helper_overlay);
+        if (CyberWidgets::Button("Abrir Captura", CyberWidgets::ButtonStyle::Secondary, ImVec2(-1, 32))) {
+            ImGui::OpenPopup("##grenade_capture");
+        }
+        if (ImGui::BeginPopupModal("##grenade_capture", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+            ImGui::Text("Grenade Capture UI - Implementar integração com jogo");
+            ImGui::Separator();
+            if (ImGui::Button("Fechar", ImVec2(-1, 0))) {
+                ImGui::CloseCurrentPopup();
+            }
+            ImGui::EndPopup();
+        }
+    }
+    CyberWidgets::EndCard();
+
+    CyberWidgets::CardGap(gap);
+    CyberWidgets::BeginCard("RUNTIME OFFSETS", left);
+    CyberWidgets::ToggleSwitch("Resolver em Tempo Real", &CS2::config.aim_runtime_offsets_enabled);
+    if (CS2::config.aim_runtime_offsets_enabled) {
+        CyberWidgets::TextLine("Pattern scan, fingerprint modulos, sanity check, auto-update GitHub.", CyberWidgets::TextTone::Secondary);
+        CyberWidgets::ToggleSwitch("Auto-Update GitHub", &CS2::config.aim_runtime_offsets_autoupdate);
+        if (CyberWidgets::Button("Resolver Agora", CyberWidgets::ButtonStyle::Primary, ImVec2(-1, 32))) {
+            std::string error;
+            if (CS2::ResolveRuntimeOffsets(true, &error)) {
+                CS2::SetStatus("Offsets resolvidos com sucesso!");
+            } else {
+                CS2::SetStatus("Erro: " + error);
+            }
+        }
+        if (CyberWidgets::Button("Validar Offsets", CyberWidgets::ButtonStyle::Secondary, ImVec2(-1, 32))) {
+            if (CS2::ValidateRuntimeOffsets()) {
+                CS2::SetStatus("Offsets validos!");
+            } else {
+                CS2::SetStatus("Offsets invalidos!");
+            }
+        }
+        if (CyberWidgets::Button("Carregar do JSON", CyberWidgets::ButtonStyle::Secondary, ImVec2(-1, 32))) {
+            if (CS2::LoadRuntimeOffsetsFromJson()) {
+                CS2::SetStatus("Offsets carregados do JSON!");
+            } else {
+                CS2::SetStatus("Falha ao carregar JSON!");
+            }
+        }
+        CyberWidgets::TextLine("Status: " + CS2::GetStatus(), CyberWidgets::TextTone::Secondary);
+    }
+    CyberWidgets::EndCard();
+
+    CyberWidgets::CardGap(gap);
+    CyberWidgets::BeginCard("TARGET CONVARS (Runtime)", left);
+    CyberWidgets::TextLine("Le weapon_* convars do jogo em tempo real para ballistics/triggerbot.", CyberWidgets::TextTone::Secondary);
+    CyberWidgets::EndCard();
+
 }
 
 

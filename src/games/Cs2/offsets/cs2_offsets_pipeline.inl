@@ -51,6 +51,15 @@ static void LogOptionalOffsetWarnings(const Offsets& loaded) {
 
 bool LoadOffsetsFromJson(const char* path) {
     (void)path;
+    
+    CS2::RuntimeOffsets::Values rtValues;
+    if (CS2::RuntimeOffsets::LoadOffsetsFromEmbedded(rtValues)) {
+        offsets.ApplyFromRuntime(rtValues);
+        offsets_source = "embedded (runtime_offsets)";
+        std::clog << "[CS2] Runtime offsets loaded from embedded resource\n";
+        return true;
+    }
+    
     return LoadEmbeddedOffsets();
 }
 
@@ -463,4 +472,64 @@ SetStatus(buf);
         aim_type::config.makcu_connected = true;
     }
     return true;
+}
+
+bool ResolveRuntimeOffsets(bool forceRefresh, std::string* errorMsg) {
+    using namespace CS2::RuntimeOffsets;
+    
+    if (!runtime.client_base || !mem.vHandle) {
+        if (errorMsg) *errorMsg = "Not attached to CS2 process";
+        return false;
+    }
+    
+    const uintptr_t clientBase = runtime.client_base;
+    const uintptr_t engineBase = runtime.engine_base;
+    if (!clientBase || !engineBase) {
+        if (errorMsg) *errorMsg = "Required modules not loaded";
+        return false;
+    }
+    
+    CS2::RuntimeOffsets::RuntimeResolveReport report;
+    CS2::RuntimeOffsets::ResolveControl control(
+        std::chrono::steady_clock::now() + std::chrono::seconds(15),
+        []{ return GetAsyncKeyState(VK_END) & 1; }
+    );
+    
+    CS2::RuntimeOffsets::ResolveFromAttachedProcess(&report, errorMsg, forceRefresh, &control);
+    
+    if (report.validationPassed) {
+        offsets.ApplyFromRuntime(CS2::RuntimeOffsets::GetRuntimeValuesSnapshot());
+        offsets_source = "runtime resolved";
+        return true;
+    }
+    
+    return false;
+}
+
+bool ValidateRuntimeOffsets() {
+    using namespace CS2::RuntimeOffsets;
+    
+    if (!runtime.client_base || !mem.vHandle) return false;
+    
+    CS2::RuntimeOffsets::ResolveControl control(
+        std::chrono::steady_clock::now() + std::chrono::seconds(10),
+        []{ return GetAsyncKeyState(VK_END) & 1; }
+    );
+    
+    std::string msg;
+    return CS2::RuntimeOffsets::SanityCheckOffsets(&msg, &control);
+}
+
+bool LoadRuntimeOffsetsFromJson(const char* path) {
+    CS2::RuntimeOffsets::Values rtValues;
+    if (CS2::RuntimeOffsets::LoadOffsetsFromJson(path, rtValues)) {
+        offsets.ApplyFromRuntime(rtValues);
+        offsets_source = "json (runtime_offsets)";
+        return true;
+    }
+    return false;
+}
+
+void ApplyRuntimeOffsetsToLegacy() {
+    offsets.ApplyFromRuntime(CS2::RuntimeOffsets::GetRuntimeValuesSnapshot());
 }

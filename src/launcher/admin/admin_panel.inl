@@ -907,12 +907,7 @@ void DrawAdminGameConfig() {
         CyberWidgets::HealthRow(OGS_CSTR("Runtime"), CardStateLabel(runtime.state),
             runtime.state == CardState::Error || runtime.state == CardState::LaunchFailed
                 ? CyberWidgets::HealthStatus::Error : CyberWidgets::HealthStatus::Ok);
-        CyberWidgets::HealthRow(OGS_CSTR("Offsets"), OffsetStateText(compatibility.state), OffsetHealth(compatibility.state));
-        if (!compatibility.detail.empty())
-            CyberWidgets::TextLine(compatibility.detail.c_str(), CyberWidgets::TextTone::Secondary);
-        const bool canRefresh = !g_offset_refresh_pending && OmniGhost::OffsetAuto::SupportsAutomaticRefresh(active);
-        if (CyberWidgets::Button(OGS_CSTR("ATUALIZAR OFFSETS"), CyberWidgets::ButtonStyle::Secondary, ImVec2(S(180.f), S(32.f)), canRefresh))
-            RequestOffsetRefresh(game.launch_id, false);
+        CyberWidgets::HealthRow(OGS_CSTR("Offsets"), "Verificação desativada", CyberWidgets::HealthStatus::Ok);
         CyberWidgets::EndCard();
         ImGui::PopID();
         ImGui::Dummy(ImVec2(0.f, S(9.f)));

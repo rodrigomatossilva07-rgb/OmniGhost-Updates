@@ -663,7 +663,7 @@ void Overlay::RequestClose() {
         update.status == Status::Checking ||
         update.status == Status::Downloading ||
         update.status == Status::Installing;
-    const bool importantOperation = updaterBusy || OmniGhost::OffsetAuto::g_busy;
+    const bool importantOperation = updaterBusy;
 
     if (importantOperation) {
         exit_confirmation_requested_ = true;

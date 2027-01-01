@@ -666,8 +666,8 @@ void DrawCardContextMenu(const GameDefinition& game, ImVec2 anchor) {
                 g_detail_game = game.launch_id;
                 ChangeNavigation(static_cast<int>(NavPage::Diagnostics));
                 break;
-            case 1:
-                RequestOffsetRefresh(game.launch_id);
+case 1:
+                PushToast("Verificação de offsets desativada", C_MUTED(), ToastAction::None, nullptr);
                 break;
             case 2:
                 g_reset_settings_game = game.launch_id;

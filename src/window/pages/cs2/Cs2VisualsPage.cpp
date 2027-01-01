@@ -4,6 +4,7 @@
 #include "config/cs2_config.h"
 #include "../common/EspPreview.h"
 #include "imgui.h"
+#include "../../../core/window.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -199,6 +200,12 @@ void DrawCs2Visuals() {
     CyberWidgets::ToggleSwitch("Rastros", &CS2::config.trails);
     CyberWidgets::ToggleSwitch("Eye Line", &CS2::config.look_direction);
     CyberWidgets::ToggleSwitch("Setas fora do ecrã", &CS2::config.offscreen_arrows);
+    if (CyberWidgets::Button("Abrir Grenade Helper", CyberWidgets::ButtonStyle::Secondary, ImVec2(-1, 28))) {
+        SetCurrentMenuTab(MenuTab::TAB_CS2_GRENADE);
+    }
+    if (CyberWidgets::Button("Abrir Radar 2D", CyberWidgets::ButtonStyle::Secondary, ImVec2(-1, 28))) {
+        SetCurrentMenuTab(MenuTab::TAB_CS2_RADAR);
+    }
     CyberWidgets::ToggleSwitch("C4 equipada", &CS2::config.c4_carrier_esp);
     if (CS2::config.c4_carrier_esp)
         ImGui::TextDisabled("Confirma o portador quando a C4 está ativa; sem assumir inventário desconhecido.");

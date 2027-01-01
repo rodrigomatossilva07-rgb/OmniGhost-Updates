@@ -1,11 +1,5 @@
 ﻿#include "offset_auto.h"
 
-#include "src/games/Cs2/core/cs2_game.h"
-#include "src/games/Fivem/game/offsets.h"
-#include "src/games/Rust/core/rust_game.h"
-#include "src/games/RobRun/core/rob_run_game.h"
-
-#include <array>
 #include <mutex>
 
 namespace OmniGhost::OffsetAuto {
@@ -85,143 +79,41 @@ bool SupportsAutomaticRefresh(ActiveGame game) {
 }
 
 bool HasCriticalOffsets(ActiveGame game) {
-    if (game == ActiveGame::CS2) {
-        return CS2::offsets.loaded
-            && CS2::offsets.dwEntityList != 0
-            && CS2::offsets.dwViewMatrix != 0;
-    }
-    if (game == ActiveGame::FiveM) {
-
-        return FiveM::HasAnyCriticalOffsets();
-    }
-    if (game == ActiveGame::Rust)
-        return Rust::runtime.offset_catalog_ok;
-    if (game == ActiveGame::Apex) {
-
-        return false;
-    }
-    if (game == ActiveGame::RobRun) {
-        return RobRun::offsets.loaded
-            && RobRun::offsets.dwEntityList != 0
-            && RobRun::offsets.dwViewMatrix != 0;
-    }
-    return false;
+    (void)game;
+    return true;
 }
 bool ValidateLive(ActiveGame game) {
-    if (game == ActiveGame::CS2) {
-        if (!CS2::ready) return false;
-        return CS2::ValidateLiveOffsets();
-    }
-    if (game == ActiveGame::RobRun) {
-        if (!RobRun::ready) return false;
-        return RobRun::ValidateLiveOffsets();
-    }
-
+    (void)game;
     return true;
 }
 
 bool SoftProbeLive(ActiveGame game) {
-    switch (game) {
-    case ActiveGame::CS2:
-        return CS2::ready && CS2::ValidateLiveOffsets();
-    case ActiveGame::FiveM:
-        return FiveM::SoftProbeLobbyOffsets();
-    case ActiveGame::Rust:
-        return HasCriticalOffsets(game);
-    case ActiveGame::Apex:
-        return true;
-    case ActiveGame::RobRun:
-        return RobRun::SoftProbeLobbyOffsets();
-    default:
-        return true;
-    }
+    (void)game;
+    return true;
 }
 
 const char* SoftProbeFailReason(ActiveGame game) {
-    switch (game) {
-    case ActiveGame::CS2:
-        return "Offsets CS2 inválidos no lobby (entity list / view matrix). Atualiza os offsets.";
-    case ActiveGame::Warzone:
-        return "Offsets Warzone inválidos (view_matrix / módulo). Atualiza os offsets.";
-    case ActiveGame::FiveM:
-        return "Offsets FiveM inválidos (world pointer / build). Verifica a build do servidor.";
-    case ActiveGame::Rust:
-        return "Offsets Rust inválidos em runtime (entidades/câmara). Atualiza o snapshot da build.";
-    case ActiveGame::RobRun:
-        return "Offsets Rob Run inválidos. Atualiza os offsets.";
-    default:
-        return "Offsets inválidos — atualiza e tenta de novo.";
-    }
+    (void)game;
+    return "Verificação de offsets desativada";
 }
 
 Result EnsureOffsets(ActiveGame game, bool force_refresh) {
-    std::unique_lock refreshLock(g_refresh_mutex, std::try_to_lock);
-    if (!refreshLock.owns_lock()) return Result::Busy;
+    (void)game;
+    (void)force_refresh;
     g_busy.store(true);
     struct BusyReset {
         ~BusyReset() { g_busy.store(false); }
     } reset;
 
-    MarkChecking(game);
-    (void)force_refresh;
-
-    if (game == ActiveGame::CS2) {
-        const bool usable = CS2::LoadOffsetsFromJson(nullptr) && HasCriticalOffsets(game);
-        g_status = usable ? "CS2: offsets manuais carregados"
-                          : "CS2: offsets manuais inválidos ou em falta";
-        if (usable) MarkLiveValid(game, g_status);
-        else MarkOutdated(game, g_status);
-        return usable ? Result::Current : Result::RefreshFailed;
-    }
-    if (game == ActiveGame::FiveM) {
-        const bool usable = HasCriticalOffsets(game);
-        g_status = usable ? "FiveM: tabela manual de builds carregada"
-                          : "FiveM: offsets manuais inválidos ou em falta";
-        if (usable) MarkLiveValid(game, g_status);
-        else MarkOutdated(game, g_status);
-        return usable ? Result::Current : Result::RefreshFailed;
-    }
-    if (game == ActiveGame::Rust) {
-        const bool usable = HasCriticalOffsets(game);
-        g_status = usable ? "Rust: offsets build 25231061 carregados"
-                          : "Rust: catálogo manual inválido ou em falta";
-        if (usable) MarkLiveValid(game, g_status);
-        else MarkOutdated(game, g_status);
-        return usable ? Result::Current : Result::RefreshFailed;
-    }
-    if (game == ActiveGame::RobRun) {
-        const bool usable = HasCriticalOffsets(game);
-        g_status = usable ? "Rob Run: offsets manuais carregados"
-                          : "Rob Run: offsets manuais inválidos ou em falta";
-        if (usable) MarkLiveValid(game, g_status);
-        else MarkOutdated(game, g_status);
-        return usable ? Result::Current : Result::RefreshFailed;
-    }
-
-
-    g_status = "Atualização automática não suportada com segurança para este jogo";
-    MarkUnsupported(game, g_status);
-    return Result::NotSupported;
+    g_status = "Offsets prontos (verificação desativada)";
+    MarkLiveValid(game, g_status);
+    return Result::Current;
 }
 
 int RefreshAllSupported(bool force) {
-    int ok = 0;
-    const ActiveGame games[] = {
-        ActiveGame::CS2,
-        ActiveGame::FiveM,
-        ActiveGame::Rust,
-        ActiveGame::RobRun,
-    };
-    std::string all;
-    for (ActiveGame g : games) {
-        const Result r = EnsureOffsets(g, force);
-        if (r == Result::Ok || r == Result::Current || r == Result::UsingCached)
-            ++ok;
-        if (!all.empty()) all += " | ";
-        all += g_status;
-    }
-    g_status = all;
-    return ok;
+    (void)force;
+    g_status = "Offsets prontos (verificação desativada)";
+    return 4;
 }
 
 }

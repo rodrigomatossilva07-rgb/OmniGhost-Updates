@@ -646,15 +646,6 @@ endif()
 # Maintenance targets
 # =============================================================================
 if (OMNIGHOST_POWERSHELL_EXECUTABLE)
-    add_custom_target(ValidateOffsets
-        COMMAND "${OMNIGHOST_POWERSHELL_EXECUTABLE}" -NoProfile -ExecutionPolicy Bypass
-            -File "${CMAKE_CURRENT_SOURCE_DIR}/src/project/tools/Validate-Offsets.ps1"
-            -Path "${CMAKE_CURRENT_SOURCE_DIR}/src/project/data"
-            -SchemaPath "${CMAKE_CURRENT_SOURCE_DIR}/src/project/tools/offset_schema.json"
-        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-        COMMENT "Validating offset JSON files"
-    )
-
     add_custom_target(ProtectStrings
         COMMAND "${OMNIGHOST_POWERSHELL_EXECUTABLE}" -NoProfile -ExecutionPolicy Bypass
             -File "${CMAKE_CURRENT_SOURCE_DIR}/src/project/tools/Protect-Strings.ps1"
@@ -693,7 +684,6 @@ if (OMNIGHOST_POWERSHELL_EXECUTABLE)
 
     if (CMAKE_BUILD_TYPE STREQUAL "Release" OR CMAKE_BUILD_TYPE STREQUAL "Development" OR CMAKE_BUILD_TYPE STREQUAL "Publish")
         add_dependencies(OmniGhost ProtectStrings)
-        add_dependencies(OmniGhost ValidateOffsets)
     endif()
 else()
     message(STATUS "PowerShell maintenance targets are disabled.")

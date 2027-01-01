@@ -319,6 +319,8 @@ struct OptionalTarget {
     float origin[3]{};
     uint64_t position_sample_ms = 0;
     bool has_name = false;
+    uint64_t spotted_mask = 0;
+    uint32_t spotted_mask_bytes_read = 0;
 };
 struct OptionalBoneResult {
     uintptr_t pawn = 0;

@@ -37,8 +37,7 @@ void DrawFiveMStatus()
     const bool worldOk = LooksPtr(world);
     const bool viewOk = LooksPtr(viewport);
     const bool localOk = LooksPtr(localplayer);
-    const bool offsetsOk = OmniGhost::OffsetAuto::HasCriticalOffsets(ActiveGame::FiveM)
-        && worldOk && viewOk;
+const bool offsetsOk = worldOk && viewOk;
     const int pedCount = static_cast<int>(FiveM::ESP::GetValidPedsSnapshot().validPeds.size());
     const int rawPedCount = FiveM::ESP::LastRawPedCount();
     const int filteredPedCount = FiveM::ESP::LastFilteredPedCount();

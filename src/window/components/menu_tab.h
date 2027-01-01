@@ -18,6 +18,7 @@ enum class MenuTab : int {
     TAB_CS2_RADAR,
     TAB_CS2_STATUS,
     TAB_CS2_CONFIGS,
+    TAB_CS2_GRENADE,
 
 
 
@@ -68,6 +69,7 @@ void DrawCs2Aim();
 void DrawCs2Misc();
 void DrawCs2Radar();
 void DrawCs2Status();
+void DrawCs2Grenade();
 
 void DrawFortniteVisuals();
 void DrawFortniteAim();

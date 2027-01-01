@@ -9,6 +9,7 @@
 #include "config/cs2_config.h"
 #include "gameplay/snapshot/snapshot_exchange.h"
 #include "gameplay/core/unified_esp.h"
+#include "offsets/runtime_offsets.h"
 
 namespace CS2 {
 
@@ -16,6 +17,8 @@ namespace CS2 {
     return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::steady_clock::now().time_since_epoch()).count());
 }
+
+using RuntimeOffsets::Values;
 
 struct Offsets {
     uintptr_t dwEntityList = 0;
@@ -64,14 +67,11 @@ struct Offsets {
     uintptr_t m_bSpotted = 0;
     uintptr_t m_flFlashDuration = 0;
 
-
     uintptr_t m_iShotsFired = 0;
     uintptr_t m_pAimPunchServices = 0;
     uintptr_t m_predictableBaseAngle = 0;
 
     uintptr_t m_aimPunchAngle = 0;
-
-
 
     uintptr_t m_bBombTicking = 0;
     uintptr_t m_flC4Blow = 0;
@@ -94,6 +94,73 @@ struct Offsets {
     uintptr_t m_iAccount = 0;
     uintptr_t m_bIsDefusing = 0;
     bool loaded = false;
+
+    void ApplyFromRuntime(const RuntimeOffsets::Values& rt) noexcept {
+        dwEntityList = rt.dwEntityList;
+        dwLocalPlayerPawn = rt.dwLocalPlayerPawn;
+        dwLocalPlayerController = rt.dwLocalPlayerController;
+        dwViewMatrix = rt.dwViewMatrix;
+        dwViewAngles = rt.dwViewAngles;
+        dwGlobalVars = rt.dwGlobalVars;
+        dwPlantedC4 = rt.dwPlantedC4;
+        
+        m_iHealth = rt.C_BaseEntity_m_iHealth;
+        m_iTeamNum = rt.C_BaseEntity_m_iTeamNum;
+        m_pGameSceneNode = rt.C_BaseEntity_m_pGameSceneNode;
+        m_fFlags = rt.C_BaseEntity_m_fFlags;
+        m_vOldOrigin = rt.C_BasePlayerPawn_m_vOldOrigin;
+        m_hPlayerPawn = rt.CBasePlayerController_m_hPawn;
+        m_hObserverPawn = rt.CCSPlayerController_m_hObserverPawn;
+        m_pObserverServices = rt.C_BasePlayerPawn_m_pObserverServices;
+        m_hObserverTarget = rt.CPlayer_ObserverServices_m_hObserverTarget;
+        m_iPawnHealth = rt.CCSPlayerController_m_iPawnHealth;
+        m_iPawnArmor = rt.CCSPlayerController_m_iPawnArmor;
+        m_iszPlayerName = rt.CBasePlayerController_m_iszPlayerName;
+        m_sSanitizedPlayerName = rt.CCSPlayerController_m_sSanitizedPlayerName;
+        m_steamID = rt.CBasePlayerController_m_steamID;
+        m_bPawnIsAlive = rt.CCSPlayerController_m_bPawnIsAlive;
+        m_ArmorValue = rt.C_CSPlayerPawn_m_ArmorValue;
+        m_angEyeAngles = rt.C_CSPlayerPawn_m_angEyeAngles;
+        m_iIDEntIndex = rt.C_CSPlayerPawnBase_m_iIDEntIndex;
+        m_vecAbsOrigin = rt.CGameSceneNode_m_vecAbsOrigin;
+        m_vecVelocity = rt.C_BaseEntity_m_vecVelocity;
+        m_bDormant = rt.CGameSceneNode_m_bDormant;
+        m_modelState = rt.CSkeletonInstance_m_modelState;
+        BoneArray = rt.BoneArray;
+        m_bIsScoped = rt.C_CSPlayerPawn_m_bIsScoped;
+        
+        m_entitySpottedState = rt.C_CSPlayerPawn_m_entitySpottedState;
+        m_bSpotted = rt.EntitySpottedState_t_m_bSpottedByMask;
+        m_flFlashDuration = rt.C_CSPlayerPawnBase_m_flFlashDuration;
+        
+        m_iShotsFired = rt.C_CSPlayerPawn_m_iShotsFired;
+        m_pAimPunchServices = rt.C_CSPlayerPawn_m_pAimPunchServices;
+        m_predictableBaseAngle = rt.CCSPlayer_AimPunchServices_m_predictableBaseAngle;
+        m_aimPunchAngle = rt.C_CSPlayerPawn_m_aimPunchAngle;
+        
+        m_bBombTicking = rt.C_PlantedC4_m_bBombTicking;
+        m_flC4Blow = rt.C_PlantedC4_m_flC4Blow;
+        m_flTimerLength = rt.C_PlantedC4_m_flTimerLength;
+        m_bBombDefused = rt.C_PlantedC4_m_bBombDefused;
+        m_bBeingDefused = rt.C_PlantedC4_m_bBeingDefused;
+        m_flDefuseCountDown = rt.C_PlantedC4_m_flDefuseCountDown;
+        m_hBombDefuser = rt.C_PlantedC4_m_hBombDefuser;
+        
+        m_pWeaponServices = rt.C_BasePlayerPawn_m_pWeaponServices;
+        m_pItemServices = rt.C_CSPlayerPawnBase_m_pItemServices;
+        m_bHasDefuser = rt.CCSPlayer_ItemServices_m_bHasDefuser;
+        m_hActiveWeapon = rt.CPlayer_WeaponServices_m_hActiveWeapon;
+        m_AttributeManager = rt.C_EconEntity_m_AttributeManager;
+        m_Item = rt.C_AttributeContainer_m_Item;
+        m_iItemDefinitionIndex = rt.C_EconItemView_m_iItemDefinitionIndex;
+        m_iClip1 = rt.C_BasePlayerWeapon_m_iClip1;
+        m_pReserveAmmo = rt.C_BasePlayerWeapon_m_pReserveAmmo;
+        m_pInGameMoneyServices = rt.CCSPlayerController_m_pInGameMoneyServices;
+        m_iAccount = rt.CCSPlayerController_InGameMoneyServices_m_iAccount;
+        m_bIsDefusing = rt.C_CSPlayerPawn_m_bIsDefusing;
+        
+        loaded = true;
+    }
 
     bool Validate(std::string* reason = nullptr) const noexcept;
 };
@@ -489,6 +556,10 @@ extern std::string offsets_source;
 
 bool ResolveDataPath(std::string& out_dir);
 bool LoadOffsetsFromJson(const char* path = nullptr);
+bool LoadRuntimeOffsetsFromJson(const char* path = nullptr);
+bool ResolveRuntimeOffsets(bool forceRefresh, std::string* errorMsg = nullptr);
+bool ValidateRuntimeOffsets();
+void ApplyRuntimeOffsetsToLegacy();
 bool WaitForProcess(int timeout_sec = 120);
 bool Attach();
 

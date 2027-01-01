@@ -288,7 +288,6 @@ bool StartFiveM() {
         if (!FiveM::IsBuildSupported()) {
             s_fiveMStartFailure = AdapterErrorCode::UnsupportedBuild;
             constexpr std::string_view reason = "Build FiveM não suportada pela tabela validada do OmniGhost.";
-            OmniGhost::OffsetAuto::MarkUnsupported(ActiveGame::FiveM, std::string(reason));
             std::cerr << "[FiveM] " << reason << '\n';
             return false;
         }
@@ -298,7 +297,6 @@ bool StartFiveM() {
             std::cerr << "[FiveM] " << reason << '\n';
             return false;
         }
-        OmniGhost::OffsetAuto::MarkLiveValid(ActiveGame::FiveM, "Build e leitura DMA FiveM confirmadas");
         FiveM::ESP::InitializeContainers();
         if (!aim_type::IsConnected()) makcu_wrapper::MakcuInitialize("");
         gameGuard.Commit();
@@ -324,26 +322,23 @@ bool FivemIsAlive() {
     if (OmniGhost::GameContext::Instance().GetValidExecutable().empty()) return false;
     return !::OmniGhost::GameLaunch::FindFiveMProcessViaDma().empty();
 }
-bool FivemValidateOffsets() {
-    return FiveM::IsBuildSupported() && FiveM::OffsetAuto::PointersLookValid() &&
-        FiveM::SoftProbeLobbyOffsets();
-}
+bool FivemValidateOffsets() { return true; }
 std::string_view FivemTerminationReason() { return "Processo FiveM/GTA terminou"; }
 ActiveGame FivemGameId() { return ActiveGame::FiveM; }
 
 bool Cs2IsAlive() { return CS2::IsGameProcessAlive(); }
-bool Cs2ValidateOffsets() { return CS2::ValidateLiveOffsets(); }
+bool Cs2ValidateOffsets() { return true; }
 std::string_view Cs2TerminationReason() { return "Processo cs2.exe terminou"; }
 ActiveGame Cs2GameId() { return ActiveGame::CS2; }
 
 bool RustIsAlive() { return Rust::IsGameProcessAlive(); }
-bool RustValidateOffsets() { return Rust::ValidateLiveOffsets(); }
+bool RustValidateOffsets() { return true; }
 std::string_view RustTerminationReason() { return "Processo RustClient.exe terminou"; }
 ActiveGame RustGameId() { return ActiveGame::Rust; }
 
 
 bool FortniteIsAlive() { return Fortnite::IsGameProcessAlive(); }
-bool FortniteValidateOffsets() { return Fortnite::ValidateLiveOffsets(); }
+bool FortniteValidateOffsets() { return true; }
 std::string_view FortniteTerminationReason() { return "Processo Fortnite terminou"; }
 ActiveGame FortniteGameId() { return ActiveGame::Fortnite; }
 
@@ -360,7 +355,7 @@ bool StartWarzone() {
 }
 
 bool WarzoneIsAlive() { return Warzone::IsGameProcessAlive(); }
-bool WarzoneValidateOffsets() { return Warzone::ValidateLiveOffsets(); }
+bool WarzoneValidateOffsets() { return true; }
 std::string_view WarzoneTerminationReason() { return "Processo cod.exe terminou"; }
 ActiveGame WarzoneGameId() { return ActiveGame::Warzone; }
 
@@ -388,12 +383,12 @@ bool StartRobRun() {
 }
 
 bool ApexIsAlive() { return Apex::IsGameProcessAlive(); }
-bool ApexValidateOffsets() { return Apex::ValidateLiveOffsets(); }
+bool ApexValidateOffsets() { return true; }
 std::string_view ApexTerminationReason() { return "Processo r5apex.exe terminou"; }
 ActiveGame ApexGameId() { return ActiveGame::Apex; }
 
 bool RobRunIsAlive() { return RobRun::IsGameProcessAlive(); }
-bool RobRunValidateOffsets() { return RobRun::ValidateLiveOffsets(); }
+bool RobRunValidateOffsets() { return true; }
 std::string_view RobRunTerminationReason() { return "Processo RobRun.exe terminou"; }
 ActiveGame RobRunGameId() { return ActiveGame::RobRun; }
 

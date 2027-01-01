@@ -1,12 +1,14 @@
 #include "fivem_game.h"
 #include "platform/offsets/offset_source.h"
 #include "src/project/third_party/DMALibrary/Memory/Memory.h"
+#include "offsets/runtime_offsets.h"
 #include <Windows.h>
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstring>
 #include <vector>
+#include <chrono>
 
 extern Memory mem;
 
@@ -317,6 +319,83 @@ void Tick() {
         runtime.last_acquisition_attempt_ms = now; Update(false);
     }
     ++runtime.frames;
+}
+
+bool IsGameProcessAlive() { return mem.GetPidFromName(kProcessName) != 0; }
+bool ValidateLiveOffsets() { Update(true); return runtime.modules_ok && runtime.offset_catalog_ok; }
+const char* StatusLine() { return runtime.status.c_str(); }
+
+bool ResolveRuntimeOffsets(bool forceRefresh, std::string* errorMsg) {
+    using namespace Fivem::RuntimeOffsets;
+    
+    if (!runtime.game_base || !mem.vHandle) {
+        if (errorMsg) *errorMsg = "Not attached to FiveM process";
+        return false;
+    }
+    
+    const uintptr_t worldBase = runtime.game_base;
+    if (!worldBase) {
+        if (errorMsg) *errorMsg = "Game base not found";
+        return false;
+    }
+    
+    Fivem::RuntimeOffsets::RuntimeResolveReport report;
+    Fivem::RuntimeOffsets::ResolveControl control(
+        std::chrono::steady_clock::now() + std::chrono::seconds(15),
+        []{ return GetAsyncKeyState(VK_END) & 1; }
+    );
+    
+    Fivem::RuntimeOffsets::ResolveFromAttachedProcess(&report, errorMsg, forceRefresh, &control);
+    
+    if (report.validationPassed) {
+        Fivem::RuntimeOffsets::Values rtValues = Fivem::RuntimeOffsets::GetRuntimeValuesSnapshot();
+        g_offsets.world = rtValues.dwWorld;
+        g_offsets.replay = rtValues.dwReplayInterface;
+        g_offsets.ped_factory = rtValues.dwPedFactory;
+        g_offsets.game_state = rtValues.dwGameState;
+        g_offsets.global_ptr = rtValues.dwGlobalPtr;
+        
+        if (errorMsg) *errorMsg = "FiveM runtime offsets resolved successfully";
+        return true;
+    }
+    
+    return false;
+}
+
+bool ValidateRuntimeOffsets() {
+    using namespace Fivem::RuntimeOffsets;
+    
+    if (!runtime.game_base || !mem.vHandle) return false;
+    
+    Fivem::RuntimeOffsets::ResolveControl control(
+        std::chrono::steady_clock::now() + std::chrono::seconds(10),
+        []{ return GetAsyncKeyState(VK_END) & 1; }
+    );
+    
+    std::string msg;
+    return Fivem::RuntimeOffsets::SanityCheckOffsets(&msg, &control);
+}
+
+bool LoadRuntimeOffsetsFromJson(const char* path) {
+    Fivem::RuntimeOffsets::Values rtValues;
+    if (Fivem::RuntimeOffsets::LoadOffsetsFromJson(path, rtValues)) {
+        g_offsets.world = rtValues.dwWorld;
+        g_offsets.replay = rtValues.dwReplayInterface;
+        g_offsets.ped_factory = rtValues.dwPedFactory;
+        g_offsets.game_state = rtValues.dwGameState;
+        g_offsets.global_ptr = rtValues.dwGlobalPtr;
+        return true;
+    }
+    return false;
+}
+
+void ApplyRuntimeOffsetsToLegacy() {
+    Fivem::RuntimeOffsets::Values rtValues = Fivem::RuntimeOffsets::GetRuntimeValuesSnapshot();
+    g_offsets.world = rtValues.dwWorld;
+    g_offsets.replay = rtValues.dwReplayInterface;
+    g_offsets.ped_factory = rtValues.dwPedFactory;
+    g_offsets.game_state = rtValues.dwGameState;
+    g_offsets.global_ptr = rtValues.dwGlobalPtr;
 }
 
 bool IsGameProcessAlive() { return mem.GetPidFromName(kProcessName) != 0; }

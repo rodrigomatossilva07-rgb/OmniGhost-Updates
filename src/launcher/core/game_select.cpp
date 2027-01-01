@@ -189,9 +189,6 @@ std::future<LicenseOperationResult> g_license_operation;
 bool g_license_operation_pending = false;
 app_settings::SettingsPage g_settings_page = app_settings::SettingsPage::General;
 
-std::future<OmniGhost::OffsetAuto::Result> g_offset_refresh;
-GameId g_offset_refresh_game = GameId::None;
-bool g_offset_refresh_pending = false;
 std::future<void> g_startup_offset_checks;
 bool g_startup_offset_checks_done = false;
 bool g_library_update_check_requested = false;
@@ -201,7 +198,6 @@ double g_next_usage_summary_refresh = 0.0;
 void ChangeNavigation(int page);
 void PushToast(const char* text, ImU32 color, ToastAction action, const char* action_label);
 ActiveGame ToActiveGame(GameId id);
-void RequestOffsetRefresh(GameId id, bool silent);
 std::string BuildDiagnosticsText();
 
 #include "../ui/game_select_session.inl"
@@ -220,26 +216,6 @@ void DrainBackgroundWorkBeforeLaunch() {
 
 
 
-
-void DrainStartupOffsetChecks() {
-    if (!g_startup_offset_checks.valid())
-        return;
-    try {
-        g_startup_offset_checks.get();
-    } catch (const std::exception& error) {
-        OmniGhost::SessionLog::Write(
-            OmniGhost::SessionLog::Severity::Error,
-            OmniGhost::SessionLog::Subsystem::Updater,
-            "startup offset validation failed",
-            {{"error", error.what(), false}});
-    } catch (...) {
-        OmniGhost::SessionLog::Write(
-            OmniGhost::SessionLog::Severity::Error,
-            OmniGhost::SessionLog::Subsystem::Updater,
-            "startup offset validation failed with an unknown exception");
-    }
-    g_startup_offset_checks_done = true;
-}
 
 void Reset(EntryReason reason) {
     PerformanceMode::Reset();
@@ -306,24 +282,9 @@ void Reset(EntryReason reason) {
 
 
 
-    for (const GameRuntime& runtime : g_games) {
+for (const GameRuntime& runtime : g_games) {
         if (!runtime.definition) continue;
         if (runtime.definition->coming_soon) continue;
-        const ActiveGame active = ToActiveGame(runtime.definition->launch_id);
-        if (GetGameHistory(runtime.definition->launch_id).lastResult == SessionResult::OffsetsFailed)
-            OmniGhost::OffsetAuto::MarkOutdated(active, "A validação no jogo falhou na última sessão");
-    }
-
-
-
-
-
-    if (!g_startup_offset_checks_done && !g_startup_offset_checks.valid()) {
-
-        OmniGhost::OffsetAuto::MarkChecking(ActiveGame::CS2);
-        g_startup_offset_checks = std::async(std::launch::async, [] {
-            OmniGhost::OffsetAuto::EnsureOffsets(ActiveGame::CS2, false);
-        });
     }
 }
 

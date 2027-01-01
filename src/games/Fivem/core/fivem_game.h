@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+#include "offsets/runtime_offsets.h"
 
 namespace FiveM {
 
@@ -58,6 +59,12 @@ struct Runtime {
     std::string collection_status = "Nao validada";
     std::string camera_status = "Nao validada";
     std::string transform_status = "Nao validada";
+
+    void ApplyFromRuntime(const RuntimeOffsets::Values& rt) noexcept {
+        world = rt.dwWorld;
+        replay = rt.dwReplayInterface;
+        // Add other mappings as needed
+    }
 };
 
 extern Runtime runtime;
@@ -68,6 +75,9 @@ void Shutdown() noexcept;
 void Tick();
 bool IsGameProcessAlive();
 bool ValidateLiveOffsets();
+bool ResolveRuntimeOffsets(bool forceRefresh, std::string* errorMsg = nullptr);
+bool LoadRuntimeOffsetsFromJson(const char* path = nullptr);
+void ApplyRuntimeOffsetsToLegacy();
 const char* StatusLine();
 
 }

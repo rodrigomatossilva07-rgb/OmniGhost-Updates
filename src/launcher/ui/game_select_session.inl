@@ -574,29 +574,6 @@ bool CanRetryState(CardState state) {
         state == CardState::DeviceMissing || state == CardState::GameNotFound;
 }
 
-void RequestOffsetRefresh(GameId id, bool silent = false) {
-    if (g_offset_refresh_pending) {
-        PushToast(Loc::Tr("launcher.toast.offsets_busy"), C_MUTED(), ToastAction::None, nullptr);
-        return;
-    }
-    if (id == GameId::None || id == GameId::Fortnite ||
-        !OmniGhost::OffsetAuto::SupportsAutomaticRefresh(ToActiveGame(id))) {
-        PushToast(Loc::Tr("launcher.toast.offsets_unavailable"), C_MUTED(), ToastAction::None, nullptr);
-        return;
-    }
-    g_offset_refresh_game = id;
-    g_offset_refresh_pending = true;
-    if (!silent)
-        PushToast(Loc::Tr("launcher.toast.offsets_working"), C_GOLD(), ToastAction::None, nullptr);
-    const ActiveGame game = ToActiveGame(id);
-    g_offset_refresh = std::async(std::launch::async, [game] {
-        return OmniGhost::OffsetAuto::EnsureOffsets(game, true);
-    });
-}
-
-
-
-
 
 void DrainBackgroundDmaWork() {
     using namespace std::chrono_literals;

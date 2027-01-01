@@ -104,8 +104,9 @@ namespace CyberWidgets {
             { "nav.misc",    MenuTab::TAB_CS2_MISC,    CyberIcons::DrawWrenchIcon },
             { "nav.radar",   MenuTab::TAB_CS2_RADAR,   CyberIcons::DrawRadarIcon },
             { "nav.status",  MenuTab::TAB_CS2_STATUS,  CyberIcons::DrawStatusIcon },
+            { "nav.grenade", MenuTab::TAB_CS2_GRENADE, CyberIcons::DrawTriggerIcon },
+            { "nav.configs", MenuTab::TAB_CS2_CONFIGS, CyberIcons::DrawSettingsIcon },
             { "nav.profile", MenuTab::TAB_PROFILE,    CyberIcons::DrawProfileIcon },
-            { "nav.configs", MenuTab::TAB_CONFIGS,     CyberIcons::DrawSettingsIcon },
             { "nav.save",    MenuTab::TAB_SAVECONFIG,  CyberIcons::DrawSaveIcon },
         };
         static const TabItem fortniteTabs[] = {

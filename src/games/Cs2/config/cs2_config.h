@@ -150,6 +150,39 @@ struct Config : OmniGhost::Gameplay::EspConfigBase {
 
     int profile = 0;
 
+    bool aim_ballistics_enabled = false;
+    bool aim_bvh_enabled = false;
+    bool aim_wind_mouse_enabled = false;
+    float aim_wind_gravity = 9.81f;
+    float aim_wind_fluctuation = 5.0f;
+    float aim_wind_max_step = 10.0f;
+    float aim_wind_distance = 50.0f;
+    bool aim_motion_control_enabled = false;
+    float aim_max_velocity = 5000.0f;
+    float aim_max_acceleration = 20000.0f;
+    float aim_max_jerk = 100000.0f;
+    float aim_smoothing_factor = 0.1f;
+    float aim_deadzone_px = 1.0f;
+    bool aim_weapon_profiles_enabled = false;
+    bool aim_grenade_helper_enabled = false;
+    bool aim_grenade_helper_overlay = false;
+    bool aim_runtime_offsets_enabled = false;
+    bool aim_runtime_offsets_autoupdate = false;
+    float aim_rcs_control_strength = 100.0f;
+    float aim_rcs_horizontal_strength = 50.0f;
+    float aim_rcs_vertical_strength = 100.0f;
+    bool aim_rcs_recovery_prediction = true;
+    int aim_triggerbot_hitchance = 75;
+    float aim_triggerbot_min_damage = 50.0f;
+    int aim_triggerbot_reaction_ms = 20;
+    int aim_triggerbot_min_hold_ms = 10;
+    int aim_triggerbot_max_hold_ms = 200;
+    bool aim_triggerbot_autowall = false;
+    bool aim_triggerbot_force_center = false;
+    bool aim_triggerbot_crosshair_exit = true;
+    bool aim_triggerbot_ammo_tracking = true;
+    bool aim_triggerbot_shot_observation = true;
+
 
 
 

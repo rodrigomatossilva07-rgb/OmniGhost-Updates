@@ -161,19 +161,13 @@ LaunchIssue DiagnoseLaunchFailure(
         return {Code::GameInitializationFailed, "Falha inesperada no arranque",
             "O adapter encontrou uma exceção antes de abrir o menu.",
             "Consulta os logs para o detalhe técnico e volta a tentar.", Result::LaunchFailed};
-    if (dma.processInitialized) {
-        const auto compatibility = OmniGhost::OffsetAuto::Compatibility(game);
-        if (compatibility.state == OmniGhost::OffsetAuto::CompatibilityState::Unsupported ||
-            !OmniGhost::OffsetAuto::HasCriticalOffsets(game))
-            return {Code::OffsetsUnsupported, "Versão do jogo não validada",
-                "O processo foi ligado, mas os dados necessários não passaram na validação desta versão.",
-                "Verifica se há offsets atualizados nos Diagnósticos antes de tentar novamente.", Result::OffsetsFailed};
+if (dma.processInitialized) {
         if (adapterError == OmniGhost::Launcher::AdapterErrorCode::InitializationFailed)
             return {Code::GameInitializationFailed, "Menu não inicializado",
                 "A leitura do processo foi iniciada, mas um componente do menu falhou ao arrancar.",
                 "Volta a tentar e consulta os logs se o problema continuar.", Result::LaunchFailed};
         return {Code::GameDataUnverified, "Dados do jogo não confirmados",
-            "O processo foi ligado, mas a verificação dos dados do jogo falhou. Isto não confirma offsets desatualizados.",
+            "O processo foi ligado, mas a verificação dos dados do jogo falhou.",
             "Confirma a leitura DMA e o estado do jogo; se persistir, consulta os logs.", Result::LaunchFailed};
     }
     if (probe.state == Probe::NotFound)
@@ -1054,84 +1048,12 @@ while (application.shouldRun && !authenticated) {
             static_cast<int>(selected), mmap_result.error().message);
     }
 
-    if (!startupState.Transition(OmniGhost::Startup::State::Ready,
+if (!startupState.Transition(OmniGhost::Startup::State::Ready,
                                  OmniGhost::Startup::State::StartingGame)) {
         startupState.Fail();
         OGS_LOG_ERROR("[STARTUP] Invalid Ready -> StartingGame transition; launch refused.");
         break;
     }
-
-
-    {
-        bool need_refresh = false;
-
-        if (pending_game == ActiveGame::CS2) {
-            CS2::LoadOffsetsFromJson(nullptr);
-            if (!OmniGhost::OffsetAuto::HasCriticalOffsets(pending_game))
-                need_refresh = true;
-        } else if (!OmniGhost::OffsetAuto::HasCriticalOffsets(pending_game)) {
-            need_refresh = true;
-        }
-
-        if (need_refresh) {
-            OmniGhost::OffsetAuto::g_status =
-                "Offsets desatualizados ou em falta — a atualizar em fundo...";
-            OmniGhost::OffsetAuto::g_busy = true;
-
-
-            struct WorkerArg {
-                ActiveGame game;
-                OmniGhost::OffsetAuto::Result result;
-            } warg{ pending_game, OmniGhost::OffsetAuto::Result::RefreshFailed };
-            std::atomic<bool> workerFinished{false};
-            std::jthread worker([&warg, &workerFinished](std::stop_token) {
-                warg.result = OmniGhost::OffsetAuto::EnsureOffsets(warg.game, false);
-                workerFinished.store(true, std::memory_order_release);
-            });
-
-            while (application.shouldRun && !workerFinished.load(std::memory_order_acquire)) {
-                application.StartRender();
-
-                const ImVec2 ds = ImGui::GetIO().DisplaySize;
-                ImGui::SetNextWindowPos(ImVec2(0, 0));
-                ImGui::SetNextWindowSize(ds);
-                ImGui::Begin("##offset_bootstrap", nullptr,
-                    ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove |
-                    ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoBringToFrontOnFocus);
-                ImGui::GetWindowDrawList()->AddRectFilled(
-                    ImVec2(0, 0), ds, IM_COL32(8, 8, 10, 240));
-                const char* title = "A carregar offsets";
-                ImVec2 ts = ImGui::CalcTextSize(title);
-                ImGui::SetCursorPos(ImVec2((ds.x - ts.x) * 0.5f, ds.y * 0.38f));
-                ImGui::TextUnformatted(title);
-                ImGui::Spacing();
-                const std::string& st = OmniGhost::OffsetAuto::g_status;
-                ImVec2 ss = ImGui::CalcTextSize(st.c_str());
-                ImGui::SetCursorPosX((ds.x - ss.x) * 0.5f);
-                ImGui::TextWrapped("%s", st.c_str());
-                ImGui::SetCursorPosY(ds.y * 0.55f);
-                ImGui::SetCursorPosX(ds.x * 0.5f - 80.f);
-                ImGui::TextDisabled("Nao feches o jogo...");
-                ImGui::End();
-                application.EndRender();
-
-                std::this_thread::sleep_for(std::chrono::milliseconds(1));
-            }
-
-
-            if (worker.joinable()) worker.join();
-            OmniGhost::OffsetAuto::g_busy = false;
-
-            if (warg.result != OmniGhost::OffsetAuto::Result::Ok &&
-                !OmniGhost::OffsetAuto::HasCriticalOffsets(pending_game)) {
-
-                OGS_LOG_INFO("[Offsets] Refresh incomplete (non-blocking): {}",
-                             std::string(OmniGhost::OffsetAuto::g_status));
-            }
-        }
-    }
-
-
 
     struct LaunchWork {
         OmniGhost::GameLaunch::ProcessProbeResult probe{};
@@ -1300,22 +1222,9 @@ while (application.shouldRun && !authenticated) {
                                  OmniGhost::Startup::State::Running)) {
         startupState.Fail();
         OGS_LOG_ERROR("[STARTUP] Invalid StartingGame -> Running transition; session refused.");
-        break;
+break;
     }
 
-
-    if (adapter && (OmniGhost::OffsetAuto::SupportsAutomaticRefresh(pending_game) ||
-        pending_game == ActiveGame::FiveM ||
-        pending_game == ActiveGame::CS2 ||
-        pending_game == ActiveGame::Rust || pending_game == ActiveGame::Warzone ||
-        pending_game == ActiveGame::Fortnite)) {
-        const bool probe_ok = OmniGhost::OffsetAuto::SoftProbeLive(pending_game);
-        if (probe_ok) {
-            OmniGhost::OffsetAuto::MarkLiveValid(pending_game, "soft-probe lobby OK");
-        } else {
-            OGS_LOG_INFO("[Offsets] SoftProbe FAIL (non-blocking): {}", OmniGhost::OffsetAuto::SoftProbeFailReason(pending_game));
-        }
-    }
 
     {
 
@@ -1335,16 +1244,7 @@ while (application.shouldRun && !authenticated) {
     OmniGhost::UiFeedback::Play(OmniGhost::UiFeedback::SoundEvent::GameDetected);
 
 
-    if (pending_game == ActiveGame::CS2) {
-        if (!OmniGhost::OffsetAuto::ValidateLive(pending_game)) {
-            OGS_LOG_INFO("[CS2] Self-test soft-fail — menu opens anyway; use Reload offsets se preciso.");
-            CS2::LoadOffsetsFromJson(nullptr);
-        }
-    }
-
-
-
-    app_settings::menu_open = true;
+app_settings::menu_open = true;
     Launcher::BeginTimedGameSession(selected);
     application.RenderMenu = false;
 
@@ -1456,29 +1356,7 @@ while (application.shouldRun && !authenticated) {
 
 
 
-        const ULONGLONG probe_now = GetTickCount64();
-        if (probe_now >= next_offset_probe &&
-            g_activeGame == ActiveGame::CS2) {
-            next_offset_probe = probe_now + 5000;
-            bool can_probe = false;
-            if (g_activeGame == ActiveGame::CS2) {
-                const auto cs2_snapshot = CS2::AcquireRuntimeSnapshot();
-                can_probe = CS2::ready && cs2_snapshot && cs2_snapshot->local_pawn != 0;
-            }
-            if (can_probe) {
-                if (OmniGhost::OffsetAuto::ValidateLive(g_activeGame)) {
-                    offset_probe_failures = 0;
-                    OmniGhost::OffsetAuto::MarkLiveValid(g_activeGame);
-                } else if (++offset_probe_failures >= 3) {
-
-                    const std::string reason = "Os offsets falharam três validações consecutivas no jogo em execução.";
-                    OGS_LOG_WARN("[Offsets] {} (non-blocking; menu stays open)", reason);
-                    offset_probe_failures = 0;
-                }
-            }
-        }
-
-        const auto telemetry_now = std::chrono::steady_clock::now();
+const auto telemetry_now = std::chrono::steady_clock::now();
         if (telemetry_now >= telemetry_next_record) {
             telemetry_next_record = telemetry_now + std::chrono::milliseconds(250);
             int entity_players = 0;

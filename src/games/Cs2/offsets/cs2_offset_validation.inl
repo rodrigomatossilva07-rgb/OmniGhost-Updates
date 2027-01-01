@@ -39,6 +39,12 @@ bool SelfTestOffsets() {
         return false;
     }
 
+    if (ValidateRuntimeOffsets()) {
+        runtime.offsets_self_test_ok = true;
+        std::cout << "[CS2] SelfTest PASS — runtime offsets validated\n";
+        return true;
+    }
+    
     if (SoftProbeLobbyOffsets()) {
 
         if (runtime.local_pawn) {
@@ -50,6 +56,7 @@ bool SelfTestOffsets() {
             const bool ok_scene = mem.Read(runtime.local_pawn + offsets.m_pGameSceneNode, &scene, sizeof(scene));
             const bool full = ok_hp && hp >= 0 && hp <= 200 && ok_team && team >= 0 && team <= 3
                 && ok_scene && scene != 0;
+
 
 
 
@@ -77,5 +84,5 @@ bool ValidateLiveOffsets() {
             (snapshot->frames > 0 || snapshot->offsets_self_test_ok);
     }
 
-    return SoftProbeLobbyOffsets();
+    return ValidateRuntimeOffsets();
 }

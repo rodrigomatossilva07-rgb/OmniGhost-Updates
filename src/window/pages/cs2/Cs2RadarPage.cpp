@@ -187,7 +187,6 @@ void DrawCs2Status() {
     using namespace CyberWidgets;
     const auto world = CS2::AcquireRuntimeSnapshot();
     const auto camera = CS2::AcquireCameraSnapshot();
-    const auto compatibility = OmniGhost::OffsetAuto::Compatibility(ActiveGame::CS2);
     const uint64_t now = CS2::SampleClockMs();
     const bool worker = CS2::AcquisitionRunning();
     const auto dma = mem.GetDiagnosticsSnapshot();
@@ -205,8 +204,7 @@ void DrawCs2Status() {
         snapshotMatrixValid ? world->view_matrix : nullptr;
     const uint64_t renderMatrixSample = cameraFresh ? camera->timestamp_ms :
         snapshotMatrixValid ? world->snapshot_timestamp_ms : 0;
-    const bool offsetsOk = CS2::offsets.loaded &&
-        compatibility.state == OmniGhost::OffsetAuto::CompatibilityState::Ready;
+    const bool offsetsOk = CS2::offsets.loaded;
 
     int aliveRemote = 0;
     int positionValid = 0;
@@ -265,12 +263,8 @@ void DrawCs2Status() {
         (dma.processInitialized ? "Aquisição sem resposta" : "Processo não associado");
     HealthRow("Leitura do jogo", readState,
         attached ? HealthStatus::Ok : HealthStatus::Warning);
-    HealthRow("Offsets", offsetsOk ? "Validados no jogo" :
-        compatibility.state == OmniGhost::OffsetAuto::CompatibilityState::Outdated ?
-        "Incompatíveis" : "Por validar",
-        offsetsOk ? HealthStatus::Ok :
-        compatibility.state == OmniGhost::OffsetAuto::CompatibilityState::Outdated ?
-        HealthStatus::Error : HealthStatus::Warning);
+HealthRow("Offsets", offsetsOk ? "Carregados" : "Por carregar",
+        offsetsOk ? HealthStatus::Ok : HealthStatus::Warning);
     const char* matrixState = cameraFresh ? "Câmara rápida atual" :
         snapshotMatrixValid ? "Fallback do snapshot ativo" : "Indisponível ou antiga";
     HealthRow("ViewMatrix", matrixState, renderMatrix ? HealthStatus::Ok : HealthStatus::Warning);

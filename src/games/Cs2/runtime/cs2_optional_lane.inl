@@ -43,7 +43,8 @@ static void QueueOptionalEnrichment(const Config& frame_config) {
             if (g_acqState.g_optional_targets.size() >= kOptionalMaxPlayers) break;
             g_acqState.g_optional_targets.push_back({p.pawn, p.controller, p.scene,
                                                       {p.pos[0], p.pos[1], p.pos[2]},
-                                                      p.position_sample_ms, p.name[0] != 0});
+                                                      p.position_sample_ms, p.name[0] != 0,
+                                                      p.spotted_mask, p.spotted_mask_bytes_read});
         }
         g_acqState.optional_job_generation.store(
             g_session_generation.load(std::memory_order_relaxed), std::memory_order_release);

@@ -152,7 +152,7 @@ void DrawLauncherModals(ImDrawList* draw, ImVec2 display) {
         if (state == CardState::LicenseRequired) {
             g_settings_page = app_settings::SettingsPage::Licenses;
             ChangeNavigation(static_cast<int>(NavPage::Settings));
-        } else if (state == CardState::NeedsOffsets) RequestOffsetRefresh(id);
+        } else if (state == CardState::NeedsOffsets) PushToast("Verificação de offsets desativada", C_MUTED(), ToastAction::None, nullptr);
         else if (state == CardState::UpdateRequired) ToastOpenUpdates();
         else if (state == CardState::DeviceMissing) {
 

@@ -70,6 +70,8 @@ namespace {
         case MenuTab::TAB_CS2_MISC:         return { OmniGhost::GameContext::Instance().GetActiveGame() == OmniGhost::ActiveGame::Rust ? "DIVERSOS RUST" : "DIVERSOS CS2", "Interface preparada; runtime desativado" };
         case MenuTab::TAB_CS2_RADAR:        return { OmniGhost::GameContext::Instance().GetActiveGame() == OmniGhost::ActiveGame::Rust ? "RADAR RUST" : "RADAR CS2", "Interface preparada; runtime desativado" };
         case MenuTab::TAB_CS2_STATUS:       return { Loc::Tr("nav.status"), Loc::Tr("tab.desc.cs2_status") };
+        case MenuTab::TAB_CS2_GRENADE:      return { "GRENADE HELPER", "Database, captura, overlay e trajectory" };
+        case MenuTab::TAB_CS2_CONFIGS:      return { "CONFIGURACOES CS2", "Perfis, teclas, offsets, grenade, radar, perfis de arma" };
         case MenuTab::TAB_FORTNITE_VISUALS: return { "VISUAIS FORTNITE", "ESP e informação" };
         case MenuTab::TAB_FORTNITE_AIM:     return { "MIRA FORTNITE", "Alvo e assistência" };
         case MenuTab::TAB_ROBRUN_VISUALS:   return { "VISUAIS", "ESP e apresentação" };
@@ -247,6 +249,12 @@ namespace {
         case MenuTab::TAB_CS2_STATUS:
             if (g_activeGame == ActiveGame::Rust) DrawRustStatusPage(); else DrawCs2Status();
             break;
+        case MenuTab::TAB_CS2_GRENADE:
+            if (g_activeGame == ActiveGame::Rust) DrawRustPreparedPage(DrawCs2Grenade); else DrawCs2Grenade();
+            break;
+        case MenuTab::TAB_CS2_CONFIGS:
+            if (g_activeGame == ActiveGame::Rust) DrawRustPreparedPage(DrawCs2Configs); else DrawCs2Configs();
+            break;
         case MenuTab::TAB_FORTNITE_VISUALS:  DrawFortniteVisuals(); break;
         case MenuTab::TAB_FORTNITE_AIM:      DrawFortniteAim(); break;
         case MenuTab::TAB_ROBRUN_VISUALS:    DrawRobRunVisuals(); break;
@@ -296,6 +304,8 @@ namespace {
                 add("Diversos CS2", MenuTab::TAB_CS2_MISC, "Widgets e utilitários");
                 add("Radar CS2", MenuTab::TAB_CS2_RADAR, "Radar 2D");
                 add("Sistema CS2", MenuTab::TAB_CS2_STATUS, "Diagnóstico");
+                add("Grenade Helper", MenuTab::TAB_CS2_GRENADE, "Granadas e utilitários");
+                add("Configuracoes CS2", MenuTab::TAB_CS2_CONFIGS, "Perfis, teclas, offsets, grenade, radar, perfis de arma");
             }
         } else if (game == OmniGhost::ActiveGame::Fortnite) {
             add("Visuais Fortnite", MenuTab::TAB_FORTNITE_VISUALS, "ESP e apresentação");
@@ -471,6 +481,18 @@ void Overlay::Render()
     static MenuTab current_tab = DefaultTabForGame(ctx.GetActiveGame());
     static MenuTab transition_tab = current_tab;
     static float tab_transition = 1.0f;
+
+static MenuTab& GetCurrentTabRef() {
+    return current_tab;
+}
+
+void SetCurrentMenuTab(MenuTab tab) {
+    current_tab = tab;
+}
+
+MenuTab GetCurrentMenuTab() {
+    return current_tab;
+}
     static bool command_palette_open = false;
     static bool search_initialized = false;
     if (!search_initialized) {

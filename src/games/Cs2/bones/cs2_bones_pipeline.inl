@@ -552,80 +552,45 @@ static void RunOptionalEnrichment(const Config& frame_config,
     if (OmniGhost::Gameplay::UnifiedESP::Has(
             fields, OmniGhost::Gameplay::UnifiedESP::DataField::Visibility)) {
 
+        std::array<std::array<uint32_t, 2>, 64> allSpottedMasks{};
+        std::array<uint32_t, 64> maskBytesRead{};
+        std::array<int, 64> playerSlots{};
 
-        auto& collision = Trajectory::CollisionCache();
-        const auto world = AcquireRuntimeSnapshot();
-        const CameraSnapshot camera = SelectCameraSnapshot(targets.front().position_sample_ms);
-        const auto cameraOrigin = Visibility::CameraOrigin(
-            camera.timestamp_ms ? camera.view_matrix : nullptr);
-        if (world && world->session_generation == jobGen && cameraOrigin &&
-            collision.IsLoadedFor(world->map_name)) {
-
-            std::vector<VisibilityPipeline::Target> visTargets;
-            visTargets.reserve(targets.size());
-            for (const auto& t : targets) {
-                VisibilityPipeline::Target vt{};
-                vt.pawn = t.pawn;
-                const Player* cachedPlayer = nullptr;
-                for (const auto& candidate : world->players) {
-                    if (candidate.pawn == t.pawn) {
-                        cachedPlayer = &candidate;
-                        break;
-                    }
-                }
-                constexpr std::array<std::size_t, 7> kAimSlots = {
-                    static_cast<std::size_t>(BoneSlot::Head),
-                    static_cast<std::size_t>(BoneSlot::Neck),
-                    static_cast<std::size_t>(BoneSlot::SpineUpper),
-                    static_cast<std::size_t>(BoneSlot::SpineLower),
-                    static_cast<std::size_t>(BoneSlot::Pelvis),
-                    static_cast<std::size_t>(BoneSlot::KneeLeft),
-                    static_cast<std::size_t>(BoneSlot::KneeRight)
-                };
-                constexpr std::array<float, 7> kFallbackHeights = {
-                    70.f, 55.f, 46.f, 36.f, 28.f, 18.f, 18.f
-                };
-                for (std::size_t pointIndex = 0; pointIndex < vt.points.size(); ++pointIndex) {
-                    const std::size_t slot = kAimSlots[pointIndex];
-                    if (cachedPlayer && cachedPlayer->bones_ok && slot < kBoneSlotCount) {
-                        const float* bone = cachedPlayer->bones[slot];
-                        if (std::isfinite(bone[0]) && std::isfinite(bone[1]) && std::isfinite(bone[2]) &&
-                            !(bone[0] == 0.f && bone[1] == 0.f && bone[2] == 0.f)) {
-                            vt.points[pointIndex] = Trajectory::Vec3(bone[0], bone[1], bone[2]);
-                            continue;
-                        }
-                    }
-                    vt.points[pointIndex] = Trajectory::Vec3(
-                        t.origin[0], t.origin[1], t.origin[2] + kFallbackHeights[pointIndex]);
-                }
-                visTargets.push_back(vt);
-            }
-
-            if (!visTargets.empty()) {
-                mem.SetDmaPriority(Memory::DmaPri::OtherMetadata);
-                CS2::GiveCameraPriorityBeforeOptionalDma();
-                const auto visPhaseBegin = std::chrono::steady_clock::now();
-
-                g_visibility_worker.Submit(
-                    collision.WorldSnapshot(), *cameraOrigin, std::move(visTargets), jobGen);
-
-
-                for (const auto& t : targets) {
-                    if (!IsUserPointer(t.pawn)) continue;
-                    auto visResult = g_visibility_worker.Get(t.pawn, jobGen);
-                    if (visResult.known && results.visibility_count < results.visibility.size()) {
-                        auto& r = results.visibility[results.visibility_count++];
-                        r.pawn = t.pawn;
-                        r.visible = visResult.visible;
-                        r.known = true;
-                        r.point_known_mask = visResult.point_known_mask;
-                        r.point_visible_mask = visResult.point_visible_mask;
-                        r.checked_ms = visResult.checked_ms;
-                    }
-                }
-                results.visibility_ms = OmniGhost::Gameplay::TimeMs(visPhaseBegin);
+        for (size_t i = 0; i < targets.size(); ++i) {
+            if (targets[i].spotted_mask_bytes_read == sizeof(uint64_t)) {
+                allSpottedMasks[i][0] = static_cast<uint32_t>(targets[i].spotted_mask & 0xFFFFFFFF);
+                allSpottedMasks[i][1] = static_cast<uint32_t>(targets[i].spotted_mask >> 32);
+                maskBytesRead[i] = targets[i].spotted_mask_bytes_read;
+                playerSlots[i] = static_cast<int>(i);
+            } else {
+                allSpottedMasks[i] = {0, 0};
+                maskBytesRead[i] = 0;
+                playerSlots[i] = -1;
             }
         }
+
+        const uintptr_t localPawn = CS2::runtime.local_pawn;
+        const uintptr_t localController = CS2::runtime.local_controller;
+        const uint64_t jobGen = g_session_generation.load(std::memory_order_acquire);
+
+        g_visibility_worker.Submit(localPawn, localController, allSpottedMasks, maskBytesRead, playerSlots, jobGen);
+
+        const auto visPhaseBegin = std::chrono::steady_clock::now();
+
+        for (const auto& t : targets) {
+            if (!IsUserPointer(t.pawn)) continue;
+            auto visResult = g_visibility_worker.Get(t.pawn, jobGen);
+            if (visResult.known && results.visibility_count < results.visibility.size()) {
+                auto& r = results.visibility[results.visibility_count++];
+                r.pawn = t.pawn;
+                r.visible = visResult.visible;
+                r.known = true;
+                r.point_known_mask = visResult.point_known_mask;
+                r.point_visible_mask = visResult.point_visible_mask;
+                r.checked_ms = visResult.checked_ms;
+            }
+        }
+        results.visibility_ms = OmniGhost::Gameplay::TimeMs(visPhaseBegin);
     }
 
     if (jobGen != g_session_generation.load(std::memory_order_acquire))

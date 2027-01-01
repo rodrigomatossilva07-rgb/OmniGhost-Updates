@@ -9,10 +9,15 @@
 #include "src/project/third_party/ImGui/imgui_impl_dx11.h"
 #include "src/project/third_party/ImGui/imgui_impl_win32.h"
 
+#include "src/window/components/menu_tab.h"
+
 class Overlay;
 
 
 extern Overlay* g_overlay_instance;
+
+void SetCurrentMenuTab(MenuTab tab);
+MenuTab GetCurrentMenuTab();
 
 class Overlay {
 public:
