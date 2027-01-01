@@ -11,12 +11,12 @@
 #include <algorithm>
 #include <cmath>
 #include "../../ui/fa_icons.h"
-#include "../../../games/Cs2/features/target/weapon_profiles.h"
-#include "../../../games/Cs2/features/target/wind_mouse.h"
-#include "../../../games/Cs2/features/target/motion_control.h"
-#include "../../../games/Cs2/features/target/recoil_control.h"
-#include "../../../games/Cs2/features/target/target_ballistics.h"
-#include "../../../games/Cs2/features/world/grenade_helper.h"
+#include "../../../games/Cs2/target/weapon_profiles.h"
+#include "../../../games/Cs2/target/wind_mouse.h"
+#include "../../../games/Cs2/target/motion_control.h"
+#include "../../../games/Cs2/target/recoil_control.h"
+#include "../../../games/Cs2/target/target_ballistics.h"
+#include "../../../games/Cs2/world/grenade_helper.h"
 #include "../../../games/Cs2/offsets/runtime_offsets.h"
 
 namespace {

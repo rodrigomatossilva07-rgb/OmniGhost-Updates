@@ -7,10 +7,9 @@
 #include <imgui.h>
 #include <string>
 #include <vector>
+#include <Windows.h>
 
 namespace {
-
-static OmniGhost::Input::MenuKeyCapture g_menuKeyCapture;
 
 void DrawCs2ProfileManager() {
     using namespace CyberWidgets;
@@ -61,7 +60,7 @@ void DrawCs2ProfileManager() {
     }
 
     ImGui::SameLine();
-    if (Button("Excluir Ativo", ButtonStyle::Danger, ImVec2(120, 32)) && activeProfile != "Default") {
+    if (Button("Excluir Ativo", ButtonStyle::Destructive, ImVec2(120, 32)) && activeProfile != "Default") {
         configManager.DeleteProfile(activeProfile);
     }
 
@@ -108,8 +107,8 @@ void DrawCs2MenuKeyCapture() {
                         break;
                     }
                     capturedKey = vk;
-                    app_settings::config.menu_bind = vk;
-                    OmniGhost::Config::SaveSettings();
+                    CS2::config.menu_bind = vk;
+                    OmniGhost::Config::ConfigManager::SaveSettings();
                     waiting = false;
                     break;
                 }
@@ -120,7 +119,7 @@ void DrawCs2MenuKeyCapture() {
             waiting = true;
         }
         ImGui::SameLine();
-        TextLine("Atual: " + OmniGhost::Input::MenuKeyCapture::KeyToString(app_settings::config.menu_bind), TextTone::Secondary);
+        TextLine("Atual: " + OmniGhost::Input::MenuKeyCapture::KeyToString(CS2::config.menu_bind), TextTone::Secondary);
     }
 
     Separator();
@@ -231,20 +230,21 @@ void DrawCs2WeaponProfilesConfig() {
             ImGui::OpenPopup("##weapon_profiles_editor");
         }
         if (ImGui::BeginPopupModal("##weapon_profiles_editor", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-            if (OmniGhost::Target::Profiles::WeaponProfileManager::Instance().GetAllProfiles().empty()) {
+            auto& manager = OmniGhost::Target::Profiles::WeaponProfileManager::Instance();
+            if (manager.GetAllProfiles().empty()) {
                 ImGui::TextDisabled("Nenhum perfil registrado. Carregue profiles.json ou adicione via codigo.");
             } else {
-                for (const auto& profile : OmniGhost::Target::Profiles::WeaponProfileManager::Instance().GetAllProfiles()) {
+                for (const auto& profile : manager.GetAllProfiles()) {
                     if (ImGui::TreeNode(profile.name.c_str())) {
                         ImGui::Text("Weapon Class: %d", static_cast<int>(profile.weaponClass));
                         ImGui::Text("Item Def Index: %u", profile.itemDefinitionIndex);
                         ImGui::Separator();
-                        ImGui::SliderFloat("Aim Smoothing", &const_cast<float&>(profile.aimSmoothing), 0.0f, 50.0f);
-                        ImGui::SliderFloat("Recoil Strength", &const_cast<float&>(profile.aimRecoilStrength), 0.0f, 100.0f);
-                        ImGui::SliderFloat("Wind Gravity", &const_cast<float&>(profile.aimWindGravity), 5.0f, 20.0f);
-                        ImGui::SliderFloat("Hitchance", &const_cast<float&>(profile.triggerHitchance), 0.0f, 100.0f);
-                        ImGui::SliderFloat("Min Damage", &const_cast<float&>(profile.triggerMinimumDamage), 0.0f, 150.0f);
-                        ImGui::Checkbox("Autowall", &const_cast<bool&>(profile.aimAutowall));
+                        ImGui::SliderFloat("Aim Smoothing", const_cast<float*>(&profile.aimSmoothing), 0.0f, 50.0f);
+                        ImGui::SliderFloat("Recoil Strength", const_cast<float*>(&profile.aimRecoilStrength), 0.0f, 100.0f);
+                        ImGui::SliderFloat("Wind Gravity", const_cast<float*>(&profile.aimWindGravity), 5.0f, 20.0f);
+                        ImGui::SliderFloat("Hitchance", const_cast<float*>(&profile.triggerHitchance), 0.0f, 100.0f);
+                        ImGui::SliderFloat("Min Damage", const_cast<float*>(&profile.triggerMinimumDamage), 0.0f, 150.0f);
+                        ImGui::Checkbox("Autowall", const_cast<bool*>(&profile.aimAutowall));
                         ImGui::TreePop();
                     }
                 }

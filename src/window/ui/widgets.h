@@ -52,6 +52,7 @@ namespace CyberWidgets {
     bool Combo(const char* label, int* current_item, const char* const items[], int items_count);
     bool Combo(const char* label, int* current_item, const char* const items[], int items_count, const std::string& history_id);
     bool ToggleSwitch(const char* label, bool* v, const std::string& history_id);
+    bool SliderInt(const char* label, int* v, int v_min, int v_max, const char* format = "%d");
     bool InputField(const char* id, char* buffer, std::size_t buffer_size,
                     const char* hint = nullptr, ImGuiInputTextFlags flags = 0,
                     float width = -1.0f, bool default_focus = false);

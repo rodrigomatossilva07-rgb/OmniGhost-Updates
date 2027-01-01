@@ -228,6 +228,16 @@ struct Values {
     std::ptrdiff_t CCSWeaponBaseVData_m_flArmorRatio = 0;
     std::ptrdiff_t CCSWeaponBaseVData_m_flHeadshotMultiplier = 0;
 
+    // Additional fields used by cs2_game.h
+    std::ptrdiff_t CCSPlayerController_m_iPawnHealth = 0;
+    std::ptrdiff_t CCSPlayerController_m_iPawnArmor = 0;
+    std::ptrdiff_t CCSPlayerController_m_sSanitizedPlayerName = 0;
+    std::ptrdiff_t CBasePlayerController_m_steamID = 0;
+    std::ptrdiff_t CCSPlayerController_m_bPawnIsAlive = 0;
+    std::ptrdiff_t BoneArray = 0;
+    std::ptrdiff_t C_CSPlayerPawn_m_iShotsFired = 0;
+    std::ptrdiff_t C_CSPlayerPawn_m_aimPunchAngle = 0;
+
     bool operator==(const Values&) const = default;
     bool operator!=(const Values&) const = default;
 };

@@ -4,7 +4,7 @@
 #include "config/cs2_config.h"
 #include "../common/EspPreview.h"
 #include "imgui.h"
-#include "../../../core/window.hpp"
+#include "../../core/window.hpp"
 
 #include <algorithm>
 #include <cmath>

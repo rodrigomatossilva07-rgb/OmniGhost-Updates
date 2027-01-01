@@ -571,4 +571,9 @@ void SavePersistedActiveProfile(std::string_view name) {
     }
 }
 
+bool ConfigManager::SaveSettings() {
+    auto& instance = Instance();
+    return instance.SaveActiveProfile();
+}
+
 } // namespace OmniGhost::Config

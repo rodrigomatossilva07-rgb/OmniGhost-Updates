@@ -67,6 +67,9 @@ public:
         return cacheRefreshRequested_.exchange(false, std::memory_order_acq_rel);
     }
 
+    bool GetAutoSave() const noexcept { return autoSave_; }
+    static bool SaveSettings();
+
 private:
     ConfigManager() = default;
     ~ConfigManager() = default;

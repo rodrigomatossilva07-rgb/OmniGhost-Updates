@@ -150,6 +150,17 @@ struct Config : OmniGhost::Gameplay::EspConfigBase {
 
     int profile = 0;
 
+    int menu_bind = 0x23;
+
+    bool radar_2d = false;
+    float radar_scale = 1.0f;
+    float radar_range = 3000.0f;
+    bool radar_follow = true;
+    bool radar_rotate = true;
+    int radar_pos_x = 10;
+    int radar_pos_y = 10;
+    int radar_size = 200;
+
     bool aim_ballistics_enabled = false;
     bool aim_bvh_enabled = false;
     bool aim_wind_mouse_enabled = false;

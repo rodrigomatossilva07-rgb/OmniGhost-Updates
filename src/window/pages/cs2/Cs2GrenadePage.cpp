@@ -3,7 +3,7 @@
 #include "../../localization/localization.h"
 #include "config/cs2_config.h"
 #include "imgui.h"
-#include "../../../games/Cs2/features/world/grenade_helper.h"
+#include "../../../games/Cs2/world/grenade_helper.h"
 
 namespace {
 
