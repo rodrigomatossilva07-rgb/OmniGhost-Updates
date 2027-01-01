@@ -128,8 +128,7 @@ foreach ($relative in @('.temp', 'logs')) {
 
 
 $generatedTrees = @(
-    'src\games\Cs2\dumper\target',
-    'src\project\tools\FiveMCollisionBuilder\build'
+    'src\games\Cs2\dumper\target'
 )
 foreach ($relative in $generatedTrees) {
     Remove-SafeTree `

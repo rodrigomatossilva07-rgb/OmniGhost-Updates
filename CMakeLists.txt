@@ -394,8 +394,11 @@ if (EXISTS "${imgui_SOURCE_DIR}/misc/cpp/imgui_stdlib.cpp")
     list(APPEND OMNIGHOST_SOURCES "${imgui_SOURCE_DIR}/misc/cpp/imgui_stdlib.cpp")
 endif()
 
-list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*[Tt]est.*\\.cpp$")
-list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*example.*\\.cpp$")
+# Only exclude actual tests and examples, not runtime filenames that merely
+# contain the word "test" or "example" somewhere in their path.
+list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX "/([Tt]ests?|[Ee]xamples?)/")
+list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX "/[^/]+_([Tt]ests?|selftest)\\.cpp$")
+list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX "/([Tt]est|[Ee]xample)(_[^/]+)?\\.cpp$")
 
 # Standalone tools sÃ£o executÃ¡veis/scripts separados, nunca cÃ³digo do launcher.
 list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/project/tools/.*\\.cpp$")

@@ -1,6 +1,7 @@
 #include "policy_base.h"
 #include <algorithm>
 #include <mutex>
+#include <shared_mutex>
 
 namespace CS2::ESP::Policies {
 

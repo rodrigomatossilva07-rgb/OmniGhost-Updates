@@ -19,12 +19,16 @@ inline bool LoadActiveConfig() {
     return true;
 }
 
-inline void SaveToFile() {
-    OmniGhost::Config::ConfigManager::Instance().SaveActiveProfile();
+inline bool SaveToFile() {
+    return OmniGhost::Config::ConfigManager::Instance().SaveActiveProfile();
 }
 
-inline void SaveToFile(std::string_view name) {
-    OmniGhost::Config::ConfigManager::Instance().SaveProfile(name);
+inline bool SaveToFile(std::string_view name) {
+    return OmniGhost::Config::ConfigManager::Instance().SaveProfile(name);
+}
+
+inline bool LoadFromFile(std::string_view name) {
+    return OmniGhost::Config::ConfigManager::Instance().LoadProfile(name);
 }
 
 inline void FlushActiveConfig() {

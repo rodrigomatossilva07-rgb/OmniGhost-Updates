@@ -15,6 +15,7 @@ struct Vector2 {
     Vector2 operator-(const Vector2& o) const { return { x - o.x, y - o.y }; }
     Vector2 operator*(float s) const { return { x * s, y * s }; }
     Vector2 operator/(float s) const { return { x / s, y / s }; }
+    Vector2& operator+=(const Vector2& o) { x += o.x; y += o.y; return *this; }
     float Length() const { return sqrtf(x * x + y * y); }
     float LengthSq() const { return x * x + y * y; }
     void Normalize() { float l = Length(); if (l > 0) { x /= l; y /= l; } }

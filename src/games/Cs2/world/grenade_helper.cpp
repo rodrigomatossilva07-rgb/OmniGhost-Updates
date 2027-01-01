@@ -5,6 +5,10 @@
 #include <chrono>
 #include <random>
 
+#ifndef M_PI
+#define M_PI 3.14159265358979323846f
+#endif
+
 namespace OmniGhost::World::Grenade {
 
 using json = nlohmann::json;
@@ -489,14 +493,11 @@ void GrenadeOverlay::Render(const std::function<void(const Vector2&, const std::
     }
 }
 
-GrenadeTrajectoryCalculator::GrenadeTrajectoryCalculator(const PhysicsParams& params)
-    : params_(params) {}
-
 GrenadeTrajectory GrenadeTrajectoryCalculator::Calculate(const Vector3& startPos, const Vector3& startVel, const PhysicsParams& params) const {
     GrenadeTrajectory traj;
     Vector3 pos = startPos;
     Vector3 vel = startVel;
-    const PhysicsParams& p = params.timeStep > 0 ? params : params_;
+    const PhysicsParams& p = params.timeStep > 0 ? params : PhysicsParams{};
 
     traj.points.push_back(pos);
 
@@ -567,11 +568,6 @@ float GrenadeTrajectoryCalculator::CalculatePitchForDistance(float distance, flo
 
     const float angle1 = atanf((v2 + sqrtf(discriminant)) / (g * d));
     return angle1 * 180.0f / M_PI;
-}
-
-GrenadeDatabase& GrenadeDatabase::Instance() noexcept {
-    static GrenadeDatabase instance;
-    return instance;
 }
 
 } // namespace OmniGhost::World::Grenade

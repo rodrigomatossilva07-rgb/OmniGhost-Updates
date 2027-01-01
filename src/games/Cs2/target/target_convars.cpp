@@ -15,15 +15,17 @@ void ConVarManager::RegisterConVar(const std::string& name) {
 void ConVarManager::RegisterWeaponConVars(const std::string& weaponPrefix) {
     std::unique_lock lock(convarsMutex_);
 
-    static constexpr std::array<const char*, 22> kConVarSuffixes = {
+    static const char* kConVarSuffixes[] = {
         "spread", "inaccuracy_stand", "inaccuracy_move", "inaccuracy_crouch", "inaccuracy_jump",
         "recoil_scale", "cycle_time", "damage", "penetration", "range",
         "range_modifier", "armor_ratio", "headshot_multiplier", "max_speed",
         "max_speed_alt", "spread_alt", "inaccuracy_stand_alt", "inaccuracy_move_alt",
         "inaccuracy_crouch_alt", "inaccuracy_jump_alt", "recoil_scale_alt", "cycle_time_alt"
     };
+    static constexpr size_t kConVarSuffixesCount = 22;
 
-    for (const char* suffix : kConVarSuffixes) {
+    for (size_t i = 0; i < kConVarSuffixesCount; ++i) {
+        const char* suffix = kConVarSuffixes[i];
         const std::string fullName = weaponPrefix + "_" + suffix;
         if (convars_.find(fullName) == convars_.end()) {
             convars_[fullName] = ConVar{};

@@ -6,6 +6,7 @@
 #include <chrono>
 #include <atomic>
 #include <memory>
+#include <mutex>
 
 namespace CS2::ESP::Policies {
 

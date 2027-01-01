@@ -65,10 +65,6 @@ Vector2 WindMouse::GetNextStep() {
     return state_.currentPos;
 }
 
-bool WindMouse::IsFinished() const noexcept {
-    return state_.finished;
-}
-
 void WindMouse::Reset() {
     state_ = {};
     state_.lastUpdateUs = std::chrono::steady_clock::now().time_since_epoch().count();
@@ -214,9 +210,9 @@ Vector2 MotionSimulator::Update(float dt) {
 
         currentAccel_ += jerk * dt;
 
-        const float accelLen = currentAccel_.Length();
-        if (accelLen > config_.maxAcceleration) {
-            currentAccel_ = currentAccel_ / accelLen * config_.maxAcceleration;
+        const float currentAccelLen = currentAccel_.Length();
+        if (currentAccelLen > config_.maxAcceleration) {
+            currentAccel_ = currentAccel_ / currentAccelLen * config_.maxAcceleration;
         }
     }
 

@@ -26,7 +26,7 @@ const RecoilPattern* RecoilController::GetPattern(uint32_t weaponDefIndex) const
 
 void RecoilController::Update(uint32_t weaponDefIndex, const Vector2& punchAngle, const Vector2& viewAngle, uint64_t timestampUs) {
     auto& state = states_[weaponDefIndex];
-    const RecoilPattern* pattern = GetPattern(weaponDefIndex);
+    (void)GetPattern(weaponDefIndex); // Pattern used in GetCompensation
 
     if (state.lastUpdateUs > 0) {
         const float dt = (timestampUs - state.lastUpdateUs) * 1e-6f;

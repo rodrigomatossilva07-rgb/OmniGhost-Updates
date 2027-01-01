@@ -49,7 +49,7 @@ bool BallisticsCalculator::CanPenetrate(const Vector3& start, const Vector3& end
     return penetrationPower > 0;
 }
 
-float BallisticsCalculator::CalculateDamage(float baseDamage, float distance, int hitgroup, bool hasArmor, float armorRatio, float headshotMultiplier) const {
+float BallisticsCalculator::CalculateDamage(float baseDamage, float distance, int hitgroup, bool hasArmor, float armorRatio, float headshotMultiplier, const WeaponBallistics& weapon) const {
     float damage = baseDamage;
 
     if (distance > weapon.range * weapon.rangeModifier) {
@@ -116,8 +116,7 @@ std::optional<Vector3> PlayerTrajectoryPredictor::Predict(uintptr_t playerId, fl
     if (it == states_.end() || !it->second.valid) return std::nullopt;
 
     const auto& state = it->second;
-    const float dt = timeAhead;
-    return Extrapolate(state.lastPosition, state.velocity, dt);
+    return Extrapolate(state.lastPosition, state.velocity, timeAhead);
 }
 
 Vector3 PlayerTrajectoryPredictor::Extrapolate(const Vector3& pos, const Vector3& vel, float dt) const {

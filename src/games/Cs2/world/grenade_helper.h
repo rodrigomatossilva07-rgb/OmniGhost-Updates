@@ -29,6 +29,7 @@ struct Vector3 {
     Vector3 Cross(const Vector3& o) const {
         return { y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x };
     }
+    bool Equals(const Vector3& o) const { return x == o.x && y == o.y && z == o.z; }
 };
 
 struct Vector2 {
@@ -200,7 +201,7 @@ public:
         float maxTime = 30.0f;
     };
 
-    explicit GrenadeTrajectoryCalculator(const PhysicsParams& params = {});
+    GrenadeTrajectoryCalculator() = default;
 
     GrenadeTrajectory Calculate(const Vector3& startPos, const Vector3& startVel, const PhysicsParams& params = {}) const;
     bool SimulateStep(Vector3& pos, Vector3& vel, float dt, const PhysicsParams& params) const;

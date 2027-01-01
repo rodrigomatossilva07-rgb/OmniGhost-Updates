@@ -90,10 +90,6 @@ void MotionController::Reset() {
     lastUpdateUs_ = GetTimeUs();
 }
 
-MotionConstraints MotionController::GetConstraints() const noexcept {
-    return constraints_;
-}
-
 Vector2 MotionController::ComputeDesiredVelocity(const Intent& intent, float dt) const {
     Vector2 toTarget = intent.targetPosition - currentPos_;
     const float dist = toTarget.Length();
@@ -143,31 +139,6 @@ void MotionController::RecordHistory(float dt) {
 uint64_t MotionController::GetTimeUs() const noexcept {
     return std::chrono::steady_clock::now().time_since_epoch().count();
 }
-
-SmoothingFilter::SmoothingFilter(float f) : factor(std::clamp(f, 0.0f, 1.0f)) {}
-
-Vector2 SmoothingFilter::Process(const Vector2& input) {
-    lastValue = lastValue + (input - lastValue) * factor;
-    return lastValue;
-}
-
-void SmoothingFilter::Reset() { lastValue = {}; }
-void SmoothingFilter::SetFactor(float f) { factor = std::clamp(f, 0.0f, 1.0f); }
-
-PIDController::PIDController(const Config& config) : config_(config) {}
-
-void PIDController::SetConfig(const Config& config) { config_ = config; }
-PIDController::Config PIDController::GetConfig() const noexcept { return config_; }
-
-float PIDController::Update(float error, float dt) {
-    integral_ = std::clamp(integral_ + error * dt, -config_.maxIntegral, config_.maxIntegral);
-    float derivative = dt > 0 ? (error - prevError_) / dt : 0;
-    prevError_ = error;
-    float output = config_.kp * error + config_.ki * integral_ + config_.kd * derivative;
-    return std::clamp(output, config_.outputMin, config_.outputMax);
-}
-
-void PIDController::Reset() { integral_ = 0; prevError_ = 0; }
 
 void TrajectoryInterpolator::AddPoint(const Vector2& point, uint64_t timestampUs) {
     points_.push_back({point, timestampUs});

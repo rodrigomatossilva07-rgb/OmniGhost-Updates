@@ -164,7 +164,7 @@ void DrawGrenadeTrajectory() {
     if (CyberWidgets::Button("Calcular Trajetoria (Debug)", CyberWidgets::ButtonStyle::Secondary, ImVec2(-1, 32))) {
         OmniGhost::World::Grenade::Vector3 start{0, 0, 64};
         OmniGhost::World::Grenade::Vector3 vel{200, 0, 150};
-        auto traj = OmniGhost::World::Grenade::GrenadeTrajectoryCalculator(params).Calculate(start, vel);
+        auto traj = OmniGhost::World::Grenade::GrenadeTrajectoryCalculator().Calculate(start, vel, params);
         CS2::SetStatus("Trajetoria: " + std::to_string(traj.points.size()) + " pontos, tempo: " + std::to_string(traj.totalTime) + "s");
     }
     CyberWidgets::EndCard();

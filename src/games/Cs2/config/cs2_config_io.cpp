@@ -1,5 +1,5 @@
 ﻿#include "cs2_config.h"
-#include "../src/config/core/config_manager.h"
+#include "../../../config/core/config_manager_compat.h"
 
 #include <string>
 #include <cctype>

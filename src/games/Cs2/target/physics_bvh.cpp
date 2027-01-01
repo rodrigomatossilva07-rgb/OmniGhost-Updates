@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <utility>
 
 namespace OmniGhost::Target::Physics {
 
@@ -11,10 +12,10 @@ bool RayIntersectsAABB(const Ray& ray, const AABB& aabb, float& tMin, float& tMa
 
     for (int i = 0; i < 3; ++i) {
         const float invDir = 1.0f / ray.direction[i];
-        const float tNear = (aabb.min[i] - ray.origin[i]) * invDir;
-        const float tFar = (aabb.max[i] - ray.origin[i]) * invDir;
+        float tNear = (aabb.min[i] - ray.origin[i]) * invDir;
+        float tFar = (aabb.max[i] - ray.origin[i]) * invDir;
 
-        if (tNear > tFar) std::swap(tNear, tFar);
+        if (tNear > tFar) { const float tmp = tNear; tNear = tFar; tFar = tmp; }
 
         t1 = std::max(t1, tNear);
         t2 = std::min(t2, tFar);

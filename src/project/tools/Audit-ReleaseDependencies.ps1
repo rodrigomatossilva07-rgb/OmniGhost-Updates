@@ -91,16 +91,13 @@ foreach ($game in @('Warzone')) {
 }
 
 $sourceRoot = Join-Path $ProjectDir 'src'
-$collisionBuildRoot = Join-Path $sourceRoot 'project\tools\FiveMCollisionBuilder\build'
 $pending = [System.Collections.Generic.Stack[string]]::new()
 $pending.Push($sourceRoot)
 while ($pending.Count -gt 0) {
     $directory = $pending.Pop()
     foreach ($entry in Get-ChildItem -LiteralPath $directory) {
         if ($entry.PSIsContainer) {
-            # The standalone builder downloads RageKit into its generated build tree.
-            if ($entry.FullName -ne $collisionBuildRoot -and
-                -not ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            if (-not ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
                 $pending.Push($entry.FullName)
             }
         } elseif ($entry.Extension -in @('.cpp', '.h', '.hpp')) {

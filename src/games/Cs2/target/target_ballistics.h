@@ -80,7 +80,7 @@ public:
     float TimeToTarget(float distance, const WeaponBallistics& weapon) const;
 
     bool CanPenetrate(const Vector3& start, const Vector3& end, const WeaponBallistics& weapon, float& penetrationPower) const;
-    float CalculateDamage(float baseDamage, float distance, int hitgroup, bool hasArmor, float armorRatio, float headshotMultiplier) const;
+    float CalculateDamage(float baseDamage, float distance, int hitgroup, bool hasArmor, float armorRatio, float headshotMultiplier, const WeaponBallistics& weapon) const;
 
     std::optional<TraceResult> TraceBullet(const Vector3& start, const Vector3& direction, float maxDistance, const WeaponBallistics& weapon, uintptr_t ignoreEntity = 0) const;
 

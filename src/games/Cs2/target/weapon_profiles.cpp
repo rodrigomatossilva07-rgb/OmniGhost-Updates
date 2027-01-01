@@ -128,7 +128,7 @@ bool WeaponProfileManager::LoadFromJson(const std::string& jsonPath) {
         }
 
         return true;
-    } catch (const std::exception& e) {
+    } catch (const std::exception&) {
         return false;
     }
 }
@@ -210,9 +210,9 @@ void WeaponProfileManager::ApplyGlobalDefaults(WeaponProfile& profile) const {
 
 WeaponClass WeaponProfileManager::DetermineWeaponClass(uint32_t itemDefIndex) const noexcept {
     switch (itemDefIndex) {
-        case 1: case 2: case 3: case 4: case 30: case 32: case 36: case 61: case 63:
+        case 1: case 2: case 3: case 4: case 30: case 32: case 61: case 63:
             return WeaponClass::Pistol;
-        case 24: case 27: case 28: case 29: case 33: case 34: case 35: case 36:
+        case 24: case 27: case 28: case 33: case 34: case 35: case 36:
             return WeaponClass::SMG;
         case 7: case 8: case 9: case 10: case 11: case 13: case 14: case 16: case 60:
             return WeaponClass::Rifle;
@@ -220,7 +220,7 @@ WeaponClass WeaponProfileManager::DetermineWeaponClass(uint32_t itemDefIndex) co
             return WeaponClass::Sniper;
         case 25: case 26: case 29:
             return WeaponClass::Shotgun;
-        case 19: case 24:
+        case 19:
             return WeaponClass::Machinegun;
         case 31: case 59:
             return WeaponClass::Knife;
@@ -231,11 +231,6 @@ WeaponClass WeaponProfileManager::DetermineWeaponClass(uint32_t itemDefIndex) co
         default:
             return WeaponClass::Unknown;
     }
-}
-
-WeaponProfileManager& WeaponProfileManager::Instance() noexcept {
-    static WeaponProfileManager instance;
-    return instance;
 }
 
 } // namespace OmniGhost::Target::Profiles
