@@ -7,7 +7,8 @@ namespace OmniGhost::Target::Convars {
 void ConVarManager::RegisterConVar(const std::string& name) {
     std::unique_lock lock(convarsMutex_);
     if (convars_.find(name) == convars_.end()) {
-        convars_[name] = ConVar{.name = name};
+        convars_[name] = ConVar{};
+        convars_[name].name = name;
     }
 }
 
@@ -25,7 +26,8 @@ void ConVarManager::RegisterWeaponConVars(const std::string& weaponPrefix) {
     for (const char* suffix : kConVarSuffixes) {
         const std::string fullName = weaponPrefix + "_" + suffix;
         if (convars_.find(fullName) == convars_.end()) {
-            convars_[fullName] = ConVar{.name = fullName};
+            convars_[fullName] = ConVar{};
+            convars_[fullName].name = fullName;
         }
     }
 }
@@ -47,12 +49,12 @@ void ConVarManager::UpdateConVar(std::string_view name, std::string_view value) 
         it->second.valid = true;
         it->second.lastUpdateUs = std::chrono::steady_clock::now().time_since_epoch().count();
     } else {
-        convars_[std::string(name)] = ConVar{
-            .name = std::string(name),
-            .currentValue = std::string(value),
-            .valid = true,
-            .lastUpdateUs = std::chrono::steady_clock::now().time_since_epoch().count()
-        };
+        ConVar var;
+        var.name = std::string(name);
+        var.currentValue = std::string(value);
+        var.valid = true;
+        var.lastUpdateUs = std::chrono::steady_clock::now().time_since_epoch().count();
+        convars_[std::string(name)] = var;
     }
 }
 
@@ -64,12 +66,12 @@ void ConVarManager::UpdateConVarFromGame(std::string_view name, std::string_view
         it->second.valid = true;
         it->second.lastUpdateUs = timestampUs;
     } else {
-        convars_[std::string(name)] = ConVar{
-            .name = std::string(name),
-            .currentValue = std::string(value),
-            .valid = true,
-            .lastUpdateUs = timestampUs
-        };
+        ConVar var;
+        var.name = std::string(name);
+        var.currentValue = std::string(value);
+        var.valid = true;
+        var.lastUpdateUs = timestampUs;
+        convars_[std::string(name)] = var;
     }
 }
 

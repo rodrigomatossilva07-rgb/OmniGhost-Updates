@@ -7,6 +7,7 @@
 #include <optional>
 #include <shared_mutex>
 #include <chrono>
+#include <functional>
 
 namespace OmniGhost::Target::Convars {
 

@@ -16,6 +16,8 @@ struct Vector3 {
     Vector3 operator+(const Vector3& o) const { return { x + o.x, y + o.y, z + o.z }; }
     Vector3 operator-(const Vector3& o) const { return { x - o.x, y - o.y, z - o.z }; }
     Vector3 operator*(float s) const { return { x * s, y * s, z * s }; }
+    float& operator[](int i) { return (&x)[i]; }
+    const float& operator[](int i) const { return (&x)[i]; }
 };
 
 struct AABB {

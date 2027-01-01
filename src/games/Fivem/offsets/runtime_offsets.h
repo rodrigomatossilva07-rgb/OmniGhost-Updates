@@ -9,6 +9,9 @@
 #include <chrono>
 #include <mutex>
 #include <shared_mutex>
+#include <functional>
+#include <filesystem>
+#include <nlohmann/json.hpp>
 
 namespace FiveM::RuntimeOffsets {
 

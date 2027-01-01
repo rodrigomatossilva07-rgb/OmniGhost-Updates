@@ -6,6 +6,7 @@
 #include <optional>
 #include <deque>
 #include <cmath>
+#include <algorithm>
 
 namespace OmniGhost::Target::Control {
 
