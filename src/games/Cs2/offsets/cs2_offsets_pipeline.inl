@@ -50,46 +50,7 @@ static void LogOptionalOffsetWarnings(const Offsets& loaded) {
 }
 
 bool LoadOffsetsFromJson(const char* path) {
-    std::string dataDir;
-    if (ResolveDataPath(dataDir)) {
-        fs::path jsonPath = fs::path(dataDir) / "cs2_offsets.json";
-        if (fs::exists(jsonPath)) {
-            std::cout << "[CS2] Carregando offsets de JSON: " << jsonPath.string() << "\n";
-            std::ifstream file(jsonPath);
-            if (file) {
-                try {
-                    nlohmann::json json;
-                    file >> json;
-                    if (json.is_object()) {
-                        std::string schema;
-                        if (json.contains("decryptions") && json["decryptions"].is_object()) {
-                            for (auto& [module, fields] : json["decryptions"].items()) {
-                                if (fields.is_object()) {
-                                    for (auto& [field, value] : fields.items()) {
-                                        if (value.is_string()) {
-                                            schema += "\"" + module + "." + field + "\":\"" + value.get<std::string>() + "\",";
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        if (!schema.empty()) {
-                            LoadSchemaOffsets(schema);
-                            offsets.loaded = offsets.Validate();
-                            if (offsets.loaded) {
-                                offsets_source = "JSON externo: " + jsonPath.string();
-                                std::cout << "[CS2] Offsets carregados de JSON com sucesso\n";
-                                return true;
-                            }
-                        }
-                    }
-                } catch (const std::exception& ex) {
-                    std::cerr << "[CS2] Erro ao carregar offsets JSON: " << ex.what() << "\n";
-                }
-            }
-        }
-    }
-    std::cout << "[CS2] Fallback para offsets embedded\n";
+    (void)path;
     return LoadEmbeddedOffsets();
 }
 
