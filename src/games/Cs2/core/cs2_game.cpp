@@ -25,6 +25,8 @@
 #include "metadata/cs2_metadata.h"
 #include "state/cs2_cache_manager.h"
 
+#include <nlohmann/json.hpp>
+
 #include <Windows.h>
 #include <TlHelp32.h>
 #include <xmmintrin.h>

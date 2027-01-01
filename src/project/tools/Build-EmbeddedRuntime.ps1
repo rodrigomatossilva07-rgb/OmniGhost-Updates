@@ -121,17 +121,61 @@ if (-not $hasFtdi) {
 
 
 
-if (-not [string]::IsNullOrWhiteSpace($VcToolsRedistDir) -and
-    (Test-Path -LiteralPath $VcToolsRedistDir -PathType Container)) {
-    $crt = Get-ChildItem -LiteralPath $VcToolsRedistDir -Directory -Filter 'Microsoft.VC*.CRT' -ErrorAction SilentlyContinue |
-        Select-Object -First 1
-    if ($null -ne $crt) {
-        $vcruntime = Join-Path $crt.FullName 'vcruntime140.dll'
-        if (-not (Test-Path -LiteralPath $vcruntime -PathType Leaf)) {
-            throw 'vcruntime140.dll x64 nao foi encontrado no redistributable do MSVC.'
+function Find-VcRuntimeDll() {
+    if (-not [string]::IsNullOrWhiteSpace($VcToolsRedistDir)) {
+        if (Test-Path -LiteralPath $VcToolsRedistDir -PathType Container) {
+            $crt = Get-ChildItem -LiteralPath $VcToolsRedistDir -Directory -Filter 'Microsoft.VC*.CRT' -ErrorAction SilentlyContinue |
+                Select-Object -First 1
+            if ($null -ne $crt) {
+                $vcruntime = Join-Path $crt.FullName 'vcruntime140.dll'
+                if (Test-Path -LiteralPath $vcruntime -PathType Leaf) {
+                    return $vcruntime
+                }
+            }
         }
-        Add-RuntimeFile $vcruntime 'libs/vcruntime140.dll'
     }
+
+    $knownPaths = @(
+        "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.44.35112\x64\Microsoft.VC143.CRT\vcruntime140.dll",
+        "C:\Program Files\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.44.35112\x64\Microsoft.VC143.CRT\vcruntime140.dll"
+    )
+
+    foreach ($path in $knownPaths) {
+        if (Test-Path -LiteralPath $path -PathType Leaf) {
+            Write-Host "[EmbeddedRuntime] Found vcruntime140.dll at: $path"
+            return $path
+        }
+    }
+
+    $vsPaths = @(
+        "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT\vcruntime140.dll",
+        "${env:ProgramFiles}\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT\vcruntime140.dll",
+        "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2022\Community\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT\vcruntime140.dll",
+        "${env:ProgramFiles}\Microsoft Visual Studio\2022\Community\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT\vcruntime140.dll",
+        "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2022\Professional\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT\vcruntime140.dll",
+        "${env:ProgramFiles}\Microsoft Visual Studio\2022\Professional\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT\vcruntime140.dll",
+        "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT\vcruntime140.dll",
+        "${env:ProgramFiles}\Microsoft Visual Studio\2022\Enterprise\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT\vcruntime140.dll"
+    )
+
+    foreach ($pattern in $vsPaths) {
+        $expanded = $ExecutionContext.InvokeCommand.ExpandString($pattern)
+        $matches = Get-ChildItem -LiteralPath $expanded -File -ErrorAction SilentlyContinue
+        foreach ($match in $matches) {
+            Write-Host "[EmbeddedRuntime] Found vcruntime140.dll at: $($match.FullName)"
+            return $match.FullName
+        }
+    }
+
+    return $null
+}
+
+$vcruntime = Find-VcRuntimeDll
+if ($vcruntime) {
+    Add-RuntimeFile $vcruntime 'libs/vcruntime140.dll'
+    Write-Host "[EmbeddedRuntime] Found vcruntime140.dll at: $vcruntime"
+} else {
+    Write-Warning "[EmbeddedRuntime] vcruntime140.dll not found; runtime may fail on systems without VC++ redistributable"
 }
 $cloudflared = Join-Path $ProjectDir 'src\runtime\cloudflared\cloudflared.exe'
 & (Join-Path $PSScriptRoot 'Update-Cloudflared.ps1') -EnsureLatest -ProjectDir $ProjectDir

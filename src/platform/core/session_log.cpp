@@ -1,6 +1,5 @@
 ﻿#include "session_log.h"
 #include "build_info.h"
-
 #include "app_paths.h"
 #include "../diagnostics/process_metrics.h"
 #include "system_info.h"
@@ -38,63 +37,13 @@ namespace OmniGhost::SessionLog {
 namespace {
 
 constexpr std::uintmax_t kMaximumLogBytes = 10u * 1024u * 1024u;
-constexpr std::uintmax_t kMaximumStructuredLogBytes = 5u * 1024u * 1024u;
-constexpr size_t kMaximumArchivedLogs = 8;
-constexpr std::uintmax_t kMaximumArchiveBytes = 40u * 1024u * 1024u;
 constexpr size_t kMaximumRecentEvents = 256;
-
-
-constexpr bool kEncryptLogFiles = true;
-constexpr wchar_t kDpapiEntropy[] = L"OmniGhost-SessionLog-v1";
-
-
-std::optional<std::vector<BYTE>> DpapiEncrypt(std::string_view plaintext) {
-    DATA_BLOB inBlob{};
-    inBlob.pbData = const_cast<BYTE*>(reinterpret_cast<const BYTE*>(plaintext.data()));
-    inBlob.cbData = static_cast<DWORD>(plaintext.size());
-
-    DATA_BLOB entropyBlob{};
-    entropyBlob.pbData = const_cast<BYTE*>(reinterpret_cast<const BYTE*>(kDpapiEntropy));
-    entropyBlob.cbData = static_cast<DWORD>((wcslen(kDpapiEntropy) + 1) * sizeof(wchar_t));
-
-    DATA_BLOB outBlob{};
-
-
-    if (CryptProtectData(&inBlob, L"OmniGhost-SessionLog", &entropyBlob, nullptr, nullptr,
-                         CRYPTPROTECT_UI_FORBIDDEN, &outBlob)) {
-        std::vector<BYTE> result(outBlob.pbData, outBlob.pbData + outBlob.cbData);
-        LocalFree(outBlob.pbData);
-        return result;
-    }
-    return std::nullopt;
-}
-
-std::optional<std::string> DpapiDecrypt(const std::vector<BYTE>& ciphertext) {
-    DATA_BLOB inBlob{};
-    inBlob.pbData = const_cast<BYTE*>(ciphertext.data());
-    inBlob.cbData = static_cast<DWORD>(ciphertext.size());
-
-    DATA_BLOB entropyBlob{};
-    entropyBlob.pbData = const_cast<BYTE*>(reinterpret_cast<const BYTE*>(kDpapiEntropy));
-    entropyBlob.cbData = static_cast<DWORD>((wcslen(kDpapiEntropy) + 1) * sizeof(wchar_t));
-
-    DATA_BLOB outBlob{};
-    if (CryptUnprotectData(&inBlob, nullptr, &entropyBlob, nullptr, nullptr,
-                           CRYPTPROTECT_UI_FORBIDDEN, &outBlob)) {
-        std::string result(reinterpret_cast<char*>(outBlob.pbData), outBlob.cbData);
-        LocalFree(outBlob.pbData);
-        return result;
-    }
-    return std::nullopt;
-}
 
 std::mutex g_outputMutex;
 std::mutex g_lifecycleMutex;
 std::mutex g_eventMutex;
 std::uintmax_t g_fileBytes = 0;
-std::uintmax_t g_structuredFileBytes = 0;
 std::atomic_bool g_fileTruncated{false};
-std::atomic_bool g_structuredFileTruncated{false};
 std::atomic_bool g_sinkClosed{false};
 
 enum class ConsoleStreamKind {
@@ -102,8 +51,6 @@ enum class ConsoleStreamKind {
     StdErr,
     StdLog
 };
-
-bool RotateHumanLogIfNeeded(std::uintmax_t incomingBytes);
 
 bool StartsWith(std::string_view value, std::string_view prefix) {
     return value.size() >= prefix.size() && value.substr(0, prefix.size()) == prefix;
@@ -126,14 +73,11 @@ bool IsEssentialConsoleLine(std::string_view line, ConsoleStreamKind kind) {
     if (line.empty())
         return false;
 
-
     if (line.front() != '[')
         return true;
 
-
     if (ContainsAny(line, {"[ERROR]", "[CRITICAL]", "[WARN]", "[WARNING]", "[FAIL]"}))
         return true;
-
 
     if (StartsWith(line, "[INFO][") || StartsWith(line, "[DEBUG][") ||
         StartsWith(line, "[TRACE][") || StartsWith(line, "[LOG]") ||
@@ -146,7 +90,6 @@ bool IsEssentialConsoleLine(std::string_view line, ConsoleStreamKind kind) {
     if (StartsWith(line, "[OK]"))
         return true;
 
-
     if (StartsWith(line, "[Warzone]") || StartsWith(line, "[CS2]") ||
         StartsWith(line, "[FiveM]") || StartsWith(line, "[OmniGhost]") ||
         StartsWith(line, "[Kmbox]") || StartsWith(line, "[OffsetAuto]")) {
@@ -158,7 +101,6 @@ bool IsEssentialConsoleLine(std::string_view line, ConsoleStreamKind kind) {
             "nao encontrado", "não encontrado", "parado", "shutdown", "cancel"
         });
     }
-
 
     return false;
 }
@@ -212,11 +154,6 @@ private:
         if (!file_ || size <= 0)
             return;
 
-        if (!RotateHumanLogIfNeeded(static_cast<std::uintmax_t>(size))) {
-            g_fileTruncated = true;
-            return;
-        }
-
         const std::uintmax_t remaining = g_fileBytes < kMaximumLogBytes
             ? kMaximumLogBytes - g_fileBytes
             : 0;
@@ -257,46 +194,20 @@ private:
 };
 
 std::ofstream g_file;
-std::ofstream g_structuredFile;
 std::unique_ptr<TeeBuffer> g_outTee;
 std::unique_ptr<TeeBuffer> g_errTee;
 std::unique_ptr<TeeBuffer> g_logTee;
-
-
 
 std::streambuf* g_originalOut{};
 std::streambuf* g_originalErr{};
 std::streambuf* g_originalLog{};
 fs::path g_logPath;
-fs::path g_structuredLogPath;
 std::string g_sessionId;
 std::deque<std::string> g_recentEvents;
 std::string g_lastErrorId;
 std::uint64_t g_errorSequence = 0;
-std::uint64_t g_liveRotationSequence = 0;
-std::string g_logDay;
-std::string g_structuredLogDay;
 std::chrono::steady_clock::time_point g_sessionStart{};
 std::string g_startReason{"normal"};
-
-std::string TimestampForFilename() {
-    const std::time_t now = std::chrono::system_clock::to_time_t(
-        std::chrono::system_clock::now());
-    std::tm local{};
-    localtime_s(&local, &now);
-    std::ostringstream value;
-    value << std::put_time(&local, "%Y%m%d-%H%M%S");
-    return value.str();
-}
-
-std::string CurrentLocalDay() {
-    const std::time_t now = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
-    std::tm local{};
-    localtime_s(&local, &now);
-    std::ostringstream value;
-    value << std::put_time(&local, "%Y%m%d");
-    return value.str();
-}
 
 std::string TimestampUtc() {
     const auto now = std::chrono::system_clock::now();
@@ -309,7 +220,14 @@ std::string TimestampUtc() {
 }
 
 std::string BuildSessionId() {
-    return TimestampForFilename() + "-pid" + std::to_string(GetCurrentProcessId());
+    const std::time_t now = std::chrono::system_clock::to_time_t(
+        std::chrono::system_clock::now());
+    std::tm local{};
+    localtime_s(&local, &now);
+    std::ostringstream value;
+    value << std::put_time(&local, "%Y%m%d-%H%M%S");
+    value << "-pid" << GetCurrentProcessId();
+    return value.str();
 }
 
 std::string JsonEscape(std::string_view value) {
@@ -369,151 +287,7 @@ void AddRecentEvent(const std::string& event) {
         g_recentEvents.pop_front();
 }
 
-void PruneArchives() {
-    std::error_code error;
-    const fs::path archiveDir = Paths::Logs() / L"archive";
-
-    if (!fs::is_directory(archiveDir, error)) {
-        error.clear();
-        return;
-    }
-    error.clear();
-
-    struct Candidate {
-        fs::path path;
-        fs::file_time_type time{};
-    };
-    std::vector<Candidate> candidates;
-    for (fs::directory_iterator it(archiveDir, fs::directory_options::skip_permission_denied, error), end;
-         it != end;
-         it.increment(error)) {
-        if (error) {
-            error.clear();
-            continue;
-        }
-        if (!it->is_regular_file(error)) {
-            error.clear();
-            continue;
-        }
-        Candidate item{it->path(), it->last_write_time(error)};
-        if (!error)
-            candidates.push_back(std::move(item));
-        error.clear();
-    }
-
-    std::sort(candidates.begin(), candidates.end(), [](const Candidate& a, const Candidate& b) {
-        return a.time > b.time;
-    });
-
-    std::uintmax_t retainedBytes = 0;
-    for (size_t i = 0; i < candidates.size(); ++i) {
-        const std::uintmax_t size = fs::file_size(candidates[i].path, error);
-        if (error) {
-            error.clear();
-            continue;
-        }
-        const bool overCount = i >= kMaximumArchivedLogs * 2;
-        const bool overBytes = retainedBytes > kMaximumArchiveBytes ||
-            size > (kMaximumArchiveBytes - (std::min)(retainedBytes, kMaximumArchiveBytes));
-        if (overCount || overBytes) {
-            fs::remove(candidates[i].path, error);
-            error.clear();
-            continue;
-        }
-        retainedBytes += size;
-    }
-}
-
-
-bool EncryptLogFile(const fs::path& sourcePath, const fs::path& destPath) {
-    if (!kEncryptLogFiles) return false;
-
-    std::error_code error;
-    if (!fs::is_regular_file(sourcePath, error)) return false;
-
-    std::ifstream inFile(sourcePath, std::ios::binary);
-    if (!inFile) return false;
-
-    std::ostringstream content;
-    content << inFile.rdbuf();
-    inFile.close();
-
-    auto encrypted = DpapiEncrypt(content.str());
-    if (!encrypted) return false;
-
-    std::ofstream outFile(destPath, std::ios::binary | std::ios::trunc);
-    if (!outFile) return false;
-
-    outFile.write(reinterpret_cast<const char*>(encrypted->data()), static_cast<std::streamsize>(encrypted->size()));
-    outFile.close();
-
-
-    fs::remove(sourcePath, error);
-    return true;
-}
-
-bool RotateOpenLog(std::ofstream& stream, const fs::path& path, const char* suffix,
-                   std::uintmax_t& bytes, std::string& day) {
-    std::error_code error;
-    stream.flush();
-    stream.close();
-
-
-
-
-    if (fs::is_regular_file(path, error) && fs::file_size(path, error) > 0) {
-        error.clear();
-        const fs::path dir = path.parent_path();
-        const std::wstring stem = path.stem().wstring();
-        const fs::path enc3 = dir / (stem + L".3.txt.enc");
-        const fs::path enc2 = dir / (stem + L".2.txt.enc");
-        const fs::path enc1 = dir / (stem + L".1.txt.enc");
-        fs::remove(enc3, error); error.clear();
-        fs::rename(enc2, enc3, error); error.clear();
-        fs::rename(enc1, enc2, error); error.clear();
-        if (EncryptLogFile(path, enc1)) {
-            error.clear();
-            fs::remove(path, error);
-        }
-        error.clear();
-        (void)suffix;
-        ++g_liveRotationSequence;
-    }
-
-    stream.clear();
-    stream.open(path, std::ios::out | std::ios::trunc | std::ios::binary);
-    if (!stream) return false;
-    bytes = 0;
-    day = CurrentLocalDay();
-    PruneArchives();
-    return true;
-}
-
-bool RotateHumanLogIfNeeded(std::uintmax_t incomingBytes) {
-    // Nunca rotacionar: manter apenas um único logs.txt ativo, sem arquivos com data nem .enc.
-    if (!g_file.is_open()) return false;
-    return true;
-}
-
-bool RotateStructuredLogIfNeeded(std::uintmax_t incomingBytes) {
-    // Log estruturado desativado: não criar ficheiros secundários.
-    if (!g_structuredFile.is_open()) return false;
-    return true;
-}
-
-void ArchiveExistingLog(const fs::path& path, const char* ) {
-    // Arquivamento desativado: não criar ficheiros .enc na pasta archive.
-    std::error_code error;
-    if (fs::is_regular_file(path, error)) {
-        // Apenas truncar o ficheiro existente em vez de arquivar.
-        std::ofstream out(path, std::ios::out | std::ios::trunc);
-        out.close();
-    }
-}
-
 fs::path PreferredLogPath() {
-
-
     return Paths::LocalData() / L"logs.txt";
 }
 
@@ -542,7 +316,7 @@ void WriteSessionHeader() {
               << "\n";
 }
 
-}
+} // namespace
 
 const char* SeverityName(Severity severity) noexcept {
     switch (severity) {
@@ -557,8 +331,6 @@ const char* SeverityName(Severity severity) noexcept {
 }
 
 const char* SubsystemName(Subsystem subsystem) noexcept {
-
-
     switch (subsystem) {
     case Subsystem::Auth: return "AUTH";
     case Subsystem::DMA: return "DMA";
@@ -604,10 +376,6 @@ std::string RedactForSupport(std::string_view input) {
             ReplaceAllCaseInsensitive(text, utf8, "<user>");
     }
 
-
-
-
-
     static const std::regex reUrlCred(R"((https?://)([^/@:\s]+):([^/@\s]+)@)", std::regex::icase);
     static const std::regex reAuthHdr(R"((Authorization\s*[:=]\s*(?:Bearer|Basic)\s+)[A-Za-z0-9+/_=.-]+)", std::regex::icase);
     static const std::regex reQueryToken(R"(([?&](?:token|access_token|api_key|apikey|key|password|passwd|pwd)=)[^&#\s]+)", std::regex::icase);
@@ -628,24 +396,14 @@ std::string RedactForSupport(std::string_view input) {
         text = std::regex_replace(text, reQueryToken, "$1<redacted>");
         text = std::regex_replace(text, reKvSecret, "$1<redacted>");
         text = std::regex_replace(text, reJsonSecret, "$1<redacted>$2");
-
-
         text = std::regex_replace(text, reLicenseKey, "$1<redacted>");
         text = std::regex_replace(text, reLicenseGroup, "<redacted-license>");
-
-
         text = std::regex_replace(text, reHwid, "$1<redacted>");
         text = std::regex_replace(text, reMac, "<redacted-mac>");
-
-
         text = std::regex_replace(text, reDevicePath, "$1<redacted>");
         text = std::regex_replace(text, reSerial, "$1<redacted>");
-
         text = std::regex_replace(text, rePtr, "<redacted-ptr>");
-
         text = std::regex_replace(text, rePath, "<redacted-path>");
-
-
         text = std::regex_replace(text, reLicenseProvider, "$1<redacted>");
     } catch (const std::exception& ex) {
         std::cerr << "[SessionLog] Redaction regex failed: " << ex.what() << "\n";
@@ -668,29 +426,19 @@ bool Initialize() {
     if (!Paths::EnsureUserDirectories())
         return false;
 
+    std::error_code error;
+    fs::remove(Paths::InstallDirectory() / L"log.txt", error);
+    fs::remove(Paths::Logs() / L"log.txt", error);
 
-    ArchiveExistingLog(Paths::InstallDirectory() / L"log.txt", ".legacy-log.txt");
-    ArchiveExistingLog(Paths::Logs() / L"log.txt", ".legacy-log.txt");
     g_logPath = PreferredLogPath();
-    g_structuredLogPath.clear();
-    ArchiveExistingLog(g_logPath, ".logs.txt");
+    fs::remove(g_logPath, error);
 
-    g_file.open(g_logPath, std::ios::out | std::ios::trunc);
-    if (!g_file && g_logPath != Paths::Logs() / L"logs.txt") {
-        g_logPath = Paths::Logs() / L"logs.txt";
-        ArchiveExistingLog(g_logPath, ".logs.txt");
-        g_file.open(g_logPath, std::ios::out | std::ios::trunc);
-    }
+    g_file.open(g_logPath, std::ios::out | std::ios::trunc | std::ios::binary);
     if (!g_file)
         return false;
 
-
     g_fileBytes = 0;
-    g_structuredFileBytes = 0;
-    g_logDay = CurrentLocalDay();
-    g_structuredLogDay = g_logDay;
     g_fileTruncated = false;
-    g_structuredFileTruncated = false;
     g_sessionId = BuildSessionId();
     g_recentEvents.clear();
     g_lastErrorId.clear();
@@ -708,7 +456,8 @@ bool Initialize() {
     g_sessionStart = std::chrono::steady_clock::now();
     WriteSessionHeader();
     std::clog << "[LOG] path=" << Platform::WideToUtf8(g_logPath.wstring()) << " max_bytes="
-              << kMaximumLogBytes << " archive_limit=0 archive_max_bytes=0\n";
+              << kMaximumLogBytes << "\n";
+
     Write(Severity::Info, Subsystem::Platform, "runtime dependency manifest", {
         {"storage", "embedded", false}
     });
@@ -730,7 +479,6 @@ void Write(Severity severity,
            Subsystem subsystem,
            std::string_view message,
            std::initializer_list<Field> fields) {
-
 
     if (g_sinkClosed.load(std::memory_order_acquire))
         return;
@@ -760,53 +508,14 @@ void Write(Severity severity,
     const std::string humanLine = human.str();
     AddRecentEvent(timestamp + " " + humanLine);
 
-
     std::clog << humanLine << '\n';
     if (severity == Severity::Error || severity == Severity::Critical)
         std::clog.flush();
-
-    if (!g_structuredFile.is_open() || g_structuredFileTruncated)
-        return;
-
-    std::ostringstream json;
-    json << "{\"timestamp\":\"" << JsonEscape(timestamp)
-         << "\",\"session_id\":\"" << JsonEscape(g_sessionId)
-         << "\",\"severity\":\"" << JsonEscape(SeverityName(severity))
-         << "\",\"subsystem\":\"" << JsonEscape(SubsystemName(subsystem))
-         << "\",\"message\":\"" << JsonEscape(safeMessage) << '"';
-#ifdef _DEBUG
-    json << ",\"thread_id\":" << GetCurrentThreadId();
-#endif
-    if (!errorId.empty())
-        json << ",\"error_id\":\"" << JsonEscape(errorId) << '"';
-    json << ",\"fields\":{";
-    bool first = true;
-    for (const Field& field : fields) {
-        if (!first)
-            json << ',';
-        first = false;
-        json << '"' << JsonEscape(field.key) << "\":\""
-             << JsonEscape(SanitizedFieldValue(field)) << '"';
-    }
-    json << "}}\n";
-    const std::string line = json.str();
-    if (!RotateStructuredLogIfNeeded(line.size())) {
-        g_structuredFileTruncated = true;
-        return;
-    }
-    g_structuredFile.write(line.data(), static_cast<std::streamsize>(line.size()));
-    if (g_structuredFile.is_open()) {
-        g_structuredFileBytes += line.size();
-        if (severity == Severity::Error || severity == Severity::Critical)
-            g_structuredFile.flush();
-    }
 }
 
 void Flush() {
     std::lock_guard<std::mutex> eventLock(g_eventMutex);
     std::clog.flush();
-    if (g_structuredFile.is_open())
-        g_structuredFile.flush();
 }
 
 fs::path CurrentLogPath() {
@@ -815,8 +524,7 @@ fs::path CurrentLogPath() {
 }
 
 fs::path CurrentStructuredLogPath() {
-    std::lock_guard<std::mutex> lifecycle(g_lifecycleMutex);
-    return g_structuredLogPath;
+    return {};
 }
 
 std::string CurrentSessionId() {
@@ -826,7 +534,7 @@ std::string CurrentSessionId() {
 
 bool FileWasTruncated() {
     std::lock_guard<std::mutex> lifecycle(g_lifecycleMutex);
-    return g_fileTruncated || g_structuredFileTruncated;
+    return g_fileTruncated;
 }
 
 std::vector<std::string> RecentEvents(std::size_t maximum) {
@@ -844,16 +552,12 @@ std::string LastErrorId() {
     return g_lastErrorId;
 }
 
-
-
 std::size_t RecentEventCount() {
     std::lock_guard<std::mutex> eventLock(g_eventMutex);
     return g_recentEvents.size();
 }
 
 void Shutdown() {
-
-
     {
         std::lock_guard<std::mutex> lifecycle(g_lifecycleMutex);
         if (!g_file.is_open())
@@ -864,7 +568,7 @@ void Shutdown() {
         std::chrono::steady_clock::now() - g_sessionStart);
     Write(Severity::Info, Subsystem::Core, "session shutdown", {
         {"duration_ms", std::to_string(elapsed.count()), false},
-        {"log_truncated", (g_fileTruncated || g_structuredFileTruncated) ? "true" : "false", false},
+        {"log_truncated", g_fileTruncated ? "true" : "false", false},
         {"recent_event_count", std::to_string(RecentEventCount()), false},
         {"build_id", OmniGhost::BuildInfo::BuildId, false},
         {"start_reason", g_startReason, false}
@@ -874,12 +578,6 @@ void Shutdown() {
               << "\n";
     std::clog << "[SESSION] OmniGhost terminado duration_ms=" << elapsed.count() << "\n";
     std::clog.flush();
-    if (g_structuredFile.is_open())
-        g_structuredFile.flush();
-
-
-
-
 
     {
         std::lock_guard<std::mutex> eventLock(g_eventMutex);
@@ -888,22 +586,15 @@ void Shutdown() {
         if (!g_file.is_open())
             return;
 
-
         g_sinkClosed.store(true, std::memory_order_release);
         std::cout.rdbuf(g_originalOut);
         std::cerr.rdbuf(g_originalErr);
         std::clog.rdbuf(g_originalLog);
 
-
-
-
         g_file.close();
-        g_structuredFile.close();
     }
-    if ((g_fileTruncated || g_structuredFileTruncated) && g_originalErr)
-        std::cerr << "[LOG] Um ficheiro de diagnostico atingiu o limite configurado; o processo continuou sem crescimento ilimitado.\n";
+    if (g_fileTruncated && g_originalErr)
+        std::cerr << "[LOG] Log file reached size limit; process continued without unbounded growth.\n";
 }
 
-}
-
-
+} // namespace OmniGhost::SessionLog
