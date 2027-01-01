@@ -125,7 +125,7 @@ bool CrashHandler::Install(std::string_view dumpDirectory) {
     SetUnhandledExceptionFilter(ExceptionFilter);
     installed_ = true;
 
-    OGS_LOG_INFO("[CrashHandler] Installed, dump directory: {}", dumpDirectory_);
+    OGS_LOG_INFO("[CrashHandler] Installed, dump directory: {}", dumpDirectory_.string());
     return true;
 }
 
@@ -200,7 +200,8 @@ bool StartupUpdater::ApplyUpdate(std::string_view updatePath) {
 }
 
 void StartupUpdater::HandleStartupUpdate() {
-    if (!CheckForUpdates()) return;
+    std::string version;
+    if (!CheckForUpdates(version)) return;
     // In a real implementation, download and apply update
 }
 

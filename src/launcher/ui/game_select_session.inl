@@ -1,6 +1,11 @@
 ﻿
 
 
+// Offset refresh state
+static bool g_offset_refresh_pending = false;
+static std::future<OmniGhost::OffsetAuto::Result> g_offset_refresh;
+static GameId g_offset_refresh_game = GameId::None;
+
 void StartRemoteLicenseUpgrade(std::string key) {
     if (g_license_operation_pending)
         return;
@@ -387,9 +392,14 @@ void RefreshRuntimeStates() {
             if (!runtime.definition) continue;
             if (runtime.definition->coming_soon) continue;
             const ActiveGame active = ToActiveGame(runtime.definition->launch_id);
-            if (OmniGhost::OffsetAuto::BlocksLaunch(active) &&
+if (OmniGhost::OffsetAuto::BlocksLaunch(active) &&
                 OmniGhost::OffsetAuto::SupportsAutomaticRefresh(active)) {
-                RequestOffsetRefresh(runtime.definition->launch_id, true);
+                g_offset_refresh_pending = true;
+                g_offset_refresh_game = runtime.definition->launch_id;
+                g_offset_refresh = std::async(std::launch::async,
+                    [game = runtime.definition->launch_id]() {
+                        return OmniGhost::OffsetAuto::EnsureOffsets(ToActiveGame(game), true);
+                    });
                 break;
             }
         }

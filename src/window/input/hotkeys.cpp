@@ -188,9 +188,10 @@ namespace Hotkeys {
         g_callbacks[Action::ReloadConfig] = [] {
             config_manager::ActivateCurrentGameConfig();
         };
-        g_callbacks[Action::SaveConfig] = [] {
-            if (!config_manager::active_config_name.empty())
-                config_manager::SaveToFile(config_manager::active_config_name);
+g_callbacks[Action::SaveConfig] = [] {
+            const std::string profileName = config_manager::CurrentGameProfileName();
+            if (!profileName.empty())
+                config_manager::SaveToFile(profileName);
         };
         g_callbacks[Action::TakeScreenshot] = [] {
             namespace fs = std::filesystem;

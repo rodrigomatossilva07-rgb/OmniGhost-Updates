@@ -2,6 +2,8 @@
 #include "../../theme/theme.h"
 #include "../../localization/localization.h"
 #include "config/cs2_config.h"
+#include "../../../games/Cs2/core/cs2_game.h"
+#include "../../../games/Cs2/target/weapon_profiles.h"
 #include "../../../config/core/config_manager.h"
 #include "../../../platform/input/menu_key_capture.h"
 #include <imgui.h>
@@ -13,7 +15,6 @@ namespace {
 
 void DrawCs2ProfileManager() {
     using namespace CyberWidgets;
-    const float gap = CyberTheme::Spacing::Md;
     const float full = CardContentWidth();
 
     BeginCard("CS2 PERFIS DE CONFIGURACAO", full);
@@ -87,7 +88,6 @@ void DrawCs2ProfileManager() {
 
 void DrawCs2MenuKeyCapture() {
     using namespace CyberWidgets;
-    const float gap = CyberTheme::Spacing::Md;
     const float full = CardContentWidth();
 
     BeginCard("CS2 CAPTURA DE TECLA DO MENU", full);
@@ -130,7 +130,6 @@ void DrawCs2MenuKeyCapture() {
 
 void DrawCs2RuntimeOffsetsConfig() {
     using namespace CyberWidgets;
-    const float gap = CyberTheme::Spacing::Md;
     const float full = CardContentWidth();
 
     BeginCard("CS2 OFFSETS EM TEMPO REAL", full);
@@ -170,7 +169,6 @@ void DrawCs2RuntimeOffsetsConfig() {
 
 void DrawCs2GrenadeHelperConfig() {
     using namespace CyberWidgets;
-    const float gap = CyberTheme::Spacing::Md;
     const float full = CardContentWidth();
 
     BeginCard("CS2 GRENADE HELPER", full);
@@ -197,7 +195,6 @@ void DrawCs2GrenadeHelperConfig() {
 
 void DrawCs2RadarConfig() {
     using namespace CyberWidgets;
-    const float gap = CyberTheme::Spacing::Md;
     const float full = CardContentWidth();
 
     BeginCard("CS2 RADAR 2D", full);
@@ -218,7 +215,6 @@ void DrawCs2RadarConfig() {
 
 void DrawCs2WeaponProfilesConfig() {
     using namespace CyberWidgets;
-    const float gap = CyberTheme::Spacing::Md;
     const float full = CardContentWidth();
 
     BeginCard("CS2 PERFIS DE ARMAS (32/arma)", full);
@@ -239,11 +235,11 @@ void DrawCs2WeaponProfilesConfig() {
                         ImGui::Text("Weapon Class: %d", static_cast<int>(profile.weaponClass));
                         ImGui::Text("Item Def Index: %u", profile.itemDefinitionIndex);
                         ImGui::Separator();
-                        ImGui::SliderFloat("Aim Smoothing", const_cast<float*>(&profile.aimSmoothing), 0.0f, 50.0f);
-                        ImGui::SliderFloat("Recoil Strength", const_cast<float*>(&profile.aimRecoilStrength), 0.0f, 100.0f);
-                        ImGui::SliderFloat("Wind Gravity", const_cast<float*>(&profile.aimWindGravity), 5.0f, 20.0f);
-                        ImGui::SliderFloat("Hitchance", const_cast<float*>(&profile.triggerHitchance), 0.0f, 100.0f);
-                        ImGui::SliderFloat("Min Damage", const_cast<float*>(&profile.triggerMinimumDamage), 0.0f, 150.0f);
+                        ImGui::SliderFloat("Aim Smoothing", const_cast<float*>(&profile.aimSmoothing), 0.0f, 50.0f, "%.1f");
+                        ImGui::SliderFloat("Recoil Strength", const_cast<float*>(&profile.aimRecoilStrength), 0.0f, 100.0f, "%.1f");
+                        ImGui::SliderFloat("Wind Gravity", const_cast<float*>(&profile.aimWindGravity), 5.0f, 20.0f, "%.1f");
+                        ImGui::SliderFloat("Hitchance", const_cast<float*>(&profile.triggerHitchance), 0.0f, 100.0f, "%.1f");
+                        ImGui::SliderFloat("Min Damage", const_cast<float*>(&profile.triggerMinimumDamage), 0.0f, 150.0f, "%.1f");
                         ImGui::Checkbox("Autowall", const_cast<bool*>(&profile.aimAutowall));
                         ImGui::TreePop();
                     }
@@ -265,7 +261,6 @@ void DrawCs2WeaponProfilesConfig() {
 void DrawCs2Configs() {
     using namespace CyberWidgets;
     const float gap = CyberTheme::Spacing::Md;
-    const float full = CardContentWidth();
 
     DrawCs2ProfileManager();
     CardGap(gap);

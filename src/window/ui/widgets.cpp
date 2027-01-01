@@ -716,7 +716,7 @@ namespace CyberWidgets {
         return changed;
     }
 
-    bool Combo(const char* label, int* current_item,
+bool Combo(const char* label, int* current_item,
                const char* const items[], int items_count, const std::string& history_id)
     {
         int prev = *current_item;
@@ -725,6 +725,103 @@ namespace CyberWidgets {
             ConfigHistory::RecordChange(history_id, label, ConfigHistory::ActionType::SetEnum,
                 current_item, prev, *current_item);
         }
+        return changed;
+    }
+
+    bool Combo(const char* label, int* current_item,
+               bool (*items_getter)(void*, int, const char**), void* data, int items_count)
+    {
+        if (!current_item || !items_getter)
+            return false;
+        GlobalSearch::ObserveItem(label);
+        if (!PassSearch(label))
+            return false;
+
+        ImGui::PushID(static_cast<const void*>(current_item));
+        const ImVec2 pos = ImGui::GetCursorScreenPos();
+        const float width = WidgetWidth();
+        const float row_height = 36.0f;
+
+        const float field_width = std::clamp(width * 0.72f, 120.0f, 310.0f);
+        const ImVec2 field_pos(pos.x + width - field_width, pos.y + 2.0f);
+        const ImVec2 field_end(pos.x + width, pos.y + row_height - 2.0f);
+
+        const ImGuiID id = ImGui::GetCurrentWindow()->GetID("##combo_row");
+        const bool clicked = ImGui::InvisibleButton("##combo_row", ImVec2(width, row_height));
+        const bool hovered = ImGui::IsItemHovered();
+        ApplyCursorForItem(true);
+        DrawFocusRing(CyberTheme::Metrics::ControlRounding);
+        if (clicked)
+            ImGui::OpenPopup("##combo_popup");
+
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        const float nudge = CyberAnimations::HoverNudge(id, hovered);
+        dl->PushClipRect(pos, ImVec2(field_pos.x - 8.0f, pos.y + row_height), true);
+        dl->AddText(ImVec2(pos.x + nudge, pos.y + 9.0f),
+            ImGui::ColorConvertFloat4ToU32(CyberTheme::Colors.Text), DisplayLabel(label));
+        dl->PopClipRect();
+
+        dl->AddRectFilled(field_pos, field_end,
+            CyberTheme::U32(hovered
+                ? CyberTheme::Colors.PanelHover
+                : Mix(CyberTheme::Colors.Background,
+                      CyberTheme::Colors.Panel, 0.68f)),
+            CyberTheme::Metrics::ControlRounding);
+        dl->AddRect(field_pos, field_end,
+            hovered ? WithAlpha(CyberTheme::Colors.Gold, 0.34f)
+                    : WithAlpha(CyberTheme::Colors.Border, 0.48f),
+            CyberTheme::Metrics::ControlRounding, 0, 1.0f);
+
+        const char* current = nullptr;
+        if (*current_item >= 0) {
+            items_getter(data, *current_item, &current);
+        }
+        if (!current) current = "--";
+        dl->AddText(ImVec2(field_pos.x + 10.0f, field_pos.y + 7.0f),
+            IM_COL32(207, 209, 218, 255), current);
+        const ImVec2 arrow(field_end.x - 13.0f, field_pos.y + 14.0f);
+        dl->AddTriangleFilled(
+            ImVec2(arrow.x - 4.0f, arrow.y - 2.0f),
+            ImVec2(arrow.x + 4.0f, arrow.y - 2.0f),
+            ImVec2(arrow.x, arrow.y + 2.5f),
+            IM_COL32(137, 140, 153, 255));
+
+        bool changed = false;
+        const bool source_visible = ImGui::IsRectVisible(
+            pos, ImVec2(pos.x + width, pos.y + row_height));
+        ImGui::SetNextWindowSizeConstraints(
+            ImVec2(field_width, 0.0f), ImVec2(field_width, 220.0f));
+
+        ImGui::SetNextWindowPos(ImVec2(field_pos.x, field_end.y + 4.0f), ImGuiCond_Always);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(5.0f, 5.0f));
+        if (ImGui::BeginPopup("##combo_popup",
+            ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoScrollbar)) {
+            if (!source_visible)
+                ImGui::CloseCurrentPopup();
+            for (int index = 0; index < items_count; ++index) {
+                ImGui::PushID(index);
+                const ImVec2 item_pos = ImGui::GetCursorScreenPos();
+                const ImVec2 item_size(ImGui::GetContentRegionAvail().x, 28.0f);
+                const bool item_clicked = ImGui::InvisibleButton("##item", item_size);
+                const bool item_hovered = ImGui::IsItemHovered();
+                if (item_clicked) {
+                    *current_item = index;
+                    changed = true;
+                    ImGui::CloseCurrentPopup();
+                }
+                const char* item_text = nullptr;
+                items_getter(data, index, &item_text);
+                if (item_text) {
+                    ImDrawList* dl2 = ImGui::GetWindowDrawList();
+                    ImU32 col = item_hovered ? IM_COL32(246, 246, 249, 255) : IM_COL32(137, 140, 153, 255);
+                    dl2->AddText(ImVec2(item_pos.x + 8.0f, item_pos.y + 4.0f), col, item_text);
+                }
+                ImGui::PopID();
+            }
+            ImGui::EndPopup();
+        }
+        ImGui::PopStyleVar();
+        ImGui::PopID();
         return changed;
     }
 

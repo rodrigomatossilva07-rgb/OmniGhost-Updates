@@ -165,7 +165,7 @@ std::array<bool, 256> RawInputKeyboard::GetKeyStateSnapshot() const noexcept {
     return snapshot;
 }
 
-std::vector<RawInputKeyboard::DeviceInfo> RawInputKeyboard::EnumerateRawInputDevices() {
+std::vector<DeviceInfo> RawInputKeyboard::EnumerateRawInputDevices() {
     UINT count = 0;
     GetRawInputDeviceList(nullptr, &count, sizeof(RAWINPUTDEVICELIST));
     if (count == 0) return {};
@@ -197,8 +197,8 @@ std::vector<RawInputKeyboard::DeviceInfo> RawInputKeyboard::EnumerateRawInputDev
         dev.type = DeviceType::RawInputKeyboard;
         dev.path = Platform::WideToUtf8(nameBuf.data());
         dev.handle = item.hDevice;
-        dev.vendorId = info.keyboard.dwVendorId;
-        dev.productId = info.keyboard.dwProductId;
+        dev.vendorId = 0;
+        dev.productId = 0;
         dev.connected = true;
 
         devices.push_back(std::move(dev));
@@ -253,7 +253,7 @@ bool InputDeviceManager::SetPrimaryDevice(DeviceType type, const void* config) {
     return success;
 }
 
-const InputDeviceManager::DeviceInfo* InputDeviceManager::GetPrimaryDevice() const noexcept {
+const DeviceInfo* InputDeviceManager::GetPrimaryDevice() const noexcept {
     std::lock_guard lock(devicesMutex_);
     switch (primaryType_) {
         case DeviceType::RawInputKeyboard:
@@ -289,7 +289,7 @@ bool InputDeviceManager::IsDeviceConnected(DeviceType type) const noexcept {
     }
 }
 
-std::vector<InputDeviceManager::DeviceInfo> InputDeviceManager::GetConnectedDevices() const noexcept {
+std::vector<DeviceInfo> InputDeviceManager::GetConnectedDevices() const noexcept {
     std::lock_guard lock(devicesMutex_);
     std::vector<DeviceInfo> devices;
 

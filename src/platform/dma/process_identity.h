@@ -1,5 +1,6 @@
 #pragma once
 
+#include <Windows.h>
 #include <cstdint>
 #include <chrono>
 #include <optional>
@@ -31,7 +32,7 @@ struct ProcessIdentityTracker {
 
     ProcessIdentityDecision Observe(DWORD observedPid, uint64_t nowUs) {
         if (observedPid == 0) {
-            if (current.pid != 0 && nowUs - current.lastConfirmedUs > maxAge.count()) {
+            if (current.pid != 0 && nowUs - current.lastConfirmedUs > static_cast<uint64_t>(maxAge.count())) {
                 previous = current;
                 current = {};
                 return ProcessIdentityDecision::ConfirmedProcessLost;
@@ -81,6 +82,13 @@ struct ProcessIdentityTracker {
 
 struct ProcessWaitSchedule {
     using Clock = std::chrono::steady_clock;
+
+    enum class Action {
+        None,
+        Retry,
+        Reinitialize,
+        FullRefresh
+    };
 
     Clock::time_point nextProcessPoll{};
     Clock::time_point nextProcessCatalogRefresh{};

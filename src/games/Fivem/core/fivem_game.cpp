@@ -92,6 +92,9 @@ struct RuntimeOffsets {
     std::uintptr_t blip_list = 0;
     std::uintptr_t waypoint = 0;
     std::uintptr_t aim_cped = 0;
+    std::uintptr_t ped_factory = 0;
+    std::uintptr_t game_state = 0;
+    std::uintptr_t global_ptr = 0;
 } g_offsets;
 
 bool LoadRuntimeOffsets() {
@@ -326,7 +329,7 @@ bool ValidateLiveOffsets() { Update(true); return runtime.modules_ok && runtime.
 const char* StatusLine() { return runtime.status.c_str(); }
 
 bool ResolveRuntimeOffsets(bool forceRefresh, std::string* errorMsg) {
-    using namespace Fivem::RuntimeOffsets;
+    using namespace FiveM::RuntimeOffsets;
     
     if (!runtime.game_base || !mem.vHandle) {
         if (errorMsg) *errorMsg = "Not attached to FiveM process";
@@ -339,16 +342,16 @@ bool ResolveRuntimeOffsets(bool forceRefresh, std::string* errorMsg) {
         return false;
     }
     
-    Fivem::RuntimeOffsets::RuntimeResolveReport report;
-    Fivem::RuntimeOffsets::ResolveControl control(
+    FiveM::RuntimeOffsets::RuntimeResolveReport report;
+    FiveM::RuntimeOffsets::ResolveControl control(
         std::chrono::steady_clock::now() + std::chrono::seconds(15),
         []{ return GetAsyncKeyState(VK_END) & 1; }
     );
     
-    Fivem::RuntimeOffsets::ResolveFromAttachedProcess(&report, errorMsg, forceRefresh, &control);
+    FiveM::RuntimeOffsets::ResolveFromAttachedProcess(&report, errorMsg, forceRefresh, &control);
     
     if (report.validationPassed) {
-        Fivem::RuntimeOffsets::Values rtValues = Fivem::RuntimeOffsets::GetRuntimeValuesSnapshot();
+        FiveM::RuntimeOffsets::Values rtValues = FiveM::RuntimeOffsets::GetRuntimeValuesSnapshot();
         g_offsets.world = rtValues.dwWorld;
         g_offsets.replay = rtValues.dwReplayInterface;
         g_offsets.ped_factory = rtValues.dwPedFactory;
@@ -363,22 +366,22 @@ bool ResolveRuntimeOffsets(bool forceRefresh, std::string* errorMsg) {
 }
 
 bool ValidateRuntimeOffsets() {
-    using namespace Fivem::RuntimeOffsets;
+    using namespace FiveM::RuntimeOffsets;
     
     if (!runtime.game_base || !mem.vHandle) return false;
     
-    Fivem::RuntimeOffsets::ResolveControl control(
+    FiveM::RuntimeOffsets::ResolveControl control(
         std::chrono::steady_clock::now() + std::chrono::seconds(10),
         []{ return GetAsyncKeyState(VK_END) & 1; }
     );
     
     std::string msg;
-    return Fivem::RuntimeOffsets::SanityCheckOffsets(&msg, &control);
+    return FiveM::RuntimeOffsets::SanityCheckOffsets(&msg, &control);
 }
 
 bool LoadRuntimeOffsetsFromJson(const char* path) {
-    Fivem::RuntimeOffsets::Values rtValues;
-    if (Fivem::RuntimeOffsets::LoadOffsetsFromJson(path, rtValues)) {
+    FiveM::RuntimeOffsets::Values rtValues;
+    if (FiveM::RuntimeOffsets::LoadOffsetsFromJson(path, rtValues)) {
         g_offsets.world = rtValues.dwWorld;
         g_offsets.replay = rtValues.dwReplayInterface;
         g_offsets.ped_factory = rtValues.dwPedFactory;
@@ -390,7 +393,7 @@ bool LoadRuntimeOffsetsFromJson(const char* path) {
 }
 
 void ApplyRuntimeOffsetsToLegacy() {
-    Fivem::RuntimeOffsets::Values rtValues = Fivem::RuntimeOffsets::GetRuntimeValuesSnapshot();
+    FiveM::RuntimeOffsets::Values rtValues = FiveM::RuntimeOffsets::GetRuntimeValuesSnapshot();
     g_offsets.world = rtValues.dwWorld;
     g_offsets.replay = rtValues.dwReplayInterface;
     g_offsets.ped_factory = rtValues.dwPedFactory;

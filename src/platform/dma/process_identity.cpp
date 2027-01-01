@@ -1,6 +1,6 @@
 #include "process_identity.h"
 #include "platform/core/logging.h"
-#include <DMALibrary/Memory/Memory.h>
+#include <Memory/Memory.h>
 
 #include <algorithm>
 #include <chrono>

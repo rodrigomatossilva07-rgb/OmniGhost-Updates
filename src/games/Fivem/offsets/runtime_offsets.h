@@ -10,7 +10,7 @@
 #include <mutex>
 #include <shared_mutex>
 
-namespace Fivem::RuntimeOffsets {
+namespace FiveM::RuntimeOffsets {
 
 struct PatchInfo {
     std::string etag;

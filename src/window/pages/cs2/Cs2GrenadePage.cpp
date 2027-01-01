@@ -2,6 +2,7 @@
 #include "../../theme/theme.h"
 #include "../../localization/localization.h"
 #include "config/cs2_config.h"
+#include "../../../games/Cs2/core/cs2_game.h"
 #include "imgui.h"
 #include "../../../games/Cs2/world/grenade_helper.h"
 #include "../../../platform/core/app_paths.h"
@@ -9,7 +10,6 @@
 namespace {
 
 void DrawGrenadeDatabase() {
-    const float gap = CyberTheme::Spacing::Md;
     const float full = CyberWidgets::CardContentWidth();
 
     CyberWidgets::BeginCard("GRENADE DATABASE", full);
@@ -84,7 +84,6 @@ void DrawGrenadeDatabase() {
 }
 
 void DrawGrenadeCapture() {
-    const float gap = CyberTheme::Spacing::Md;
     const float full = CyberWidgets::CardContentWidth();
 
     CyberWidgets::BeginCard("CAPTURA IN-GAME", full);
@@ -115,7 +114,7 @@ void DrawGrenadeCapture() {
             CS2::SetStatus("Aim point adicionado.");
         }
         
-        if (CyberWidgets::Button("Finalizar Captura", CyberWidgets::ButtonStyle::Success, ImVec2(-1, 32))) {
+        if (CyberWidgets::Button("Finalizar Captura", CyberWidgets::ButtonStyle::Primary, ImVec2(-1, 32))) {
             OmniGhost::World::Grenade::GrenadeSpot spot;
             OmniGhost::World::Grenade::GrenadeCapture capture;
             if (capture.FinishCapture(spot)) {
@@ -126,7 +125,7 @@ void DrawGrenadeCapture() {
             }
         }
         
-        if (CyberWidgets::Button("Cancelar", CyberWidgets::ButtonStyle::Danger, ImVec2(-1, 32))) {
+        if (CyberWidgets::Button("Cancelar", CyberWidgets::ButtonStyle::Destructive, ImVec2(-1, 32))) {
             CS2::SetStatus("Captura cancelada");
         }
     }
@@ -134,7 +133,6 @@ void DrawGrenadeCapture() {
 }
 
 void DrawGrenadeOverlay() {
-    const float gap = CyberTheme::Spacing::Md;
     const float full = CyberWidgets::CardContentWidth();
 
     CyberWidgets::BeginCard("OVERLAY 3D (World-to-Screen)", full);
@@ -151,7 +149,6 @@ void DrawGrenadeOverlay() {
 }
 
 void DrawGrenadeTrajectory() {
-    const float gap = CyberTheme::Spacing::Md;
     const float full = CyberWidgets::CardContentWidth();
 
     CyberWidgets::BeginCard("TRAJECTORY CALCULATOR", full);
@@ -177,7 +174,6 @@ void DrawGrenadeTrajectory() {
 
 void DrawCs2Grenade() {
     const float gap = CyberTheme::Spacing::Md;
-    const float full = CyberWidgets::CardContentWidth();
 
     DrawGrenadeDatabase();
     CyberWidgets::CardGap(gap);

@@ -23,6 +23,10 @@ inline void SaveToFile() {
     OmniGhost::Config::ConfigManager::Instance().SaveActiveProfile();
 }
 
+inline void SaveToFile(std::string_view name) {
+    OmniGhost::Config::ConfigManager::Instance().SaveProfile(name);
+}
+
 inline void FlushActiveConfig() {
     OmniGhost::Config::ConfigManager::Instance().SaveActiveProfile();
 }

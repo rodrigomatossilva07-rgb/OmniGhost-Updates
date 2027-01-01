@@ -1,5 +1,6 @@
 ﻿#include "offset_auto.h"
 
+#include <array>
 #include <mutex>
 
 namespace OmniGhost::OffsetAuto {

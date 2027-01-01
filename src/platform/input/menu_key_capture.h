@@ -20,7 +20,7 @@ struct KeyCaptureState {
     bool waiting = false;
     std::chrono::steady_clock::time_point startedAt{};
     uint32_t capturedKey = 0;
-    std::function<void(uint32_t)> onCaptureComplete;
+    std::function<void(uint32_t, bool)> onCaptureComplete;
     std::function<void()> onCaptureCancel;
 };
 

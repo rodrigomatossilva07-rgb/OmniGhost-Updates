@@ -9,6 +9,7 @@
 #include "window/onboarding/onboarding.h"
 #include "config/ui/app_settings.h"
 #include "config/core/config_manager.h"
+#include "config/core/config_manager_compat.h"
 #include "launcher/core/game_select.h"
 #include "launcher/core/changelog_service.h"
 #include "launcher/update/steam_game_update_check.h"
@@ -1264,9 +1265,7 @@ app_settings::menu_open = true;
     });
 
 
-    int offset_probe_failures = 0;
-    ULONGLONG next_offset_probe = GetTickCount64() + 5000;
-    bool return_to_launcher = false;
+bool return_to_launcher = false;
     bool return_requested_by_user = false;
     ULONGLONG next_security_check = GetTickCount64() + 1000;
     ULONGLONG next_local_process_probe = 0;

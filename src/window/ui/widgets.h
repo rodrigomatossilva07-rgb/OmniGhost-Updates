@@ -51,6 +51,7 @@ namespace CyberWidgets {
     bool SliderFloat(const char* label, float* v, float v_min, float v_max, const char* format = "%.1f", const std::string& history_id = "");
     bool Combo(const char* label, int* current_item, const char* const items[], int items_count);
     bool Combo(const char* label, int* current_item, const char* const items[], int items_count, const std::string& history_id);
+    bool Combo(const char* label, int* current_item, bool (*items_getter)(void*, int, const char**), void* data, int items_count);
     bool ToggleSwitch(const char* label, bool* v, const std::string& history_id);
     bool SliderInt(const char* label, int* v, int v_min, int v_max, const char* format = "%d");
     bool InputField(const char* id, char* buffer, std::size_t buffer_size,
@@ -68,7 +69,10 @@ namespace CyberWidgets {
         TextLine(text.c_str(), tone);
     }
     void TextLineF(TextTone tone, const char* format, ...);
-    void KeyValueRow(const char* label, const char* value);
+void KeyValueRow(const char* label, const char* value);
+    inline void KeyValueRow(const char* label, const std::string& value) {
+        KeyValueRow(label, value.c_str());
+    }
     void HealthRow(const char* label, const char* value, HealthStatus status);
     void StatusBadge(const char* label, bool online);
     void Badge(const char* label, TextTone tone = TextTone::Secondary);

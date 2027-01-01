@@ -24,7 +24,7 @@
 #pragma comment(lib, "winhttp.lib")
 #pragma comment(lib, "bcrypt.lib")
 
-namespace Fivem::RuntimeOffsets {
+namespace FiveM::RuntimeOffsets {
 
 namespace {
 using json = nlohmann::json;

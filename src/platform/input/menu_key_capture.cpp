@@ -49,7 +49,7 @@ void MenuKeyCapture::Update() {
 
 void MenuKeyCapture::CompleteCapture(uint32_t key) {
     if (state_.onCaptureComplete) {
-        state_.onCaptureComplete(key);
+        state_.onCaptureComplete(key, true);
     }
     ResetState();
 }

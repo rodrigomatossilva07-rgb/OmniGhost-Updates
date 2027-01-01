@@ -99,7 +99,6 @@ AimPreviewState CurrentAimState() {
 
 void DrawSaveConfigsImpl() {
     using namespace CyberWidgets;
-    const float gap = CyberTheme::Spacing::Md;
     const float full = CardContentWidth();
 
     CyberWidgets::BeginCard("CONFIGS LOCAIS", full);
@@ -180,9 +179,5 @@ void DrawSaveConfigsImpl() {
 }
 
 void DrawSaveConfigsPage() {
-    using namespace CyberWidgets;
-    const float gap = CyberTheme::Spacing::Md;
-    const float full = CardContentWidth();
-
     DrawSaveConfigsImpl();
 }

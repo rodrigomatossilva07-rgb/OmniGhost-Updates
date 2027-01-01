@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
-#include "offsets/runtime_offsets.h"
+#include "../offsets/runtime_offsets.h"
 
 namespace FiveM {
 

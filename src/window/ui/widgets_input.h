@@ -29,14 +29,14 @@ bool DragInt3(const char* label, int v[3], float speed = 1.0f, int min = 0, int 
 bool DragInt4(const char* label, int v[4], float speed = 1.0f, int min = 0, int max = 0, const char* format = "%d");
 
 // Slider widgets
-bool SliderFloat(const char* label, float* value, float min, float max, const char* format = "%.3f");
-bool SliderFloat2(const char* label, float v[2], float min, float max, const char* format = "%.3f");
-bool SliderFloat3(const char* label, float v[3], float min, float max, const char* format = "%.3f");
-bool SliderFloat4(const char* label, float v[4], float min, float max, const char* format = "%.3f");
-bool SliderInt(const char* label, int* value, int min, int max, const char* format = "%d");
-bool SliderInt2(const char* label, int v[2], int min, int max, const char* format = "%d");
-bool SliderInt3(const char* label, int v[3], int min, int max, const char* format = "%d");
-bool SliderInt4(const char* label, int v[4], int min, int max, const char* format = "%d");
+bool SliderFloat(const char* label, float* value, float min, float max, const char* format);
+bool SliderFloat2(const char* label, float v[2], float min, float max, const char* format);
+bool SliderFloat3(const char* label, float v[3], float min, float max, const char* format);
+bool SliderFloat4(const char* label, float v[4], float min, float max, const char* format);
+bool SliderInt(const char* label, int* value, int min, int max, const char* format);
+bool SliderInt2(const char* label, int v[2], int min, int max, const char* format);
+bool SliderInt3(const char* label, int v[3], int min, int max, const char* format);
+bool SliderInt4(const char* label, int v[4], int min, int max, const char* format);
 
 // Color picker/editor
 bool ColorEdit3(const char* label, float col[3], ImGuiColorEditFlags flags = 0);

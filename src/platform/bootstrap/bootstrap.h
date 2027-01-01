@@ -1,7 +1,9 @@
 #pragma once
 
 #include <Windows.h>
+#include <mmsystem.h>
 #include <chrono>
+#include <filesystem>
 #include <thread>
 #include <atomic>
 #include <functional>
@@ -154,7 +156,7 @@ private:
     static LONG WINAPI ExceptionFilter(EXCEPTION_POINTERS* pException);
     void WriteMiniDump(EXCEPTION_POINTERS* pException, CrashKind kind);
 
-    std::string dumpDirectory_;
+    std::filesystem::path dumpDirectory_;
     std::function<void(CrashKind, EXCEPTION_POINTERS*)> customHandler_;
     CrashKind currentKind_ = CrashKind::Main;
     bool installed_ = false;
