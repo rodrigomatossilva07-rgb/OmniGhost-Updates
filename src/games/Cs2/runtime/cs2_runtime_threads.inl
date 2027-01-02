@@ -54,7 +54,7 @@ void EnsureAcquisitionStarted() {
             if (canRead && in_match && camera_now_ms >= next_camera_ms) {
                 Camera::SetPending(true);
                 auto& camera_tel = OmniGhost::Gameplay::DmaTelemetry::CS2();
-                if (HeavyDmaCooldownActive())
+                if (CS2::Telemetry::HeavyDmaCooldownActive())
                     camera_tel.camera.camera_cooldown_bypasses.fetch_add(1, std::memory_order_relaxed);
                 bool attempted = false;
                 const auto camera_read_begin = std::chrono::steady_clock::now();
@@ -173,7 +173,7 @@ void EnsureAcquisitionStarted() {
                     else
                         tel.process.idle_reason.store(0, std::memory_order_relaxed);
                     g_phase.lock_wait_ms = static_cast<float>(mem.ConsumeThreadDmaWaitUs()) / 1000.f;
-                    NotePossibleDeviceStall(runtime.acquisition_ms);
+                    CS2::Telemetry::NotePossibleDeviceStall(runtime.acquisition_ms);
                     OmniGhost::Gameplay::DmaTelemetry::ObserveAcquire(
                         tel, runtime.acquisition_ms, activeSample, g_phase.scan_id);
                     tel.counts.entities.store(runtime.player_count, std::memory_order_relaxed);

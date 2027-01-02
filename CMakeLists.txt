@@ -118,7 +118,9 @@ FetchContent_Declare(
     INACTIVITY_TIMEOUT 30
 )
 
-# fmt
+# fmt - disable C++20 concepts for MSVC compatibility
+set(FMT_USE_CONCEPTS OFF CACHE BOOL "" FORCE)
+set(FMT_UNICODE 0 CACHE BOOL "" FORCE)
 FetchContent_Declare(
     fmt
     URL https://codeload.github.com/fmtlib/fmt/zip/refs/tags/10.2.1
@@ -195,6 +197,22 @@ FetchContent_MakeAvailable(
     cpphttplib
 )
 
+# Patch fmt to disable C++20 concepts
+if (MSVC AND EXISTS "${fmt_SOURCE_DIR}/CMakeLists.txt")
+    file(READ "${fmt_SOURCE_DIR}/CMakeLists.txt" FMT_CMAKE)
+    string(REPLACE "option(FMT_USE_CONCEPTS" "option(FMT_USE_CONCEPTS \"Use C++20 concepts\" OFF)" FMT_CMAKE "${FMT_CMAKE}")
+    string(REPLACE "option(FMT_UNICODE" "option(FMT_UNICODE \"Unicode support\" OFF)" FMT_CMAKE "${FMT_CMAKE}")
+    file(WRITE "${fmt_SOURCE_DIR}/CMakeLists.txt" "${FMT_CMAKE}")
+endif()
+
+# Patch fmt core.h to avoid type_is_unformattable_for issue
+if (MSVC AND EXISTS "${fmt_SOURCE_DIR}/include/fmt/core.h")
+    file(READ "${fmt_SOURCE_DIR}/include/fmt/core.h" FMT_CORE)
+    # Replace the problematic if constexpr block with a simple return
+    string(REPLACE "if constexpr (std::is_default_constructible<\n                     formatter<mapped_type, char_type>>::value) {\n    return formatter<mapped_type, char_type>().parse(ctx);\n  } else {\n    type_is_unformattable_for<T, char_type> _;\n    return ctx.begin();\n  }" "return formatter<mapped_type, char_type>().parse(ctx);" FMT_CORE "${FMT_CORE}")
+    file(WRITE "${fmt_SOURCE_DIR}/include/fmt/core.h" "${FMT_CORE}")
+endif()
+
 # Alias targets for consistency
 if (NOT TARGET nlohmann_json::nlohmann_json)
     add_library(nlohmann_json::nlohmann_json INTERFACE IMPORTED)
@@ -207,7 +225,21 @@ if (NOT TARGET fmt::fmt)
     add_library(fmt::fmt INTERFACE IMPORTED)
     set_target_properties(fmt::fmt PROPERTIES
         INTERFACE_INCLUDE_DIRECTORIES "${fmt_SOURCE_DIR}/include"
+        INTERFACE_COMPILE_OPTIONS "$<$<CXX_COMPILER_ID:MSVC>:/FI\"${CMAKE_CURRENT_SOURCE_DIR}/src/platform/core/shared_mutex_workaround.h\">"
+        INTERFACE_COMPILE_DEFINITIONS FMT_USE_CONCEPTS=0
     )
+endif()
+
+# Patch fmt core.h immediately after population
+if (MSVC AND EXISTS "${fmt_SOURCE_DIR}/include/fmt/core.h")
+    execute_process(
+        COMMAND powershell -ExecutionPolicy Bypass -File "${CMAKE_CURRENT_SOURCE_DIR}/patch_fmt_core.ps1" -CorePath "${fmt_SOURCE_DIR}/include/fmt/core.h"
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+        RESULT_VARIABLE FMT_PATCH_RESULT
+    )
+    if (NOT FMT_PATCH_RESULT EQUAL 0)
+        message(WARNING "Failed to patch fmt core.h")
+    endif()
 endif()
 
 if (NOT TARGET spdlog::spdlog)
@@ -307,6 +339,20 @@ add_compile_definitions(
     IMGUI_DISABLE_OBSOLETE_FUNCTIONS
 )
 
+if (MSVC)
+    add_compile_definitions(
+        _HAS_CXX20=1
+        _HAS_SHARED_MUTEX=0
+        _HAS_SHARED_TIMED_MUTEX=0
+        FMT_USE_CONCEPTS=0
+    )
+    # Force these definitions for all targets including fetched content
+    set(_HAS_CXX20 1 CACHE INTERNAL "")
+    set(_HAS_SHARED_MUTEX 0 CACHE INTERNAL "")
+    set(_HAS_SHARED_TIMED_MUTEX 0 CACHE INTERNAL "")
+    set(FMT_USE_CONCEPTS 0 CACHE INTERNAL "")
+endif()
+
 if (CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_compile_definitions(OMNIGHOST_DEV_EXTERNAL_OFFSETS)
 endif()
@@ -332,6 +378,12 @@ if (CMAKE_BUILD_TYPE STREQUAL "Publish")
     # Keep the same entitlement-provider definition used by the legacy
     # Publish project configuration.
     add_compile_definitions(OMNIGHOST_PUBLISH_BUILD OMNIGHOST_LICENSE_ENABLED)
+endif()
+
+# HWID requirement for launcher
+option(LAUNCHER_REQUIRE_HWID "Require HWID binding for launcher" ON)
+if (LAUNCHER_REQUIRE_HWID)
+    add_compile_definitions(LAUNCHER_REQUIRE_HWID=1)
 endif()
 
 # =============================================================================

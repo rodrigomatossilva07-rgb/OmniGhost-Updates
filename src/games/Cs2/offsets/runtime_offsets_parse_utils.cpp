@@ -24,9 +24,9 @@ int JsonIntOrZero(const nlohmann::json& root, const char* key) {
         return static_cast<int>(val);
     }
     if (it->is_string()) {
-        int result = 0;
+        std::ptrdiff_t result = 0;
         TryParseOffset(it->get<std::string>(), result);
-        return result;
+        return static_cast<int>(result);
     }
     return 0;
 }
@@ -102,8 +102,8 @@ bool ValidateOffsetValue(std::ptrdiff_t value) {
     return value > 0 && value <= 0x00007FFFFFFFFFFF;
 }
 
-bool IsRequiredOffset(std::ptrdiff_t Values::*member) {
-    static const std::ptrdiff_t Values::* requiredMembers[] = {
+bool IsRequiredOffset(std::ptrdiff_t CS2::RuntimeOffsets::Values::*member) {
+    static const std::ptrdiff_t CS2::RuntimeOffsets::Values::* requiredMembers[] = {
         &Values::dwEntityList,
         &Values::dwViewMatrix,
         &Values::dwLocalPlayerController,

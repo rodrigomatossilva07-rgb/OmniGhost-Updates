@@ -37,7 +37,7 @@ const std::string& WorldEntityManager::GetMapName() const noexcept {
     return mapName_;
 }
 
-WorldEntityManager::WorldEntityType WorldEntityManager::ClassifyEntity(int subclassId, uint16_t itemId, int classKind) const {
+WorldEntityType WorldEntityManager::ClassifyEntity(int subclassId, uint16_t itemId, int classKind) const {
     for (uint32_t id : smokeSubclassIds_) {
         if (id && static_cast<uint32_t>(subclassId) == id)
             return WorldEntityType::Smoke;
@@ -143,7 +143,6 @@ bool WorldEntityManager::IsExpired(const WorldEntity& e, uint64_t nowUs) const {
 void WorldEntityManager::UpdateEntity(WorldEntity& e, uint64_t nowUs) {
     e.lastUpdateUs = nowUs;
     e.prevPosition = e.position;
-    e.prevVelocity = e.velocity;
 }
 
 WorldEntity* WorldEntityManager::GetOrCreate(uintptr_t entity, WorldEntityType type) {

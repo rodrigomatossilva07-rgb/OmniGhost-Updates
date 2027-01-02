@@ -698,6 +698,80 @@ while (application.shouldRun && !authenticated) {
         }
     }
 
+#if defined(LAUNCHER_REQUIRE_HWID) && LAUNCHER_REQUIRE_HWID
+    // Quando LAUNCHER_REQUIRE_HWID está ativado, a validação de licença/HWID é obrigatória
+    // e bloqueia o launcher até completar com sucesso.
+    if (have_license) {
+        OGS_LOG_INFO("[SITE] Iniciando validação obrigatória de licença/HWID...");
+        try {
+            auto& site = OmniGhost::Site::SiteIntegration::Instance();
+            auto license_result = site.ValidateLicense(license_request);
+            if (!license_result) {
+                OGS_LOG_ERROR("[SITE] License validation error: {}", license_result.error().message);
+                OmniGhost::UI::RenderTimedTransition(
+                    application,
+                    "Validação de Licença Falhou",
+                    "Não foi possível validar a licença. Verifica a tua ligação à internet e tenta novamente.",
+                    app_settings::MotionEnabled() ? 0.80f : 0.05f);
+                (void)shutdownCoordinator.ShutdownAll("license-validation-failed");
+                return 0;
+            }
+            const auto& lr = license_result.value();
+            if (!lr.valid) {
+                OGS_LOG_ERROR("[SITE] License validation failed: {} ({})", lr.error_message, lr.error_code);
+                OmniGhost::UI::RenderTimedTransition(
+                    application,
+                    "Licença Inválida",
+                    lr.error_message.empty() ? "A tua licença não é válida ou expirou." : lr.error_message.c_str(),
+                    app_settings::MotionEnabled() ? 0.80f : 0.05f);
+                (void)shutdownCoordinator.ShutdownAll("license-invalid");
+                return 0;
+            }
+            OGS_LOG_INFO("[SITE] License validated: user={} status={}", lr.username, lr.status);
+
+            auto hwid_result = site.BindHWID(license_request.license_key, hwid);
+            if (!hwid_result) {
+                OGS_LOG_ERROR("[SITE] HWID binding error: {}", hwid_result.error().message);
+                OmniGhost::UI::RenderTimedTransition(
+                    application,
+                    "Erro de HWID",
+                    "Não foi possível vincular o HWID. Contacta o suporte.",
+                    app_settings::MotionEnabled() ? 0.80f : 0.05f);
+                (void)shutdownCoordinator.ShutdownAll("hwid-bind-error");
+                return 0;
+            }
+            if (!hwid_result.value().bound) {
+                OGS_LOG_ERROR("[SITE] HWID binding failed: {}", hwid_result.value().error_message);
+                OmniGhost::UI::RenderTimedTransition(
+                    application,
+                    "HWID Não Autorizado",
+                    hwid_result.value().error_message.empty() ? "Este computador não está autorizado para esta licença." : hwid_result.value().error_message.c_str(),
+                    app_settings::MotionEnabled() ? 0.80f : 0.05f);
+                (void)shutdownCoordinator.ShutdownAll("hwid-not-bound");
+                return 0;
+            }
+            OGS_LOG_INFO("[SITE] HWID bound successfully: {}", hwid);
+        } catch (...) {
+            OGS_LOG_ERROR("[SITE] License/HWID validation raised an exception.");
+            OmniGhost::UI::RenderTimedTransition(
+                application,
+                "Erro de Validação",
+                "Ocorreu um erro inesperado durante a validação.",
+                app_settings::MotionEnabled() ? 0.80f : 0.05f);
+            (void)shutdownCoordinator.ShutdownAll("validation-exception");
+            return 0;
+        }
+    } else {
+        OGS_LOG_WARN("[SITE] LAUNCHER_REQUIRE_HWID ativado mas nenhuma licença selecionada; encerrando.");
+        OmniGhost::UI::RenderTimedTransition(
+            application,
+            "Licença Necessária",
+            "Esta versão requer uma licença válida. Inicia sessão no launcher.",
+            app_settings::MotionEnabled() ? 0.80f : 0.05f);
+        (void)shutdownCoordinator.ShutdownAll("no-license-required");
+        return 0;
+    }
+#else
     // A validação de licença e a vinculação de HWID são melhores-esforço e nunca
     // devem bloquear o encadeamento principal: correm em segundo plano para que
     // o launcher abra imediatamente, mesmo que o site demore ou esteja offline.
@@ -738,6 +812,7 @@ while (application.shouldRun && !authenticated) {
     } else {
         OGS_LOG_WARN("[SITE] Nenhuma licença selecionada; validação de licença/HWID ignorada.");
     }
+#endif
 
     // Log CRC result once ready (non-blocking; UI already moved past this point).
     if (crc_ready.load(std::memory_order_acquire)) {

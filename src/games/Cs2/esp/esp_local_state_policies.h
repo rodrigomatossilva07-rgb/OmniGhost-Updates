@@ -159,8 +159,6 @@ struct EntityHandleParts {
 };
 
 EntityHandleParts DecodeEntityHandle(uint32_t handle);
-
-bool IsUserPointer(uintptr_t ptr) noexcept;
 bool IsPlayableTeam(int team) noexcept;
 
 } // namespace CS2::ESP

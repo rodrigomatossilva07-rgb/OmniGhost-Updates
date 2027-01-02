@@ -65,6 +65,7 @@ struct Offsets {
 
     uintptr_t m_entitySpottedState = 0;
     uintptr_t m_bSpotted = 0;
+    uintptr_t EntitySpottedState_t_m_bSpottedByMask = 0;
     uintptr_t m_flFlashDuration = 0;
 
     uintptr_t m_iShotsFired = 0;
@@ -131,6 +132,7 @@ struct Offsets {
         
         m_entitySpottedState = rt.C_CSPlayerPawn_m_entitySpottedState;
         m_bSpotted = rt.EntitySpottedState_t_m_bSpottedByMask;
+        EntitySpottedState_t_m_bSpottedByMask = rt.EntitySpottedState_t_m_bSpottedByMask;
         m_flFlashDuration = rt.C_CSPlayerPawnBase_m_flFlashDuration;
         
         m_iShotsFired = rt.C_CSPlayerPawn_m_iShotsFired;
@@ -263,6 +265,9 @@ struct Player {
     uint8_t bone_visibility_mask = 0;
     int ent_index = 0;
     uint64_t steam_id = 0;
+
+    uint64_t spotted_mask = 0;
+    uint32_t spotted_mask_bytes_read = 0;
 
     int ammo_clip = -1;
     int ammo_reserve = -1;

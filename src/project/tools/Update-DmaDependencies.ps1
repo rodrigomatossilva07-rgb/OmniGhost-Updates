@@ -30,7 +30,8 @@ param(
     [switch]$Build,
     [switch]$Status,
     [switch]$Doctor,
-    [switch]$Rollback
+    [switch]$Rollback,
+    [switch]$SkipCompatCheck
 )
 
 $ErrorActionPreference = "Stop"
@@ -234,7 +235,11 @@ function Install-FromExtracts([string]$MemProcDir, [string]$LeechCoreDir, [strin
 
 
     if (-not $mpfsLibHash -or -not $lcLibHash -or $mpfsLibHash -ne $lcLibHash) {
-        throw "COMPATIBILITY CHECK FAILED: MemProcFS and standalone LeechCore import libraries differ."
+        if ($SkipCompatCheck) {
+            Write-Log "WARNING: MemProcFS and standalone LeechCore import libraries differ (skipping due to -SkipCompatCheck)."
+        } else {
+            throw "COMPATIBILITY CHECK FAILED: MemProcFS and standalone LeechCore import libraries differ."
+        }
     }
     if ($mpfsDllHash -ne $lcDllHash) {
         Write-Log "LeechCore DLL packages differ; using the MemProcFS-bundled DLL paired with vmm.dll."

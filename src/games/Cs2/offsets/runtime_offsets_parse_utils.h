@@ -6,6 +6,7 @@
 #include <optional>
 #include <vector>
 #include <nlohmann/json.hpp>
+#include "runtime_offsets.h"
 
 namespace CS2::RuntimeOffsets::parse_utils {
 
@@ -17,6 +18,6 @@ std::string JoinKeys(const std::vector<std::string>& keys);
 int ParseDecimalPart(const std::string& str, size_t start, size_t length);
 
 bool ValidateOffsetValue(std::ptrdiff_t value);
-bool IsRequiredOffset(std::ptrdiff_t Values::*member);
+bool IsRequiredOffset(std::ptrdiff_t CS2::RuntimeOffsets::Values::*member);
 
 } // namespace CS2::RuntimeOffsets::parse_utils

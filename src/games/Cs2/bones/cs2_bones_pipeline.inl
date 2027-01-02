@@ -76,7 +76,7 @@ static void RunOptionalEnrichment(const Config& frame_config,
         (frame_config.esp_enabled && !frame_config.show_bots) ||
         (frame_config.aim_enabled && frame_config.aim_ignore_bots);
     const bool need_weapons = frame_config.weapon_name || frame_config.weapon_ammo || frame_config.c4_carrier_esp;
-    const bool allow_weapon = pressure == 0 && !HeavyDmaCooldownActive();
+    const bool allow_weapon = pressure == 0 && !CS2::Telemetry::HeavyDmaCooldownActive();
 
 
 
@@ -571,15 +571,15 @@ static void RunOptionalEnrichment(const Config& frame_config,
 
         const uintptr_t localPawn = CS2::runtime.local_pawn;
         const uintptr_t localController = CS2::runtime.local_controller;
-        const uint64_t jobGen = g_session_generation.load(std::memory_order_acquire);
+        const uint64_t visibilityJobGen = g_session_generation.load(std::memory_order_acquire);
 
-        g_visibility_worker.Submit(localPawn, localController, allSpottedMasks, maskBytesRead, playerSlots, jobGen);
+        g_visibility_worker.Submit(localPawn, localController, allSpottedMasks, maskBytesRead, playerSlots, visibilityJobGen);
 
         const auto visPhaseBegin = std::chrono::steady_clock::now();
 
         for (const auto& t : targets) {
             if (!IsUserPointer(t.pawn)) continue;
-            auto visResult = g_visibility_worker.Get(t.pawn, jobGen);
+            auto visResult = g_visibility_worker.Get(t.pawn, visibilityJobGen);
             if (visResult.known && results.visibility_count < results.visibility.size()) {
                 auto& r = results.visibility[results.visibility_count++];
                 r.pawn = t.pawn;

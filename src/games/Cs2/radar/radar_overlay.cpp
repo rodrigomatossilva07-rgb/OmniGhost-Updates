@@ -54,7 +54,7 @@ void RadarOverlay::LoadMapTexture() {
         return;
     }
 
-    std::filesystem::path overviewPath = OmniGhost::Paths::DataDirectory() / "radar" / activeMap_->overviewPath;
+    std::filesystem::path overviewPath = OmniGhost::Paths::LocalData() / "radar" / activeMap_->overviewPath;
     if (!std::filesystem::exists(overviewPath)) {
         OGS_LOG_WARN("[RadarOverlay] Overview not found: {}", overviewPath.string());
         mapLoaded_ = false;

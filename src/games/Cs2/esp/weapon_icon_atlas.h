@@ -2,6 +2,7 @@
 
 #include <d3d11.h>
 #include <imgui.h>
+#include <wrl/client.h>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -24,7 +25,7 @@ public:
 
     bool Initialize(ID3D11Device* device);
     void Shutdown();
-    bool IsReady() const noexcept { return s_atlasView != nullptr; }
+    bool IsReady() const noexcept { return s_atlas.srv != nullptr; }
 
     bool GetIconRegion(uint16_t itemId, IconRegion& outRegion) const;
     ImTextureID GetTextureID() const noexcept;
@@ -43,11 +44,12 @@ private:
 
     static bool DecodeAtlasPng(const void* data, DWORD size, std::vector<uint8_t>& pixels);
     static bool LoadEmbeddedAtlas(ID3D11Device* device);
+    static void BuildRegions();
 };
 
 inline ImTextureID WeaponIconAtlas::GetTextureID() const noexcept {
     if (!s_atlas.srv) return nullptr;
-    return reinterpret_cast<ImTextureID>(static_cast<std::uintptr_t>(s_atlas.srv.Get()));
+    return reinterpret_cast<ImTextureID>(reinterpret_cast<std::uintptr_t>(s_atlas.srv.Get()));
 }
 
 } // namespace CS2::ESP::WeaponIcons

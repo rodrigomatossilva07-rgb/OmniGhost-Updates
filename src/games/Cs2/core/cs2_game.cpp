@@ -12,12 +12,12 @@
 #include "gameplay/core/entity_cache_hub.h"
 #include "gameplay/snapshot/frame_pipeline.h"
 #include "gameplay/snapshot/scoped_phase.h"
-#include "trajectory/cs2_map_collision_cache.h"
-#include "trajectory/cs2_visibility.h"
+
+
 #include "gameplay/core/unified_esp.h"
 #include "runtime/cs2_camera.h"
 #include "runtime/cs2_runtime.h"
-#include "visibility/cs2_visibility_worker.h"
+#include "visibility/visibility_pipeline.h"
 #include "collision/cs2_collision_loader.h"
 #include "radar/cs2_web_radar.h"
 #include "telemetry/cs2_telemetry.h"
@@ -520,6 +520,16 @@ bool QReadT(uintptr_t addr, T& out, const char* tag = "QRead") {
     return QRead(addr, &out, sizeof(T), tag);
 }
 
+template<typename T, size_t N>
+bool QReadT(uintptr_t addr, T(&out)[N], const char* tag = "QRead") {
+    return QRead(addr, out, sizeof(T) * N, tag);
+}
+
+template<typename T>
+bool QReadT(uintptr_t addr, T* out, size_t size, const char* tag = "QRead") {
+    return QRead(addr, out, size, tag);
+}
+
 
 
 class ScatterHandleOwner {
@@ -728,79 +738,6 @@ bool ProbeViewMatrix(float* destination = nullptr) {
 #include "core/cs2_core_acquisition.inl"
 #include "bomb/cs2_bomb.inl"
 
-
-
-bool LoadRuntimeOffsetsFromJson(const char* path) {
-    CS2::RuntimeOffsets::Values rtValues;
-    if (CS2::RuntimeOffsets::LoadOffsetsFromJson(path, rtValues)) {
-        offsets.ApplyFromRuntime(rtValues);
-        offsets_source = "json (runtime_offsets)";
-        return true;
-    }
-    return false;
-}
-
-bool ResolveRuntimeOffsets(bool forceRefresh, std::string* errorMsg) {
-    using namespace CS2::RuntimeOffsets;
-
-    if (!runtime.client_base || !mem.vHandle) {
-        if (errorMsg) *errorMsg = "Not attached to CS2 process";
-        return false;
-    }
-
-    const uintptr_t clientBase = runtime.client_base;
-    const uintptr_t engineBase = runtime.engine_base;
-    if (!clientBase || !engineBase) {
-        if (errorMsg) *errorMsg = "Required modules not loaded";
-        return false;
-    }
-
-    CS2::RuntimeOffsets::RuntimeResolveReport report;
-    CS2::RuntimeOffsets::ResolveControl control(
-        std::chrono::steady_clock::now() + std::chrono::seconds(15),
-        []{ return GetAsyncKeyState(VK_END) & 1; }
-    );
-
-    CS2::RuntimeOffsets::ResolveFromAttachedProcess(&report, errorMsg, forceRefresh, &control);
-
-    if (report.validationPassed) {
-        offsets.ApplyFromRuntime(CS2::RuntimeOffsets::GetRuntimeValuesSnapshot());
-        offsets_source = "runtime resolved";
-        return true;
-    }
-
-    return false;
-}
-
-bool ValidateRuntimeOffsets() {
-    using namespace CS2::RuntimeOffsets;
-
-    if (!runtime.client_base || !mem.vHandle) return false;
-
-    CS2::RuntimeOffsets::ResolveControl control(
-        std::chrono::steady_clock::now() + std::chrono::seconds(10),
-        []{ return GetAsyncKeyState(VK_END) & 1; }
-    );
-
-    std::string msg;
-    return CS2::RuntimeOffsets::SanityCheckOffsets(&msg, &control);
-}
-
-void ApplyRuntimeOffsetsToLegacy() {
-    offsets.ApplyFromRuntime(CS2::RuntimeOffsets::GetRuntimeValuesSnapshot());
-}
-
-void SetStatus(std::string_view text) {
-    // Already implemented above
-}
-
-std::string GetStatus() {
-    const uint32_t len = s_statusLen.load(std::memory_order_acquire);
-    if (len == 0 || len >= sizeof(s_status))
-        return {};
-    return std::string(s_status, len);
-}
-
 bool GiveCameraPriorityBeforeOptionalDma() {
     struct CameraState : OmniGhost::Gameplay::CameraPriority::ICameraState {
         bool IsPending() const noexcept override { return Camera::Pending(); }
@@ -833,6 +770,8 @@ static bool ShouldYieldToCameraQuick() noexcept {
 #include "session/cs2_lifecycle.inl"
 #include "offsets/cs2_offset_validation.inl"
 }
+
+
 
 
 

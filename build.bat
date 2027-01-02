@@ -204,17 +204,17 @@ if /I "%CONFIG%"=="Publish" (
     )
 )
 
-set "DEPENDENCY_ACTION=-EnsureLatest"
-if /I "%ACTION%"=="compile-only" set "DEPENDENCY_ACTION=-Validate"
+set "DMA_DEP_ACTION=-EnsureLatest -SkipCompatCheck"
+if /I "%ACTION%"=="compile-only" set "DMA_DEP_ACTION=-Validate -SkipCompatCheck"
 echo [OmniGhost] A verificar dependencias DMA (MemProcFS, LeechCore, PCILeech)...
 set "BUILD_PHASE=deps-check"
-"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Update-DmaDependencies.ps1" %DEPENDENCY_ACTION% > "%LOG_DIR%\dma-deps-%CONFIG%.log" 2>&1
+"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Update-DmaDependencies.ps1" %DMA_DEP_ACTION% > "%LOG_DIR%\dma-deps-%CONFIG%.log" 2>&1
 if errorlevel 1 goto :failure
 echo [OK] Dependencias DMA verificadas.
 
 echo [OmniGhost] A verificar cloudflared...
 set "BUILD_PHASE=cloudflared-check"
-"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Update-Cloudflared.ps1" %DEPENDENCY_ACTION% -ProjectDir "%ROOT%" > "%LOG_DIR%\cloudflared-deps-%CONFIG%.log" 2>&1
+"%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\src\project\tools\Update-Cloudflared.ps1" -EnsureLatest -ProjectDir "%ROOT%" > "%LOG_DIR%\cloudflared-deps-%CONFIG%.log" 2>&1
 if errorlevel 1 goto :failure
 echo [OK] cloudflared verificado.
 

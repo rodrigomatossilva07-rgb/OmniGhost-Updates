@@ -405,7 +405,7 @@ static void RunFrameWithConfig(const Config& frame_config) {
 
 
     static uint64_t next_match_fallback_ms = 0;
-    if (!runtime.in_match && map_now_ms >= next_match_fallback_ms && !HeavyDmaCooldownActive()) {
+    if (!runtime.in_match && map_now_ms >= next_match_fallback_ms && !CS2::Telemetry::HeavyDmaCooldownActive()) {
         next_match_fallback_ms = map_now_ms + 2500u;
         uintptr_t probe_pawn = 0;
         uintptr_t entity_root = 0;
@@ -426,7 +426,7 @@ static void RunFrameWithConfig(const Config& frame_config) {
                         &controllers[i - 1], sizeof(uintptr_t));
                 const auto probeBegin = std::chrono::steady_clock::now();
                 mem.ExecuteReadScatter(g_scatter_full);
-                NotePossibleDeviceStall(OmniGhost::Gameplay::TimeMs(probeBegin));
+                CS2::Telemetry::NotePossibleDeviceStall(OmniGhost::Gameplay::TimeMs(probeBegin));
             } else {
                 for (int i = 1; i <= 4; ++i)
                     QReadT(entity_page + static_cast<uintptr_t>(i) * offsets.entity_identity_stride,
@@ -1487,7 +1487,7 @@ static void RunFrameWithConfig(const Config& frame_config) {
         (position_read_end_ms - position_read_begin_ms) / 2u;
     runtime.world_sample_ms = position_sample_ms;
     g_phase.positions_ms = OmniGhost::Gameplay::TimeMs(_posBegin);
-    NotePossibleDeviceStall(g_phase.positions_ms);
+    CS2::Telemetry::NotePossibleDeviceStall(g_phase.positions_ms);
     for (int c = 0; c < candidate_count; ++c) {
         auto& cached = sceneBoneCache[resolved_pawns[c]];
         cached.entry_generation = currentGen;

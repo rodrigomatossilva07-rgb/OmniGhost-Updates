@@ -15,8 +15,8 @@ MapRegistry& MapRegistry::Instance() noexcept {
 }
 
 bool MapRegistry::Initialize() {
-    mapsDirectory_ = OmniGhost::Paths::DataDirectory() / "radar" / "maps";
-    calibrationsDirectory_ = OmniGhost::Paths::DataDirectory() / "radar" / "calibrations";
+    mapsDirectory_ = OmniGhost::Paths::LocalData() / "radar" / "maps";
+    calibrationsDirectory_ = OmniGhost::Paths::LocalData() / "radar" / "calibrations";
 
     std::error_code ec;
     std::filesystem::create_directories(mapsDirectory_, ec);

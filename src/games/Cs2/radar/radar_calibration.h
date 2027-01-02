@@ -6,6 +6,7 @@
 #include <optional>
 #include <filesystem>
 #include <nlohmann/json.hpp>
+#include "map_registry.h"
 
 namespace CS2::Radar {
 

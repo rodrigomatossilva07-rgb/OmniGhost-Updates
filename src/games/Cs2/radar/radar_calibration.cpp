@@ -189,7 +189,7 @@ bool RadarCalibration::SaveToJson(const std::filesystem::path& path) const {
 }
 
 std::filesystem::path RadarCalibration::GetCalibrationPath(std::string_view mapKey) const {
-    return OmniGhost::Paths::DataDirectory() / "radar" / "calibrations" / (std::string(mapKey) + "_cal.json");
+    return OmniGhost::Paths::LocalData() / "radar" / "calibrations" / (std::string(mapKey) + "_cal.json");
 }
 
 bool RadarCalibration::SolveAffineTransform(const std::vector<CalibrationPoint>& points,
@@ -200,7 +200,7 @@ bool RadarCalibration::SolveAffineTransform(const std::vector<CalibrationPoint>&
     // Build linear system for affine transform: [s*cos -s*sin tx; s*sin s*cos ty]
     // Using least squares for overdetermined system
 
-    int n = static_cast<int>(points.size());
+    (void)points.size();
     double A[6][6] = {{0}};
     double B[6] = {0};
 
@@ -277,8 +277,8 @@ bool RadarCalibration::SolveAffineTransform(const std::vector<CalibrationPoint>&
         }
     }
 
-    double a_val = a[0][3];
-    double b_val = a[1][3];
+    (void)a[0][3];
+    (void)a[1][3];
     double tx_val = a[2][3];
 
     // System for b, b, ty (using A[3..5][3..5] and B[3..5])
@@ -309,9 +309,9 @@ bool RadarCalibration::SolveAffineTransform(const std::vector<CalibrationPoint>&
     double d_val = b[1][3];
     double ty_val = b[2][3];
 
-    // a = s*cos(rot), b = s*sin(rot)
-    double scale = sqrt(a_val * a_val + b_val * b_val);
-    double rot = atan2(b_val, a_val);
+    // a = s*cos(rot), b = s*sin(rot) (from second system)
+    double scale = sqrt(c_val * c_val + d_val * d_val);
+    double rot = atan2(d_val, c_val);
 
     outScale = static_cast<float>(scale);
     outRot = static_cast<float>(rot);

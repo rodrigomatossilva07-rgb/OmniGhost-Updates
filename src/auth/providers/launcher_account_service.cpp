@@ -10,6 +10,7 @@
 #define WIN32_LEAN_AND_MEAN
 #endif
 #include <Windows.h>
+#include <bcrypt.h>
 #include <objbase.h>
 #include <wincred.h>
 #include <winhttp.h>
@@ -23,9 +24,11 @@
 #include <optional>
 #include <sstream>
 #include <utility>
+#include <vector>
 #include "platform/strprotect/strprotect.h"
 
 #pragma comment(lib, "advapi32.lib")
+#pragma comment(lib, "bcrypt.lib")
 #pragma comment(lib, "ole32.lib")
 #pragma comment(lib, "winhttp.lib")
 
@@ -43,11 +46,6 @@ const wchar_t* ApiHost()
 const wchar_t* CredentialTarget()
 {
     return OGS_WCSTR("OmniGhost/LauncherSession/v1");
-}
-
-const wchar_t* DeviceCredentialTarget()
-{
-    return OGS_WCSTR("OmniGhost/InstallationDevice/v1");
 }
 
 constexpr std::size_t kMaximumResponseBytes = 256u * 1024u;
@@ -159,6 +157,10 @@ std::string ErrorText(const LauncherApiResponse& response, std::string fallback,
                     return OGS_LIT("A sessão terminou. Inicia sessão novamente.");
                 if (message == OGS_LIT("device_mismatch"))
                     return OGS_LIT("A sessão pertence a outro dispositivo. Inicia sessão novamente.");
+                if (message == OGS_LIT("account_blocked")) return OGS_LIT("A tua conta foi bloqueada devido a uma ação administrativa.");
+                if (message == OGS_LIT("ip_blocked")) return OGS_LIT("O teu endereço IP foi bloqueado devido a uma ação administrativa.");
+                if (message == OGS_LIT("device_limit_exceeded")) return OGS_LIT("A licença pertence a outro computador. Pede um reset de HWID ao suporte.");
+                if (message == OGS_LIT("device_required")) return OGS_LIT("Não foi possível identificar o computador.");
                 if (message == OGS_LIT("rate_limited"))
                     return OGS_LIT("Foram feitas demasiadas tentativas. Aguarda um pouco e tenta novamente.");
                 return fallback;
@@ -392,35 +394,59 @@ std::string WindowsVersion() {
     return output.str();
 }
 
+// Hardware UUID and Windows machine GUID are hashed locally. No raw identifiers are sent.
 std::string GetOrCreateInstallationDeviceId() {
-    PCREDENTIALW credential = nullptr;
-    if (CredReadW(DeviceCredentialTarget(), CRED_TYPE_GENERIC, 0, &credential) && credential) {
-        const DWORD size = credential->CredentialBlobSize;
-        std::string existing;
-        if (size >= 21 && size <= 96)
-            existing.assign(reinterpret_cast<const char*>(credential->CredentialBlob), size);
-        CredFree(credential);
-        if (existing.rfind(OGS_LIT("ogdi_"), 0) == 0) return existing;
+    constexpr DWORD provider = (DWORD('R') << 24) | (DWORD('S') << 16) | (DWORD('M') << 8) | DWORD('B');
+    const UINT bytes = GetSystemFirmwareTable(provider, 0, nullptr, 0);
+    if (bytes < 8 || bytes > 1024u * 1024u) return {};
+    std::vector<unsigned char> firmware(bytes);
+    if (GetSystemFirmwareTable(provider, 0, firmware.data(), bytes) != bytes) return {};
+    DWORD tableLength{};
+    std::memcpy(&tableLength, firmware.data() + 4, sizeof(tableLength));
+    if (tableLength > firmware.size() - 8) return {};
+    const size_t limit = 8 + tableLength;
+    std::array<unsigned char, 16> systemUuid{};
+    bool found = false;
+    for (size_t pos = 8; pos + 4 <= limit;) {
+        const unsigned char type = firmware[pos], length = firmware[pos + 1];
+        if (length < 4 || pos + length > limit) break;
+        if (type == 1 && length >= 24) {
+            std::copy_n(firmware.data() + pos + 8, systemUuid.size(), systemUuid.begin());
+            found = !std::all_of(systemUuid.begin(), systemUuid.end(), [](unsigned char b) { return b == 0; }) &&
+                    !std::all_of(systemUuid.begin(), systemUuid.end(), [](unsigned char b) { return b == 255; });
+            break;
+        }
+        if (type == 127) break;
+        size_t next = pos + length;
+        while (next + 1 < limit && (firmware[next] != 0 || firmware[next + 1] != 0)) ++next;
+        if (next + 1 >= limit) break;
+        pos = next + 2;
     }
-    GUID guid{};
-    if (FAILED(CoCreateGuid(&guid))) return {};
-    char value[64]{};
-    const int length = sprintf_s(value, OGS_CSTR("ogdi_%08lx%04hx%04hx%02x%02x%02x%02x%02x%02x%02x%02x"),
-        guid.Data1, guid.Data2, guid.Data3,
-        guid.Data4[0], guid.Data4[1], guid.Data4[2], guid.Data4[3],
-        guid.Data4[4], guid.Data4[5], guid.Data4[6], guid.Data4[7]);
-    if (length <= 0) return {};
-    std::string created(value, static_cast<std::size_t>(length));
-    CREDENTIALW stored{};
-    stored.Type = CRED_TYPE_GENERIC;
-    stored.TargetName = const_cast<LPWSTR>(DeviceCredentialTarget());
-    stored.CredentialBlobSize = static_cast<DWORD>(created.size());
-    stored.CredentialBlob = reinterpret_cast<LPBYTE>(created.data());
-    stored.Persist = CRED_PERSIST_LOCAL_MACHINE;
-    const std::wstring installationName = OGS_WIDE("OmniGhost Installation");
-    stored.UserName = const_cast<LPWSTR>(installationName.c_str());
-    if (!CredWriteW(&stored, 0)) return {};
-    return created;
+    SecureZeroMemory(firmware.data(), firmware.size());
+    if (!found) return {};
+    wchar_t machineGuid[128]{}; DWORD guidBytes = sizeof(machineGuid);
+    if (RegGetValueW(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Cryptography", L"MachineGuid",
+                    RRF_RT_REG_SZ | RRF_SUBKEY_WOW6464KEY, nullptr, machineGuid, &guidBytes) != ERROR_SUCCESS ||
+        guidBytes < 2 * sizeof(wchar_t) || guidBytes > sizeof(machineGuid)) return {};
+    constexpr char domain[] = "OmniGhost-HWID-v1";
+    std::vector<unsigned char> material(domain, domain + sizeof(domain) - 1);
+    material.insert(material.end(), systemUuid.begin(), systemUuid.end());
+    const auto* guid = reinterpret_cast<const unsigned char*>(machineGuid);
+    material.insert(material.end(), guid, guid + guidBytes - sizeof(wchar_t));
+    std::array<unsigned char, 32> digest{};
+    BCRYPT_ALG_HANDLE algorithm{};
+    const NTSTATUS open = BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, nullptr, 0);
+    const NTSTATUS result = open >= 0 ? BCryptHash(algorithm, nullptr, 0, material.data(), static_cast<ULONG>(material.size()), digest.data(), static_cast<ULONG>(digest.size())) : open;
+    if (algorithm) BCryptCloseAlgorithmProvider(algorithm, 0);
+    SecureZeroMemory(machineGuid, sizeof(machineGuid));
+    SecureZeroMemory(systemUuid.data(), systemUuid.size());
+    SecureZeroMemory(material.data(), material.size());
+    if (result < 0) return {};
+    std::string id = "oghw_";
+    constexpr char hex[] = "0123456789abcdef";
+    for (unsigned char byte : digest) { id += hex[byte >> 4]; id += hex[byte & 15]; }
+    SecureZeroMemory(digest.data(), digest.size());
+    return id;
 }
 
 }
