@@ -3,7 +3,14 @@
 #include <vector>
 #include <algorithm>
 
-namespace Fivem::RuntimeOffsets {
+
+struct OutputDirectoryCandidate {
+    std::filesystem::path directory;
+    std::string label;
+    std::string timestamp;
+    int buildNumber = 0;
+    bool hasRequiredFiles = false;
+};
 
 inline std::filesystem::path GetOffsetsDirectory() {
     char buf[MAX_PATH]{};
@@ -105,4 +112,3 @@ inline bool TryLoadOffsetsFromDirectory(const std::filesystem::path& dir, Values
     return ValidateLoadedValues(outValues, true).empty();
 }
 
-} // namespace Fivem::RuntimeOffsets

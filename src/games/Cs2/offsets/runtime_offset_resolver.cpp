@@ -1,6 +1,8 @@
+// Unity fragment: included by runtime_offsets.cpp inside namespace CS2::RuntimeOffsets.
+// Memory/Memory.h is included by runtime_offsets.cpp OUTSIDE the namespace;
+// including it here would define class Memory inside CS2::RuntimeOffsets.
 #include "runtime_offsets.h"
 
-#include <DMALibrary/Memory/Memory.h>
 #include <vector>
 #include <string>
 #include <string_view>
@@ -8,7 +10,6 @@
 #include <cstdint>
 #include <memory>
 
-namespace CS2::RuntimeOffsets {
 
 namespace {
 
@@ -56,7 +57,7 @@ uint64_t BuildModuleFingerprint(const ResolveControl& control) {
     uint64_t hash = kFnvOffsetBasis;
     
     for (const char* moduleName : kRuntimeModules) {
-        uintptr_t base = control.Run([&] { return mem.GetModuleBase(moduleName); });
+        uintptr_t base = control.Run([&] { return static_cast<uintptr_t>(mem.GetBaseDaddy(moduleName)); });
         size_t size = 0;
         uint32_t timestamp = 0;
         
@@ -241,7 +242,8 @@ RuntimeResolveReport ResolveFromAttachedProcess(
     
     Values resolvedValues = {};
     Values currentValues = GetRuntimeValuesSnapshot();
-    
+    bool resolveSuccess = false;
+
     if (!control) {
         if (message) *message = "ResolveControl is null";
         report->detail = "ResolveControl is null";
@@ -257,17 +259,18 @@ RuntimeResolveReport ResolveFromAttachedProcess(
             return *report;
         }
         
-        DWORD pid = mem.GetAttachedPid();
+        DWORD pid = mem.GetPidFromName("cs2.exe");
+        if (pid == 0) pid = mem.GetPidFromName("CS2.exe");
         if (pid == 0) {
             report->detail = "No process attached";
             if (message) *message = report->detail;
             return *report;
         }
-        
-        uintptr_t clientBase = mem.GetModuleBase("client.dll");
-        uintptr_t engineBase = mem.GetModuleBase("engine2.dll");
-        uintptr_t schemaBase = mem.GetModuleBase("schemasystem.dll");
-        uintptr_t matchmakingBase = mem.GetModuleBase("matchmaking.dll");
+
+        uintptr_t clientBase = static_cast<uintptr_t>(mem.GetBaseDaddy("client.dll"));
+        uintptr_t engineBase = static_cast<uintptr_t>(mem.GetBaseDaddy("engine2.dll"));
+        uintptr_t schemaBase = static_cast<uintptr_t>(mem.GetBaseDaddy("schemasystem.dll"));
+        uintptr_t matchmakingBase = static_cast<uintptr_t>(mem.GetBaseDaddy("matchmaking.dll"));
         
         if (!clientBase || !engineBase || !schemaBase) {
             report->detail = "Required modules not loaded";
@@ -323,7 +326,6 @@ RuntimeResolveReport ResolveFromAttachedProcess(
         }
         
         bool allRequired = report->expectedRequiredOffsets > 0 && report->resolvedRequiredOffsets == report->expectedRequiredOffsets;
-        bool allOffsets = report->expectedOffsets > 0 && report->resolvedOffsets == report->expectedOffsets;
         
         if (allRequired) {
             report->validationPassed = true;
@@ -357,7 +359,7 @@ RuntimeResolveReport ResolveFromAttachedProcess(
         }
         
         report->elapsedMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - startTime).count();
-        report->success = allRequired;
+        resolveSuccess = allRequired;
         
         if (message) {
             if (allRequired) *message = "Runtime offset resolution successful";
@@ -381,15 +383,16 @@ RuntimeResolveReport ResolveFromAttachedProcess(
     }
     
     g_runtimeResolveCache.report = *report;
-    g_runtimeResolveCache.success = report->success;
-    
+    g_runtimeResolveCache.success = resolveSuccess;
+
     return *report;
 }
 
 bool SanityCheckOffsets(std::string* outMessage, const ResolveControl* control) {
     Values values = GetRuntimeValuesSnapshot();
+    const uintptr_t clientBase = static_cast<uintptr_t>(mem.GetBaseDaddy("client.dll"));
     ++g_liveValidationStats.attempted;
-    
+
     bool allOk = true;
     std::vector<std::string> failures;
     
@@ -409,30 +412,30 @@ bool SanityCheckOffsets(std::string* outMessage, const ResolveControl* control) 
         }
     };
     
-    checkOffset(&Values::dwEntityList, "dwEntityList", runtime.client_base);
-    checkOffset(&Values::dwViewMatrix, "dwViewMatrix", runtime.client_base);
-    checkOffset(&Values::dwLocalPlayerController, "dwLocalPlayerController", runtime.client_base);
-    checkOffset(&Values::dwLocalPlayerPawn, "dwLocalPlayerPawn", runtime.client_base);
-    checkOffset(&Values::C_BaseEntity_m_iHealth, "C_BaseEntity_m_iHealth", runtime.client_base);
-    checkOffset(&Values::C_BaseEntity_m_iTeamNum, "C_BaseEntity_m_iTeamNum", runtime.client_base);
-    checkOffset(&Values::C_BaseEntity_m_pGameSceneNode, "C_BaseEntity_m_pGameSceneNode", runtime.client_base);
-    checkOffset(&Values::C_BasePlayerPawn_m_vOldOrigin, "C_BasePlayerPawn_m_vOldOrigin", runtime.client_base);
-    checkOffset(&Values::C_BaseModelEntity_m_vecViewOffset, "C_BaseModelEntity_m_vecViewOffset", runtime.client_base);
-    checkOffset(&Values::C_BaseEntity_m_vecVelocity, "C_BaseEntity_m_vecVelocity", runtime.client_base);
-    checkOffset(&Values::C_BaseEntity_m_fFlags, "C_BaseEntity_m_fFlags", runtime.client_base);
-    checkOffset(&Values::CGameSceneNode_m_vecAbsOrigin, "CGameSceneNode_m_vecAbsOrigin", runtime.client_base);
-    checkOffset(&Values::CGameSceneNode_m_bDormant, "CGameSceneNode_m_bDormant", runtime.client_base);
-    checkOffset(&Values::C_CSPlayerPawn_m_angEyeAngles, "C_CSPlayerPawn_m_angEyeAngles", runtime.client_base);
-    checkOffset(&Values::CSkeletonInstance_m_modelState, "CSkeletonInstance_m_modelState", runtime.client_base);
-    checkOffset(&Values::C_CSPlayerPawn_m_iShotsFired, "C_CSPlayerPawn_m_iShotsFired", runtime.client_base);
-    checkOffset(&Values::CCSPlayer_AimPunchServices_m_predictableBaseAngle, "CCSPlayer_AimPunchServices_m_predictableBaseAngle", runtime.client_base);
-    checkOffset(&Values::CCSPlayerController_m_pInGameMoneyServices, "CCSPlayerController_m_pInGameMoneyServices", runtime.client_base);
-    checkOffset(&Values::CCSPlayerController_InGameMoneyServices_m_iAccount, "CCSPlayerController_InGameMoneyServices_m_iAccount", runtime.client_base);
-    checkOffset(&Values::CBasePlayerController_m_hPawn, "CBasePlayerController_m_hPawn", runtime.client_base);
+    checkOffset(&Values::dwEntityList, "dwEntityList", clientBase);
+    checkOffset(&Values::dwViewMatrix, "dwViewMatrix", clientBase);
+    checkOffset(&Values::dwLocalPlayerController, "dwLocalPlayerController", clientBase);
+    checkOffset(&Values::dwLocalPlayerPawn, "dwLocalPlayerPawn", clientBase);
+    checkOffset(&Values::C_BaseEntity_m_iHealth, "C_BaseEntity_m_iHealth", clientBase);
+    checkOffset(&Values::C_BaseEntity_m_iTeamNum, "C_BaseEntity_m_iTeamNum", clientBase);
+    checkOffset(&Values::C_BaseEntity_m_pGameSceneNode, "C_BaseEntity_m_pGameSceneNode", clientBase);
+    checkOffset(&Values::C_BasePlayerPawn_m_vOldOrigin, "C_BasePlayerPawn_m_vOldOrigin", clientBase);
+    checkOffset(&Values::C_BaseModelEntity_m_vecViewOffset, "C_BaseModelEntity_m_vecViewOffset", clientBase);
+    checkOffset(&Values::C_BaseEntity_m_vecVelocity, "C_BaseEntity_m_vecVelocity", clientBase);
+    checkOffset(&Values::C_BaseEntity_m_fFlags, "C_BaseEntity_m_fFlags", clientBase);
+    checkOffset(&Values::CGameSceneNode_m_vecAbsOrigin, "CGameSceneNode_m_vecAbsOrigin", clientBase);
+    checkOffset(&Values::CGameSceneNode_m_bDormant, "CGameSceneNode_m_bDormant", clientBase);
+    checkOffset(&Values::C_CSPlayerPawn_m_angEyeAngles, "C_CSPlayerPawn_m_angEyeAngles", clientBase);
+    checkOffset(&Values::CSkeletonInstance_m_modelState, "CSkeletonInstance_m_modelState", clientBase);
+    checkOffset(&Values::C_CSPlayerPawn_m_iShotsFired, "C_CSPlayerPawn_m_iShotsFired", clientBase);
+    checkOffset(&Values::CCSPlayer_AimPunchServices_m_predictableBaseAngle, "CCSPlayer_AimPunchServices_m_predictableBaseAngle", clientBase);
+    checkOffset(&Values::CCSPlayerController_m_pInGameMoneyServices, "CCSPlayerController_m_pInGameMoneyServices", clientBase);
+    checkOffset(&Values::CCSPlayerController_InGameMoneyServices_m_iAccount, "CCSPlayerController_InGameMoneyServices_m_iAccount", clientBase);
+    checkOffset(&Values::CBasePlayerController_m_hPawn, "CBasePlayerController_m_hPawn", clientBase);
     
-    if (control && runtime.client_base && values.dwViewMatrix) {
+    if (control && clientBase && values.dwViewMatrix) {
         float matrix[16];
-        if (ReadControlled(runtime.client_base + values.dwViewMatrix, matrix, sizeof(matrix), control)) {
+        if (ReadControlled(clientBase + values.dwViewMatrix, matrix, sizeof(matrix), control)) {
             int finite = 0;
             for (int i = 0; i < 16; ++i) if (std::isfinite(matrix[i])) ++finite;
             if (finite < 12) {
@@ -453,41 +456,6 @@ bool SanityCheckOffsets(std::string* outMessage, const ResolveControl* control) 
     return allOk;
 }
 
-bool WaitForRuntimeOffsets(
-    std::function<OffsetAttempt(bool, std::chrono::steady_clock::time_point)> attemptFn,
-    std::function<std::chrono::steady_clock::now()> nowFn,
-    std::function<void(std::chrono::milliseconds)> sleepFn,
-    std::function<bool()> cancelledFn) {
-    
-    constexpr auto kMaxTotalTime = std::chrono::seconds(60);
-    constexpr auto kRetryInterval = std::chrono::seconds(2);
-    constexpr auto kAttemptTimeout = std::chrono::seconds(15);
-    
-    const auto startTime = nowFn();
-    bool forceRefresh = false;
-    OffsetRecoveryPlan offsetRecovery;
-    int pagedHeaderRetries = 0;
-    
-    while (nowFn() - startTime < kMaxTotalTime) {
-        if (cancelledFn()) return false;
-        
-        auto deadline = nowFn() + kAttemptTimeout;
-        auto attemptResult = attemptFn(forceRefresh, deadline);
-        
-        if (attemptResult == OffsetAttempt::Ready) return true;
-        if (attemptResult == OffsetAttempt::Failed) {
-            if (++pagedHeaderRetries >= 2) return false;
-            forceRefresh = true;
-            continue;
-        }
-        
-        forceRefresh = true;
-        sleepFn(kRetryInterval);
-    }
-    
-    return false;
-}
-
 struct OffsetRecoveryPlan {
     enum class Action { None, RefreshMem, RefreshTlb, RefreshAll };
     
@@ -501,4 +469,3 @@ bool RecoverOffsetReads(OffsetRecoveryPlan::Action action, std::function<bool(Of
     return fn(action);
 }
 
-} // namespace CS2::RuntimeOffsets

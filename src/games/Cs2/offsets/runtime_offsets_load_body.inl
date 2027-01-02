@@ -52,7 +52,7 @@ void LoadValuesFromJson(const nlohmann::json& root, Values& outValues, std::vect
             return parseValue(*keyIt);
         };
         
-        const ReadResult directResult = readFromSection(field.section);
+        const ReadResult directResult = readFromSection(field.section.c_str());
         if (directResult != ReadResult::Missing) {
             result = directResult;
         } else if (std::string_view(field.section) == "offsets") {
@@ -231,47 +231,50 @@ bool LoadOffsetsFromEmbedded(Values& outValues) {
     required &= read("schemas.C_PlantedC4.m_bBombTicking", &Values::C_PlantedC4_m_bBombTicking);
     required &= read("schemas.C_PlantedC4.m_flC4Blow", &Values::C_PlantedC4_m_flC4Blow);
     required &= read("schemas.C_PlantedC4.m_bHasExploded", &Values::C_PlantedC4_m_bHasExploded);
-    required &= read("schemas.C_PlantedC4.m_flTimerLength", &Values::C_PlantedC4.m_flTimerLength);
-    required &= read("schemas.C_PlantedC4.m_bBeingDefused", &Values::C_PlantedC4.m_bBeingDefused);
-    required &= read("schemas.C_PlantedC4.m_flDefuseLength", &Values::C_PlantedC4.m_flDefuseLength);
-    required &= read("schemas.C_PlantedC4.m_flDefuseCountDown", &Values::C_PlantedC4.m_flDefuseCountDown);
-    required &= read("schemas.C_PlantedC4.m_bBombDefused", &Values::C_PlantedC4.m_bBombDefused);
-    required &= read("schemas.C_PlantedC4.m_hBombDefuser", &Values::C_PlantedC4.m_hBombDefuser);
+    required &= read("schemas.C_PlantedC4.m_flTimerLength", &Values::C_PlantedC4_m_flTimerLength);
+    required &= read("schemas.C_PlantedC4.m_bBeingDefused", &Values::C_PlantedC4_m_bBeingDefused);
+    required &= read("schemas.C_PlantedC4.m_flDefuseLength", &Values::C_PlantedC4_m_flDefuseLength);
+    required &= read("schemas.C_PlantedC4.m_flDefuseCountDown", &Values::C_PlantedC4_m_flDefuseCountDown);
+    required &= read("schemas.C_PlantedC4.m_bBombDefused", &Values::C_PlantedC4_m_bBombDefused);
+    required &= read("schemas.C_PlantedC4.m_hBombDefuser", &Values::C_PlantedC4_m_hBombDefuser);
     required &= read("schemas.C_Inferno.m_nFireEffectTickBegin", &Values::C_Inferno_m_nFireEffectTickBegin, false);
     required &= read("schemas.C_Inferno.m_nFireLifetime", &Values::C_Inferno_m_nFireLifetime, false);
-    required &= read("schemas.C_Inferno.m_fireCount", &Values::C_Inferno.m_fireCount, false);
-    required &= read("schemas.C_Inferno.m_firePositions", &Values::C_Inferno.m_firePositions, false);
-    required &= read("schemas.C_Inferno.m_bFireIsBurning", &Values::C_Inferno.m_bFireIsBurning, false);
-    required &= read("schemas.C_Inferno.m_bInPostEffectTime", &Values::C_Inferno.m_bInPostEffectTime, false);
-    required &= read("schemas.C_SmokeGrenadeProjectile.m_nSmokeEffectTickBegin", &Values::C_SmokeGrenadeProjectile.m_nSmokeEffectTickBegin, false);
-    required &= read("schemas.C_SmokeGrenadeProjectile.m_vSmokeDetonationPos", &Values::C_SmokeGrenadeProjectile.m_vSmokeDetonationPos, false);
-    required &= read("schemas.C_SmokeGrenadeProjectile.m_bDidSmokeEffect", &Values::C_SmokeGrenadeProjectile.m_bDidSmokeEffect, false);
-    required &= read("schemas.C_SmokeGrenadeProjectile.m_bSmokeVolumeDataReceived", &Values::C_SmokeGrenadeProjectile.m_bSmokeVolumeDataReceived, false);
-    required &= read("schemas.C_SmokeGrenadeProjectile.m_bSmokeEffectSpawned", &Values::C_SmokeGrenadeProjectile.m_bSmokeEffectSpawned, false);
-    required &= read("schemas.C_DecoyProjectile.m_nDecoyShotTick", &Values::C_DecoyProjectile.m_nDecoyShotTick, false);
-    required &= read("schemas.C_DecoyProjectile.m_nClientLastKnownDecoyShotTick", &Values::C_DecoyProjectile.m_nClientLastKnownDecoyShotTick, false);
-    required &= read("schemas.C_BaseCSGrenadeProjectile.m_nExplodeEffectTickBegin", &Values::C_BaseCSGrenadeProjectile.m_nExplodeEffectTickBegin, false);
+    required &= read("schemas.C_Inferno.m_fireCount", &Values::C_Inferno_m_fireCount, false);
+    required &= read("schemas.C_Inferno.m_firePositions", &Values::C_Inferno_m_firePositions, false);
+    required &= read("schemas.C_Inferno.m_bFireIsBurning", &Values::C_Inferno_m_bFireIsBurning, false);
+    required &= read("schemas.C_Inferno.m_bInPostEffectTime", &Values::C_Inferno_m_bInPostEffectTime, false);
+    required &= read("schemas.C_SmokeGrenadeProjectile.m_nSmokeEffectTickBegin", &Values::C_SmokeGrenadeProjectile_m_nSmokeEffectTickBegin, false);
+    required &= read("schemas.C_SmokeGrenadeProjectile.m_vSmokeDetonationPos", &Values::C_SmokeGrenadeProjectile_m_vSmokeDetonationPos, false);
+    required &= read("schemas.C_SmokeGrenadeProjectile.m_bDidSmokeEffect", &Values::C_SmokeGrenadeProjectile_m_bDidSmokeEffect, false);
+    required &= read("schemas.C_SmokeGrenadeProjectile.m_bSmokeVolumeDataReceived", &Values::C_SmokeGrenadeProjectile_m_bSmokeVolumeDataReceived, false);
+    required &= read("schemas.C_SmokeGrenadeProjectile.m_bSmokeEffectSpawned", &Values::C_SmokeGrenadeProjectile_m_bSmokeEffectSpawned, false);
+    required &= read("schemas.C_DecoyProjectile.m_nDecoyShotTick", &Values::C_DecoyProjectile_m_nDecoyShotTick, false);
+    required &= read("schemas.C_DecoyProjectile.m_nClientLastKnownDecoyShotTick", &Values::C_DecoyProjectile_m_nClientLastKnownDecoyShotTick, false);
+    required &= read("schemas.C_BaseCSGrenadeProjectile.m_nExplodeEffectTickBegin", &Values::C_BaseCSGrenadeProjectile_m_nExplodeEffectTickBegin, false);
     required &= read("schemas.CSkeletonInstance.m_modelState", &Values::CSkeletonInstance_m_modelState);
-    required &= read("schemas.CCSWeaponBaseVData.m_WeaponType", &Values::CCSWeaponBaseVData.m_WeaponType, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_nNumBullets", &Values::CCSWeaponBaseVData.m_nNumBullets, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_flSpread", &Values::CCSWeaponBaseVData.m_flSpread, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_flMaxSpeed", &Values::CCSWeaponBaseVData.m_flMaxSpeed, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_flInaccuracyMove", &Values::CCSWeaponBaseVData.m_flInaccuracyMove, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_flInaccuracyJumpInitial", &Values::CCSWeaponBaseVData.m_flInaccuracyJumpInitial, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_flInaccuracyJumpApex", &Values::CCSWeaponBaseVData.m_flInaccuracyJumpApex, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_flInaccuracyStand", &Values::CCSWeaponBaseVData.m_flInaccuracyStand, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_flInaccuracyCrouch", &Values::CCSWeaponBaseVData.m_flInaccuracyCrouch, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_flCycleTime", &Values::CCSWeaponBaseVData.m_flCycleTime, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_bIsFullAuto", &Values::CCSWeaponBaseVData.m_bIsFullAuto, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_nDamage", &Values::CCSWeaponBaseVData.m_nDamage, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_flPenetration", &Values::CCSWeaponBaseVData.m_flPenetration, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_flRangeModifier", &Values::CCSWeaponBaseVData.m_flRangeModifier, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_flRange", &Values::CCSWeaponBaseVData.m_flRange, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_flArmorRatio", &Values::CCSWeaponBaseVData.m_flArmorRatio, false);
-    required &= read("schemas.CCSWeaponBaseVData.m_flHeadshotMultiplier", &Values::CCSWeaponBaseVData.m_flHeadshotMultiplier, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_WeaponType", &Values::CCSWeaponBaseVData_m_WeaponType, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_nNumBullets", &Values::CCSWeaponBaseVData_m_nNumBullets, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_flSpread", &Values::CCSWeaponBaseVData_m_flSpread, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_flMaxSpeed", &Values::CCSWeaponBaseVData_m_flMaxSpeed, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_flInaccuracyMove", &Values::CCSWeaponBaseVData_m_flInaccuracyMove, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_flInaccuracyJumpInitial", &Values::CCSWeaponBaseVData_m_flInaccuracyJumpInitial, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_flInaccuracyJumpApex", &Values::CCSWeaponBaseVData_m_flInaccuracyJumpApex, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_flInaccuracyStand", &Values::CCSWeaponBaseVData_m_flInaccuracyStand, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_flInaccuracyCrouch", &Values::CCSWeaponBaseVData_m_flInaccuracyCrouch, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_flCycleTime", &Values::CCSWeaponBaseVData_m_flCycleTime, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_bIsFullAuto", &Values::CCSWeaponBaseVData_m_bIsFullAuto, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_nDamage", &Values::CCSWeaponBaseVData_m_nDamage, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_flPenetration", &Values::CCSWeaponBaseVData_m_flPenetration, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_flRangeModifier", &Values::CCSWeaponBaseVData_m_flRangeModifier, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_flRange", &Values::CCSWeaponBaseVData_m_flRange, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_flArmorRatio", &Values::CCSWeaponBaseVData_m_flArmorRatio, false);
+    required &= read("schemas.CCSWeaponBaseVData.m_flHeadshotMultiplier", &Values::CCSWeaponBaseVData_m_flHeadshotMultiplier, false);
     
     uintptr_t boneArrayInModelState = 0;
-    read("schemas.CModelState.m_boneArray", reinterpret_cast<std::ptrdiff_t Values::*>(&boneArrayInModelState), true);
+    uint64_t boneArrayLoaded = 0;
+    if (snapshot.TryGet("schemas.CModelState.m_boneArray", boneArrayLoaded)) {
+        boneArrayInModelState = static_cast<uintptr_t>(boneArrayLoaded);
+    }
     if (outValues.CSkeletonInstance_m_modelState && boneArrayInModelState)
         outValues.BoneArray = outValues.CSkeletonInstance_m_modelState + boneArrayInModelState;
     
@@ -289,6 +292,8 @@ bool PrepareLocalFallback(std::string* message) {
     return false;
 }
 
+bool IsRequiredOffsetMember(std::ptrdiff_t Values::*member);
+
 std::vector<std::string> ValidateLoadedValues(const Values& values, bool requiredOnly) {
     std::vector<std::string> zeroFields;
     
@@ -305,7 +310,7 @@ std::vector<std::string> ValidateLoadedValues(const Values& values, bool require
 
 bool IsRequiredOffsetMember(std::ptrdiff_t Values::*member) {
     for (const auto& field : kRequiredRemoteFields) {
-        if (field.member == member) return true;
+        if (field == member) return true;
     }
     return false;
 }

@@ -5,6 +5,7 @@
 #include <functional>
 #include <array>
 #include <optional>
+#include <random>
 
 namespace OmniGhost::Target::Trigger {
 
@@ -97,7 +98,7 @@ public:
 private:
     TriggerConfig config_;
     TriggerState state_ = TriggerState::Waiting;
-    TriggerStats stats_;
+    mutable TriggerStats stats_;
 
     uint64_t stateStartUs_ = 0;
     uint64_t holdStartUs_ = 0;
@@ -109,7 +110,7 @@ private:
     ShootCallback shootCallback_;
     CanShootCallback canShootCallback_;
 
-    std::mt19937 rng_;
+    mutable std::mt19937 rng_;
 
     void TransitionTo(TriggerState newState);
     bool CheckHitchance(const TriggerContext& ctx) const;
@@ -118,8 +119,8 @@ private:
     bool CheckCrosshairExit(const TriggerContext& ctx) const;
     bool CheckShotObserved(uint64_t nowUs);
     uint64_t GetTimeUs() const noexcept;
-    int RandomInt(int min, int max);
-    float RandomFloat(float min, float max);
+    int RandomInt(int min, int max) const;
+    float RandomFloat(float min, float max) const;
 };
 
 struct TriggerProfile {

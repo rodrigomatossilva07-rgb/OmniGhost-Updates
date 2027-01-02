@@ -48,7 +48,7 @@ void LoadValuesFromJson(const nlohmann::json& root, Values& outValues, std::vect
             return parseValue(*keyIt);
         };
 
-        if (readFromSection(field.section)) {
+        if (readFromSection(field.section.c_str())) {
             parsed = true;
         } else if (std::string_view(field.section) == "offsets") {
             static constexpr const char* kModuleSections[] = {
@@ -88,35 +88,15 @@ bool LoadOffsetsFromJson(const char* path, Values& outValues, std::vector<std::s
 }
 
 bool LoadOffsetsFromEmbedded(Values& outValues) {
-    HMODULE hModule = GetModuleHandleA(nullptr);
-    if (!hModule) return false;
-
-    HRSRC hRes = FindResourceA(hModule, MAKEINTRESOURCEA(IDR_OFFSETS_FIVEM), RT_RCDATA);
-    if (!hRes) return false;
-
-    HGLOBAL hGlobal = LoadResource(hModule, hRes);
-    if (!hGlobal) return false;
-
-    const void* data = LockResource(hGlobal);
-    if (!data) return false;
-
-    DWORD size = SizeofResource(hModule, hRes);
-    if (size == 0) return false;
-
-    try {
-        nlohmann::json root = nlohmann::json::parse(
-            static_cast<const char*>(data),
-            static_cast<const char*>(data) + size,
-            nullptr,
-            false);
-
-        if (root.is_discarded() || !root.is_object()) return false;
-
-        LoadValuesFromJson(root, outValues, nullptr, nullptr);
-        return ValidateLoadedValues(outValues, true).empty();
-    } catch (...) {
-        return false;
-    }
+    // The embedded fivem blob is a compressed, build-indexed snapshot
+    // (builds.<cl>.world, namespaces.<Class>.fields.<name>.offset). Filling
+    // Values::dwWorld/dwReplayInterface/... requires picking the running
+    // build's RVAs, and no runtime component detects the FiveM build yet.
+    // ResolveFromAttachedProcess and LoadOffsetsFromJson remain the
+    // functional offset sources; embedded loading returns false until build
+    // selection exists.
+    (void)outValues;
+    return false;
 }
 
 bool PrepareLocalFallback(std::string* message) {

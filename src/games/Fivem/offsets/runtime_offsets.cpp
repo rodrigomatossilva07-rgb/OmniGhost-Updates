@@ -1,5 +1,8 @@
 #include "runtime_offsets.h"
 
+// Memory/Memory.h must be included OUTSIDE the FiveM::RuntimeOffsets namespace:
+// the unity resolver fragment below relies on the global ::mem / ::Memory.
+#include <Memory/Memory.h>
 #include <Windows.h>
 #include <winhttp.h>
 #include <bcrypt.h>
@@ -26,7 +29,6 @@
 
 namespace FiveM::RuntimeOffsets {
 
-namespace {
 using json = nlohmann::json;
 using ordered_json = nlohmann::ordered_json;
 
@@ -55,7 +57,13 @@ constexpr std::array<std::ptrdiff_t Values::*, 15> kRequiredRemoteFields = {{
     &Values::CWeaponInfo_Damage,
 }};
 
-constexpr std::array<OffsetField, 50> kOffsetFields = {{
+struct OffsetField {
+    std::string section;
+    std::string key;
+    std::ptrdiff_t Values::*member;
+};
+
+const std::array<OffsetField, 37> kOffsetFields = {{
     OffsetField{"offsets", "dwWorld", &Values::dwWorld},
     OffsetField{"offsets", "dwReplayInterface", &Values::dwReplayInterface},
     OffsetField{"offsets", "dwPedFactory", &Values::dwPedFactory},
@@ -142,9 +150,13 @@ int JsonIntOrZero(const json& root, const char* key) {
         return static_cast<int>(val);
     }
     if (it->is_string()) {
-        int result = 0;
-        TryParseOffset(it->get<std::string>(), result);
-        return result;
+        std::ptrdiff_t parsed = 0;
+        if (TryParseOffset(it->get<std::string>(), parsed) &&
+            parsed >= std::numeric_limits<int>::min() &&
+            parsed <= std::numeric_limits<int>::max()) {
+            return static_cast<int>(parsed);
+        }
+        return 0;
     }
     return 0;
 }
@@ -319,7 +331,8 @@ bool WriteOffsetsJson(const std::filesystem::path& jsonPath, const Values& value
         }
 
         std::error_code ec;
-        if (!std::filesystem::rename(tmpPath, jsonPath, ec)) {
+        std::filesystem::rename(tmpPath, jsonPath, ec);
+        if (ec) {
             std::filesystem::remove(tmpPath, ec);
             return false;
         }
@@ -329,14 +342,35 @@ bool WriteOffsetsJson(const std::filesystem::path& jsonPath, const Values& value
     }
 }
 
+// Forward declarations for bodies delivered by the .inl unity includes.
+void LoadValuesFromJson(const nlohmann::json& root, Values& outValues, std::vector<std::string>* missingKeys, std::vector<std::string>* invalidKeys);
+bool TryParseOffsetsJsonFile(const std::filesystem::path& jsonPath, json& outRoot);
+
+bool WriteOffsetState(const std::filesystem::path& jsonPath, const StateView& state) {
+    if (jsonPath.empty()) return false;
+
+    json root;
+    if (!TryParseOffsetsJsonFile(jsonPath, root)) return false;
+
+    Values values = {};
+    LoadValuesFromJson(root, values, nullptr, nullptr);
+    if (!ValidateLoadedValues(values, true).empty()) return false;
+
+    return WriteOffsetsJson(jsonPath, values, &state);
+}
+
 bool ReadOffsetState(const std::filesystem::path& jsonPath, const std::filesystem::path& legacyStatePath, StateView& state) {
     state = ReadOffsetState(jsonPath, legacyStatePath);
     return HasMeaningfulOffsetState(state);
 }
 
-} // namespace Fivem::RuntimeOffsets
-
+// Unity build: these bodies complete the FiveM::RuntimeOffsets API declared in
+// runtime_offsets.h. They must be included inside the namespace, and
+// paths_helpers comes first because load_body/autoupdate/resolver call
+// GetOffsetsJsonPath().
+#include "runtime_offsets_paths_helpers.inl"
 #include "runtime_offsets_load_body.inl"
 #include "runtime_offsets_autoupdate_body.inl"
-#include "runtime_offsets_paths_helpers.inl"
 #include "runtime_offset_resolver.cpp"
+
+} // namespace FiveM::RuntimeOffsets

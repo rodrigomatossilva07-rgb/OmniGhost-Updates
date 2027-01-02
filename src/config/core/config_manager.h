@@ -79,7 +79,7 @@ private:
     std::string activeProfile_;
     json activeConfig_;
 
-    std::mutex validatorsMutex_;
+    mutable std::shared_mutex validatorsMutex_;
     struct ValidatorEntry {
         std::function<bool(const json&)> fn;
         json defaultValue;

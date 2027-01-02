@@ -205,8 +205,10 @@ std::vector<Language> LocalizationManager::GetAvailableLanguages() const noexcep
     std::shared_lock lock(translationsMutex_);
     std::vector<Language> langs;
 
-    for (const auto& [_, entry] : translations_) {
-        for (const auto& [lang, _] : entry.translations) {
+    for (const auto& [packId, entry] : translations_) {
+        (void)packId;
+        for (const auto& translation : entry.translations) {
+            const auto lang = translation.first;
             if (std::find(langs.begin(), langs.end(), lang) == langs.end()) {
                 langs.push_back(lang);
             }

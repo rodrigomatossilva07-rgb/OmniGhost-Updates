@@ -1,6 +1,7 @@
 #include "runtime_offsets.h"
-#include "runtime_offset_resolver.h"
 #include "runtime_offsets_parse_utils.h"
+#include <Memory/Memory.h>
+#include "platform/offsets/embedded_offsets.h"
 #include "platform/core/app_paths.h"
 #include "platform/core/memory_span.h"
 #include "config/globals.h"
@@ -25,6 +26,7 @@
 #include <limits>
 #include <string>
 #include <string_view>
+#include <unordered_set>
 #include <vector>
 
 #pragma comment(lib, "winhttp.lib")
@@ -32,7 +34,6 @@
 
 namespace CS2::RuntimeOffsets {
 
-namespace {
 using json = nlohmann::json;
 using ordered_json = nlohmann::ordered_json;
 using LegacyIniSection = std::unordered_map<std::string, std::string>;
@@ -52,7 +53,13 @@ struct LiveValidationStats {
 
 LiveValidationStats g_liveValidationStats = {};
 
-constexpr std::array<OffsetField, 130> kOffsetFields = {{
+struct OffsetField {
+    std::string section;
+    std::string key;
+    std::ptrdiff_t Values::*member;
+};
+
+const std::array<OffsetField, 129> kOffsetFields = {{
     OffsetField{"offsets", "dwEntityList", &Values::dwEntityList},
     OffsetField{"offsets", "dwGameEntitySystem_highestEntityIndex", &Values::dwGameEntitySystem_highestEntityIndex},
     OffsetField{"offsets", "dwGameRules", &Values::dwGameRules},
@@ -207,6 +214,30 @@ constexpr std::array<std::ptrdiff_t Values::*, 20> kRequiredRemoteFields = {{
     &Values::CBasePlayerController_m_hPawn,
 }};
 
+// Forward declarations for bodies delivered by the .inl unity includes.
+void LoadValuesFromJson(const nlohmann::json& root, Values& outValues, std::vector<std::string>* missingKeys, std::vector<std::string>* invalidKeys);
+bool TryParseOffsetsJsonFile(const std::filesystem::path& jsonPath, json& outRoot);
+
+#include "runtime_offsets_paths_helpers.inl"
+
+// runtime_offsets.h declares these in CS2::RuntimeOffsets; the implementations
+// live in CS2::RuntimeOffsets::parse_utils (runtime_offsets_parse_utils.cpp).
+std::string JsonStringOrEmpty(const nlohmann::json& root, const char* key) {
+    return parse_utils::JsonStringOrEmpty(root, key);
+}
+
+int JsonIntOrZero(const nlohmann::json& root, const char* key) {
+    return parse_utils::JsonIntOrZero(root, key);
+}
+
+bool TryParseOffset(const std::string& str, std::ptrdiff_t& outValue) {
+    return parse_utils::TryParseOffset(str, outValue);
+}
+
+std::string JoinKeys(const std::vector<std::string>& keys) {
+    return parse_utils::JoinKeys(keys);
+}
+
 bool HasMeaningfulOffsetState(const StateView& state) {
     return !state.offsetsPatch.patchVersion.empty() ||
            !state.offsetsPatch.etag.empty() ||
@@ -352,7 +383,8 @@ bool WriteOffsetsJson(const std::filesystem::path& jsonPath, const Values& value
         }
         
         std::error_code ec;
-        if (!std::filesystem::rename(tmpPath, jsonPath, ec)) {
+        std::filesystem::rename(tmpPath, jsonPath, ec);
+        if (ec) {
             std::filesystem::remove(tmpPath, ec);
             return false;
         }
@@ -547,17 +579,12 @@ void LoadValuesFromSource(Values& outValues, std::vector<std::string>* missingKe
     }
 }
 
-bool TryParseOffsetsJsonFile(const std::filesystem::path& jsonPath, json& outRoot) {
-    std::ifstream file(jsonPath, std::ios::binary);
-    if (!file.is_open()) return false;
-    
-    outRoot = json::parse(file, nullptr, false);
-    return !outRoot.is_discarded() && outRoot.is_object();
-}
-
-} // namespace CS2::RuntimeOffsets
-
+// Unity build: these bodies complete the CS2::RuntimeOffsets API declared in
+// runtime_offsets.h. They must be included inside the namespace; load_body
+// provides TryParseOffsetsJsonFile/LoadValuesFromJson/ValidateLoadedValues/
+// CountValueDifferences used by the bodies above and by autoupdate/resolver.
 #include "runtime_offsets_load_body.inl"
 #include "runtime_offsets_autoupdate_body.inl"
-#include "runtime_offsets_paths_helpers.inl"
 #include "runtime_offset_resolver.cpp"
+
+} // namespace CS2::RuntimeOffsets

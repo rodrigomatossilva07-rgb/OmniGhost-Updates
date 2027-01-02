@@ -81,7 +81,12 @@ std::vector<ProfileInfo> ConfigManager::DiscoverProfiles() {
         info.name = stem;
         info.path = path;
         info.isLegacy = (ext == ".ini");
-        info.lastModified = std::filesystem::last_write_time(path, ec);
+        if (!ec) {
+            const auto fileTime = std::filesystem::last_write_time(path, ec);
+            if (!ec) {
+                info.lastModified = std::chrono::clock_cast<std::chrono::system_clock>(fileTime);
+            }
+        }
 
         if (info.name == activeProfile_) info.isActive = true;
         profiles_.push_back(std::move(info));
@@ -202,7 +207,11 @@ bool ConfigManager::CreateProfile(std::string_view name, bool setActive) {
     info.name = safeName;
     info.path = path;
     info.isActive = setActive;
-    info.lastModified = std::filesystem::last_write_time(path);
+    std::error_code ltEc;
+    const auto fileTime = std::filesystem::last_write_time(path, ltEc);
+    if (!ltEc) {
+        info.lastModified = std::chrono::clock_cast<std::chrono::system_clock>(fileTime);
+    }
     profiles_.push_back(std::move(info));
 
     if (setActive) {
@@ -215,24 +224,39 @@ bool ConfigManager::CreateProfile(std::string_view name, bool setActive) {
 }
 
 bool ConfigManager::DeleteProfile(std::string_view name) {
-    std::unique_lock lock(profilesMutex_);
+    // profilesMutex_ is not recursive: SetActiveProfile/CreateProfile re-lock it,
+    // so the follow-up activation must happen after this scope releases the lock.
+    bool wasActive = false;
+    std::string nextName;
+    bool recreateDefault = false;
+    {
+        std::unique_lock lock(profilesMutex_);
 
-    if (name == "Default") return false;
+        if (name == "Default") return false;
 
-    const auto it = std::find_if(profiles_.begin(), profiles_.end(),
-        [&](const ProfileInfo& p) { return p.name == name; });
+        const auto it = std::find_if(profiles_.begin(), profiles_.end(),
+            [&](const ProfileInfo& p) { return p.name == name; });
 
-    if (it == profiles_.end()) return false;
+        if (it == profiles_.end()) return false;
 
-    const bool wasActive = it->isActive;
-    std::filesystem::remove(it->path);
-    profiles_.erase(it);
+        wasActive = it->isActive;
+        std::filesystem::remove(it->path);
+        profiles_.erase(it);
+
+        if (wasActive) {
+            if (!profiles_.empty()) {
+                nextName = profiles_[0].name;
+            } else {
+                recreateDefault = true;
+            }
+        }
+    }
 
     if (wasActive) {
-        if (!profiles_.empty()) {
-            SetActiveProfile(profiles_[0].name);
-        } else {
+        if (recreateDefault) {
             CreateProfile("Default", true);
+        } else {
+            SetActiveProfile(nextName);
         }
     }
 
@@ -297,19 +321,24 @@ bool ConfigManager::DuplicateProfile(std::string_view sourceName, std::string_vi
     ProfileInfo info;
     info.name = safeNewName;
     info.path = newPath;
-    info.lastModified = std::filesystem::last_write_time(newPath);
+    std::error_code ltEc;
+    const auto fileTime = std::filesystem::last_write_time(newPath, ltEc);
+    if (!ltEc) {
+        info.lastModified = std::chrono::clock_cast<std::chrono::system_clock>(fileTime);
+    }
     profiles_.push_back(std::move(info));
 
     return true;
 }
 
 bool ConfigManager::ReloadActiveProfile() {
-    std::shared_lock lock(profilesMutex_);
+    // LoadProfile writes activeConfig_, so the writer lock is required here.
+    std::unique_lock lock(profilesMutex_);
     return LoadProfile(activeProfile_);
 }
 
 std::filesystem::path ConfigManager::GetConfigDirectory() const noexcept {
-    return OmniGhost::Paths::ConfigDirectory();
+    return OmniGhost::Paths::Configs();
 }
 
 void ConfigManager::RegisterValidator(std::string_view section, std::string_view key, std::function<bool(const json&)> validator) {
@@ -363,13 +392,16 @@ bool ConfigManager::ValidateProfile(const json& config, std::vector<std::string>
 }
 
 bool ConfigManager::MigrateLegacyIni(std::string_view profileName) {
+    std::unique_lock lock(profilesMutex_);
+
     const auto it = std::find_if(profiles_.begin(), profiles_.end(),
         [&](const ProfileInfo& p) { return p.name == profileName && p.isLegacy; });
 
     if (it == profiles_.end()) return false;
 
     const auto legacyPath = it->path;
-    const auto newPath = legacyPath.replace_extension(".json");
+    auto newPath = legacyPath;
+    newPath.replace_extension(".json");
 
     if (std::filesystem::exists(newPath)) {
         std::filesystem::remove(legacyPath);
@@ -503,7 +535,7 @@ bool ConfigManager::IsValidProfileName(std::string_view name) const {
     });
 }
 
-json ConfigManager::GetDefaultConfig() const {
+nlohmann::json ConfigManager::GetDefaultConfig() const {
     return json::object();
 }
 
@@ -555,16 +587,16 @@ bool ConfigManager::ValidateValue(const std::string& section, const std::string&
     return it->second.fn(value);
 }
 
-bool LoadPersistedActiveProfile(std::string& outName) {
-    const auto path = OmniGhost::Paths::ConfigDirectory() / "active_profile.txt";
+bool ConfigManager::LoadPersistedActiveProfile(std::string& outName) {
+    const auto path = OmniGhost::Paths::Configs() / "active_profile.txt";
     std::ifstream file(path);
     if (!file.is_open()) return false;
     std::getline(file, outName);
     return !outName.empty();
 }
 
-void SavePersistedActiveProfile(std::string_view name) {
-    const auto path = OmniGhost::Paths::ConfigDirectory() / "active_profile.txt";
+void ConfigManager::SavePersistedActiveProfile(std::string_view name) {
+    const auto path = OmniGhost::Paths::Configs() / "active_profile.txt";
     std::ofstream file(path);
     if (file.is_open()) {
         file << name;

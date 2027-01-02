@@ -32,7 +32,7 @@ bool WeaponIconAtlas::Initialize(ID3D11Device* device) {
         HMODULE module = GetModuleHandleW(nullptr);
         HRSRC resource = module ? FindResourceW(module, kAtlasResourceName, (LPCWSTR)RT_RCDATA) : nullptr;
         if (!resource) {
-            OGS_LOG_ERROR("[WeaponIconAtlas] Embedded resource not found: {}", kAtlasResourceName);
+            OGS_LOG_ERROR("[WeaponIconAtlas] Embedded resource not found: WEAPON_ICON_ATLAS_PNG");
             return false;
         }
         DWORD resourceSize = SizeofResource(module, resource);

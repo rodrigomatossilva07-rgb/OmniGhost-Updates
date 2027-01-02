@@ -3,7 +3,14 @@
 #include <vector>
 #include <algorithm>
 
-namespace CS2::RuntimeOffsets {
+
+struct OutputDirectoryCandidate {
+    std::filesystem::path directory;
+    std::string label;
+    std::string timestamp;
+    int buildNumber = 0;
+    bool hasRequiredFiles = false;
+};
 
 inline std::filesystem::path GetOffsetsDirectory() {
     char buf[MAX_PATH]{};
@@ -35,6 +42,10 @@ inline std::filesystem::path GetExecutableDirectory() {
         return std::filesystem::path(buf).parent_path();
     }
     return {};
+}
+
+inline std::filesystem::path GetLegacyProfilesDirectory() {
+    return GetExecutableDirectory() / "profiles";
 }
 
 inline std::vector<OutputDirectoryCandidate> FindOutputDirectories(const std::string& buildHint) {
@@ -105,4 +116,3 @@ inline bool TryLoadOffsetsFromDirectory(const std::filesystem::path& dir, Values
     return ValidateLoadedValues(outValues, true).empty();
 }
 
-} // namespace CS2::RuntimeOffsets

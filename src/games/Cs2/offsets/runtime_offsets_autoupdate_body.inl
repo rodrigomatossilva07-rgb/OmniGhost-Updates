@@ -1,3 +1,6 @@
+// Unity fragment: included by runtime_offsets.cpp inside namespace CS2::RuntimeOffsets.
+static void AppendAttemptError(std::string& combined, int attempt, const std::string& attemptError);
+
 #include <winhttp.h>
 #include <bcrypt.h>
 #include <vector>
@@ -10,7 +13,6 @@
 #pragma comment(lib, "winhttp.lib")
 #pragma comment(lib, "bcrypt.lib")
 
-namespace CS2::RuntimeOffsets {
 
 struct NetworkRetryBudget {
     static constexpr int kMaxConsecutiveFailures = 3;
@@ -373,4 +375,3 @@ bool AutoUpdateFromGitHub(std::string* message, AutoUpdateReport* report, bool f
     return true;
 }
 
-} // namespace CS2::RuntimeOffsets

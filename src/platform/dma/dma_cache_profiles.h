@@ -1,6 +1,6 @@
 #pragma once
 
-#include <DMALibrary/Memory/Memory.h>
+#include <Memory/Memory.h>
 
 namespace OmniGhost::DMA {
 

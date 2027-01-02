@@ -181,3 +181,7 @@ void DrawSaveConfigsImpl() {
 void DrawSaveConfigsPage() {
     DrawSaveConfigsImpl();
 }
+
+void DrawSaveConfigs() {
+    DrawSaveConfigsImpl();
+}

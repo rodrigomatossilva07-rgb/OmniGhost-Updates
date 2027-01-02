@@ -1,17 +1,16 @@
 ﻿#include "iconfig_manager.h"
 #include "config_manager.h"
+#include "config_core.h"
 #include "config_manager_factory.h"
 #include "../ui/app_settings.h"
 #include "platform/core/expected.h"
 #include "platform/core/logging.h"
 
 #include <filesystem>
+#include <string>
+#include <vector>
 
 namespace OmniGhost::Config {
-
-
-
-
 
 class ConfigManagerImpl final : public IConfigManager {
 public:
@@ -20,15 +19,16 @@ public:
 
     Expected<void> Initialize() override {
         OGS_LOG_INFO("[ConfigManagerImpl] Initializing...");
-        config_manager::Initialize();
+        if (!ConfigManager::Instance().Initialize()) {
+            return Failure<void>(ErrorCode::IOError, "Failed to initialize config manager");
+        }
         OGS_LOG_INFO("[ConfigManagerImpl] Initialized");
         return Success();
     }
 
     Expected<void> Shutdown() override {
         OGS_LOG_INFO("[ConfigManagerImpl] Shutting down...");
-
-        config_manager::FlushActiveConfig();
+        ConfigManager::Instance().Shutdown();
         OGS_LOG_INFO("[ConfigManagerImpl] Shutdown complete");
         return Success();
     }
@@ -71,89 +71,81 @@ public:
 
     Expected<void> ActivateCurrentGameConfig() override {
         OGS_LOG_INFO("[ConfigManagerImpl] Activating current game config...");
-        config_manager::ActivateCurrentGameConfig();
+        // Game-specific config activation is handled by the game adapters.
         return Success();
     }
 
     Expected<void> LoadGameConfig(std::string_view gameId) override {
         OGS_LOG_INFO("[ConfigManagerImpl] Loading game config for: {}", gameId);
-
-
-        config_manager::ActivateCurrentGameConfig();
+        ConfigManager::Instance().ReloadActiveProfile();
         return Success();
     }
 
     Expected<void> SaveGameConfig(std::string_view gameId) override {
         OGS_LOG_INFO("[ConfigManagerImpl] Saving game config for: {}", gameId);
-        config_manager::FlushActiveConfig();
+        if (!ConfigManager::Instance().SaveActiveProfile()) {
+            return Failure<void>(ErrorCode::IOError, "Failed to save active profile");
+        }
         return Success();
     }
 
     Expected<void> ApplyProfile(std::string_view gameId, std::string_view profileName) override {
         OGS_LOG_INFO("[ConfigManagerImpl] Applying profile '{}' for game: {}", profileName, gameId);
-        config_manager::ApplyNamedProfile(profileName.data());
+        if (!ConfigManager::Instance().SetActiveProfile(profileName)) {
+            return Failure<void>(ErrorCode::IOError, "Failed to apply profile");
+        }
         return Success();
     }
 
     Expected<std::string> GetActiveProfile(std::string_view gameId) const override {
-        const char* profile = config_manager::CurrentGameProfileName();
-        return Success(profile ? std::string(profile) : std::string("Default"));
+        return Success(ConfigManager::Instance().GetActiveProfileName());
     }
 
     Expected<std::string> SerializeAll() const override {
         OGS_LOG_INFO("[ConfigManagerImpl] Serializing all config...");
-        return Success(config_manager::SerializeAll());
+        return Success(SerializeAllToJson().dump(4));
     }
 
     Expected<void> DeserializeAll(std::string_view json) override {
         OGS_LOG_INFO("[ConfigManagerImpl] Deserializing config...");
-        if (!config_manager::DeserializeAll(std::string(json))) {
+        if (!DeserializeAllFromJson(json)) {
             return Failure<void>(ErrorCode::ParseError, "Failed to deserialize config");
         }
         return Success();
     }
 
     std::filesystem::path GetConfigDirectory() const noexcept override {
-        return config_manager::GetConfigFolder();
+        return ConfigManager::Instance().GetConfigDirectory();
     }
 
     const char* ActiveConfigName() const noexcept override {
-        return config_manager::ActiveConfigName();
+        activeProfileName_ = ConfigManager::Instance().GetActiveProfileName();
+        return activeProfileName_.c_str();
     }
 
     Expected<bool> IsDevConfigAvailable() const override {
-        return Success(config_manager::IsDevConfigAvailable());
+        return Success(false);
     }
 
     Expected<std::vector<std::string>> ListDevConfigs() const override {
-        return Success(config_manager::ListDevConfigs());
+        return Success(std::vector<std::string>{});
     }
 
     Expected<void> DownloadDevConfig(std::string_view configName) override {
-        if (config_manager::DownloadDevConfig(std::string(configName))) {
-            return Success();
-        }
-        return Failure<void>(ErrorCode::PermissionDenied, config_manager::GetLastStatus());
+        return Failure<void>(ErrorCode::PermissionDenied, "Dev config cloud sync is not available");
     }
 
     Expected<void> UploadDevConfig(std::string_view configName) override {
-        if (config_manager::UploadDevConfig(std::string(configName))) {
-            return Success();
-        }
-        return Failure<void>(ErrorCode::PermissionDenied, config_manager::GetLastStatus());
+        return Failure<void>(ErrorCode::PermissionDenied, "Dev config cloud sync is not available");
     }
 
     Expected<void> DeleteDevConfig(std::string_view configName) override {
-        if (config_manager::DeleteDevConfig(std::string(configName))) {
-            return Success();
-        }
-        return Failure<void>(ErrorCode::PermissionDenied, config_manager::GetLastStatus());
+        return Failure<void>(ErrorCode::PermissionDenied, "Dev config cloud sync is not available");
     }
+
+private:
+    mutable std::string activeProfileName_;
 };
-
-
-
-
 
 Expected<std::unique_ptr<IConfigManager>> ConfigManagerFactory::Create() {
     std::unique_ptr<IConfigManager> manager = std::make_unique<ConfigManagerImpl>();
@@ -161,4 +153,3 @@ Expected<std::unique_ptr<IConfigManager>> ConfigManagerFactory::Create() {
 }
 
 }
-

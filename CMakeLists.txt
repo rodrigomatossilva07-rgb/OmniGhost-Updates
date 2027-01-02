@@ -458,6 +458,9 @@ list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/project/tools/.*\\.cpp$")
 list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/games/Fivem/dumper/.*\\.cpp$")
 # O dumper do RobRun tem own main() e produz um EXE de linha de comando separado.
 list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/games/RobRun/dumper/.*\\.cpp$")
+# Os resolvers Cs2/Fivem são #include'd dentro dos respectivos runtime_offsets.cpp
+# (unity build). Compilá-los como TUs separados duplicaria os símbolos.
+list(FILTER OMNIGHOST_SOURCES EXCLUDE REGEX ".*/src/games/(Cs2|Fivem)/offsets/runtime_offset_resolver\\.cpp$")
 
 # Todos os mÃ³dulos de launcher, config, updater, window, security e licenças
 # sÃ£o agora compilados dentro do OmniGhost.exe. Nenhum Ã© excluÃ­do por glob.

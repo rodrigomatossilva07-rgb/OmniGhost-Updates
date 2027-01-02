@@ -49,29 +49,6 @@ namespace friends {
     bool ImportFriendsClipboard();
 }
 
-namespace config_manager {
-    extern std::vector<SavedConfigInfo> saved_list;
-    extern char new_config_name[64];
-    extern std::string last_status;
-    extern std::string active_config_name;
-
-    void Initialize();
-    void RefreshList();
-    void MoveConfig(int from, int to);
-    const char* ActiveConfigName();
-    void ApplyNamedProfile(const char* name);
-    std::string SerializeAll();
-    bool DeserializeAll(const std::string& data);
-    bool SaveToFile(const std::string& name);
-    bool LoadFromFile(const std::string& name);
-    bool DeleteConfigFile(const std::string& name);
-    bool CopyToClipboard();
-    bool PasteFromClipboard();
-    void ResetToDefaults();
-    std::string GetConfigFolder();
-    void OpenConfigFolder();
-}
-
 namespace preview_runtime {
 
     struct Status {

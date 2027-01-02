@@ -7,6 +7,7 @@
 #include <atomic>
 #include <memory>
 #include <mutex>
+#include <shared_mutex>
 
 namespace CS2::ESP::Policies {
 
@@ -80,7 +81,7 @@ private:
         std::unique_ptr<IPolicy> instance;
     };
     std::unordered_map<std::string, PolicyEntry> policies_;
-    mutable std::mutex mutex_;
+    mutable std::shared_mutex mutex_;
 };
 
 inline PolicyRegistry& GetPolicyRegistry() noexcept {

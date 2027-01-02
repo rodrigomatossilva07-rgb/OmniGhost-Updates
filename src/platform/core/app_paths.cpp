@@ -221,6 +221,10 @@ fs::path Cs2Configs() {
     return LocalData() / L"CS2";
 }
 
+fs::path LocalizationDirectory() {
+    return InstallDirectory() / L"data" / L"localization";
+}
+
 fs::path Cache() {
     return LocalData() / L"cache";
 }

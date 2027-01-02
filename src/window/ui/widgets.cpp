@@ -612,6 +612,23 @@ namespace CyberWidgets {
         return previous != *value;
     }
 
+    bool SliderInt(const char* label, int* value, int v_min, int v_max,
+                   const char* format)
+    {
+        if (!value)
+            return false;
+        GlobalSearch::ObserveItem(label);
+        if (!PassSearch(label))
+            return false;
+
+        ImGui::PushID(label);
+        ImGui::SetNextItemWidth(WidgetWidth());
+        const bool changed = ImGui::SliderInt(label, value, v_min, v_max, format);
+        ImGui::PopID();
+
+        return changed;
+    }
+
     bool Combo(const char* label, int* current_item,
                const char* const items[], int items_count)
     {

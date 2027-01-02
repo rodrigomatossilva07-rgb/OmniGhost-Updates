@@ -1,6 +1,8 @@
+// Unity fragment: included by runtime_offsets.cpp inside namespace FiveM::RuntimeOffsets.
+// Memory/Memory.h is included by runtime_offsets.cpp OUTSIDE the namespace;
+// including it here would define class Memory inside FiveM::RuntimeOffsets.
 #include "runtime_offsets.h"
 
-#include <DMALibrary/Memory/Memory.h>
 #include <vector>
 #include <string>
 #include <string_view>
@@ -8,7 +10,6 @@
 #include <cstdint>
 #include <memory>
 
-namespace Fivem::RuntimeOffsets {
 
 namespace {
 
@@ -56,7 +57,7 @@ uint64_t BuildModuleFingerprint(const ResolveControl& control) {
     uint64_t hash = kFnvOffsetBasis;
 
     for (const char* moduleName : kRuntimeModules) {
-        uintptr_t base = control.Run([&] { return mem.GetModuleBase(moduleName); });
+        uintptr_t base = control.Run([&] { return static_cast<uintptr_t>(mem.GetBaseDaddy(moduleName)); });
         size_t size = 0;
         uint32_t timestamp = 0;
 
@@ -234,6 +235,7 @@ RuntimeResolveReport ResolveFromAttachedProcess(
 
     Values resolvedValues = {};
     Values currentValues = GetRuntimeValuesSnapshot();
+    bool resolveSuccess = false;
 
     if (!control) {
         if (message) *message = "ResolveControl is null";
@@ -250,16 +252,16 @@ RuntimeResolveReport ResolveFromAttachedProcess(
             return *report;
         }
 
-        DWORD pid = mem.GetAttachedPid();
+        DWORD pid = mem.GetPidFromName("FiveM_GTAProcess.exe");
         if (pid == 0) {
             report->detail = "No process attached";
             if (message) *message = report->detail;
             return *report;
         }
 
-        uintptr_t worldBase = mem.GetModuleBase("FiveM_GTAProcess.exe");
-        uintptr_t replayBase = mem.GetModuleBase("citizen-game-core.dll");
-        uintptr_t resourcesBase = mem.GetModuleBase("citizen-resources-core.dll");
+        uintptr_t worldBase = static_cast<uintptr_t>(mem.GetBaseDaddy("FiveM_GTAProcess.exe"));
+        uintptr_t replayBase = static_cast<uintptr_t>(mem.GetBaseDaddy("citizen-game-core.dll"));
+        uintptr_t resourcesBase = static_cast<uintptr_t>(mem.GetBaseDaddy("citizen-resources-core.dll"));
 
         if (!worldBase || !replayBase) {
             report->detail = "Required modules not loaded";
@@ -314,7 +316,7 @@ RuntimeResolveReport ResolveFromAttachedProcess(
         }
 
         bool allRequired = report->expectedRequiredOffsets > 0 && report->resolvedRequiredOffsets == report->expectedRequiredOffsets;
-        bool allOffsets = report->expectedOffsets > 0 && report->resolvedOffsets == report->expectedOffsets;
+
 
         if (allRequired) {
             report->validationPassed = true;
@@ -348,7 +350,7 @@ RuntimeResolveReport ResolveFromAttachedProcess(
         }
 
         report->elapsedMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - startTime).count();
-        report->success = allRequired;
+        resolveSuccess = allRequired;
 
         if (message) {
             if (allRequired) *message = "Runtime offset resolution successful";
@@ -366,7 +368,7 @@ RuntimeResolveReport ResolveFromAttachedProcess(
     }
 
     g_runtimeResolveCache.report = *report;
-    g_runtimeResolveCache.success = report->success;
+    g_runtimeResolveCache.success = resolveSuccess;
 
     return *report;
 }
@@ -395,8 +397,8 @@ bool SanityCheckOffsets(std::string* outMessage, const ResolveControl* control) 
 
     if (!control) return true;
 
-    uintptr_t worldBase = mem.GetModuleBase("FiveM_GTAProcess.exe");
-    uintptr_t replayBase = mem.GetModuleBase("citizen-game-core.dll");
+    uintptr_t worldBase = static_cast<uintptr_t>(mem.GetBaseDaddy("FiveM_GTAProcess.exe"));
+    uintptr_t replayBase = static_cast<uintptr_t>(mem.GetBaseDaddy("citizen-game-core.dll"));
 
     checkOffset(&Values::dwWorld, "dwWorld", worldBase);
     checkOffset(&Values::dwReplayInterface, "dwReplayInterface", replayBase);
@@ -437,4 +439,3 @@ bool RecoverOffsetReads(OffsetRecoveryPlan::Action action, std::function<bool(Of
     return fn(action);
 }
 
-} // namespace Fivem::RuntimeOffsets

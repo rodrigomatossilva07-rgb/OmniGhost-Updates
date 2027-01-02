@@ -105,6 +105,7 @@ struct Values {
     std::ptrdiff_t dwGameEntitySystem_highestEntityIndex = 0;
     std::ptrdiff_t dwGameRules = 0;
     std::ptrdiff_t dwGlobalVars = 0;
+    std::ptrdiff_t dwBuildNumber = 0;
     std::ptrdiff_t dwLocalPlayerController = 0;
     std::ptrdiff_t dwLocalPlayerPawn = 0;
     std::ptrdiff_t dwPlantedC4 = 0;
@@ -280,7 +281,7 @@ inline constexpr std::array<const char*, 4> kRuntimeModules = {
     "matchmaking.dll"
 };
 
-inline constexpr size_t kOffsetFieldCount = 130;
+inline constexpr size_t kOffsetFieldCount = 129;
 
 bool LoadOffsetsFromJson(const char* path, Values& outValues, std::vector<std::string>* missingKeys = nullptr, std::vector<std::string>* invalidKeys = nullptr);
 bool LoadOffsetsFromEmbedded(Values& outValues);
@@ -288,9 +289,6 @@ void SetRuntimeValues(const Values& values);
 Values GetRuntimeValuesSnapshot();
 std::vector<std::string> ValidateLoadedValues(const Values& values, bool requiredOnly = false);
 bool SanityCheckOffsets(std::string* outMessage = nullptr, const ResolveControl* control = nullptr);
-uint64_t BuildModuleFingerprint(const ResolveControl& control);
-bool ReadModuleImageInfo(uintptr_t base, size_t& imageSize, uint32_t& timestamp, const ResolveControl* control);
-bool ReadControlled(uintptr_t address, void* buffer, size_t size, const ResolveControl* control);
 
 RuntimeResolveReport ResolveFromAttachedProcess(
     RuntimeResolveReport* report,

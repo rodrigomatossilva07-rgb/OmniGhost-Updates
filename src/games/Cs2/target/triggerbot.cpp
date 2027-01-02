@@ -16,7 +16,6 @@ void TriggerBot::SetConfig(const TriggerConfig& config) {
 
 void TriggerBot::Update(const TriggerContext& ctx) {
     const uint64_t now = GetTimeUs();
-    const float dt = stateStartUs_ > 0 ? (now - stateStartUs_) * 1e-6f : 0;
 
     if (!ctx.canFire) {
         if (state_ != TriggerState::Waiting && state_ != TriggerState::Cooldown) {
@@ -233,12 +232,12 @@ uint64_t TriggerBot::GetTimeUs() const noexcept {
     return std::chrono::steady_clock::now().time_since_epoch().count();
 }
 
-int TriggerBot::RandomInt(int min, int max) {
+int TriggerBot::RandomInt(int min, int max) const {
     std::uniform_int_distribution<int> dist(min, max);
     return dist(rng_);
 }
 
-float TriggerBot::RandomFloat(float min, float max) {
+float TriggerBot::RandomFloat(float min, float max) const {
     std::uniform_real_distribution<float> dist(min, max);
     return dist(rng_);
 }

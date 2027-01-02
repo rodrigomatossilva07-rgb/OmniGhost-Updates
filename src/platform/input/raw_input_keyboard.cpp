@@ -309,6 +309,50 @@ bool InputDeviceManager::InitializeRawInputKeyboard() {
     return true;
 }
 
+// The hardware mouse backends (Makcu/KMBox-Net/Ferrum/Network) exist, but the
+// send path (SendMouseMove/SendMouseClick/SendKeyPress) is not wired to them
+// yet. Report these devices unavailable instead of pretending they work.
+
+bool InputDeviceManager::InitializeMakcu(const MakcuConfig* config) {
+    (void)config;
+    makcuDevice_ = DeviceInfo{};
+    makcuDevice_.type = DeviceType::Makcu;
+    makcuDevice_.name = "Makcu";
+    makcuDevice_.connected = false;
+    OGS_LOG_INFO("[Input] Makcu backend not wired; device unavailable");
+    return false;
+}
+
+bool InputDeviceManager::InitializeKMBoxNet(const KMBoxNetConfig* config) {
+    (void)config;
+    kmboxDevice_ = DeviceInfo{};
+    kmboxDevice_.type = DeviceType::KMBoxNet;
+    kmboxDevice_.name = "KMBox Net";
+    kmboxDevice_.connected = false;
+    OGS_LOG_INFO("[Input] KMBox-Net backend not wired; device unavailable");
+    return false;
+}
+
+bool InputDeviceManager::InitializeFerrum(const FerrumConfig* config) {
+    (void)config;
+    ferrumDevice_ = DeviceInfo{};
+    ferrumDevice_.type = DeviceType::Ferrum;
+    ferrumDevice_.name = "Ferrum";
+    ferrumDevice_.connected = false;
+    OGS_LOG_INFO("[Input] Ferrum backend not wired; device unavailable");
+    return false;
+}
+
+bool InputDeviceManager::InitializeNetwork(const NetworkConfig* config) {
+    (void)config;
+    networkDevice_ = DeviceInfo{};
+    networkDevice_.type = DeviceType::Network;
+    networkDevice_.name = "Network";
+    networkDevice_.connected = false;
+    OGS_LOG_INFO("[Input] Network backend not wired; device unavailable");
+    return false;
+}
+
 void InputDeviceManager::ShutdownDevice(DeviceType type) {
     switch (type) {
         case DeviceType::RawInputKeyboard:

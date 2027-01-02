@@ -210,6 +210,17 @@ void DrainBackgroundWorkBeforeLaunch() {
     DrainBackgroundDmaWork();
 }
 
+void DrainStartupOffsetChecks() {
+    if (g_startup_offset_checks_done)
+        return;
+    g_startup_offset_checks_done = true;
+
+    // Offset checks are best-effort; never block startup on them for long.
+    if (g_startup_offset_checks.valid()) {
+        g_startup_offset_checks.wait_for(std::chrono::seconds(2));
+    }
+}
+
 
 
 
